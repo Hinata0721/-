@@ -1,0 +1,35 @@
+# マクール（macour.jp）に GitHub Actions からつながるか、robots.txt と利用規約の場所を確認して checks/macour.txt に保存する
+name: check-macour
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/check_macour.yml"]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 接続確認
+        run: |
+          mkdir -p checks
+          {
+            echo "checked_at_utc: $(date -u +%FT%TZ)"
+            for u in https://www.macour.jp/ https://www.macour.jp/robots.txt https://macour.jp/robots.txt; do
+              echo "===== $u"
+              curl -sS -m 30 -o /tmp/body -w "http_code=%{http_code} size=%{size_download} final_url=%{url_effective}\n" -L "$u" || echo "curl_failed"
+              case "$u" in *robots.txt) head -c 4000 /tmp/body; echo;; esac
+            done
+            echo "===== top page links containing 規約/ポリシー/terms/policy"
+            curl -sS -m 30 -L https://www.macour.jp/ | grep -oiE 'href="[^"]*"[^>]*>[^<]*(規約|ポリシー|terms|policy|免責)[^<]*' | head -20 || true
+          } > checks/macour.txt 2>&1
+          cat checks/macour.txt
+      - name: 結果をコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add checks/macour.txt
+          git commit -m "check macour $(date -u +%FT%TZ)" || echo "no change"
+          git pull --rebase --autostash && git push
