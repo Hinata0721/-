@@ -1,0 +1,347 @@
+import os as _os_root
+ROOT = _os_root.environ.get("YOSO_ROOT", _os_root.getcwd())
+"""Live predictions for a given day (default: today JST).
+
+Uses only: today's official 番組表 (B file), official 直前情報 (展示タイム/展示ST/部品交換/水面気象),
+official 3連単オッズ (for the simulator), and history up to yesterday.
+Races past their 締切 are never predicted.
+"""
+import datetime as dt, json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np, pandas as pd, lightgbm as lgb
+sys.path.insert(0, ROOT + "/src/scripts")
+import features, parse, tide as tide_mod, jma
+import features as _F
+FEATS = getattr(_F, json.load(open(ROOT + '/work/engine_config.json')).get('feats', 'FEATS_V2'))
+from model import combo_probs, PERMS
+from scrape_official import fetch, parse_beforeinfo, parse_odds3t, parse_racelist, parse_odds_simple, parse_pointrank
+
+W = ROOT + "/work"
+CFG = json.load(open(f"{W}/engine_config.json"))
+JST = dt.timezone(dt.timedelta(hours=9))
+VENUES = {1:'桐生',2:'戸田',3:'江戸川',4:'平和島',5:'多摩川',6:'浜名湖',7:'蒲郡',8:'常滑',9:'津',10:'三国',11:'びわこ',12:'住之江',13:'尼崎',14:'鳴門',15:'丸亀',16:'児島',17:'宮島',18:'徳山',19:'下関',20:'若松',21:'芦屋',22:'福岡',23:'唐津',24:'大村'}
+
+def now_jst():
+    return dt.datetime.now(JST)
+
+def get_b(day):
+    fn = ROOT + f"/raw/B/b{day:%y%m%d}.lzh"
+    if not os.path.exists(fn):
+        subprocess.run(["curl", "-s", "-f", "-o", fn, f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/b{day:%y%m%d}.lzh"])
+    return parse.parse_b(fn)
+
+def reasons_for(row, role):
+    r = []
+    if role == "1着":
+        r.append(f"{int(row.lane)}コース1着率 {row.rc_win*100:.0f}%（過去{int(row.rc_n)}走）")
+    else:
+        r.append(f"{int(row.lane)}コース3着内率 {row.rc_top3*100:.0f}%")
+    r.append(f"全国勝率 {row.nat_win:.2f}（{int(row.nat_win_rank)}位）")
+    r.append(f"展示タイム {row.ex_time:.2f}（{int(row.ex_rank)}位）")
+    r.append(f"モーター2連率 {row.motor_2:.1f}%（{int(row.motor_2_rank)}位）")
+    if row.loc_win > 0:
+        r.append(f"当地勝率 {row.loc_win:.2f}")
+    return r
+
+def run(day=None, now=None):
+    now = now or now_jst()
+    day = day or now.date()
+    races_b, boats_b = get_b(day)
+    br_today = pd.DataFrame(races_b); bb_today = pd.DataFrame(boats_b)
+    if br_today.empty:
+        return dict(generated=now.isoformat(), day=str(day), races=[], note="本日の番組表が取得できません")
+    br_today["date"] = pd.to_datetime(br_today["date"]); bb_today["date"] = pd.to_datetime(bb_today["date"])
+
+    def status(x):
+        h, m = map(int, x["deadline"].split(":"))
+        dl = dt.datetime.combine(day, dt.time(h, m), JST)
+        return "closed" if now >= dl else "open"
+    br_today["status"] = br_today.apply(status, axis=1)
+    open_races = br_today[br_today.status == "open"]
+
+    def get_bi(x):
+        html = fetch("beforeinfo", f"{day:%Y%m%d}", int(x.jcd), int(x.rno), use_cache=False)
+        info = parse_beforeinfo(html) if html else None
+        if info is not None: info["fetched"] = now_jst().strftime("%H:%M")
+        return (int(x.jcd), int(x.rno)), info
+    with ThreadPoolExecutor(16) as ex:
+        bi = dict(ex.map(get_bi, [x for _, x in open_races.iterrows()]))
+
+    live_kb, live_kr = [], []
+    for (jcd, rno), info in bi.items():
+        if not info or not info["boats"]: continue
+        ext = [info["boats"].get(l, {}).get("ex_time") for l in range(1, 7)]
+        if any(e is None for e in ext): continue
+        for _, b in bb_today[(bb_today.jcd == jcd) & (bb_today.rno == rno)].iterrows():
+            live_kb.append(dict(date=pd.Timestamp(day), jcd=jcd, rno=rno, finish=None, finish_raw=None, lane=b.lane,
+                                toban=b.toban, motor_no=b.motor, boat_no=b.boat, ex_time=info["boats"][b.lane]["ex_time"],
+                                course=None, st_race=None))
+        w = info.get("weather", {})
+        live_kr.append(dict(date=pd.Timestamp(day), jcd=jcd, rno=rno, race_name="", weather="", wind_dir="",
+                            wind=w.get("wind") or 0, wave=w.get("wave") or 0, tri=None, tri_pay=None, tri_pop=None,
+                            trio=None, trio_pay=None, exa=None, exa_pay=None))
+    results = []
+    preds = {}
+    if live_kb:
+        kr, kb, br, bb = features.load()
+        dts = pd.Timestamp(day)
+        kr, kb, br, bb = kr[kr.date < dts], kb[kb.date < dts], br[br.date < dts], bb[bb.date < dts]  # history strictly before the day
+        kb = pd.concat([kb, pd.DataFrame(live_kb)], ignore_index=True)
+        kr = pd.concat([kr, pd.DataFrame(live_kr)], ignore_index=True)
+        br = pd.concat([br, br_today.drop(columns="status")], ignore_index=True)
+        bb = pd.concat([bb, bb_today], ignore_index=True)
+        bb = bb[bb.date >= pd.Timestamp(day) - pd.Timedelta(days=1)]  # only need today's boats as rows
+        df = features.build((kr, kb, br, bb))
+        df = df[df.date == pd.Timestamp(day)]
+        df = df[df.groupby(["jcd", "rno"])["lane"].transform("size") == 6].sort_values(["jcd", "rno", "lane"])
+        if len(df):
+            m = lgb.Booster(model_file=f"{W}/{CFG.get('model_file', 'win_model.txt')}")
+            P = m.predict(df[FEATS]).reshape(-1, 6); P = P / P.sum(1, keepdims=True)
+            C = combo_probs(P, CFG["a"], CFG["b"])
+            for n, ((jcd, rno), g) in enumerate(df.groupby(["jcd", "rno"], sort=False)):
+                preds[(jcd, rno)] = (P[n], C[n], g.reset_index(drop=True))
+
+    N = CFG["N"]; thr = CFG["thr"]
+    bfile = ROOT + f"/raw/B/b{day:%y%m%d}.lzh"
+    b_time = dt.datetime.fromtimestamp(os.path.getmtime(bfile), JST).strftime("%m/%d %H:%M")
+    _kd = pd.to_datetime(pd.read_parquet(f"{W}/k_races.parquet", columns=["date"])["date"])
+    hist_to = str(_kd[_kd < pd.Timestamp(day)].max())[:10]
+    rec = {}
+    try:
+        rec = json.load(open(f"{W}/live_record.json")).get("summary") or {}
+    except Exception:
+        pass
+    SRC_B = "公式ダウンロード（番組表）"; SRC_BI = "boatrace.jp 直前情報"; SRC_K = "公式ダウンロード（競走成績）"; SRC_O = "boatrace.jp 3連単オッズ"
+
+    def ex_ready(key):
+        info = bi.get(key)
+        return bool(info) and all(info["boats"].get(l, {}).get("ex_time") is not None for l in range(1, 7))
+    def get_odds(key):
+        html = fetch("odds3t", f"{day:%Y%m%d}", key[0], key[1], use_cache=False)
+        return key, ((parse_odds3t(html)[0] if html else {}), now_jst().strftime("%H:%M"))
+    keys = [(int(x.jcd), int(x.rno)) for _, x in open_races.iterrows() if ex_ready((int(x.jcd), int(x.rno)))]
+    with ThreadPoolExecutor(16) as ex:
+        odds_map = dict(ex.map(get_odds, keys))
+    hd = f"{day:%Y%m%d}"
+    def get_rl(key):
+        html = fetch("racelist", hd, key[0], key[1], use_cache=False)
+        return key, ((parse_racelist(html) if html else None), now_jst().strftime("%H:%M"))
+    open_keys = [(int(x.jcd), int(x.rno)) for _, x in open_races.iterrows()]
+    def get_other(key):
+        res = {}
+        for kind in ("odds3f", "odds2tf", "oddstf"):
+            html = fetch(kind, hd, key[0], key[1], use_cache=False)
+            res[kind] = (parse_odds_simple(html) if html else None, now_jst().strftime("%H:%M"))
+        return key, res
+    def get_pr(jcd):
+        html = fetch("pointrank", hd, jcd, 0, use_cache=False) if False else None
+        import subprocess as _sp
+        r = _sp.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"], capture_output=True)
+        html = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+        return jcd, ((parse_pointrank(html) if html else None), now_jst().strftime("%H:%M"))
+    with ThreadPoolExecutor(16) as ex:
+        rl_map = dict(ex.map(get_rl, open_keys))
+        other_map = dict(ex.map(get_other, keys))
+        pr_map = dict(ex.map(get_pr, sorted({k[0] for k in open_keys})))
+    # odds history (every refresh appends a snapshot)
+    snap_n = {}
+    try:
+        for line in open(f"{W}/odds_history.jsonl", encoding="utf-8"):
+            dd = json.loads(line)
+            if dd.get("day") == str(day): snap_n[(dd["jcd"], dd["rno"])] = snap_n.get((dd["jcd"], dd["rno"]), 0) + 1
+    except FileNotFoundError:
+        pass
+    with open(f"{W}/odds_history.jsonl", "a", encoding="utf-8") as f:
+        for key in keys:
+            o3, ot = odds_map.get(key, ({}, None))
+            rec_ = dict(day=str(day), jcd=key[0], rno=key[1], at=ot, odds3t=o3,
+                        other={k: (v[0] or {}).get("values") for k, v in other_map.get(key, {}).items()})
+            f.write(json.dumps(rec_, ensure_ascii=False) + "\n")
+            snap_n[key] = snap_n.get(key, 0) + 1
+
+    def chk(name, ok, at, src, note="", kind="公式"):
+        return dict(item=name, ok=ok, at=at, src=src, note=note, kind=kind)
+    # 非公式：気象庁（潮位表・天気予報）。都府県ごとに1回だけ取得
+    tide_tab = tide_mod.load()
+    jma_cache = {}
+    def jma_fc(jcd):
+        if jcd not in jma_cache:
+            jma_cache[jcd] = (jma.forecast(jcd), now_jst().strftime("%H:%M"))
+        return jma_cache[jcd]
+    vstat = json.load(open(f"{W}/venue_static.json"))
+
+    for _, x in br_today.sort_values(["deadline", "jcd"]).iterrows():
+        key = (int(x.jcd), int(x.rno))
+        boats = bb_today[(bb_today.jcd == x.jcd) & (bb_today.rno == x.rno)].sort_values("lane")
+        item = dict(jcd=key[0], venue=VENUES.get(key[0], str(key[0])), rno=key[1], deadline=x.deadline,
+                    race_name=x.b_race_name,
+                    entries=[dict(lane=int(b.lane), name=b["name"], cls=b.cls, nat_win=b.nat_win, loc_win=b.loc_win,
+                                  motor_2=b.motor_2, series=b.series) for _, b in boats.iterrows()])
+        if x.status == "closed":
+            item["state"] = "closed"; results.append(item); continue
+        info = bi.get(key)
+        bt = info.get("fetched") if info else None
+        ex_ok = bool(info) and all(info["boats"].get(l, {}).get("ex_time") is not None for l in range(1, 7)) \
+            and all(info.get("st", {}).get(l, {}).get("st") is not None for l in range(1, 7))
+        motor_zero = [int(b.lane) for _, b in boats.iterrows() if not (b.motor_2 and b.motor_2 > 0)]
+        motor_ok = bool(len(boats) == 6 and not motor_zero)
+        prev_any = bool(info) and any(any(v for v in info["boats"].get(l, {}).get("prev", {}).get("finish", [])) for l in range(1, 7))
+        w = (info or {}).get("weather", {})
+        parts_txt = "／".join(f"{l}号艇 {info['boats'][l]['parts']}" for l in range(1, 7) if info and info["boats"].get(l, {}).get("parts")) if info else ""
+        rl, rlt = rl_map.get(key, (None, None))
+        SRC_RL = "boatrace.jp 出走表"
+        fl_ok = bool(rl) and all("F" in rl.get(l, {}) and rl.get(l, {}).get("avg_st") is not None for l in range(1, 7))
+        r3_ok = bool(rl) and all("nat" in rl.get(l, {}) for l in range(1, 7))
+        ser_cnt = sum(1 for l in range(1, 7) for v in (rl or {}).get(l, {}).get("series_raw", [[], [], [], []])[3:4] for x in v[1:] if x) if rl else 0
+        pr, prt = pr_map.get(key[0], (None, None))
+        pr_hit = [l for _, b in boats.iterrows() for l in [int(b.lane)] if pr and str(b.toban) in pr]
+        st_info = (info or {}).get("st", {})
+        tilt_ok = bool(info) and all(info["boats"].get(l, {}).get("tilt") is not None for l in range(1, 7))
+        entry_txt = "".join(str(l) for l, v in sorted(st_info.items(), key=lambda kv: kv[1].get("course", 9))) if st_info else ""
+        wd = w.get("wind_dir_class") or ""
+        wx_ok = all(w.get(k) is not None for k in ("wind", "wave", "temp", "water"))
+        o_other = other_map.get(key, {})
+        def ochk(name, kind):
+            v = o_other.get(kind)
+            if v is None: return chk(name, None, None, SRC_O.replace("3連単", ""), "展示公開後に取得")
+            ok = bool(v[0] and v[0]["n"] > 0)
+            return chk(name, ok, v[1] if ok else None, f"boatrace.jp {kind}", "" if ok else "取得できません")
+        dc = [chk("出走表（級別・勝率・2連率・体重）", len(boats) == 6, b_time, SRC_B),
+              chk("全国・当地の3連対率", r3_ok, rlt, SRC_RL, "" if r3_ok else "取得できません"),
+              chk("F・L・平均ST", fl_ok, rlt, SRC_RL, "" if fl_ok else "取得できません"),
+              chk("モーター番号・2連対率", motor_ok, b_time, SRC_B, "" if motor_ok else f"{motor_zero}号艇は実績なし（0.00・新モーター等）"),
+              chk("ボート番号・2連対率", bool(len(boats) == 6 and boats.boat_2.notna().all()), b_time, SRC_B),
+              chk("今節成績（各レースの着順）", bool(rl), rlt, SRC_RL, (f"今節の着順 {ser_cnt}件" if ser_cnt else "今節はまだ出走なし") if rl else "取得できません"),
+              chk("得点率", bool(pr_hit), prt, "boatrace.jp 得点率一覧", f"{len(pr_hit)}艇分" if pr_hit else "取得できません（この開催は公式ページに得点率の掲載なし）"),
+              chk("準優進出の目安", False, None, "—", "取得できません（公式サイトに掲載なし）"),
+              chk("展示タイム・展示ST", ex_ok, bt, SRC_BI, "" if ex_ok else "未公開（締切の約15〜20分前に公開）"),
+              chk("チルト・プロペラ", tilt_ok if info else None, bt, SRC_BI, "" if tilt_ok else ("未公開" if not ex_ok else "取得できません")),
+              chk("スタート展示の進入・並び", bool(entry_txt) if ex_ok else None, bt, SRC_BI, f"進入 {entry_txt}" if entry_txt else "未公開"),
+              None,  # course stats
+              chk("場のコース別1着率", True, f"{hist_to}までの結果", SRC_K),
+              chk("水面気象（風向・風速・波高・気温・水温）", wx_ok if info else None, bt, SRC_BI,
+                  f"風{w.get('wind')}m・波{w.get('wave')}cm・気温{w.get('temp')}℃・水温{w.get('water')}℃" + (f"・風向コード{wd.split('is-wind')[-1]}（公式ページの風向表示の番号）" if "is-wind" in wd else "・風向は取得できません") if w.get("wind") is not None else "未公開"),
+              chk("前走成績（着順・ST）", prev_any, bt, SRC_BI, "公式ページに前走の記載なし" if not prev_any else ""),
+              chk("部品交換", bool(info and info["boats"]), bt, SRC_BI, (parts_txt or "交換なし") if info and info["boats"] else "未公開"),
+              chk("前検タイム", False, None, "—", "取得できません（公式サイトに掲載なし）"),
+              None,  # odds 3t
+              ochk("オッズ 3連複", "odds3f"), ochk("オッズ 2連単・2連複", "odds2tf"), ochk("オッズ 単勝・複勝", "oddstf"),
+              chk("オッズの変化記録", (snap_n.get(key, 0) > 0) if key in odds_map else None, None, "このサイトの記録", f"{snap_n.get(key, 0)}回取得（10分ごと）" if key in odds_map else "展示公開後に記録開始"),
+              chk("結果（着順・決まり手・ST・払戻）", None, None, SRC_K, "レース後、翌日に照合")]
+        if key in preds:
+            P, C, g = preds[key]
+            rc_ok = bool((g.rc_n >= 1).all())
+            short = [int(r.lane) for _, r in g.iterrows() if r.rc_n < 1]
+            dc[11] = chk("選手のコース別成績（1着率・連対率・平均ST）", rc_ok, f"{hist_to}までの結果", SRC_K, "" if rc_ok else f"{short}号艇は該当コースの記録なし")
+        else:
+            P = None
+            dc[11] = chk("選手のコース別成績（1着率・連対率・平均ST）", None, f"{hist_to}までの結果", SRC_K, "展示公開後に判定")
+        odds = {}
+        if key in odds_map:
+            odds, ot = odds_map[key]
+            dc[17] = chk("オッズ 3連単", bool(odds), ot if odds else None, SRC_O, "" if odds else "取得できません")
+            item["odds_fetched"] = ot if odds else None
+        else:
+            dc[17] = chk("オッズ 3連単", None, None, SRC_O, "展示公開後に取得")
+        vs = vstat.get(str(key[0]), {})
+        if vs.get("tide") == "あり":
+            if key[0] in tide_mod.STATION:
+                lv, trd = tide_mod.tide_at(tide_tab, key[0], pd.Timestamp(day), x.deadline)
+                stn = tide_mod.NAMES[tide_mod.STATION[key[0]]]
+                dc.append(chk("潮位（締切時刻）", lv is not None, "潮位表（年間予測）", f"気象庁 潮位表・{stn}（近隣の観測点）",
+                              (f"平均より{lv:+.0f}cm・{'上げ潮' if trd > 0 else '下げ潮'}（1時間で{trd:+d}cm）" if lv is not None else "取得できません"), "非公式"))
+            else:
+                dc.append(chk("潮位（締切時刻）", False, None, "気象庁 潮位表", "取得できません（近い観測点なし）", "非公式"))
+        else:
+            dc.append(chk("潮位（締切時刻）", None, None, "気象庁 潮位表", "対象外（公式の場データで干満差なし）", "非公式"))
+        fc, fct = jma_fc(key[0])
+        dc.append(chk("天気予報（今日）", bool(fc), fct if fc else None, f"気象庁 天気予報・{fc['office']}" if fc else "気象庁 天気予報",
+                      (f"{fc['area']}：{fc['weather']}／{fc['wind']}（{fc['reported']}発表）。公式の水面気象と同じ項目ではないため照合なし" if fc else "取得できません"), "非公式"))
+        dc.append(chk("マクールのレース情報", False, None, "マクール（macour.jp）", "取得できません（この作業環境からは接続できません）", "非公式"))
+        dc.append(chk("新聞の展示評価・記者コメント", False, None, "日刊スポーツ ほか", "取得できません（サイトの取得ルールでAIによる取得が禁止されているため取得していません）", "非公式"))
+        dc = [d if d is not None else chk("（未判定）", None, None, "—") for d in dc]
+        item["datacheck"] = dc
+        if P is None:
+            item["state"] = "waiting"; results.append(item); continue
+        missing = [d["item"] for d in dc if d["item"] in ("展示タイム・展示ST", "モーター番号・2連対率", "選手のコース別成績（1着率・連対率・平均ST）") and not d["ok"]]
+        order = np.argsort(-C)[:N]
+        conf = float(C[order].sum())
+        st = info.get("st", {}) if info else {}
+        parts = {l: info["boats"][l].get("parts", "") for l in info["boats"]} if info else {}
+        item.update(conf=conf, win_probs=[float(p) for p in P], weather=w,
+                    ex_st={int(k): v for k, v in st.items()}, parts={int(k): v for k, v in parts.items()})
+        flags = []
+        axis = int(np.argmax(P)) + 1
+        if missing:
+            flags.append("データ不足（" + "・".join(missing) + "）")
+        if st:
+            entry_course = st.get(axis, {}).get("course")
+            if entry_course is not None and entry_course != axis:
+                flags.append(f"展示進入で軸艇が{entry_course}コース（枠なりでない）")
+        if CFG.get("skip_parts") and parts.get(axis):
+            flags.append(f"軸艇に部品交換あり（{parts[axis]}）")
+        if CFG.get("max_wind") is not None and (w.get("wind") or 0) > CFG["max_wind"]:
+            flags.append(f"風速{w.get('wind')}m（基準{CFG['max_wind']}m超）")
+        vrec = (rec.get("by_venue") or {}).get(item["venue"])
+        if vrec and vrec["n"] >= CFG.get("cat_min_n", 50) and vrec["roi"] < CFG.get("roi_target", 0.9):
+            flags.append(f"この場のライブ回収率 {vrec['roi']*100:.0f}%（{vrec['n']}R）が90%未満のため絞り込み")
+        item["flags"] = flags
+        go = conf >= thr and not flags
+        item["state"] = "bet" if go else "skip"
+        if not go:
+            reasons = [f for f in flags if f.startswith("データ不足")]
+            if conf < thr: reasons.append(f"自信度 {conf*100:.1f}% が基準 {thr*100:.1f}% 未満")
+            reasons += [f for f in flags if not f.startswith("データ不足")]
+            item["skip_reason"] = reasons
+            item["skip_kind"] = "data" if missing else "conf"
+        rows = {int(r.lane): r for _, r in g.iterrows()}
+        tickets = []
+        for rank, ci in enumerate(order, 1):
+            a, b, c = (int(v) + 1 for v in PERMS[ci])
+            tier = "本命" if rank <= CFG["tiers"][0] else ("抑え" if rank <= CFG["tiers"][1] else "穴")
+            od = odds.get(f"{a}-{b}-{c}")
+            ra, rb, rc = rows[a], rows[b], rows[c]
+            why = (f"{a}号艇1着：{a}コース1着率{ra.rc_win*100:.0f}%・展示{int(ra.ex_rank)}位／"
+                   f"{b}号艇2着：{b}コース2連率{rb.rc_top2*100:.0f}%・勝率{rb.nat_win:.2f}／"
+                   f"{c}号艇3着：{c}コース3着内率{rc.rc_top3*100:.0f}%・モーター{rc.motor_2:.0f}%")
+            tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(C[ci]), tier=tier, odds=od,
+                                ev=float(C[ci] * od) if od else None, why=why))
+        item["tickets"] = tickets
+        item["boat_reasons"] = {l: reasons_for(rows[l], "1着" if l == axis else "2-3着") for l in rows}
+        item["axis"] = axis
+        results.append(item)
+    # 場の特性（公式データから計算）: features の v_* 列（その日より前の結果から）
+    vt = {}
+    if live_kb:
+        for (jcd, rno), (P_, C_, g_) in preds.items():
+            r0 = g_.iloc[0]
+            vt[jcd] = {k: (None if pd.isna(r0.get(k)) else float(r0.get(k))) for k in _F.VENUE_FEATS}
+    for it in results:
+        it["venue_traits"] = vt.get(it["jcd"])
+    # venue summary
+    venues = []
+    for jcd, gr in br_today.groupby("jcd"):
+        gr = gr.sort_values("rno")
+        last = gr.deadline.max(); first = gr.deadline.min()
+        kind = "ミッドナイト" if last >= "22:00" else ("ナイター" if last >= "19:30" else ("モーニング" if first < "09:30" else "デイ"))
+        nxt = gr[gr.status == "open"].sort_values("deadline")
+        nmz = float((bb_today[bb_today.jcd == jcd].motor_2 <= 0).mean()) if len(bb_today[bb_today.jcd == jcd]) else None
+        venues.append(dict(jcd=int(jcd), venue=VENUES.get(int(jcd)), kind=kind, first=first, last=last, races=len(gr), newmotor=nmz,
+                           water=vstat.get(str(int(jcd)), {}).get("water"), tidal=vstat.get(str(int(jcd)), {}).get("tide"), traits=vt.get(int(jcd)),
+                           next_rno=int(nxt.iloc[0].rno) if len(nxt) else None,
+                           next_deadline=nxt.iloc[0].deadline if len(nxt) else None,
+                           title=str(gr.iloc[0].title)))
+    return dict(generated=now.isoformat(), day=str(day), races=results, venues=venues, config=CFG,
+                b_fetched=b_time, history_to=hist_to)
+
+if __name__ == "__main__":
+    out = run()
+    json.dump(out, open(f"{W}/live_today.json", "w"), ensure_ascii=False, default=float)
+    with open(f"{W}/live_log.jsonl", "a", encoding="utf-8") as f:
+        for r in out["races"]:
+            if r["state"] in ("bet", "skip"):
+                f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
+                                        conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
+                                        version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
+    from collections import Counter
+    print(out["generated"], Counter(r["state"] for r in out["races"]))

@@ -1,0 +1,9 @@
+cache/
+work/k_*.parquet
+work/b_*.parquet
+work/features.parquet
+work/races_*.pkl
+work/extra_*.pkl
+work/bt_*_new_*.parquet
+work/bt_*_current_*.parquet
+__pycache__/

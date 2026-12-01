@@ -1,0 +1,84 @@
+import os as _os_root
+ROOT = _os_root.environ.get("YOSO_ROOT", _os_root.getcwd())
+"""Assemble site data (backtest + live) and write site/index.html from template."""
+import json, os, sys, datetime as dt
+import numpy as np, pandas as pd
+sys.path.insert(0, ROOT + "/src/scripts")
+from model import wilson
+
+W = ROOT + "/work"
+VEN = {1:'桐生',2:'戸田',3:'江戸川',4:'平和島',5:'多摩川',6:'浜名湖',7:'蒲郡',8:'常滑',9:'津',10:'三国',11:'びわこ',12:'住之江',13:'尼崎',14:'鳴門',15:'丸亀',16:'児島',17:'宮島',18:'徳山',19:'下関',20:'若松',21:'芦屋',22:'福岡',23:'唐津',24:'大村'}
+
+def agg(d, N):
+    n = len(d); k = int(d.hit.sum()); lo, hi = wilson(k, n) if n else (None, None)
+    return dict(n=n, k=k, hit=k / n if n else None, lo=lo, hi=hi,
+                roi=float(d.pay.sum() / (n * N * 100)) if n else None,
+                ref=n < 100)
+
+def sel_frame(nm, cfg):
+    r = pd.read_pickle(f"{W}/races_{nm}.pkl")
+    N = cfg["N"]
+    c = np.array([x[N - 1] for x in r.cum])
+    s = r[(c >= cfg["thr"]) & r.valid].copy()
+    s["conf"] = c[(c >= cfg["thr"]) & r.valid.values]
+    ex = f"{W}/extra_{nm}.pkl"
+    if cfg.get("filters") and os.path.exists(ex):
+        e = pd.read_pickle(ex)
+        e = e.set_index(["date", "jcd", "rno"])
+        s = s.set_index(["date", "jcd", "rno"]).join(e[["have", "axis_course", "axis", "parts_axis", "axis_st_rank", "wind_bi", "ev"]], how="left").reset_index()
+        for f in cfg["filters"]:
+            if f == "axis_waku": s = s[(s.axis_course == s.axis)]
+            if f == "no_parts": s = s[s.parts_axis.fillna("") == ""]
+            if f.startswith("st_rank<="): s = s[s.axis_st_rank.fillna(9) <= int(f.split("<=")[1])]
+            if f.startswith("wind<="): s = s[s.wind_bi.fillna(0) <= int(f.split("<=")[1])]
+    s["hit"] = s.rank_actual <= N
+    s["pay"] = np.where(s.hit, s.tri_pay, 0)
+    return s, int(r.valid.sum())
+
+def main():
+    cfg = json.load(open(f"{W}/engine_config.json"))
+    N = cfg["N"]
+    out = dict(config=cfg)
+    out["by_points"] = []  # 旧版の点数別比較は data/history に保存
+    def tot(nm):
+        # 最終テスト・検証期間の対象レース数（見送り率の分母）。retrain.py が bt_totals.json に書く
+        return int(json.load(open(f"{W}/bt_totals.json"))[nm])
+    tot_te, tot_va = tot("test"), tot("valid")
+    bt_te = pd.read_parquet(f"{W}/bt_test_current.parquet"); bt_va = pd.read_parquet(f"{W}/bt_valid_current.parquet")
+    def ag(d, m, total=None):
+        s = d[d[f"{m}_n"] > 0]; n = len(s); k = int(s[f"{m}_hit"].sum()); lo, hi = wilson(k, n) if n else (None, None)
+        o = dict(n=n, k=k, hit=k / n if n else None, lo=lo, hi=hi, roi=float(s[f"{m}_ret"].sum() / s[f"{m}_inv"].sum()) if n else None,
+                 ref=n < 100, pts=float(s[f"{m}_n"].mean()) if n else None)
+        if total: o.update(total=total, skip=1 - n / total, days=int(s.date.nunique()))
+        return o
+    modes = {}
+    for m in "a":
+        bt_te["venue"] = bt_te.jcd.map(VEN); bt_te["month"] = bt_te.date.dt.strftime("%Y-%m")
+        bt_te["cbin"] = pd.cut(bt_te.conf, [0, .70, .72, .75, 1.01], labels=["70%未満", "70〜72%", "72〜75%", "75%以上"])
+        modes[m] = dict(test=ag(bt_te, m, tot_te) | dict(span="2026-01-01〜2026-11-30"),
+                        valid=ag(bt_va, m, tot_va) | dict(span="2025-07-01〜2025-12-31"),
+                        by_venue=sorted([dict(venue=v, **ag(gg, m)) for v, gg in bt_te.groupby("venue")], key=lambda d: -d["n"]),
+                        by_conf=[dict(bin=str(b), **ag(gg, m)) for b, gg in bt_te.groupby("cbin", observed=True)],
+                        by_month=[dict(month=mo, **ag(gg, m)) for mo, gg in bt_te.groupby("month")])
+    out["modes"] = modes
+    t = bt_te.rank_actual
+    out["tiers"] = dict(honmei=float((t <= cfg["tiers"][0]).mean()), osae=float(((t > cfg["tiers"][0]) & (t <= cfg["tiers"][1])).mean()),
+                        ana=float(((t > cfg["tiers"][1]) & (t <= N)).mean()), miss=float((t > N).mean()))
+    # live
+    live = json.load(open(f"{W}/live_today.json")) if os.path.exists(f"{W}/live_today.json") else None
+    out["live"] = live
+    rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
+    out["live_record"] = rec
+    out["video"] = json.load(open(f"{W}/live_video.json")) if os.path.exists(f"{W}/live_video.json") else None
+    out["versions"] = json.load(open(f"{W}/versions.json"))
+    out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
+    out["built"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+    data = json.dumps(out, ensure_ascii=False, default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
+    data = data.replace("</", "<\\/")
+    tpl = open(ROOT + "/src/site/template.html", encoding="utf-8").read()
+    os.makedirs(ROOT + "/site", exist_ok=True)
+    open(ROOT + "/site/index.html", "w", encoding="utf-8").write(tpl.replace("__DATA__", data))
+    print("ok", len(data))
+
+if __name__ == "__main__":
+    main()

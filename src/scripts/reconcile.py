@@ -1,0 +1,74 @@
+import os as _os_root
+ROOT = _os_root.environ.get("YOSO_ROOT", _os_root.getcwd())
+"""Match logged live predictions with official results (K file) and update the live record.
+
+Every run of predict.py appends its 'bet' and 'skip' decisions to work/live_log.jsonl (one decision per race,
+the last one before 締切 wins). This script downloads the K file for each logged day, records hit/payout,
+and aggregates by venue and confidence bin.
+"""
+import json, os, subprocess, sys
+from collections import defaultdict
+sys.path.insert(0, ROOT + "/src/scripts")
+import parse
+
+W = ROOT + "/work"
+LOG = f"{W}/live_log.jsonl"
+
+def k_results(day):
+    import datetime as _dt
+    if day >= _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).strftime("%Y-%m-%d"):
+        return None  # results file is complete only after the day ends
+    fn = ROOT + f"/raw/K/k{day[2:4]}{day[5:7]}{day[8:10]}.lzh"
+    if not os.path.exists(fn):
+        r = subprocess.run(["curl", "-s", "-f", "-o", fn, f"https://www1.mbrace.or.jp/od2/K/{day[:4]}{day[5:7]}/k{day[2:4]}{day[5:7]}{day[8:10]}.lzh"])
+        if r.returncode != 0:
+            if os.path.exists(fn): os.remove(fn)
+            return None
+    races, _ = parse.parse_k(fn)
+    return {(r["jcd"], r["rno"]): r for r in races}
+
+def main():
+    if not os.path.exists(LOG):
+        json.dump(dict(races=[], summary=None), open(f"{W}/live_record.json", "w")); return
+    last = {}
+    for line in open(LOG, encoding="utf-8"):
+        d = json.loads(line); last[(d["day"], d["jcd"], d["rno"])] = d
+    days = sorted({k[0] for k in last})
+    res = {d: k_results(d) for d in days}
+    out = []
+    for (day, jcd, rno), d in sorted(last.items()):
+        R = res.get(day)
+        if not R or (jcd, rno) not in R or R[(jcd, rno)]["tri"] is None:
+            d["result"] = None
+        else:
+            r = R[(jcd, rno)]
+            d["result"] = r["tri"]; d["tri_pay"] = r["tri_pay"]
+            d["hit"] = r["tri"] in d.get("combos", [])
+        out.append(d)
+    bets = [d for d in out if d["state"] == "bet" and d.get("result")]
+    n = len(bets); k = sum(d["hit"] for d in bets)
+    inv = sum(100 * len(d["combos"]) for d in bets); pay = sum(d["tri_pay"] for d in bets if d["hit"])
+    by_v = defaultdict(lambda: [0, 0, 0, 0])
+    for d in bets:
+        v = by_v[d["venue"]]; v[0] += 1; v[1] += d["hit"]; v[2] += 100 * len(d["combos"]); v[3] += d["tri_pay"] if d["hit"] else 0
+    by_c = defaultdict(lambda: [0, 0, 0, 0])
+    miss = defaultdict(int)
+    for d in bets:
+        c = d.get("conf") or 0
+        b = "75%以上" if c >= .75 else ("72〜75%" if c >= .72 else ("70〜72%" if c >= .70 else "70%未満"))
+        v = by_c[b]; v[0] += 1; v[1] += d["hit"]; v[2] += 100 * len(d["combos"]); v[3] += d["tri_pay"] if d["hit"] else 0
+        if not d["hit"]:
+            axis = d["combos"][0].split("-")[0] if d["combos"] else None
+            r1, r2, r3 = d["result"].split("-")
+            if r1 != axis: miss["軸艇が1着を逃した"] += 1
+            elif not any(c.startswith(f"{r1}-{r2}-") for c in d["combos"]): miss["2着が買い目外"] += 1
+            else: miss["3着が買い目外"] += 1
+    summary = dict(n=n, k=k, hit=k / n if n else None, roi=pay / inv if inv else None, misses=dict(miss),
+                   by_conf={b: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for b, a in by_c.items()},
+                   skipped=sum(1 for d in out if d["state"] == "skip"),
+                   by_venue={v: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for v, a in by_v.items()})
+    json.dump(dict(races=out[-300:], summary=summary), open(f"{W}/live_record.json", "w"), ensure_ascii=False)
+    print(summary)
+
+if __name__ == "__main__":
+    main()
