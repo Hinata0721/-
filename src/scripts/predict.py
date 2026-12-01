@@ -1,3 +1,4 @@
+import re
 import os as _os_root
 ROOT = _os_root.environ.get("YOSO_ROOT", _os_root.getcwd())
 """Live predictions for a given day (default: today JST).
@@ -62,7 +63,11 @@ def run(day=None, now=None):
     def get_bi(x):
         html = fetch("beforeinfo", f"{day:%Y%m%d}", int(x.jcd), int(x.rno), use_cache=False)
         info = parse_beforeinfo(html) if html else None
-        if info is not None: info["fetched"] = now_jst().strftime("%H:%M")
+        if info is not None:
+            info["fetched"] = now_jst().strftime("%H:%M")
+            m_ = re.search(r'class="heading2_title([^"]*)"', html)
+            cl = m_.group(1) if m_ else ""
+            info["grade"] = "SG" if "is-SG" in cl else "G1" if ("is-G1" in cl or "is-PG1" in cl) else "G2" if "is-G2" in cl else "G3" if "is-G3" in cl else "一般"
         return (int(x.jcd), int(x.rno)), info
     with ThreadPoolExecutor(16) as ex:
         bi = dict(ex.map(get_bi, [x for _, x in open_races.iterrows()]))
@@ -320,6 +325,11 @@ def run(day=None, now=None):
         if CFG.get("budget_alpha") is not None and CFG.get("budget_g_mean"):
             g = max(conf, 1e-6) ** CFG["budget_alpha"] * max(item["value"] or 1, 1e-6) ** CFG["budget_beta"]
             item["budget_mult"] = float(g / CFG["budget_g_mean"])
+        # 厳選マーク（2026-12 シミュレーションで採用候補）：買い方は同じ。条件に当てはまる「予想する」レースに印を付けるだけ
+        pk = CFG.get("pick_rule") or {}
+        grade = (bi.get((int(item["jcd"]), int(item["rno"]))) or {}).get("grade")
+        item["grade"] = grade
+        item["pick"] = bool(item["state"] == "bet" and (int(item["jcd"]) in pk.get("jcd", []) or grade in pk.get("grade", [])))
         item["boat_reasons"] = {l: reasons_for(rows[l], "1着" if l == axis else "2-3着") for l in rows}
         item["axis"] = axis
         results.append(item)
@@ -356,7 +366,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"),
                                         version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))

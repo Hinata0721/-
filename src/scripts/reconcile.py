@@ -93,6 +93,8 @@ def main():
                    skip_analysis=skip_analysis, top_payout_misses=big_misses_bet,
                    by_conf={b: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for b, a in by_c.items()},
                    skipped=sum(1 for d in out if d["state"] == "skip"),
+                   pick=(lambda pb: dict(n=len(pb), hit=sum(d["hit"] for d in pb) / len(pb) if pb else None,
+                                          roi=(sum(d["tri_pay"] for d in pb if d["hit"]) / sum(100 * len(d["combos"]) for d in pb)) if pb else None))([d for d in bets if d.get("pick")]),
                    by_venue={v: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for v, a in by_v.items()})
     json.dump(dict(races=out[-5000:], summary=summary), open(f"{W}/live_record.json", "w"), ensure_ascii=False)
     print(summary)

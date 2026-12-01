@@ -105,6 +105,8 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 @media(max-width:600px){.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k b{font-size:20px}.k b em{font-size:13px}.tk th:first-child,.tk tr[data-o] td:first-child{display:none}.tk tr.wr td{padding-left:6px}.tk th.hide-s,.tk td.hide-s{display:none}.mob{display:inline}.hide-s{display:none}.dc td:first-child{width:7.5em}nav a{padding:10px 11px;font-size:15px}.k b{font-size:22px}.dc td,.tk td,.list td{font-size:13px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ven .vn b{font-size:19px}.cd{font-size:20px}}
 @media(prefers-reduced-motion:no-preference){.cd.soon{animation:blink 1s steps(2) infinite}}
 @keyframes blink{50%{opacity:.55}}
+.pick{background:#fff6d6;border:1px solid #e8c547;border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
+.pickb{background:#e8a500;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;white-space:nowrap;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -189,7 +191,8 @@ function raceHTML(r){
   let body = '';
   if (r.state === 'bet' && !isClosed(r)) {
     const tix = stakes(r.tickets, r);
-    body = `<p class="reason">自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）・${tix.length}点${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
+    const pickHTML = r.pick ? `<p class="pick">★厳選（${esc(r.grade === 'G3' ? 'G3' : r.venue)}）：過去の検証（2026年1〜11月・128R）で的中率83.6%・回収率91.7%だった種類のレースです。まだ件数が少ないため、目安としてご覧ください。買い方はいつもと同じです。</p>` : '';
+    body = pickHTML + `<p class="reason">自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）・${tix.length}点${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
       <div class="scroll"><table class="tk"><thead><tr><th>区分</th><th>買い目と理由</th><th class="r">想定オッズ</th><th class="r hide-s">期待値</th><th class="r">金額</th></tr></thead><tbody>${tix.map((t,i) => `
         <tr data-o="${t.odds ?? ''}" data-p="${t.prob}"><td><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span></td><td>${boats(t.combo)} <span class="small">確率${pct(t.prob)}</span></td>
         <td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td><td class="r hide-s">${t.ev != null ? t.ev.toFixed(2) : '—'}</td>
@@ -211,7 +214,7 @@ function raceHTML(r){
     <tr><td><span class="kd k-of">公式</span> 同じ月の平均風速（過去の年）</td><td>${vtr.v_wind_month != null ? vtr.v_wind_month.toFixed(1) + 'm' : '取得できません'}</td></tr>
     <tr><td><span class="kd k-of">公式</span> 新モーター期間か</td><td>${vv.newmotor != null ? (vv.newmotor >= 0.3 ? '<span class="ng">新モーター期間（モーター実績なしが' + pct(vv.newmotor,0) + '）</span>' : 'いいえ（実績なし ' + pct(vv.newmotor,0) + '）') : '取得できません'}</td></tr>
     </tbody></table></div><p class="small">出所：公式ダウンロード（競走成績・番組表）と boatrace.jp の場データから計算。</p></details>` : '';
-  return `<article class="race" data-k="${r.jcd}-${r.rno}"><header><div><h3>${esc(r.venue)} ${esc(r.rno)}R</h3><span class="small">締切 ${esc(r.deadline)}　<span class="cd" data-dl="${esc(r.deadline)}"></span></span></div><span class="verdict ${vc}">${vt}</span></header>
+  return `<article class="race" data-k="${r.jcd}-${r.rno}"><header><div><h3>${esc(r.venue)} ${esc(r.rno)}R${r.pick && !isClosed(r) ? ' <span class="pickb">★厳選</span>' : ''}</h3><span class="small">締切 ${esc(r.deadline)}　<span class="cd" data-dl="${esc(r.deadline)}"></span></span></div><span class="verdict ${vc}">${vt}</span></header>
     <div class="rb">${body}${isClosed(r) ? '<p class="reason">締切を過ぎたため予想を閉じました</p>' : dcHTML(r) + vtHTML}</div></article>`;
 }
 function bindSim(el){
@@ -265,7 +268,8 @@ function renderRecord(){
   <h2>成績（買い方：12点そのまま）</h2>
   <div class="scroll"><table class="list"><thead><tr><th>期間</th><th class="r">予想</th><th class="r">見送り</th><th class="r">的中率／目標${pct(TH,0)}</th><th class="r">95%区間</th><th class="r">回収率／目標${pct(TR,0)}</th><th class="r">平均点数</th></tr></thead><tbody>
     <tr><td>ライブ（このサイト）</td><td class="r">${live?.n || 0}R${!live?.n || live.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${live?.skipped ?? 0}R</td><td class="r">${pct(live?.hit)}</td><td class="r">—</td><td class="r">${pct(live?.roi)}</td><td class="r">—</td></tr>
-    <tr><td><strong>最終テスト ${esc(T.span)}</strong></td><td class="r">${T.n}R</td><td class="r">${(T.total-T.n).toLocaleString()}R（${pct(T.skip)}）</td><td class="r"><strong>${pct(T.hit)}</strong></td><td class="r">${pct(T.lo)}〜${pct(T.hi)}</td><td class="r"><strong>${pct(T.roi)}</strong></td><td class="r">${T.pts.toFixed(1)}点</td></tr>
+    ${live?.pick?.n ? `<tr><td>ライブ ★厳選だけ</td><td class="r">${live.pick.n}R${live.pick.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">—</td><td class="r">${pct(live.pick.hit)}</td><td class="r">—</td><td class="r">${pct(live.pick.roi)}</td><td class="r">12点</td></tr>` : ''}
+    <tr><td><strong>最終テスト ${esc(T.span)}</strong></strong></td><td class="r">${T.n}R</td><td class="r">${(T.total-T.n).toLocaleString()}R（${pct(T.skip)}）</td><td class="r"><strong>${pct(T.hit)}</strong></td><td class="r">${pct(T.lo)}〜${pct(T.hi)}</td><td class="r"><strong>${pct(T.roi)}</strong></td><td class="r">${T.pts.toFixed(1)}点</td></tr>
     <tr><td>検証 ${esc(V.span)}</td><td class="r">${V.n}R</td><td class="r">${(V.total-V.n).toLocaleString()}R（${pct(V.skip)}）</td><td class="r">${pct(V.hit)}</td><td class="r">${pct(V.lo)}〜${pct(V.hi)}</td><td class="r">${pct(V.roi)}</td><td class="r">${V.pts.toFixed(1)}点</td></tr>
   </tbody></table></div>
   <div class="note red">回収率は目標90%に届いていません（未達成）。的中率も95%区間の下限が80%を下回っています。</div>
