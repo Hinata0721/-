@@ -13,6 +13,10 @@ import parse
 
 W = ROOT + "/work"
 LOG = f"{W}/live_log.jsonl"
+try:
+    CFG_THR = json.load(open(f"{W}/engine_config.json"))["thr"]
+except Exception:
+    CFG_THR = 0.7
 
 def k_results(day):
     import datetime as _dt
@@ -63,11 +67,33 @@ def main():
             if r1 != axis: miss["軸艇が1着を逃した"] += 1
             elif not any(c.startswith(f"{r1}-{r2}-") for c in d["combos"]): miss["2着が買い目外"] += 1
             else: miss["3着が買い目外"] += 1
+    # 見送りの検証：見送ったレースの12点が当たっていたか（＝見送りで逃した）、外れていたか（＝見送って正解）
+    def skip_cat(d):
+        if d.get("skip_kind") == "data": return "データ不足"
+        rs = "／".join(d.get("skip_reason") or [])
+        if "自信度" in rs:
+            c = d.get("conf") or 0
+            return "自信度不足（基準まで3ポイント以内）" if c >= CFG_THR - 0.03 else "自信度不足（基準より3ポイント以上低い）"
+        return "直前情報の条件（進入・部品交換・風・場の成績）"
+    sk = defaultdict(lambda: dict(n=0, would_hit=0, would_pay=0, big=0))
+    for d in out:
+        if d["state"] != "skip" or not d.get("result") or not d.get("combos"): continue
+        a = sk[skip_cat(d)]; a["n"] += 1
+        if d["result"] in d["combos"]:
+            a["would_hit"] += 1; a["would_pay"] += d["tri_pay"]
+            if d["tri_pay"] >= 2400: a["big"] += 1   # 12点×100円=1,200円に対して払戻2,400円以上＝大きかった
+    skip_analysis = {k: dict(races=v["n"], would_hit=v["would_hit"], correct_skip=v["n"] - v["would_hit"],
+                             would_hit_rate=v["would_hit"] / v["n"] if v["n"] else None,
+                             would_roi_equal=v["would_pay"] / (v["n"] * 1200) if v["n"] else None, big_missed=v["big"])
+                     for k, v in sk.items()}
+    big_misses_bet = sorted([dict(day=d["day"], venue=d["venue"], rno=d["rno"], result=d["result"], pay=d["tri_pay"])
+                             for d in bets if not d["hit"]], key=lambda x: -x["pay"])[:10]
     summary = dict(n=n, k=k, hit=k / n if n else None, roi=pay / inv if inv else None, misses=dict(miss),
+                   skip_analysis=skip_analysis, top_payout_misses=big_misses_bet,
                    by_conf={b: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for b, a in by_c.items()},
                    skipped=sum(1 for d in out if d["state"] == "skip"),
                    by_venue={v: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for v, a in by_v.items()})
-    json.dump(dict(races=out[-300:], summary=summary), open(f"{W}/live_record.json", "w"), ensure_ascii=False)
+    json.dump(dict(races=out[-5000:], summary=summary), open(f"{W}/live_record.json", "w"), ensure_ascii=False)
     print(summary)
 
 if __name__ == "__main__":

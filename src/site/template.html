@@ -157,9 +157,9 @@ function renderHead(){
 
 // ----- today -----
 function stakes(tix){
-  // v1.6: 払戻をそろえる配分（1/オッズに比例）。オッズが1つでも取れない時は確率比例
-  const allOdds = tix.every(x => x.odds);
-  const w = tix.map(x => allOdds ? 1 / x.odds : x.prob), tot = w.reduce((a,b) => a + b, 0);
+  // 金額配分は engine_config.json の stake に従う（inv_odds＝払戻をそろえる／prob＝確率比例／equal＝均等）。オッズが欠けたら確率比例
+  const mode = C.stake || 'inv_odds', allOdds = tix.every(x => x.odds);
+  const w = tix.map(x => mode === 'equal' ? 1 : (mode === 'inv_odds' && allOdds) ? 1 / x.odds : x.prob), tot = w.reduce((a,b) => a + b, 0);
   return tix.map((x, i) => ({...x, amt: Math.max(100, Math.round(budget * w[i] / tot / 100) * 100)}));
 }
 function verdict(r){

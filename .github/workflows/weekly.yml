@@ -1,0 +1,28 @@
+# 週報：毎週月曜 9:00（日本時間）。reports/weekly/ に保存し、Issue でも知らせる（GitHub から通知が届く）
+name: weekly-report
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      YOSO_ROOT: ${{ github.workspace }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - id: rep
+        run: echo "file=$(python src/scripts/ops_report.py weekly)" >> "$GITHUB_OUTPUT"
+      - run: gh issue create --title "週報 $(TZ=Asia/Tokyo date +%F)" --body-file "${{ steps.rep.outputs.file }}"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports && git commit -m "weekly report" || echo "変更なし"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done

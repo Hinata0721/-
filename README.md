@@ -36,6 +36,16 @@
 | GitHub Actions | `.github/workflows/refresh.yml`（10分ごと）、`.github/workflows/retrain.yml`（手動） | ✓（未テスト。MIGRATION.md の手順で確認） |
 | 依存パッケージ | `requirements.txt` | ✓ |
 
+## 自動で動くもの
+
+| いつ | 何を | 設定 |
+|---|---|---|
+| 10分ごと（9:00〜24:59） | 予想の更新・結果照合・スナップショット保存・公開。3回続けて失敗したら Issue で通知 | `refresh.yml` |
+| 毎週月曜 9:00 | 週報（ライブ実績・見送りの検証・変更の有無）を Issue で通知 | `weekly.yml` |
+| 毎月2日 3:00 | 再学習・金額配分の再検証・展示データの検証・月報 | `monthly.yml` |
+
+運用のきまりは docs/DATA_SPEC.md 15・16章。
+
 ## 手元のパソコンで動かす（確認用）
 
 ```bash

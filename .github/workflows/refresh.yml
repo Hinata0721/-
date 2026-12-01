@@ -11,6 +11,7 @@ permissions:
   contents: write                 # データをリポジトリにコミットするため
   pages: write                    # GitHub Pages に公開するため
   id-token: write                 # 同上（deploy-pages が使う）
+  issues: write                   # 失敗が続いたとき Issue で知らせるため
 concurrency:
   group: refresh                  # 前の回が終わる前に次の回が始まらないようにする
   cancel-in-progress: false
@@ -33,17 +34,29 @@ jobs:
       - name: 過去に残らないデータを保存（展示・オッズ）
         run: python src/scripts/snapshot.py || echo "snapshot failed (続行)"
       - name: 予想の更新
+        id: refresh
         run: bash src/refresh.sh
+      - name: 成否の記録（失敗が3回続いたら Issue を作る）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.refresh.outcome }}" = "success" ]; then python src/scripts/ops_status.py success
+          else python src/scripts/ops_status.py failure "予想の更新（refresh.sh）"; fi
       - name: データをコミット
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add raw work/live_log.jsonl work/live_record.json work/odds_history.jsonl work/live_video.json work/venue_static.json snapshots || true
+          git add raw work/live_log.jsonl work/live_record.json work/odds_history.jsonl work/live_video.json work/venue_static.json snapshots ops || true
           git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "変更なし"
-          git pull --rebase --autostash && git push
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
       - uses: actions/configure-pages@v5
+        if: steps.refresh.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.refresh.outcome == 'success'
         with:
           path: site
       - id: deployment
+        if: steps.refresh.outcome == 'success'
         uses: actions/deploy-pages@v4

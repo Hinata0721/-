@@ -342,6 +342,8 @@ if __name__ == "__main__":
             if r["state"] in ("bet", "skip"):
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
+                                        probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"),
                                         version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))

@@ -1,0 +1,62 @@
+# 月1回の見直し：毎月2日 3:00（日本時間）に自動で動く。Actions 画面の Run workflow で手動でも動かせる
+#   1) 再学習：今のモデルと新しいモデルを同じ条件で比べ、良くなった場合だけ切り替え（retrain.py --apply）
+#   2) 金額配分の再検証：スナップショットで予想したレースが100R以上たまっていれば比べ直し、上がる方式だけ採用
+#   3) 展示データの検証：スナップショットが90日分以上あれば、展示ST等を入れる前後を比較（採用候補なら Issue で知らせる）
+#   4) 月報を reports/monthly/ に保存し、Issue で知らせる
+name: monthly
+on:
+  schedule:
+    - cron: "0 18 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  monthly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      YOSO_ROOT: ${{ github.workspace }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: pages-${{ github.run_id }}
+          restore-keys: pages-
+      - name: 期間を決める（最終テスト＝前月末までの約11か月、検証＝その前の6か月。学習開始は2022-01-01固定）
+        id: per
+        run: |
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import datetime as dt
+          t = dt.datetime.utcnow() + dt.timedelta(hours=9)
+          first = t.date().replace(day=1); test_to = first - dt.timedelta(days=1)
+          def back(d, m):
+              y, mo = d.year, d.month - m
+              while mo <= 0: y -= 1; mo += 12
+              return d.replace(year=y, month=mo, day=1)
+          test_from = back(first, 11); valid_from = back(test_from, 6)
+          print(f"valid_from={valid_from}\ntest_from={test_from}\ntest_to={test_to}\ntag={t:%Y%m%d}")
+          PY
+      - name: 1) 再学習
+        continue-on-error: true
+        run: python src/scripts/retrain.py --valid-from ${{ steps.per.outputs.valid_from }} --test-from ${{ steps.per.outputs.test_from }} --test-to ${{ steps.per.outputs.test_to }} --tag ${{ steps.per.outputs.tag }} --apply
+      - name: 2) 金額配分の再検証
+        continue-on-error: true
+        run: python src/scripts/stake_recheck.py --apply
+      - name: 3) 展示データの検証
+        continue-on-error: true
+        run: python src/scripts/exhibit_check.py
+      - id: rep
+        run: echo "file=$(python src/scripts/ops_report.py monthly)" >> "$GITHUB_OUTPUT"
+      - run: gh issue create --title "月報 $(TZ=Asia/Tokyo date +%Y-%m)" --body-file "${{ steps.rep.outputs.file }}"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports work/engine_config.json work/versions.json work/win_model_*.txt work/bt_valid_current.parquet work/bt_test_current.parquet work/bt_totals.json work/retrain_report_*.json || true
+          git commit -m "monthly $(date -u +%Y-%m)" || echo "変更なし"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
