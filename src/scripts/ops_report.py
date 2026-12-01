@@ -13,9 +13,20 @@ ROOT = os.environ.get("YOSO_ROOT", os.getcwd())
 JST = dt.timezone(dt.timedelta(hours=9))
 W = f"{ROOT}/work"
 
-def judge(v, target):
-    if v is None: return "—（予想なし）"
-    return f"{v*100:.1f}%／目標{target*100:.0f}%（{'到達' if v >= target else '未達成'}）"
+REF = "目安（2026年1〜11月の検証）：的中率81.1%（95%区間78.7〜83.3%）／目標80%、回収率82.5%／目標90%（未達成）"
+
+def wilson(k, n, z=1.96):
+    if not n: return None, None
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return c - h, c + h
+
+def judge(v, target, k=None, n=None):
+    if v is None: return f"—（予想なし）。{REF}"
+    ci = ""
+    if k is not None and n:
+        lo, hi = wilson(k, n); ci = f"・95%区間 {lo*100:.1f}〜{hi*100:.1f}%"
+    return f"{v*100:.1f}%／目標{target*100:.0f}%（{'到達' if v >= target else '未達成'}{ci}）"
 
 def section_live(races, label):
     bets = [d for d in races if d["state"] == "bet" and d.get("result")]
@@ -26,8 +37,8 @@ def section_live(races, label):
     big = sorted([d for d in skips if d["result"] in d["combos"]], key=lambda d: -d["tri_pay"])[:5]
     lines = [f"## {label}", "",
              f"- 予想したレース：{n}R{'（参考値：100R未満）' if n < 100 else ''}",
-             f"- 的中率：{judge(k / n if n else None, 0.8)}",
-             f"- 回収率：{judge(pay / inv if inv else None, 0.9)}",
+             f"- 的中率：{judge(k / n if n else None, 0.8, k, n)}",
+             f"- 回収率：{judge(pay / inv if inv else None, 0.9) if n else '—（予想なし）'}",
              f"- 見送り：{len(skips)}R（うち12点に入っていた＝見送りで逃した的中 {miss}R、見送って正解 {len(skips) - miss}R）"]
     if big:
         lines.append("- 見送りで逃した的中のうち払戻が大きかったもの：" + "、".join(f"{d['day'][5:]} {d['venue']}{d['rno']}R {d['tri_pay']:,}円" for d in big))
@@ -50,7 +61,7 @@ def main():
     lines += section_live(period, "この期間のライブ実績") + [""]
     s = rec.get("summary") or {}
     lines += [f"## 開始からの通算", "", f"- 予想したレース：{s.get('n', 0)}R",
-              f"- 的中率：{judge(s.get('hit'), 0.8)}", f"- 回収率：{judge(s.get('roi'), 0.9)}", ""]
+              f"- 的中率：{judge(s.get('hit'), 0.8, s.get('k'), s.get('n'))}", f"- 回収率：{judge(s.get('roi'), 0.9) if s.get('n') else '—（予想なし）'}", ""]
     sa = s.get("skip_analysis") or {}
     if sa:
         lines += ["## 見送りの検証（通算）", "", "| 見送りの理由 | 見送り | 見送りで逃した的中 | 見送って正解 | 仮に買っていた場合の回収率（均等） | 大きかった取り逃し |", "|---|---|---|---|---|---|"]
@@ -65,6 +76,16 @@ def main():
     st = json.load(open(f"{ROOT}/ops/status.json")) if os.path.exists(f"{ROOT}/ops/status.json") else {}
     fails = [h for h in st.get("history", []) if h["at"] >= str(start)]
     lines += ["", "## 自動更新", "", f"- 失敗：{len(fails)}回（最後の成功 {st.get('last_success', '記録なし')}、現在の連続失敗 {st.get('consecutive_failures', 0)}回）"]
+    runs = [r for r in st.get("runs", []) if r["at"] >= str(start)]
+    by = defaultdict(int)
+    for r in runs: by[r.get("event", "?")] += 1
+    days = sorted({r["at"][:10] for r in runs if r.get("event") == "schedule"})
+    lines.append(f"- 実行回数：定期実行 {by.get('schedule', 0)}回・push時 {by.get('push', 0)}回・手動 {by.get('workflow_dispatch', 0)}回（定期実行があった日 {len(days)}日）")
+    if by.get("schedule", 0) == 0:
+        lines.append("- **定期実行できていません**（push した時だけ動いている）。考えられる原因：GitHub の定期実行の遅延・停止、Actions の無効化、リポジトリが60日間活動なしで定期実行が止まった。"
+                     "対策：Actions 画面で refresh が「disabled」になっていないか確認して有効化／Run workflow で手動実行／続く場合は外部の定期実行サービスから workflow_dispatch を呼ぶ方法に切り替える（DATA_SPEC.md 16章）")
+    elif len(days) < 5 and kind == "weekly":
+        lines.append(f"- 定期実行が一部の日しか回っていません（{len(days)}日）。GitHub 側の遅延の可能性。サイトの「データ更新」時刻がレース中に進んでいるか確認してください")
     if kind == "monthly":
         for name, f in (("再学習", None), ("金額配分の再検証", "stake_recheck_latest.json"), ("展示データの検証", "exhibit_check_latest.json")):
             if f:

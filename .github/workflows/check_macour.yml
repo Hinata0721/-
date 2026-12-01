@@ -1,12 +1,15 @@
 # （再実行 2026-12-01）マクール（macour.jp）に GitHub Actions からつながるか、robots.txt と利用規約の場所を確認して checks/macour.txt に保存する
 name: check-macour
 on:
+  schedule:
+    - cron: "0 1 * * 1"          # 毎週月曜 10:00（日本時間）に再確認
   workflow_dispatch:
   push:
     branches: [main]
     paths: [".github/workflows/check_macour.yml"]
 permissions:
   contents: write
+  issues: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -27,6 +30,13 @@ jobs:
             curl -sS -m 30 -L https://www.macour.jp/ | grep -oiE 'href="[^"]*"[^>]*>[^<]*(規約|ポリシー|terms|policy|免責)[^<]*' | head -20 || true
           } > checks/macour.txt 2>&1
           cat checks/macour.txt
+      - name: つながったら Issue で知らせる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q "http_code=200" checks/macour.txt; then
+            gh issue create --title "マクールにつながるようになりました" --body "checks/macour.txt を確認し、利用条件と robots.txt を見たうえで取得項目を追加するか判断してください（DATA_SPEC.md 13章）。" || true
+          fi
       - name: 結果をコミット
         run: |
           git config user.name "github-actions[bot]"

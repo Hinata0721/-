@@ -4,6 +4,7 @@
   python src/scripts/ops_status.py failure "<失敗したステップ名>"
 
 - 連続失敗が3回になったら Issue「自動更新が続けて失敗しています」を作る（既にあればコメントを足す）。
+- 毎回の実行を runs に記録する（時刻・成否・起動のされ方）。定期実行が回っているかはこれで確認する
 - 成功したら連続失敗を0に戻し、開いている Issue に「復旧しました」とコメントして閉じる。
 - 失敗の原因が分かるよう、失敗時は ops/last_failure.log にログの最後を保存する（refresh.sh が work/refresh.log に書く）。
 Issue 操作には環境変数 GH_TOKEN（Actions の GITHUB_TOKEN）と GITHUB_REPOSITORY を使う。無ければ記録だけ。
@@ -34,6 +35,8 @@ def main():
     st = json.load(open(P)) if os.path.exists(P) else dict(consecutive_failures=0, history=[])
     now = dt.datetime.now(JST).strftime("%Y-%m-%d %H:%M")
     run = f"{os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+    event = os.environ.get("RUN_EVENT", "manual")   # schedule（定期実行）／push／workflow_dispatch
+    st["runs"] = (st.get("runs", []) + [dict(at=now, result=mode, event=event)])[-500:]  # 毎回の記録（定期実行の確認に使う）
     if mode == "success":
         was = st.get("consecutive_failures", 0)
         st["consecutive_failures"] = 0; st["last_success"] = now
@@ -42,8 +45,6 @@ def main():
             if n:
                 gh("issue", "comment", n, "--body", f"{now} 復旧しました（{was}回連続の失敗のあと成功）。")
                 gh("issue", "close", n)
-        if was == 0 and os.path.exists(P):
-            return  # 何も変わらないので書かない（コミットを増やさない）
     else:
         st["consecutive_failures"] = st.get("consecutive_failures", 0) + 1
         st["last_failure"] = now

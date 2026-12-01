@@ -40,6 +40,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_EVENT: ${{ github.event_name }}
         run: |
           if [ "${{ steps.refresh.outcome }}" = "success" ]; then python src/scripts/ops_status.py success
           else python src/scripts/ops_status.py failure "予想の更新（refresh.sh）"; fi
