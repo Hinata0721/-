@@ -36,7 +36,7 @@ def main():
     now = dt.datetime.now(JST).strftime("%Y-%m-%d %H:%M")
     run = f"{os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
     event = os.environ.get("RUN_EVENT", "manual")   # schedule（定期実行）／push／workflow_dispatch
-    st["runs"] = (st.get("runs", []) + [dict(at=now, result=mode, event=event)])[-500:]  # 毎回の記録（定期実行の確認に使う）
+    st["runs"] = (st.get("runs", []) + [dict(at=now, started=os.environ.get("RUN_STARTED", ""), result=mode, event=event, url=run)])[-500:]  # 毎回の記録（定期実行の確認に使う）
     if mode == "success":
         was = st.get("consecutive_failures", 0)
         st["consecutive_failures"] = 0; st["last_success"] = now

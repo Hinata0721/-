@@ -36,22 +36,27 @@ def paired_boot(df, n=5000, seed=1):
     return [float(np.percentile(dh, 2.5)), float(np.percentile(dh, 97.5))], [float(np.percentile(dr, 2.5)), float(np.percentile(dr, 97.5))]
 
 def main():
-    res = k_results(); rows = []; seen = set()
+    res = k_results(); rows = []; seen = set(); skipped = defaultdict(int)
     for line in open(f"{W}/live_log.jsonl", encoding="utf-8"):
         d = json.loads(line)
         if d.get("state") != "bet" or not d.get("shadow") or not d["shadow"].get("odds18"): continue
         k = (d["day"], int(d["jcd"]), int(d["rno"]))
-        if k in seen or k not in res: continue
-        seen.add(k)   # 同じレースの最初の予想公開時の記録を使う
-        sh = d["shadow"]; om = dict(zip(sh["combos18"], sh["odds18"]))
+        if k in seen: continue
+        seen.add(k)   # 同じレースは最初に公開した予想だけを使う（次の10分更新の記録は数えない）
+        sh = d["shadow"]; dl = d.get("deadline") or ""; at = (d.get("at") or "")[11:16]; oa = sh.get("odds_at") or ""
+        if not (at and oa and dl and at < dl and oa < dl): skipped["締切前の記録でない"] += 1; continue
+        if not sh.get("stake_cur") or not sh.get("stake_swap"): skipped["配分の記録なし"] += 1; continue
+        if k not in res: skipped["結果待ち"] += 1; continue
         a, b = sh["combos18"][:12], sh["swap"]
-        if not all(om.get(c) for c in a + b): continue
-        tri, pay = res[k]; sa, sb = stake([om[c] for c in a]), stake([om[c] for c in b])
-        rows.append(dict(day=d["day"], race=f"{d['day']}-{d['jcd']:02d}-{d['rno']:02d}", odds_at=sh.get("odds_at"), deadline=d.get("deadline"),
+        tri, pay = res[k]
+        if tri is None or pay != pay: skipped["結果なし（中止・返還など）"] += 1; continue
+        sa, sb = np.array(sh["stake_cur"], float), np.array(sh["stake_swap"], float)
+        rows.append(dict(day=d["day"], race=f"{d['day']}-{d['jcd']:02d}-{d['rno']:02d}", published=at, odds_at=oa, deadline=dl, result=tri, pay=pay,
                          swapped=len(set(b) - set(a)), hit_a=tri in a, hit_b=tri in b, inv_a=float(sa.sum()), inv_b=float(sb.sum()),
                          ret_a=float(sum(s / 100 * pay for c, s in zip(a, sa) if c == tri)), ret_b=float(sum(s / 100 * pay for c, s in zip(b, sb) if c == tri))))
     df = pd.DataFrame(rows); today = dt.date.today().isoformat()
-    out = dict(updated=today, judge_dates=JUDGE_DATES, min_n=MIN_N, races=len(df))
+    out = dict(updated=today, judge_dates=JUDGE_DATES, min_n=MIN_N, races=len(df), not_counted=dict(skipped),
+               note="件数は、現行と入替案の両方を締切前に記録でき、同じ条件で精算できたライブのレース（入替が起きなかったレースも含む）。動作確認の過去分は含めない")
     if len(df):
         out.update(current=dict(hits=int(df.hit_a.sum()), inv=df.inv_a.sum(), ret=df.ret_a.sum(), hit=df.hit_a.mean(), roi=df.ret_a.sum() / df.inv_a.sum()),
                    swap=dict(hits=int(df.hit_b.sum()), inv=df.inv_b.sum(), ret=df.ret_b.sum(), hit=df.hit_b.mean(), roi=df.ret_b.sum() / df.inv_b.sum()),

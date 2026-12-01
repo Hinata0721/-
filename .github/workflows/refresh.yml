@@ -21,10 +21,12 @@ jobs:
     timeout-minutes: 25
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deployment.outputs.page_url }}
     env:
       YOSO_ROOT: ${{ github.workspace }}
     steps:
+      - name: 開始時刻の記録
+        run: echo "RUN_STARTED=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S')" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -58,6 +60,12 @@ jobs:
         if: steps.refresh.outcome == 'success'
         with:
           path: site
-      - id: deployment
+      - id: deploy1
         if: steps.refresh.outcome == 'success'
+        continue-on-error: true          # GitHub側の一時的な失敗（2026-12-01 16:07Z「Fetching artifact metadata failed」）に備えて1回やり直す
+        uses: actions/deploy-pages@v4
+      - if: steps.refresh.outcome == 'success' && steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - id: deployment
+        if: steps.refresh.outcome == 'success' && steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4

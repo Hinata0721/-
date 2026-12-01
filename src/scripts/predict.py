@@ -329,8 +329,13 @@ def run(day=None, now=None):
         # ④の並行記録（表示・購入には使わない）：予想時点オッズで12点の一部を入れ替えた案。ルールは2026-12-02に固定（docs/DATA_SPEC.md 17）
         o18 = np.argsort(-C)[:18]
         c18 = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o18]; p18 = [float(C[ci]) for ci in o18]
+        sw = swap_rule(c18, p18, odds)
+        def _stk(cs):
+            if not odds or not all(odds.get(c) for c in cs): return None
+            w_ = 1 / np.array([odds[c] for c in cs]); return [int(v) for v in np.maximum(100, np.round(2400 * w_ / w_.sum() / 100) * 100)]
         item["shadow"] = dict(combos18=c18, probs18=[round(v, 6) for v in p18], odds_at=item.get("odds_fetched"),
-                              odds18=[odds.get(c) for c in c18] if odds else None, swap=swap_rule(c18, p18, odds))
+                              odds18=[odds.get(c) for c in c18] if odds else None, swap=sw,
+                              stake_cur=_stk(c18[:12]), stake_swap=_stk(sw))
         # 割（モデルの確率×その時点のオッズ）。今の配分（払戻をそろえる）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
