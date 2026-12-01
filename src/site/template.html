@@ -156,11 +156,17 @@ function renderHead(){
 }
 
 // ----- today -----
-function stakes(tix){
-  // 金額配分は engine_config.json の stake に従う（inv_odds＝払戻をそろえる／prob＝確率比例／equal＝均等）。オッズが欠けたら確率比例
+function stakes(tix, r){
+  // 金額配分は engine_config.json に従う（stake：inv_odds＝払戻をそろえる／prob＝確率比例／equal＝均等）。オッズが欠けたら確率比例
+  // value_down：割（確率×オッズ）が1未満の買い目の金額の倍率。budget_mult：レースごとの総額の倍率（検証で採用された場合だけ）
   const mode = C.stake || 'inv_odds', allOdds = tix.every(x => x.odds);
-  const w = tix.map(x => mode === 'equal' ? 1 : (mode === 'inv_odds' && allOdds) ? 1 / x.odds : x.prob), tot = w.reduce((a,b) => a + b, 0);
-  return tix.map((x, i) => ({...x, amt: Math.max(100, Math.round(budget * w[i] / tot / 100) * 100)}));
+  const b = budget * ((r && r.budget_mult) || 1);
+  const w = tix.map(x => mode === 'equal' ? 1 : (mode === 'inv_odds' && allOdds) ? 1 / x.odds : x.prob), tot = w.reduce((a,c) => a + c, 0);
+  return tix.map((x, i) => {
+    let amt = Math.max(100, Math.round(b * w[i] / tot / 100) * 100);
+    if (C.value_down != null && x.odds && x.prob * x.odds < 1) amt = Math.round(amt * C.value_down / 100) * 100;
+    return {...x, amt};
+  });
 }
 function verdict(r){
   if (isClosed(r)) return ['締切済', 'v-wait'];
@@ -182,8 +188,8 @@ function raceHTML(r){
   const [vt, vc] = verdict(r);
   let body = '';
   if (r.state === 'bet' && !isClosed(r)) {
-    const tix = stakes(r.tickets);
-    body = `<p class="reason">自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）・${tix.length}点</p>
+    const tix = stakes(r.tickets, r);
+    body = `<p class="reason">自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）・${tix.length}点${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
       <div class="scroll"><table class="tk"><thead><tr><th>区分</th><th>買い目と理由</th><th class="r">想定オッズ</th><th class="r hide-s">期待値</th><th class="r">金額</th></tr></thead><tbody>${tix.map((t,i) => `
         <tr data-o="${t.odds ?? ''}" data-p="${t.prob}"><td><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span></td><td>${boats(t.combo)} <span class="small">確率${pct(t.prob)}</span></td>
         <td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td><td class="r hide-s">${t.ev != null ? t.ev.toFixed(2) : '—'}</td>

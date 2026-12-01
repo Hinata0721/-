@@ -67,7 +67,19 @@ def main():
         lines += ["## 見送りの検証（通算）", "", "| 見送りの理由 | 見送り | 見送りで逃した的中 | 見送って正解 | 仮に買っていた場合の回収率（均等） | 大きかった取り逃し |", "|---|---|---|---|---|---|"]
         for k, v in sa.items():
             lines.append(f"| {k} | {v['races']}R | {v['would_hit']}R | {v['correct_skip']}R | {(v['would_roi_equal'] or 0)*100:.1f}% | {v['big_missed']}R |")
-        lines += ["", "「自信度不足（基準まで3ポイント以内）」の的中率が80%以上・回収率が今の実績以上で続くなら、見送り条件を緩める検討材料になります。", ""]
+        near = sa.get("自信度不足（基準まで3ポイント以内）")
+        lines.append("")
+        if near and near["races"]:
+            lo, hi = wilson(near["would_hit"], near["races"])
+            cur_roi = s.get("roi")
+            verdict = ("サンプル不足（100R未満）のため判断しない" if near["races"] < 100 else
+                       "緩める余地あり（検証期間・最終テストで確認してから変更）" if (near["would_hit_rate"] >= 0.8 and lo >= 0.75 and cur_roi is not None and near["would_roi_equal"] >= cur_roi)
+                       else "緩める余地なし")
+            lines += [f"**見送り条件を緩める余地**：自信度が基準まで3ポイント以内で見送った {near['races']}R を仮に買っていた場合、"
+                      f"的中率 {near['would_hit_rate']*100:.1f}%（95%区間 {lo*100:.1f}〜{hi*100:.1f}%）／目標80%、回収率 {near['would_roi_equal']*100:.1f}%／目標90%"
+                      f"（今の予想の回収率 {('%.1f%%' % (cur_roi*100)) if cur_roi is not None else '—'}）→ {verdict}", ""]
+        else:
+            lines += ["**見送り条件を緩める余地**：該当する見送りがまだありません", ""]
     vers = json.load(open(f"{W}/versions.json"))
     changed = [v for v in vers if v.get("date", "") >= str(start)]
     cfg = json.load(open(f"{W}/engine_config.json"))
@@ -90,7 +102,15 @@ def main():
         for name, f in (("再学習", None), ("金額配分の再検証", "stake_recheck_latest.json"), ("展示データの検証", "exhibit_check_latest.json")):
             if f:
                 p = f"{ROOT}/reports/{f}"
-                lines.append(f"- {name}：" + (json.load(open(p)).get("status", "") if os.path.exists(p) else "未実行"))
+                rj = json.load(open(p)) if os.path.exists(p) else None
+                lines.append(f"- {name}：" + (rj.get("status", "") if rj else "未実行"))
+                if rj and rj.get("results") and f == "stake_recheck_latest.json":
+                    lines += ["", "| 方式（後半のレースで評価） | 予想 | 的中率／目標80%（95%区間） | 回収率／目標90% | 採用 |", "|---|---|---|---|---|"]
+                    for nm, v in rj["results"].items():
+                        e = v["second_half"]
+                        if not e.get("races"): continue
+                        lines.append(f"| {nm} | {e['races']}R | {e['hit']*100:.1f}%（{e['lo']*100:.1f}〜{e['hi']*100:.1f}%） | {e['roi']*100:.1f}%{'' if e['roi'] >= 0.9 else '（未達成）'} | {'採用' if v['adopt'] else '—'} |")
+                    lines.append("")
             else:
                 reps = sorted(glob.glob(f"{W}/retrain_report_*.json"))
                 if reps:

@@ -307,6 +307,19 @@ def run(day=None, now=None):
             tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(C[ci]), tier=tier, odds=od,
                                 ev=float(C[ci] * od) if od else None, why=why))
         item["tickets"] = tickets
+        # 割（モデルの確率×その時点のオッズ）。今の配分（払戻をそろえる）で買った場合の期待払戻÷投資
+        if odds and all(t["odds"] for t in tickets):
+            pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
+            w_ = 1 / od_; am = np.maximum(100, np.round(2400 * w_ / w_.sum() / 100) * 100)
+            item["value"] = float((pr * am * od_).sum() / am.sum())
+        else:
+            item["value"] = None
+        if item["state"] == "bet" and CFG.get("value_skip") is not None and item["value"] is not None and item["value"] < CFG["value_skip"]:
+            item["state"] = "skip"; item["skip_kind"] = "value"
+            item["skip_reason"] = [f"割が悪い（レースの割 {item['value']:.2f} が基準 {CFG['value_skip']} 未満）"]
+        if CFG.get("budget_alpha") is not None and CFG.get("budget_g_mean"):
+            g = max(conf, 1e-6) ** CFG["budget_alpha"] * max(item["value"] or 1, 1e-6) ** CFG["budget_beta"]
+            item["budget_mult"] = float(g / CFG["budget_g_mean"])
         item["boat_reasons"] = {l: reasons_for(rows[l], "1着" if l == axis else "2-3着") for l in rows}
         item["axis"] = axis
         results.append(item)
