@@ -99,11 +99,14 @@ def main():
     elif len(days) < 5 and kind == "weekly":
         lines.append(f"- 定期実行が一部の日しか回っていません（{len(days)}日）。GitHub 側の遅延の可能性。サイトの「データ更新」時刻がレース中に進んでいるか確認してください")
     if kind == "monthly":
-        for name, f in (("再学習", None), ("金額配分の再検証", "stake_recheck_latest.json"), ("展示データの検証", "exhibit_check_latest.json")):
+        for name, f in (("再学習", None), ("金額配分の再検証", "stake_recheck_latest.json"), ("展示データの検証", "exhibit_check_latest.json"), ("12点の入替案（ライブ並行比較）", "live_compare_latest.json")):
             if f:
                 p = f"{ROOT}/reports/{f}"
                 rj = json.load(open(p)) if os.path.exists(p) else None
-                lines.append(f"- {name}：" + (rj.get("status", "") if rj else "未実行"))
+                lines.append(f"- {name}：" + ((rj.get("status") or rj.get("verdict") or "") if rj else "未実行"))
+                if rj and f == "live_compare_latest.json" and rj.get("races"):
+                    a_, b_ = rj["current"], rj["swap"]
+                    lines.append(f"  - {rj['races']}R：本番 的中{a_['hit']*100:.1f}%・回収{a_['roi']*100:.1f}% ／ 入替案 的中{b_['hit']*100:.1f}%・回収{b_['roi']*100:.1f}%（入替あり{rj['races_swapped']}R、拾えた的中{rj['gained']}・落とした的中{rj['lost']}）")
                 if rj and rj.get("results") and f == "stake_recheck_latest.json":
                     lines += ["", "| 方式（後半のレースで評価） | 予想 | 的中率／目標80%（95%区間） | 回収率／目標90% | 採用 |", "|---|---|---|---|---|"]
                     for nm, v in rj["results"].items():

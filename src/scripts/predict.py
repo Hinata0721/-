@@ -44,6 +44,20 @@ def reasons_for(row, role):
         r.append(f"当地勝率 {row.loc_win:.2f}")
     return r
 
+def swap_rule(c18, p18, odds):
+    """④ 入替ルール（評価前に固定）：12点のうち確率の低い4点（9〜12位）を外す候補、13〜18位を入れる候補とする。
+    期待値（確率×予想時点オッズ）の高い入れる候補と低い外す候補から順に組にし、入れる側の確率が外す側の0.85倍以上かつ
+    期待値が1.2倍以上なら入れ替える。1レース最大2点。18点のどれかのオッズがなければ入れ替えない。返り値：入替後の12点。"""
+    if not odds or not all(odds.get(c) for c in c18): return c18[:12]
+    ev = {c: p * odds[c] for c, p in zip(c18, p18)}; pr = dict(zip(c18, p18))
+    outs = sorted(c18[8:12], key=lambda c: ev[c]); ins = sorted(c18[12:18], key=lambda c: -ev[c])
+    res = list(c18[:12]); n = 0
+    for o_, i_ in zip(outs, ins):
+        if n >= 2: break
+        if pr[i_] >= 0.85 * pr[o_] and ev[i_] >= 1.2 * ev[o_]:
+            res[res.index(o_)] = i_; n += 1
+    return res
+
 def run(day=None, now=None):
     now = now or now_jst()
     day = day or now.date()
@@ -312,6 +326,11 @@ def run(day=None, now=None):
             tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(C[ci]), tier=tier, odds=od,
                                 ev=float(C[ci] * od) if od else None, why=why))
         item["tickets"] = tickets
+        # ④の並行記録（表示・購入には使わない）：予想時点オッズで12点の一部を入れ替えた案。ルールは2026-12-02に固定（docs/DATA_SPEC.md 17）
+        o18 = np.argsort(-C)[:18]
+        c18 = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o18]; p18 = [float(C[ci]) for ci in o18]
+        item["shadow"] = dict(combos18=c18, probs18=[round(v, 6) for v in p18], odds_at=item.get("odds_fetched"),
+                              odds18=[odds.get(c) for c in c18] if odds else None, swap=swap_rule(c18, p18, odds))
         # 割（モデルの確率×その時点のオッズ）。今の配分（払戻をそろえる）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
@@ -366,7 +385,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"),
                                         version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))

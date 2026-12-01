@@ -44,13 +44,16 @@ jobs:
           PY
       - name: 1) 再学習
         continue-on-error: true
-        run: python src/scripts/retrain.py --valid-from ${{ steps.per.outputs.valid_from }} --test-from ${{ steps.per.outputs.test_from }} --test-to ${{ steps.per.outputs.test_to }} --tag ${{ steps.per.outputs.tag }} --apply
+        run: python src/scripts/retrain.py --valid-from ${{ steps.per.outputs.valid_from }} --test-from ${{ steps.per.outputs.test_from }} --test-to ${{ steps.per.outputs.test_to }} --tag ${{ steps.per.outputs.tag }}
       - name: 2) 金額配分の再検証
         continue-on-error: true
-        run: python src/scripts/stake_recheck.py --apply
+        run: python src/scripts/stake_recheck.py
       - name: 3) 展示データの検証
         continue-on-error: true
         run: python src/scripts/exhibit_check.py
+      - name: 4) 入替案のライブ並行比較（判定日は固定）
+        continue-on-error: true
+        run: python src/scripts/live_compare.py
       - id: rep
         run: echo "file=$(python src/scripts/ops_report.py monthly)" >> "$GITHUB_OUTPUT"
       - run: gh issue create --title "月報 $(TZ=Asia/Tokyo date +%Y-%m)" --body-file "${{ steps.rep.outputs.file }}"
