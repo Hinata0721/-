@@ -132,7 +132,8 @@ def run(day=None, now=None):
         if v == {} and "heading2_title" not in html: v = None  # 開催ページとして読めていない時は「掲載なし」と決めない
         return jcd, (v, now_jst().strftime("%H:%M"))
     # 公式ページは1ページ8〜10秒かかる（GitHub の実行環境から）。順番に待たず、まとめて同時に取る（2026-12-02）
-    EX = ThreadPoolExecutor(32)
+    # 同時に取るページ数（2026-12-02 夜：20:40 の回で公式サイトが全ページに HTTP 403 を返したため、32→12 に減らして公式への負担を下げる）
+    EX = ThreadPoolExecutor(int(os.environ.get("PREDICT_WORKERS", "12")))
     f_rl = {k: EX.submit(get_rl, k) for k in open_keys}
     # 得点率は、その開催の公式ページに掲載がないと分かった場はその日のうちは取りに行かない（掲載なしは日中変わらないため。2026-12-02）
     PR_ABSENT_FN = f"{W}/pointrank_absent.json"

@@ -67,8 +67,16 @@ def main():
         today = dt.datetime.now(JST).strftime("%Y-%m-%d")
         d = fs.get(today)
         if d:
+            # 締切前の最後の判定が「取得失敗」だったレース（取り直しても締切までに取れなかった）
+            last = {}
+            for line in open(f"{ROOT}/work/live_log.jsonl", encoding="utf-8"):
+                x = json.loads(line)
+                if x.get("day") == today and x.get("at", "")[11:16] <= (x.get("deadline") or ""):
+                    last[(x["venue"], x["rno"])] = x
+            final_ff = sorted(f"{v}{r}R" for (v, r), x in last.items() if x.get("skip_kind") == "fetchfail" and x["deadline"] <= now[11:16])
             st["fetch_today"] = dict(day=today, runs=d["runs"], pages=d["pages"], failed=d["failed"], ok_after_retry=d["ok_after_retry"],
-                                     races_with_failure=len(d["failed_races"]), races_judged_as_fetchfail=len(d["fetchfail_judged"]))
+                                     races_with_failure=len(d["failed_races"]), races_shown_as_fetchfail=len(d["fetchfail_judged"]),
+                                     races_fetchfail_at_deadline=len(final_ff), fetchfail_at_deadline=final_ff)
     except Exception:
         pass
     json.dump(st, open(P, "w"), ensure_ascii=False, indent=1)
