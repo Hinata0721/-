@@ -16,6 +16,7 @@ import features as _F
 FEATS = getattr(_F, json.load(open(ROOT + '/work/engine_config.json')).get('feats', 'FEATS_V2'))
 from model import combo_probs, PERMS
 from scrape_official import fetch, parse_beforeinfo, parse_odds3t, parse_racelist, parse_odds_simple, parse_pointrank
+import scrape_official as _SO
 import select2 as _S2
 try:
     S2CFG = _S2.load(ROOT)
@@ -103,9 +104,17 @@ def run(day=None, now=None):
     near_races = open_races[open_races.apply(_near, axis=1)] if len(open_races) else open_races
     near_set = {(int(x.jcd), int(x.rno)) for _, x in near_races.iterrows()}
 
+    bi_fail = set()   # 直前情報のページを取れなかったレース（この回）
     def get_bi(x):
         html = fetch("beforeinfo", f"{day:%Y%m%d}", int(x.jcd), int(x.rno), use_cache=False)
         info = parse_beforeinfo(html) if html else None
+        if info is not None and not info.get("boats"):
+            # ページは読めたが出走艇の表が読み取れない：取得失敗として扱う（「展示が出ていない」とは決めない）
+            print(f"[fetch-fail] beforeinfo jcd={int(x.jcd)} R{int(x.rno)} 出走艇の表を読み取れない", flush=True)
+            _SO.FETCH_LOG.append(dict(kind="beforeinfo", jcd=int(x.jcd), rno=int(x.rno), ok=False, tries=0, reason="出走艇の表を読み取れない"))
+            info = None
+        if info is None:
+            bi_fail.add((int(x.jcd), int(x.rno)))
         if info is not None:
             info["fetched"] = now_jst().strftime("%H:%M")
             m_ = re.search(r'class="heading2_title([^"]*)"', html)
@@ -118,12 +127,7 @@ def run(day=None, now=None):
         return key, ((parse_racelist(html) if html else None), now_jst().strftime("%H:%M"))
     open_keys = sorted(near_set)  # 出走表・得点率も締切の近いレース（その場）だけ
     def get_pr(jcd):
-        html = fetch("pointrank", hd, jcd, 0, use_cache=False) if False else None
-        import subprocess as _sp
-        _t0 = _time.time()
-        r = _sp.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"], capture_output=True)
-        if _time.time() - _t0 > 8: print(f"[fetch-slow] pointrank jcd={jcd} {_time.time() - _t0:.0f}s curl={r.returncode}", flush=True)
-        html = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+        html = fetch("pointrank", hd, jcd, 0, use_cache=False)
         v = parse_pointrank(html) if html else None
         if v == {} and "heading2_title" not in html: v = None  # 開催ページとして読めていない時は「掲載なし」と決めない
         return jcd, (v, now_jst().strftime("%H:%M"))
@@ -149,7 +153,8 @@ def run(day=None, now=None):
         jcd, rno = int(x.jcd), int(x.rno)
         info = bi.get((jcd, rno))
         ext = [((info or {}).get("boats") or {}).get(l, {}).get("ex_time") for l in range(1, 7)]
-        full = all(e is not None for e in ext)
+        wx_ = (info or {}).get("weather") or {}
+        full = all(e is not None for e in ext) and wx_.get("wind") is not None and wx_.get("wave") is not None
         if not full and not use_noex: continue
         for _, b in bb_today[(bb_today.jcd == jcd) & (bb_today.rno == rno)].iterrows():
             live_kb.append(dict(date=pd.Timestamp(day), jcd=jcd, rno=rno, finish=None, finish_raw=None, lane=b.lane,
@@ -364,7 +369,9 @@ def run(day=None, now=None):
             item["state"] = "waiting"; results.append(item); continue
         # 見送りの理由になる「データ不足」は、取得できなかった項目だけ。モーター0.00（新モーター）とコース記録なしは
         # 公式の値・過去の記録そのもので、欠けているわけではない。本番の検証（select2：2,087R・81.8%）もこれらを含めた数字（2026-12-02）
-        missing = [] if pkind == "noex" else [d["item"] for d in dc if d["item"] == "展示タイム・展示ST" and not d["ok"]]
+        # 本番のモデルは予想に使う項目（展示タイム6艇・風・波）がそろった時だけ動く（そろわなければ展示前／取得失敗の参考予想）。
+        # 展示STは予想に使わないので、欠けても見送りの理由にしない（表示だけ）
+        missing = []
         order = np.argsort(-C)[:N]
         conf = float(C[order].sum())
         st = info.get("st", {}) if info else {}
@@ -388,12 +395,25 @@ def run(day=None, now=None):
             flags.append(f"この場のライブ回収率 {vrec['roi']*100:.0f}%（{vrec['n']}R）が90%未満のため絞り込み")
         item["flags"] = flags
         item["model"] = pkind; item["near"] = key in near_set
+        # この回の取得の結果（レースごと）：見送りがデータのそろった判定かを後で確かめるための証拠
+        fl = {}
+        for e in _SO.FETCH_LOG:
+            if e["jcd"] == key[0] and e["rno"] == key[1]:
+                fl[e["kind"]] = "ok" if e["ok"] else f"失敗：{e['reason']}"
+        exn = sum(1 for l in range(1, 7) if ((info or {}).get("boats") or {}).get(l, {}).get("ex_time") is not None)
+        item["evidence"] = dict(fetch=fl, ex_n=exn, wind=w.get("wind"), wave=w.get("wave"),
+                                complete=bool(pkind == "main" and key not in bi_fail and exn == 6 and w.get("wind") is not None and w.get("wave") is not None))
         if pkind == "noex":
             # 展示なしの予想：参考予想としてだけ出す（おすすめにはしない）。展示が6艇そろったら本番の予想に切り替わる
-            item["state"] = "skip"; item["skip_kind"] = "noex"
-            item["info_flags"] = []
-            exnote = f"締切の{NEAR_MIN}分前から展示を取得します" if far else "展示タイムがまだ出ていません" if info else "公式ページを読み込めませんでした。次の更新で取り直します"
-            item["skip_reason"] = [f"展示前の予想（{exnote}）。展示が出たら本番の予想で判定します"]
+            item["state"] = "skip"; item["info_flags"] = []
+            if key in bi_fail:
+                # 取れなかったせいで見送りにはしない：「取得失敗」として出し、次の更新（約5分後）で締切まで取り直す
+                item["skip_kind"] = "fetchfail"
+                item["skip_reason"] = ["取得失敗（公式の直前情報のページを読み込めませんでした）。締切まで次の更新で取り直します。下は展示を使わない参考予想です"]
+            else:
+                item["skip_kind"] = "noex"
+                exnote = f"締切の{NEAR_MIN}分前から展示を取得します" if far else "展示タイムまたは水面気象がまだ出ていません"
+                item["skip_reason"] = [f"展示前の予想（{exnote}）。展示が出たら本番の予想で判定します"]
         elif CFG.get("select") == "select2" and S2CFG:
             # 2026-12-02 からの本番：レース選びの二段目（work/select2.json）。見送り条件はデータ不足・風速・場のライブ成績だけ
             # （検証と同じ条件。軸艇の枠なり・部品交換は表示だけで見送りにはしない）
@@ -512,9 +532,36 @@ if __name__ == "__main__":
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
-                                        model=r.get("model"), version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
+                                        model=r.get("model"), evidence=r.get("evidence"), version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))
+    # 取得の記録：1日ごとの件数を ops/fetch_stats.json に積み上げる（ops_status.py が ops/status.json に今日の分を写す）
+    try:
+        FS = f"{ROOT}/ops/fetch_stats.json"
+        os.makedirs(os.path.dirname(FS), exist_ok=True)
+        fs = json.load(open(FS)) if os.path.exists(FS) else {}
+        d = fs.setdefault(out["day"], dict(runs=0, pages=0, ok_first=0, ok_after_retry=0, failed=0, by_kind={}, failed_races={}, fetchfail_judged={}))
+        d["runs"] += 1
+        for e in _SO.FETCH_LOG:
+            d["pages"] += 1
+            k = d["by_kind"].setdefault(e["kind"], dict(pages=0, failed=0, retried_ok=0))
+            k["pages"] += 1
+            if not e["ok"]:
+                d["failed"] += 1; k["failed"] += 1
+                rk = f"{VENUES.get(e['jcd'], e['jcd'])}{e['rno']}R" if e["rno"] else f"{VENUES.get(e['jcd'], e['jcd'])}（得点率）"
+                d["failed_races"].setdefault(rk, []).append(f"{out['generated'][11:16]} {e['kind']} {e['reason']}")
+            elif e["tries"] > 1:
+                d["ok_after_retry"] += 1; k["retried_ok"] += 1
+            else:
+                d["ok_first"] += 1
+        for r in out["races"]:
+            if r.get("skip_kind") == "fetchfail":
+                d["fetchfail_judged"][f"{r['venue']}{r['rno']}R"] = f"{out['generated'][11:16]}（締切{r['deadline']}）"
+        for k_ in sorted(fs)[:-7]: fs.pop(k_)
+        json.dump(fs, open(FS, "w"), ensure_ascii=False, indent=1)
+        print(f"[fetch] この回 {len(_SO.FETCH_LOG)}ページ・失敗 {sum(1 for e in _SO.FETCH_LOG if not e['ok'])}・取り直して取得 {sum(1 for e in _SO.FETCH_LOG if e['ok'] and e['tries'] > 1)}", flush=True)
+    except Exception as e_:
+        print("WARN fetch_stats", e_)
     # 締切が近いのに展示が取れず予想できていないレース（取りこぼしの調査用。ログに出すだけ）
     _now = dt.datetime.fromisoformat(out["generated"])
     for r in out["races"]:

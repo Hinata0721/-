@@ -61,6 +61,16 @@ def main():
             n = open_issue_number()
             if n: gh("issue", "comment", n, "--body", body)
             else: gh("issue", "create", "--title", TITLE, "--body", body)
+    # 公式ページの取得の件数（今日の分）。失敗が0かをここで確かめる（predict.py が ops/fetch_stats.json に積み上げる）
+    try:
+        fs = json.load(open(f"{ROOT}/ops/fetch_stats.json"))
+        today = dt.datetime.now(JST).strftime("%Y-%m-%d")
+        d = fs.get(today)
+        if d:
+            st["fetch_today"] = dict(day=today, runs=d["runs"], pages=d["pages"], failed=d["failed"], ok_after_retry=d["ok_after_retry"],
+                                     races_with_failure=len(d["failed_races"]), races_judged_as_fetchfail=len(d["fetchfail_judged"]))
+    except Exception:
+        pass
     json.dump(st, open(P, "w"), ensure_ascii=False, indent=1)
     print(mode, st.get("consecutive_failures"))
 
