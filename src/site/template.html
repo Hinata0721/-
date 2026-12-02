@@ -279,7 +279,7 @@ function verdict(r){
 function dcHTML(r){
   const now = jstNow();
   const one = d => {
-    const st = d.ok === true ? '<span class="ok">取得済み</span>' : d.ok === false ? '<span class="ng">取得できません</span>' : '<span class="na">未判定</span>';
+    const st = d.ok === true ? '<span class="ok">取得済み</span>' : d.ok === false ? '<span class="ng">取得できません</span>' : d.ok === 'none' ? '<span class="na">公式に掲載なし</span>' : '<span class="na">未判定</span>';
     let stale = '';
     if (d.ok === true && /^(オッズ |水面気象)/.test(d.item) && d.at && /^\d\d:\d\d$/.test(d.at) && !isClosed(r) && (now - at(d.at)) > 15 * 60000) stale = '<br><span class="stale">取得から15分以上経過</span>';
     return `<tr><td><span class="kd ${d.kind === '非公式' ? 'k-un' : 'k-of'}">${esc(d.kind || '公式')}</span> ${esc(d.item)}</td><td>${st}${d.note ? '<br><span class="small">' + esc(d.note) + '</span>' : ''}<span class="mob small"><br>${esc(d.at || '—')}・${esc(d.src)}</span>${stale ? '<span class="mob">' + stale + '</span>' : ''}</td><td class="r hide-s">${esc(d.at || '—')}${stale}</td><td class="small hide-s">${esc(d.src)}</td></tr>`;

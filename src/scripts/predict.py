@@ -128,7 +128,14 @@ def run(day=None, now=None):
     # 公式ページは1ページ8〜10秒かかる（GitHub の実行環境から）。順番に待たず、まとめて同時に取る（2026-12-02）
     EX = ThreadPoolExecutor(32)
     f_rl = {k: EX.submit(get_rl, k) for k in open_keys}
-    f_pr = {j: EX.submit(get_pr, j) for j in sorted({k[0] for k in open_keys})}
+    # 得点率は、その開催の公式ページに掲載がないと分かった場はその日のうちは取りに行かない（掲載なしは日中変わらないため。2026-12-02）
+    PR_ABSENT_FN = f"{W}/pointrank_absent.json"
+    try:
+        pr_absent = json.load(open(PR_ABSENT_FN))
+        pr_absent = set(pr_absent.get(str(day), [])) if isinstance(pr_absent, dict) else set()
+    except Exception:
+        pr_absent = set()
+    f_pr = {j: EX.submit(get_pr, j) for j in sorted({k[0] for k in open_keys}) if j not in pr_absent}
     bi = dict(EX.map(get_bi, [x for _, x in near_races.iterrows()]))
     _t(f"直前情報 {len(bi)}R")
 
@@ -209,6 +216,10 @@ def run(day=None, now=None):
     rl_map = dict(f.result() for f in f_rl.values())
     other_map = {k: {kind: f_oth[(k, kind)].result() for kind in OTHER} for k in keys}
     pr_map = dict(f.result() for f in f_pr.values())
+    new_absent = pr_absent | {j for j, (v, _) in pr_map.items() if v == {}}
+    for j in pr_absent: pr_map[j] = ({}, None)
+    if new_absent != pr_absent:
+        json.dump({str(day): sorted(new_absent)}, open(PR_ABSENT_FN, "w"))
     EX.shutdown(wait=True)
     _t(f"オッズ・出走表 {len(keys)}R/{len(open_keys)}R")
     # odds history (every refresh appends a snapshot)
@@ -299,15 +310,16 @@ def run(day=None, now=None):
               chk("モーター番号・2連対率", len(boats) == 6, b_time, SRC_B, "" if motor_ok else f"{motor_zero}号艇は公式の値が0.00（新モーターでまだ実績なし）。0.00のまま予想に使います（過去の検証でこの種のレースも的中80%以上）"),
               chk("ボート番号・2連対率", bool(len(boats) == 6 and boats.boat_2.notna().all()), b_time, SRC_B),
               chk("今節成績（各レースの着順）", None if far else bool(rl), rlt, SRC_RL, FAR if far else (f"今節の着順 {ser_cnt}件" if ser_cnt else "今節はまだ出走なし") if rl else "取得できません"),
-              chk("得点率", None if (far and pr is None) else bool(pr_hit), prt, "boatrace.jp 得点率一覧", f"{len(pr_hit)}艇分" if pr_hit else FAR if (far and pr is None) else "取得できません（この開催は公式ページに得点率の掲載なし）"),
-              chk("展示タイム・展示ST", ex_ok, bt, SRC_BI, "" if ex_ok else "このサイトでは未取得（公式の展示は通常、締切の約15〜20分前に出ます）"),
+              chk("得点率", None if (far and pr is None) else True if pr_hit else "none" if pr == {} else False, prt, "boatrace.jp 得点率一覧",
+                  f"{len(pr_hit)}艇分" if pr_hit else FAR if (far and pr is None) else "この開催は公式ページに得点率の掲載がありません（予想には使わない項目です）" if pr == {} else "取得できません"),
+              chk("展示タイム・展示ST", None if far else ex_ok, bt, SRC_BI, FAR if far else "" if ex_ok else "公式にまだ出ていません（展示は締切の2〜25分前ごろに出ます。出るまでは展示を使わない予想を参考として出します）"),
               chk("チルト・プロペラ", tilt_ok if info else None, bt, SRC_BI, "" if tilt_ok else ("このサイトでは未取得" if not ex_ok else "取得できません")),
               chk("スタート展示の進入・並び", bool(entry_txt) if ex_ok else None, bt, SRC_BI, f"進入 {entry_txt}" if entry_txt else "このサイトでは未取得"),
               None,  # course stats（下の IDX_RC）
               chk("場のコース別1着率", True, f"{hist_to}までの結果", SRC_K),
               chk("水面気象（風向・風速・波高・気温・水温）", wx_ok if info else None, bt, SRC_BI,
                   f"風{w.get('wind')}m・波{w.get('wave')}cm・気温{w.get('temp')}℃・水温{w.get('water')}℃" + (f"・風向コード{wd.split('is-wind')[-1]}（公式ページの風向表示の番号）" if "is-wind" in wd else "・風向は取得できません") if w.get("wind") is not None else "このサイトでは未取得"),
-              chk("前走成績（着順・ST）", prev_any, bt, SRC_BI, "公式ページに前走の記載なし" if not prev_any else ""),
+              chk("前走成績（着順・ST）", None if far else prev_any if not info else (True if prev_any else "none"), bt, SRC_BI, FAR if far else "" if prev_any else "公式ページに前走の記載がありません（節の初日など）" if info else "取得できません"),
               chk("部品交換", bool(info and info["boats"]), bt, SRC_BI, (parts_txt or "交換なし") if info and info["boats"] else "このサイトでは未取得"),
               None,  # odds 3t（下の IDX_O3）
               ochk("オッズ 3連複", "odds3f"), ochk("オッズ 2連単・2連複", "odds2tf"), ochk("オッズ 単勝・複勝", "oddstf"),
