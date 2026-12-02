@@ -1,7 +1,7 @@
 {
  "consecutive_failures": 0,
  "history": [],
- "last_success": "2026-12-02 21:09",
+ "last_success": "2026-12-02 21:14",
  "runs": [
   {
    "at": "2026-12-01 23:36",
@@ -442,16 +442,23 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/46878037714"
+  },
+  {
+   "at": "2026-12-02 21:14",
+   "started": "2026-12-02 21:13:26",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/46878889134"
   }
  ],
  "fetch_today": {
   "day": "2026-12-02",
-  "runs": 15,
-  "pages": 223,
-  "failed": 21,
+  "runs": 16,
+  "pages": 226,
+  "failed": 24,
   "ok_after_retry": 0,
-  "races_with_failure": 9,
-  "races_shown_as_fetchfail": 9,
+  "races_with_failure": 10,
+  "races_shown_as_fetchfail": 10,
   "races_fetchfail_at_deadline": 2,
   "fetchfail_at_deadline": [
    "桐生12R",

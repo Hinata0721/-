@@ -1,19 +1,19 @@
 {
  "2026-12-02": {
-  "runs": 15,
-  "pages": 223,
+  "runs": 16,
+  "pages": 226,
   "ok_first": 202,
   "ok_after_retry": 0,
-  "failed": 21,
+  "failed": 24,
   "by_kind": {
    "beforeinfo": {
-    "pages": 59,
-    "failed": 12,
+    "pages": 61,
+    "failed": 14,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 56,
-    "failed": 9,
+    "pages": 57,
+    "failed": 10,
     "retried_ok": 0
    },
    "oddstf": {
@@ -76,6 +76,11 @@
     "20:40 racelist 公式サイトがHTTP 403を返した",
     "20:40 beforeinfo 公式サイトがHTTP 403を返した",
     "20:40 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関9R": [
+    "21:14 racelist 公式サイトがHTTP 403を返した",
+    "21:14 beforeinfo 公式サイトがHTTP 403を返した",
+    "21:14 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -87,7 +92,8 @@
    "若松12R": "19:58（締切20:31）",
    "桐生12R": "20:40（締切20:41）",
    "住之江12R": "20:40（締切20:45）",
-   "下関8R": "20:40（締切20:59）"
+   "下関8R": "20:40（締切20:59）",
+   "下関9R": "21:14（締切21:25）"
   }
  }
 }
