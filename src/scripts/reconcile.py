@@ -87,12 +87,27 @@ def main():
                              would_hit_rate=v["would_hit"] / v["n"] if v["n"] else None,
                              would_roi_equal=v["would_pay"] / (v["n"] * 1200) if v["n"] else None, big_missed=v["big"])
                      for k, v in sk.items()}
+    # 見送りレースの参考予想（おすすめではない別枠の記録）：12点を均等100円で買った場合の成績と外れ方。おすすめの成績（n/k/hit/roi）には混ぜない
+    sp = [d for d in out if d["state"] == "skip" and d.get("result") and d.get("combos")]
+    sp_miss = defaultdict(int)
+    for d in sp:
+        if d["result"] in d["combos"]: continue
+        axis = d["combos"][0].split("-")[0]
+        r1, r2, r3 = d["result"].split("-")
+        if r1 != axis: sp_miss["軸艇が1着を逃した"] += 1
+        elif not any(c.startswith(f"{r1}-{r2}-") for c in d["combos"]): sp_miss["2着が買い目外"] += 1
+        else: sp_miss["3着が買い目外"] += 1
+    sp_k = sum(d["result"] in d["combos"] for d in sp); sp_inv = sum(100 * len(d["combos"]) for d in sp)
+    sp_pay = sum(d["tri_pay"] for d in sp if d["result"] in d["combos"])
+    skip_pred = dict(n=len(sp), k=sp_k, hit=sp_k / len(sp) if sp else None, roi_equal=sp_pay / sp_inv if sp_inv else None,
+                     misses=dict(sp_miss), pending=sum(1 for d in out if d["state"] == "skip" and d.get("combos") and not d.get("result")),
+                     note="見送ったレースにも12点の参考予想を立てて記録（おすすめではない）。均等100円で計算。おすすめの成績には含めない。再学習には使っていない")
     big_misses_bet = sorted([dict(day=d["day"], venue=d["venue"], rno=d["rno"], result=d["result"], pay=d["tri_pay"])
                              for d in bets if not d["hit"]], key=lambda x: -x["pay"])[:10]
     summary = dict(n=n, k=k, hit=k / n if n else None, roi=pay / inv if inv else None, misses=dict(miss),
                    skip_analysis=skip_analysis, top_payout_misses=big_misses_bet,
                    by_conf={b: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for b, a in by_c.items()},
-                   skipped=sum(1 for d in out if d["state"] == "skip"),
+                   skipped=sum(1 for d in out if d["state"] == "skip"), skip_pred=skip_pred,
                    pick=(lambda pb: dict(n=len(pb), hit=sum(d["hit"] for d in pb) / len(pb) if pb else None,
                                           roi=(sum(d["tri_pay"] for d in pb if d["hit"]) / sum(100 * len(d["combos"]) for d in pb)) if pb else None))([d for d in bets if d.get("pick")]),
                    by_venue={v: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for v, a in by_v.items()})
