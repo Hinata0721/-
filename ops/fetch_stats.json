@@ -1,19 +1,19 @@
 {
  "2026-12-02": {
-  "runs": 8,
-  "pages": 176,
+  "runs": 9,
+  "pages": 185,
   "ok_first": 164,
   "ok_after_retry": 0,
-  "failed": 12,
+  "failed": 21,
   "by_kind": {
    "beforeinfo": {
-    "pages": 44,
-    "failed": 6,
+    "pages": 50,
+    "failed": 12,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 44,
-    "failed": 6,
+    "pages": 47,
+    "failed": 9,
     "retried_ok": 0
    },
    "oddstf": {
@@ -61,6 +61,21 @@
    "蒲郡11R": [
     "19:58 racelist 通信エラー（curl 22）",
     "19:58 beforeinfo 通信エラー（curl 22）"
+   ],
+   "下関8R": [
+    "20:40 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:40 racelist 公式サイトがHTTP 403を返した",
+    "20:40 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "桐生12R": [
+    "20:40 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:40 racelist 公式サイトがHTTP 403を返した",
+    "20:40 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "住之江12R": [
+    "20:40 racelist 公式サイトがHTTP 403を返した",
+    "20:40 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:40 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -69,7 +84,10 @@
    "桐生11R": "19:58（締切20:13）",
    "住之江11R": "19:58（締切20:18）",
    "下関7R": "19:58（締切20:25）",
-   "若松12R": "19:58（締切20:31）"
+   "若松12R": "19:58（締切20:31）",
+   "桐生12R": "20:40（締切20:41）",
+   "住之江12R": "20:40（締切20:45）",
+   "下関8R": "20:40（締切20:59）"
   }
  }
 }
