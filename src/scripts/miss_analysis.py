@@ -77,7 +77,7 @@ def analyze(d, k):
         if pop and pop >= 30:
             tags.append(f"人気薄の決着（3連単{pop}番人気）")
         if r1 >= 4:
-            tags.append(f"4〜6号艇の{r1}号艇が1着")
+            tags.append(f"外枠の{r1}号艇が1着")
     c = d.get("conf") or 0
     return dict(kind=kind, tags=tags, axis=axis, winner=r1, winner_rank=win_rank,
                 axis_course=ab.get("course"), axis_st=ab.get("st_race"), kimarite=(k or {}).get("kimarite"),
@@ -91,7 +91,7 @@ def trends(rows):
         if not r["hit"]:
             by_kind[r["m"]["kind"]] += 1
             for t in r["m"]["tags"]:
-                key = "決まり手：" + t.split("の")[-1] if t.startswith("決まり手") else re.sub(r"[1-6]号艇", "〇号艇", t.split("（")[0])
+                key = "決まり手：" + t.split("の")[-1] if t.startswith("決まり手") else re.sub(r"[1-6](号艇|コース)", r"〇\1", t.split("（")[0])
                 by_tag[key] += 1
     def grp(key):
         g = defaultdict(lambda: [0, 0])
