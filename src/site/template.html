@@ -51,7 +51,7 @@ h3{font-size:18px;margin:24px 0 8px}
 .kind{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel);white-space:nowrap}
 .kind.ナイター{background:#121419;color:var(--yellow)}.kind.ミッドナイト{background:#3b1f6e;color:#fff}.kind.モーニング{background:#ffe9a8;color:#121419}
 .ven .nx{font-size:15px}
-.cd{font:900 24px/1.1 "Zen Kaku Gothic New";white-space:nowrap}
+.cd{font:900 24px/1.2 "Zen Kaku Gothic New";white-space:normal}
 .cd.soon{color:var(--red)}
 .vst{font-size:13px;font-weight:700}
 .vst.bet{color:var(--ok)}.vst.skip{color:var(--sub)}
@@ -102,24 +102,33 @@ button:hover{border-color:var(--blue)}
 .empty{border:2px dashed var(--rule);border-radius:10px;padding:18px}
 footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color:var(--sub)}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k b{font-size:20px}.k b em{font-size:13px}.tk th:first-child,.tk tr[data-o] td:first-child{display:none}.tk tr.wr td{padding-left:6px}.tk th.hide-s,.tk td.hide-s{display:none}.mob{display:inline}.hide-s{display:none}.dc td:first-child{width:7.5em}nav a{padding:10px 11px;font-size:15px}.k b{font-size:22px}.dc td,.tk td,.list td{font-size:13px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ven .vn b{font-size:19px}.cd{font-size:20px}}
+@media(max-width:600px){.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k b{font-size:20px}.k b em{font-size:13px}.tk th:first-child,.tk tr[data-o] td:first-child{display:none}.tk tr.wr td{padding-left:6px}.tk th.hide-s,.tk td.hide-s{display:none}.mob{display:inline}.hide-s{display:none}.dc td:first-child{width:7.5em}nav a{padding:10px 11px;font-size:15px}.k b{font-size:22px}.dc td,.tk td,.list td{font-size:13px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ven .vn b{font-size:19px}.cd{font-size:20px}.ven .cd{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.cd.soon{animation:blink 1s steps(2) infinite}}
 @keyframes blink{50%{opacity:.55}}
 .pick{background:#fff6d6;border:1px solid #e8c547;border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
 .pickb{background:#e8a500;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;white-space:nowrap;vertical-align:middle}
+.guide-button{display:inline-flex;align-items:center;background:#fff;color:#123854;padding:8px 16px;min-height:44px;border-radius:8px;font-weight:700}.past summary,main summary{min-height:44px;padding-block:10px;cursor:pointer}.past{margin-top:8px}.fresh{padding:14px 16px;border:2px solid var(--rule);border-radius:10px;margin-bottom:16px}.fresh p{margin:4px 0}.guide-list{line-height:1.8;padding-inline-start:1.6em}.guide-list li{margin:.7em 0}.alert button{min-height:44px}.guide-back{display:inline-block;padding:12px 0;color:var(--ink)}:focus-visible{outline:3px solid #1683cd;outline-offset:2px;box-shadow:0 0 0 5px white}
+.dc tr.grp th{background:#eef3f7;text-align:left;font-size:13px;padding:6px 8px}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="wrap">
     <h1>競艇 3連単 的中重視予想</h1>
-    <div class="kpi" id="kpi"></div>
-    <p class="basis" id="basis"></p>
+    <a class="guide-button" href="#guide">使い方を見る</a>
+    <details class="past"><summary>成績の概要を見る</summary><div class="kpi" id="kpi"></div>
+    <p class="basis" id="basis"></p></details>
     <nav id="nav"><a href="#today">今日のレース</a><a href="#record">成績</a><a href="#video">ライブ映像</a><a href="#settings">設定</a><a href="#history">履歴・しくみ</a></nav>
   </div>
 </div>
 <main class="wrap">
-  <section id="v-today"></section>
+  <section id="v-guide" aria-labelledby="guide-title"><h2 id="guide-title" tabindex="-1">使い方</h2>
+<ol class="guide-list"><li><b>「今日のレース」で最終判定時刻を見る。</b> 締切の残り時間は端末の時計で動きます。最終判定時刻はサイト側で予想を計算した時刻です。</li>
+<li><b>会場を選んでレースの状態を見る。</b> 「予想あり」のレースがあれば、ページ上部のレース名から直接開けます。予想は自動で計算されます。</li>
+<li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「見送り」は必要なデータが足りない場合や条件を満たさなかった場合で、理由がレースに表示されます。「締切済」は受付終了です。</li></ol>
+<h3>どうやって予想する？</h3><p>展示タイム、モーターの成績、選手のコース別成績などから、3連単の組み合わせごとに確率を推定します。上位の組み合わせの合計確率と、展示進入・風などの見送り条件を確認して判定します。</p>
+<h3>取得時刻が古いのはなぜ？</h3><p>出走表は事前に取得できます。展示やオッズは別のタイミングで取得します。更新が遅れると前回公開したデータが残ります。画面の再読み込みで確認できるのは、すでに公開された最新版です。</p>
+<a class="guide-back" href="#today">今日のレースに戻る</a></section><section id="v-today"></section>
   <section id="v-record"></section>
   <section id="v-video"></section>
   <section id="v-settings"></section>
@@ -143,7 +152,7 @@ function jstNow(){ const n = new Date(); return new Date(n.getTime() + (n.getTim
 function at(hhmm){ const [h,m] = hhmm.split(':').map(Number); const d = new Date((L.day || '2000-01-01') + 'T00:00:00'); d.setHours(h, m, 0, 0); return d; }
 function todayStr(){ const n = jstNow(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; }
 function isClosed(r){ return r.state === 'closed' || L.day !== todayStr() || jstNow() >= at(r.deadline); }
-function cdText(hhmm){ const ms = at(hhmm) - jstNow(); if (ms <= 0) return '締切'; const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60; return m >= 60 ? `あと${Math.floor(m/60)}時間${m%60}分` : `あと${m}分${String(s).padStart(2,'0')}秒`; }
+function cdText(hhmm){ const ms = at(hhmm) - jstNow(); if (ms <= 0) return '締切済'; const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60; return m >= 60 ? `締切まで あと${Math.floor(m/60)}時間${m%60}分` : `締切まで あと${m}分${String(s).padStart(2,'0')}秒`; }
 
 // ----- header KPIs -----
 function renderHead(){
@@ -172,19 +181,22 @@ function stakes(tix, r){
 }
 function verdict(r){
   if (isClosed(r)) return ['締切済', 'v-wait'];
-  if (r.state === 'waiting') return ['展示待ち', 'v-wait'];
+  if (r.state === 'waiting') return ['判定待ち', 'v-wait'];
   if (r.state === 'skip') return [r.skip_kind === 'data' ? '見送り（データ不足）' : '見送り', r.skip_kind === 'data' ? 'v-data' : 'v-skip'];
   return ['予想あり', 'v-bet'];
 }
 function dcHTML(r){
   const now = jstNow();
-  const rows = (r.datacheck || []).map(d => {
+  const one = d => {
     const st = d.ok === true ? '<span class="ok">取得済み</span>' : d.ok === false ? '<span class="ng">取得できません</span>' : '<span class="na">未判定</span>';
     let stale = '';
-    if (d.at && /^\d\d:\d\d$/.test(d.at) && !isClosed(r) && (now - at(d.at)) > 15 * 60000) stale = '<br><span class="stale">古い可能性（次の更新で再取得）</span>';
+    if (d.ok === true && /^(オッズ |水面気象)/.test(d.item) && d.at && /^\d\d:\d\d$/.test(d.at) && !isClosed(r) && (now - at(d.at)) > 15 * 60000) stale = '<br><span class="stale">取得から15分以上経過</span>';
     return `<tr><td><span class="kd ${d.kind === '非公式' ? 'k-un' : 'k-of'}">${esc(d.kind || '公式')}</span> ${esc(d.item)}</td><td>${st}${d.note ? '<br><span class="small">' + esc(d.note) + '</span>' : ''}<span class="mob small"><br>${esc(d.at || '—')}・${esc(d.src)}</span>${stale ? '<span class="mob">' + stale + '</span>' : ''}</td><td class="r hide-s">${esc(d.at || '—')}${stale}</td><td class="small hide-s">${esc(d.src)}</td></tr>`;
-  }).join('');
-  return `<details ${r.state === 'bet' ? '' : 'open'}><summary>データ確認（${(r.datacheck||[]).filter(d => d.ok === true).length}/${(r.datacheck||[]).length} 取得済み）</summary><div class="scroll"><table class="dc"><thead><tr><th>区分・項目</th><th>状態</th><th class="r hide-s">取得時刻</th><th class="hide-s">出所</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+  };
+  const grp = d => /^(オッズ|水面気象)/.test(d.item) ? 2 : /^(展示|チルト|スタート展示|部品交換)/.test(d.item) ? 1 : /^(結果|潮位|天気予報|マクール|新聞)/.test(d.item) ? 3 : 0;
+  const G = ['事前に決まるデータ（出走表・モーター・選手の成績など）', '直前情報（展示・部品交換）', '変化の速いデータ（オッズ・水面気象）：取得時刻を必ず確認', 'その他（結果・非公式データ）'];
+  const rows = G.map((g, i) => { const ds = (r.datacheck || []).filter(d => grp(d) === i); return ds.length ? `<tr class="grp"><th colspan="4" scope="colgroup">${esc(g)}</th></tr>` + ds.map(one).join('') : ''; }).join('');
+  return `<details><summary>データの取得状況（全${(r.datacheck||[]).length}項目中、${(r.datacheck||[]).filter(d => d.ok === true).length}項目を取得）</summary><div class="scroll"><table class="dc"><thead><tr><th>区分・項目</th><th>状態</th><th class="r hide-s">取得時刻</th><th class="hide-s">出所</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
 }
 function raceHTML(r){
   const [vt, vc] = verdict(r);
@@ -202,7 +214,7 @@ function raceHTML(r){
   } else if (r.state === 'skip' && !isClosed(r)) {
     body = `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>`;
   } else if (r.state === 'waiting' && !isClosed(r)) {
-    body = `<p class="reason">展示（締切の約15〜20分前に公開）が出たら判定します。</p>`;
+    body = `<p class="reason">最終判定時点では予想がありません。展示などの直前情報を取り込んだ更新で、自動判定します。</p>`;
   }
   const vtr = r.venue_traits, vv = (L.venues || []).find(v => v.jcd === r.jcd) || {};
   const vtHTML = vtr ? `<details><summary>場の特性（${esc(r.venue)}・公式データから計算）</summary><div class="scroll"><table class="dc"><tbody>
@@ -240,13 +252,13 @@ function renderToday(){
   open.sort((a,b) => nextOf(a).deadline.localeCompare(nextOf(b).deadline));
   if (!selV || !open.some(v => v.jcd === selV)) { const withBet = open.find(v => races.some(r => r.jcd === v.jcd && r.state === 'bet' && !isClosed(r))); selV = (withBet || open[0])?.jcd ?? null; }
   const bets = races.filter(r => r.state === 'bet' && !isClosed(r));
-  let h = bets.length ? `<div class="alert">予想あり：${bets.map(r => `<button data-v="${r.jcd}" data-r="${r.jcd}-${r.rno}">${esc(r.venue)}${esc(r.rno)}R（締切${esc(r.deadline)}）</button>`).join('')}</div>` : '';
+  let h = `<div class="fresh"><b>サイトの最終判定（日本時間） ${esc(jstStamp(L.generated))}</b><p class="age"></p><p class="small">「締切まで」は端末の時計で動く残り時間です。各データの取得時刻はレースの「データの取得状況」で確認できます。</p><a href="#guide">表示の見方・使い方</a></div>`;
+  h += bets.length ? `<div class="alert">予想あり：${bets.map(r => `<button data-v="${r.jcd}" data-r="${r.jcd}-${r.rno}">${esc(r.venue)}${esc(r.rno)}R（締切${esc(r.deadline)}）</button>`).join('')}</div>` : '<p>現在、このページに締切前の「予想あり」はありません。</p>';
   h += `<h2>今開催中の会場（${open.length}場）</h2>`;
   h += open.length ? `<div class="board">${open.map(v => { const n = nextOf(v); const [vt] = verdict(n);
       return `<button class="ven" data-v="${v.jcd}" aria-pressed="${v.jcd === selV}"><span class="vn"><b>${esc(v.venue)}</b><span class="kind ${esc(v.kind)}">${esc(v.kind)}</span></span><span class="nx">次は <strong>${esc(n.rno)}R</strong>・締切 ${esc(n.deadline)}</span><span class="cd" data-dl="${esc(n.deadline)}"></span><span class="vst ${n.state}">${vt}</span>${v.newmotor >= 0.3 ? '<span class="ng" style="font-size:12px;white-space:normal">新モーター期間（データ不足で見送りが増えます）</span>' : ''}</button>`; }).join('')}</div>`
     : `<div class="empty"><b>今開催中の会場はありません</b><p class="small">今日のレースはすべて締切済みです。</p></div>`;
   if (done.length) h += `<p class="done">本日終了：${done.map(v => esc(v.venue)).join('・')}</p>`;
-  h += `<ol class="steps"><li>今開催中の会場を選ぶ<small>上の会場ボードを押す（締切が近い順）</small></li><li>データがそろっているか確認する<small>「データ確認」で全項目と取得時刻を見る</small></li><li>予想か見送りかと買い目を見る<small>「予想あり」の時だけ買い目と金額が出ます</small></li></ol>`;
   if (selV != null) {
     const v = open.find(x => x.jcd === selV);
     const rs = races.filter(r => r.jcd === selV && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline));
@@ -256,7 +268,18 @@ function renderToday(){
   el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { selV = Number(b.dataset.v); renderToday(); const t = b.dataset.r ? document.querySelector(`.race[data-k="${b.dataset.r}"]`) : document.querySelector('#v-today h2 + p + .race, #v-today .race'); (t || document.querySelector('.race'))?.scrollIntoView({block: 'start'}); });
   bindSim(el); tick();
 }
-function tick(){ document.querySelectorAll('.cd[data-dl]').forEach(e => { const t = cdText(e.dataset.dl); e.textContent = t; e.classList.toggle('soon', (at(e.dataset.dl) - jstNow()) < 5 * 60000); }); }
+// サイトの最終判定（予想を計算した日時）からの経過。表示は日本時間。gen は "+09:00" 付きの ISO 文字列
+function jstStamp(gen){ const t = Date.parse(gen); if (!Number.isFinite(t)) return '不明'; const d = new Date(t + 9 * 3600000); const p = n => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}/${p(d.getUTCMonth() + 1)}/${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`; }
+function ageText(gen, nowMs){ const t = Date.parse(gen); const age = Math.floor((nowMs - t) / 60000);
+  if (!Number.isFinite(age) || age < 0) return '経過時間を確認できません。';
+  const h = Math.floor(age / 60), m = age % 60, rel = h ? `約${h}時間${m}分前` : `約${m}分前`;
+  return age >= 20 ? `${rel}。展示・オッズなどの直前情報が反映されていない可能性があります。` : `${rel}。`; }
+function tick(){
+  const label = document.querySelector('#v-today .age');
+  const msg = ageText(L.generated, Date.now());
+  if(label && label.textContent !== msg) label.textContent = msg;
+  document.querySelectorAll('.cd[data-dl]').forEach(e => { const t = cdText(e.dataset.dl); e.textContent = t; e.classList.toggle('soon', (at(e.dataset.dl) - jstNow()) < 5 * 60000); }); }
 
 // ----- record -----
 function rowsTable(arr, key, label){
@@ -331,11 +354,11 @@ function renderHistory(){
   <div class="note red">20歳未満は購入できません。表示している成績は過去のもので、今後の的中や利益を保証しません。</div>`;
 }
 
-const views = ['today','record','video','settings','history'];
+const views = ['today','record','video','settings','history','guide'];
 function show(){ const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'today'; views.forEach(id => document.getElementById('v-' + id).classList.toggle('on', id === v)); document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 function renderAll(){ renderHead(); renderVideo(); renderToday(); renderRecord(); renderSettings(); renderHistory(); }
 renderAll(); show();
-window.addEventListener('hashchange', show);
+window.addEventListener('hashchange', () => { show(); if(location.hash === '#guide') document.getElementById('guide-title').focus(); else if(location.hash === '#today') document.querySelector('.guide-button').focus(); });
 let sig = '';
 const stateSig = () => (L.races || []).map(r => isClosed(r) ? 'c' : 'o').join('');
 sig = stateSig();

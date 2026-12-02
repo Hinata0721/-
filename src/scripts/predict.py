@@ -222,7 +222,7 @@ def run(day=None, now=None):
         o_other = other_map.get(key, {})
         def ochk(name, kind):
             v = o_other.get(kind)
-            if v is None: return chk(name, None, None, SRC_O.replace("3連単", ""), "展示公開後に取得")
+            if v is None: return chk(name, None, None, SRC_O.replace("3連単", ""), "展示の取得後に取得")
             ok = bool(v[0] and v[0]["n"] > 0)
             return chk(name, ok, v[1] if ok else None, f"boatrace.jp {kind}", "" if ok else "取得できません")
         dc = [chk("出走表（級別・勝率・2連率・体重）", len(boats) == 6, b_time, SRC_B),
@@ -233,19 +233,19 @@ def run(day=None, now=None):
               chk("今節成績（各レースの着順）", bool(rl), rlt, SRC_RL, (f"今節の着順 {ser_cnt}件" if ser_cnt else "今節はまだ出走なし") if rl else "取得できません"),
               chk("得点率", bool(pr_hit), prt, "boatrace.jp 得点率一覧", f"{len(pr_hit)}艇分" if pr_hit else "取得できません（この開催は公式ページに得点率の掲載なし）"),
               chk("準優進出の目安", False, None, "—", "取得できません（公式サイトに掲載なし）"),
-              chk("展示タイム・展示ST", ex_ok, bt, SRC_BI, "" if ex_ok else "未公開（締切の約15〜20分前に公開）"),
-              chk("チルト・プロペラ", tilt_ok if info else None, bt, SRC_BI, "" if tilt_ok else ("未公開" if not ex_ok else "取得できません")),
-              chk("スタート展示の進入・並び", bool(entry_txt) if ex_ok else None, bt, SRC_BI, f"進入 {entry_txt}" if entry_txt else "未公開"),
+              chk("展示タイム・展示ST", ex_ok, bt, SRC_BI, "" if ex_ok else "このサイトでは未取得（公式の展示は通常、締切の約15〜20分前に出ます）"),
+              chk("チルト・プロペラ", tilt_ok if info else None, bt, SRC_BI, "" if tilt_ok else ("このサイトでは未取得" if not ex_ok else "取得できません")),
+              chk("スタート展示の進入・並び", bool(entry_txt) if ex_ok else None, bt, SRC_BI, f"進入 {entry_txt}" if entry_txt else "このサイトでは未取得"),
               None,  # course stats
               chk("場のコース別1着率", True, f"{hist_to}までの結果", SRC_K),
               chk("水面気象（風向・風速・波高・気温・水温）", wx_ok if info else None, bt, SRC_BI,
-                  f"風{w.get('wind')}m・波{w.get('wave')}cm・気温{w.get('temp')}℃・水温{w.get('water')}℃" + (f"・風向コード{wd.split('is-wind')[-1]}（公式ページの風向表示の番号）" if "is-wind" in wd else "・風向は取得できません") if w.get("wind") is not None else "未公開"),
+                  f"風{w.get('wind')}m・波{w.get('wave')}cm・気温{w.get('temp')}℃・水温{w.get('water')}℃" + (f"・風向コード{wd.split('is-wind')[-1]}（公式ページの風向表示の番号）" if "is-wind" in wd else "・風向は取得できません") if w.get("wind") is not None else "このサイトでは未取得"),
               chk("前走成績（着順・ST）", prev_any, bt, SRC_BI, "公式ページに前走の記載なし" if not prev_any else ""),
-              chk("部品交換", bool(info and info["boats"]), bt, SRC_BI, (parts_txt or "交換なし") if info and info["boats"] else "未公開"),
+              chk("部品交換", bool(info and info["boats"]), bt, SRC_BI, (parts_txt or "交換なし") if info and info["boats"] else "このサイトでは未取得"),
               chk("前検タイム", False, None, "—", "取得できません（公式サイトに掲載なし）"),
               None,  # odds 3t
               ochk("オッズ 3連複", "odds3f"), ochk("オッズ 2連単・2連複", "odds2tf"), ochk("オッズ 単勝・複勝", "oddstf"),
-              chk("オッズの変化記録", (snap_n.get(key, 0) > 0) if key in odds_map else None, None, "このサイトの記録", f"{snap_n.get(key, 0)}回取得（10分ごと）" if key in odds_map else "展示公開後に記録開始"),
+              chk("オッズの変化記録", (snap_n.get(key, 0) > 0) if key in odds_map else None, None, "このサイトの記録", f"{snap_n.get(key, 0)}回取得（10分ごと）" if key in odds_map else "展示の取得後に記録開始"),
               chk("結果（着順・決まり手・ST・払戻）", None, None, SRC_K, "レース後、翌日に照合")]
         if key in preds:
             P, C, g = preds[key]
@@ -254,14 +254,14 @@ def run(day=None, now=None):
             dc[11] = chk("選手のコース別成績（1着率・連対率・平均ST）", rc_ok, f"{hist_to}までの結果", SRC_K, "" if rc_ok else f"{short}号艇は該当コースの記録なし")
         else:
             P = None
-            dc[11] = chk("選手のコース別成績（1着率・連対率・平均ST）", None, f"{hist_to}までの結果", SRC_K, "展示公開後に判定")
+            dc[11] = chk("選手のコース別成績（1着率・連対率・平均ST）", None, f"{hist_to}までの結果", SRC_K, "展示の取得後に判定")
         odds = {}
         if key in odds_map:
             odds, ot = odds_map[key]
             dc[17] = chk("オッズ 3連単", bool(odds), ot if odds else None, SRC_O, "" if odds else "取得できません")
             item["odds_fetched"] = ot if odds else None
         else:
-            dc[17] = chk("オッズ 3連単", None, None, SRC_O, "展示公開後に取得")
+            dc[17] = chk("オッズ 3連単", None, None, SRC_O, "展示の取得後に取得")
         vs = vstat.get(str(key[0]), {})
         if vs.get("tide") == "あり":
             if key[0] in tide_mod.STATION:
