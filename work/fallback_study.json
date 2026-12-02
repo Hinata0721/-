@@ -1,0 +1,1071 @@
+{
+ "made": "2026-12-02T10:02",
+ "periods": {
+  "train": [
+   "2022-01-01",
+   "2025-07-01"
+  ],
+  "valid": [
+   "2025-07-01",
+   "2026-01-01"
+  ],
+  "test": [
+   "2026-01-01",
+   "2026-12-01"
+  ]
+ },
+ "audit_last12m": {
+  "total": {
+   "races": 56146,
+   "ex_missing": 0.0101,
+   "motor0": 0.0745,
+   "rc0": 0.0297
+  },
+  "by_venue": [
+   {
+    "jcd": 1,
+    "venue": "桐生",
+    "races": 2397,
+    "ex_missing": 0.0083,
+    "motor0": 0.0693,
+    "rc0": 0.0325
+   },
+   {
+    "jcd": 2,
+    "venue": "戸田",
+    "races": 2294,
+    "ex_missing": 0.0078,
+    "motor0": 0.0885,
+    "rc0": 0.0366
+   },
+   {
+    "jcd": 3,
+    "venue": "江戸川",
+    "races": 2086,
+    "ex_missing": 0.0192,
+    "motor0": 0.0657,
+    "rc0": 0.0062
+   },
+   {
+    "jcd": 4,
+    "venue": "平和島",
+    "races": 2235,
+    "ex_missing": 0.0107,
+    "motor0": 0.068,
+    "rc0": 0.0273
+   },
+   {
+    "jcd": 5,
+    "venue": "多摩川",
+    "races": 2263,
+    "ex_missing": 0.0106,
+    "motor0": 0.0817,
+    "rc0": 0.0234
+   },
+   {
+    "jcd": 6,
+    "venue": "浜名湖",
+    "races": 2397,
+    "ex_missing": 0.0108,
+    "motor0": 0.0768,
+    "rc0": 0.035
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "races": 2436,
+    "ex_missing": 0.0115,
+    "motor0": 0.0718,
+    "rc0": 0.025
+   },
+   {
+    "jcd": 8,
+    "venue": "常滑",
+    "races": 2526,
+    "ex_missing": 0.0087,
+    "motor0": 0.0752,
+    "rc0": 0.0507
+   },
+   {
+    "jcd": 9,
+    "venue": "津",
+    "races": 2271,
+    "ex_missing": 0.007,
+    "motor0": 0.0687,
+    "rc0": 0.041
+   },
+   {
+    "jcd": 10,
+    "venue": "三国",
+    "races": 2284,
+    "ex_missing": 0.0083,
+    "motor0": 0.0574,
+    "rc0": 0.018
+   },
+   {
+    "jcd": 11,
+    "venue": "びわこ",
+    "races": 2349,
+    "ex_missing": 0.0119,
+    "motor0": 0.0741,
+    "rc0": 0.0077
+   },
+   {
+    "jcd": 12,
+    "venue": "住之江",
+    "races": 2184,
+    "ex_missing": 0.0087,
+    "motor0": 0.087,
+    "rc0": 0.0275
+   },
+   {
+    "jcd": 13,
+    "venue": "尼崎",
+    "races": 2726,
+    "ex_missing": 0.011,
+    "motor0": 0.0686,
+    "rc0": 0.0433
+   },
+   {
+    "jcd": 14,
+    "venue": "鳴門",
+    "races": 2155,
+    "ex_missing": 0.0148,
+    "motor0": 0.0826,
+    "rc0": 0.0269
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "races": 2278,
+    "ex_missing": 0.0101,
+    "motor0": 0.0878,
+    "rc0": 0.0277
+   },
+   {
+    "jcd": 16,
+    "venue": "児島",
+    "races": 2484,
+    "ex_missing": 0.0076,
+    "motor0": 0.0503,
+    "rc0": 0.0374
+   },
+   {
+    "jcd": 17,
+    "venue": "宮島",
+    "races": 2346,
+    "ex_missing": 0.0145,
+    "motor0": 0.0678,
+    "rc0": 0.0401
+   },
+   {
+    "jcd": 18,
+    "venue": "徳山",
+    "races": 2574,
+    "ex_missing": 0.0101,
+    "motor0": 0.0777,
+    "rc0": 0.0264
+   },
+   {
+    "jcd": 19,
+    "venue": "下関",
+    "races": 2288,
+    "ex_missing": 0.0074,
+    "motor0": 0.066,
+    "rc0": 0.0249
+   },
+   {
+    "jcd": 20,
+    "venue": "若松",
+    "races": 2244,
+    "ex_missing": 0.0076,
+    "motor0": 0.0628,
+    "rc0": 0.0236
+   },
+   {
+    "jcd": 21,
+    "venue": "芦屋",
+    "races": 2244,
+    "ex_missing": 0.0085,
+    "motor0": 0.0842,
+    "rc0": 0.037
+   },
+   {
+    "jcd": 22,
+    "venue": "福岡",
+    "races": 2304,
+    "ex_missing": 0.0109,
+    "motor0": 0.0885,
+    "rc0": 0.033
+   },
+   {
+    "jcd": 23,
+    "venue": "唐津",
+    "races": 2358,
+    "ex_missing": 0.0098,
+    "motor0": 0.0823,
+    "rc0": 0.0373
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "races": 2423,
+    "ex_missing": 0.0074,
+    "motor0": 0.0875,
+    "rc0": 0.0169
+   }
+  ]
+ },
+ "audit_last30d": {
+  "total": {
+   "races": 4591,
+   "ex_missing": 0.0126,
+   "motor0": 0.0357,
+   "rc0": 0.0407
+  },
+  "by_venue": [
+   {
+    "jcd": 1,
+    "venue": "桐生",
+    "races": 204,
+    "ex_missing": 0.0049,
+    "motor0": 0.0,
+    "rc0": 0.0343
+   },
+   {
+    "jcd": 2,
+    "venue": "戸田",
+    "races": 254,
+    "ex_missing": 0.0039,
+    "motor0": 0.0,
+    "rc0": 0.0394
+   },
+   {
+    "jcd": 3,
+    "venue": "江戸川",
+    "races": 216,
+    "ex_missing": 0.0324,
+    "motor0": 0.0,
+    "rc0": 0.0185
+   },
+   {
+    "jcd": 4,
+    "venue": "平和島",
+    "races": 192,
+    "ex_missing": 0.0052,
+    "motor0": 0.0,
+    "rc0": 0.0521
+   },
+   {
+    "jcd": 5,
+    "venue": "多摩川",
+    "races": 180,
+    "ex_missing": 0.0278,
+    "motor0": 0.0,
+    "rc0": 0.0611
+   },
+   {
+    "jcd": 6,
+    "venue": "浜名湖",
+    "races": 96,
+    "ex_missing": 0.0,
+    "motor0": 0.0,
+    "rc0": 0.0729
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "races": 192,
+    "ex_missing": 0.0104,
+    "motor0": 0.0,
+    "rc0": 0.026
+   },
+   {
+    "jcd": 8,
+    "venue": "常滑",
+    "races": 216,
+    "ex_missing": 0.0139,
+    "motor0": 0.0,
+    "rc0": 0.037
+   },
+   {
+    "jcd": 9,
+    "venue": "津",
+    "races": 180,
+    "ex_missing": 0.0056,
+    "motor0": 0.0,
+    "rc0": 0.05
+   },
+   {
+    "jcd": 10,
+    "venue": "三国",
+    "races": 192,
+    "ex_missing": 0.0156,
+    "motor0": 0.0,
+    "rc0": 0.0208
+   },
+   {
+    "jcd": 11,
+    "venue": "びわこ",
+    "races": 216,
+    "ex_missing": 0.0046,
+    "motor0": 0.0,
+    "rc0": 0.0046
+   },
+   {
+    "jcd": 12,
+    "venue": "住之江",
+    "races": 156,
+    "ex_missing": 0.0256,
+    "motor0": 0.0,
+    "rc0": 0.0641
+   },
+   {
+    "jcd": 13,
+    "venue": "尼崎",
+    "races": 216,
+    "ex_missing": 0.0139,
+    "motor0": 0.0,
+    "rc0": 0.0093
+   },
+   {
+    "jcd": 14,
+    "venue": "鳴門",
+    "races": 228,
+    "ex_missing": 0.0132,
+    "motor0": 0.0,
+    "rc0": 0.0263
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "races": 194,
+    "ex_missing": 0.0052,
+    "motor0": 0.0515,
+    "rc0": 0.0464
+   },
+   {
+    "jcd": 16,
+    "venue": "児島",
+    "races": 72,
+    "ex_missing": 0.0,
+    "motor0": 0.0,
+    "rc0": 0.0
+   },
+   {
+    "jcd": 17,
+    "venue": "宮島",
+    "races": 252,
+    "ex_missing": 0.0198,
+    "motor0": 0.3452,
+    "rc0": 0.0556
+   },
+   {
+    "jcd": 18,
+    "venue": "徳山",
+    "races": 174,
+    "ex_missing": 0.0057,
+    "motor0": 0.0,
+    "rc0": 0.023
+   },
+   {
+    "jcd": 19,
+    "venue": "下関",
+    "races": 204,
+    "ex_missing": 0.0098,
+    "motor0": 0.0,
+    "rc0": 0.049
+   },
+   {
+    "jcd": 20,
+    "venue": "若松",
+    "races": 120,
+    "ex_missing": 0.0167,
+    "motor0": 0.5,
+    "rc0": 0.0667
+   },
+   {
+    "jcd": 21,
+    "venue": "芦屋",
+    "races": 204,
+    "ex_missing": 0.0,
+    "motor0": 0.0,
+    "rc0": 0.0588
+   },
+   {
+    "jcd": 22,
+    "venue": "福岡",
+    "races": 216,
+    "ex_missing": 0.0417,
+    "motor0": 0.0,
+    "rc0": 0.088
+   },
+   {
+    "jcd": 23,
+    "venue": "唐津",
+    "races": 180,
+    "ex_missing": 0.0,
+    "motor0": 0.0389,
+    "rc0": 0.0889
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "races": 237,
+    "ex_missing": 0.0127,
+    "motor0": 0.0,
+    "rc0": 0.0042
+   }
+  ]
+ },
+ "feature_missing_last12m": [
+  {
+   "feat": "cls_n",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "nat_win",
+   "missing": 0.0,
+   "zero": 0.0018,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "nat_2",
+   "missing": 0.0,
+   "zero": 0.0216,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "loc_win",
+   "missing": 0.0,
+   "zero": 0.0764,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "loc_2",
+   "missing": 0.0,
+   "zero": 0.1282,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "motor_2",
+   "missing": 0.0,
+   "zero": 0.0452,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "boat_2",
+   "missing": 0.0,
+   "zero": 0.0443,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "weight",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "age",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ex_time",
+   "missing": 0.0017,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ex_rank",
+   "missing": 0.0017,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ex_diff",
+   "missing": 0.0017,
+   "zero": 0.1898,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ex_dev",
+   "missing": 0.0017,
+   "zero": 0.011,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_win",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_top2",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_top3",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_n",
+   "missing": 0.0,
+   "zero": 0.005,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "vc_win",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "wind",
+   "missing": 0.0,
+   "zero": 0.0687,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "wave",
+   "missing": 0.0,
+   "zero": 0.0751,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "nat_win_dev",
+   "missing": 0.0,
+   "zero": 0.0005,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "nat_win_rank",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "nat_win_gap",
+   "missing": 0.0,
+   "zero": 0.0021,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "loc_win_dev",
+   "missing": 0.0,
+   "zero": 0.0003,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "motor_2_dev",
+   "missing": 0.0,
+   "zero": 0.0278,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "motor_2_rank",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "boat_2_dev",
+   "missing": 0.0,
+   "zero": 0.0285,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "cls_n_dev",
+   "missing": 0.0,
+   "zero": 0.1259,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_win_dev",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_win_rank",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_win_gap",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "nat_2_dev",
+   "missing": 0.0,
+   "zero": 0.0001,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "nat_2_gap",
+   "missing": 0.0,
+   "zero": 0.0007,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_st",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "avg_st",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "f_rate",
+   "missing": 0.0,
+   "zero": 0.0705,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ser_n",
+   "missing": 0.0,
+   "zero": 0.184,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ser_avg",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ser_pts",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_st_dev",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rc_st_rank",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "avg_st_dev",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "avg_st_rank",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ser_pts_dev",
+   "missing": 0.0,
+   "zero": 0.1853,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "ser_pts_rank",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "rcst_st_one",
+   "missing": 0.0,
+   "zero": 0.005,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_c1_90",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_nige_90",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_sashi_90",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_makuri_90",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_pay_90",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_man_90",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_c1_series",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_wind_month",
+   "missing": 0.0,
+   "zero": 0.0,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_newmotor",
+   "missing": 0.0,
+   "zero": 0.8846,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_water",
+   "missing": 0.0,
+   "zero": 0.3758,
+   "venues_missing_over5": []
+  },
+  {
+   "feat": "v_tidal",
+   "missing": 0.0,
+   "zero": 0.5046,
+   "venues_missing_over5": []
+  }
+ ],
+ "audit_all": {
+  "total": {
+   "races": 269696,
+   "ex_missing": 0.0132,
+   "motor0": 0.0737,
+   "rc0": 0.0473
+  },
+  "by_venue": [
+   {
+    "jcd": 1,
+    "venue": "桐生",
+    "races": 11158,
+    "ex_missing": 0.0111,
+    "motor0": 0.0665,
+    "rc0": 0.0488
+   },
+   {
+    "jcd": 2,
+    "venue": "戸田",
+    "races": 11451,
+    "ex_missing": 0.0142,
+    "motor0": 0.0774,
+    "rc0": 0.0446
+   },
+   {
+    "jcd": 3,
+    "venue": "江戸川",
+    "races": 10294,
+    "ex_missing": 0.0243,
+    "motor0": 0.062,
+    "rc0": 0.0236
+   },
+   {
+    "jcd": 4,
+    "venue": "平和島",
+    "races": 10667,
+    "ex_missing": 0.0148,
+    "motor0": 0.0706,
+    "rc0": 0.0416
+   },
+   {
+    "jcd": 5,
+    "venue": "多摩川",
+    "races": 11202,
+    "ex_missing": 0.0105,
+    "motor0": 0.0627,
+    "rc0": 0.0479
+   },
+   {
+    "jcd": 6,
+    "venue": "浜名湖",
+    "races": 11811,
+    "ex_missing": 0.0135,
+    "motor0": 0.0743,
+    "rc0": 0.064
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "races": 11402,
+    "ex_missing": 0.0118,
+    "motor0": 0.0832,
+    "rc0": 0.0421
+   },
+   {
+    "jcd": 8,
+    "venue": "常滑",
+    "races": 11952,
+    "ex_missing": 0.0101,
+    "motor0": 0.0713,
+    "rc0": 0.0669
+   },
+   {
+    "jcd": 9,
+    "venue": "津",
+    "races": 11099,
+    "ex_missing": 0.0134,
+    "motor0": 0.062,
+    "rc0": 0.0536
+   },
+   {
+    "jcd": 10,
+    "venue": "三国",
+    "races": 11107,
+    "ex_missing": 0.0133,
+    "motor0": 0.0667,
+    "rc0": 0.0536
+   },
+   {
+    "jcd": 11,
+    "venue": "びわこ",
+    "races": 10747,
+    "ex_missing": 0.0125,
+    "motor0": 0.0794,
+    "rc0": 0.0262
+   },
+   {
+    "jcd": 12,
+    "venue": "住之江",
+    "races": 11519,
+    "ex_missing": 0.0122,
+    "motor0": 0.0806,
+    "rc0": 0.0445
+   },
+   {
+    "jcd": 13,
+    "venue": "尼崎",
+    "races": 11190,
+    "ex_missing": 0.0115,
+    "motor0": 0.0783,
+    "rc0": 0.0523
+   },
+   {
+    "jcd": 14,
+    "venue": "鳴門",
+    "races": 10732,
+    "ex_missing": 0.0148,
+    "motor0": 0.0774,
+    "rc0": 0.0442
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "races": 11361,
+    "ex_missing": 0.0133,
+    "motor0": 0.0851,
+    "rc0": 0.0458
+   },
+   {
+    "jcd": 16,
+    "venue": "児島",
+    "races": 11174,
+    "ex_missing": 0.0123,
+    "motor0": 0.071,
+    "rc0": 0.0447
+   },
+   {
+    "jcd": 17,
+    "venue": "宮島",
+    "races": 11668,
+    "ex_missing": 0.0152,
+    "motor0": 0.0722,
+    "rc0": 0.0435
+   },
+   {
+    "jcd": 18,
+    "venue": "徳山",
+    "races": 11436,
+    "ex_missing": 0.0136,
+    "motor0": 0.0804,
+    "rc0": 0.0463
+   },
+   {
+    "jcd": 19,
+    "venue": "下関",
+    "races": 10967,
+    "ex_missing": 0.0131,
+    "motor0": 0.0729,
+    "rc0": 0.046
+   },
+   {
+    "jcd": 20,
+    "venue": "若松",
+    "races": 11245,
+    "ex_missing": 0.0126,
+    "motor0": 0.0582,
+    "rc0": 0.055
+   },
+   {
+    "jcd": 21,
+    "venue": "芦屋",
+    "races": 11217,
+    "ex_missing": 0.0116,
+    "motor0": 0.0745,
+    "rc0": 0.0447
+   },
+   {
+    "jcd": 22,
+    "venue": "福岡",
+    "races": 11268,
+    "ex_missing": 0.0142,
+    "motor0": 0.0863,
+    "rc0": 0.0547
+   },
+   {
+    "jcd": 23,
+    "venue": "唐津",
+    "races": 11272,
+    "ex_missing": 0.0138,
+    "motor0": 0.0825,
+    "rc0": 0.0565
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "races": 11757,
+    "ex_missing": 0.0092,
+    "motor0": 0.0726,
+    "rc0": 0.0388
+   }
+  ]
+ },
+ "production_subsets": {
+  "valid": {
+   "all": {
+    "races": 1145,
+    "per_day": 6.22,
+    "hit": 0.8035,
+    "roi_equal": 0.7888
+   },
+   "motor0": {
+    "races": 82,
+    "per_day": 0.45,
+    "hit": 0.8293,
+    "roi_equal": 0.7788
+   },
+   "rc0": {
+    "races": 58,
+    "per_day": 0.32,
+    "hit": 0.8103,
+    "roi_equal": 0.8806
+   },
+   "neither": {
+    "races": 1010,
+    "per_day": 5.49,
+    "hit": 0.802,
+    "roi_equal": 0.7849
+   },
+   "races_motor0": 1568,
+   "races_rc0": 784,
+   "races": 26969
+  },
+  "test": {
+   "all": {
+    "races": 2085,
+    "per_day": 6.24,
+    "hit": 0.8182,
+    "roi_equal": 0.7978
+   },
+   "motor0": {
+    "races": 196,
+    "per_day": 0.59,
+    "hit": 0.8112,
+    "roi_equal": 0.8355
+   },
+   "rc0": {
+    "races": 149,
+    "per_day": 0.45,
+    "hit": 0.8322,
+    "roi_equal": 0.7663
+   },
+   "neither": {
+    "races": 1756,
+    "per_day": 5.26,
+    "hit": 0.8195,
+    "roi_equal": 0.8014
+   },
+   "races_motor0": 3744,
+   "races_rc0": 1503,
+   "races": 50827
+  }
+ },
+ "noex": {
+  "model": "win_model_noex.txt",
+  "feats_removed": [
+   "ex_time",
+   "ex_rank",
+   "ex_diff",
+   "ex_dev",
+   "wind",
+   "wave"
+  ],
+  "trees": 289,
+  "thr": 1.0687686370576244,
+  "valid": {
+   "races": 1100,
+   "per_day": 5.98,
+   "hit": 0.8,
+   "roi_equal": 0.7786
+  },
+  "test": {
+   "races": 1992,
+   "per_day": 5.96,
+   "hit": 0.8107,
+   "roi_equal": 0.7661
+  },
+  "thr_78": 0.9928040696086535,
+  "test_78": {
+   "races": 2769,
+   "per_day": 8.29,
+   "hit": 0.7992,
+   "roi_equal": 0.7698
+  },
+  "test_noexrace": {
+   "races": 16,
+   "per_day": 0.05,
+   "hit": 0.75,
+   "roi_equal": 0.5203
+  },
+  "all_races_test": {
+   "races": 51344,
+   "per_day": 153.72,
+   "hit": 0.5532,
+   "roi_equal": 0.7662
+  }
+ }
+}
