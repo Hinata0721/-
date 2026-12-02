@@ -2,7 +2,7 @@
 name: refresh
 on:
   schedule:
-    - cron: "*/10 0-15 * * *"     # UTC 0:00-15:59 ＝ 日本時間 9:00-24:59（GitHub側の都合で数分遅れることがあります）
+    - cron: "3,13,23,33,43,53 0-15 * * *"     # UTC 0:00-15:59 ＝ 日本時間 9:00-24:59（GitHub側の都合で数分遅れることがあります）
   workflow_dispatch:              # Actions 画面の「Run workflow」で手動実行もできる
   push:                           # プログラムや設定を更新したとき、その場で1回動かす（ボットのコミットでは動かない）
     branches: [main]
