@@ -97,13 +97,17 @@
   }
  },
  "2026-12-03": {
-  "runs": 14,
+  "runs": 15,
   "pages": 0,
   "ok_first": 0,
   "ok_after_retry": 0,
   "failed": 0,
   "by_kind": {},
   "failed_races": {},
-  "fetchfail_judged": {}
+  "fetchfail_judged": {},
+  "requests": 0,
+  "peak_per_min": 0,
+  "max_requests_in_run": 0,
+  "held": 0
  }
 }
