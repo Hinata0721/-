@@ -427,7 +427,7 @@ function renderHead(){
     <div class="k"><span>回収率</span><b>${pct(T.roi)} <em>／目標${pct(TR,0)}</em></b><small class="gap">${gapR >= 0 ? '目標に到達' : '目標まで あと' + (Math.abs(gapR)*100).toFixed(1) + 'ポイント（未達成）'}</small></div>
     <div class="k"><span>サンプル・見送り</span><b>${T.n.toLocaleString()}R</b><small>見送り ${(T.total - T.n).toLocaleString()}R（見送り率 ${pct(T.skip)}）</small></div>
     <div class="k"><span>ライブ実績（このサイト）</span><b>${live && live.n ? live.n + 'R' : '0R'}</b><small>${live && live.n ? '的中率 ' + pct(live.hit) + '・回収率 ' + pct(live.roi) + (live.n < 100 ? '（参考値）' : '') : 'まだ結果なし（100Rまでは参考値）'}</small></div>`;
-  document.getElementById('basis').textContent = `上の3つはバックテストの最終テスト期間（${T.span}、調整に使っていない期間）の値。買い方は12点そのまま（金額は払戻がそろう配分）。v${C.version}`;
+  document.getElementById('basis').textContent = `上の3つはバックテストの最終テスト期間（${T.span}、調整に使っていない期間）の値。買い方は12点そのまま（金額は払戻がそろう配分）。回収率は締切時のオッズで計算した値で、締切前に買う実際の回収率はこれより下がることがあります。v${C.version}`;
 }
 
 // ----- today -----
