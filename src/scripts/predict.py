@@ -124,7 +124,9 @@ def run(day=None, now=None):
         r = _sp.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"], capture_output=True)
         if _time.time() - _t0 > 8: print(f"[fetch-slow] pointrank jcd={jcd} {_time.time() - _t0:.0f}s curl={r.returncode}", flush=True)
         html = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
-        return jcd, ((parse_pointrank(html) if html else None), now_jst().strftime("%H:%M"))
+        v = parse_pointrank(html) if html else None
+        if v == {} and "heading2_title" not in html: v = None  # 開催ページとして読めていない時は「掲載なし」と決めない
+        return jcd, (v, now_jst().strftime("%H:%M"))
     # 公式ページは1ページ8〜10秒かかる（GitHub の実行環境から）。順番に待たず、まとめて同時に取る（2026-12-02）
     EX = ThreadPoolExecutor(32)
     f_rl = {k: EX.submit(get_rl, k) for k in open_keys}
@@ -312,7 +314,7 @@ def run(day=None, now=None):
               chk("今節成績（各レースの着順）", None if far else bool(rl), rlt, SRC_RL, FAR if far else (f"今節の着順 {ser_cnt}件" if ser_cnt else "今節はまだ出走なし") if rl else "取得できません"),
               chk("得点率", None if (far and pr is None) else True if pr_hit else "none" if pr == {} else False, prt, "boatrace.jp 得点率一覧",
                   f"{len(pr_hit)}艇分" if pr_hit else FAR if (far and pr is None) else "この開催は公式ページに得点率の掲載がありません（予想には使わない項目です）" if pr == {} else "取得できません"),
-              chk("展示タイム・展示ST", None if far else ex_ok, bt, SRC_BI, FAR if far else "" if ex_ok else "公式にまだ出ていません（展示は締切の2〜25分前ごろに出ます。出るまでは展示を使わない予想を参考として出します）"),
+              chk("展示タイム・展示ST", None if far else ex_ok, bt, SRC_BI, FAR if far else "" if ex_ok else "公式にまだ出ていません（展示は締切の2〜25分前ごろに出ます。出るまでは展示を使わない予想を参考として出します）" if info else "公式ページを読み込めませんでした（次の更新で取り直します）"),
               chk("チルト・プロペラ", tilt_ok if info else None, bt, SRC_BI, "" if tilt_ok else ("このサイトでは未取得" if not ex_ok else "取得できません")),
               chk("スタート展示の進入・並び", bool(entry_txt) if ex_ok else None, bt, SRC_BI, f"進入 {entry_txt}" if entry_txt else "このサイトでは未取得"),
               None,  # course stats（下の IDX_RC）
@@ -390,7 +392,7 @@ def run(day=None, now=None):
             # 展示なしの予想：参考予想としてだけ出す（おすすめにはしない）。展示が6艇そろったら本番の予想に切り替わる
             item["state"] = "skip"; item["skip_kind"] = "noex"
             item["info_flags"] = []
-            exnote = "展示タイムがまだ出ていません" if key in near_set or not far else f"締切の{NEAR_MIN}分前から展示を取得します"
+            exnote = f"締切の{NEAR_MIN}分前から展示を取得します" if far else "展示タイムがまだ出ていません" if info else "公式ページを読み込めませんでした。次の更新で取り直します"
             item["skip_reason"] = [f"展示前の予想（{exnote}）。展示が出たら本番の予想で判定します"]
         elif CFG.get("select") == "select2" and S2CFG:
             # 2026-12-02 からの本番：レース選びの二段目（work/select2.json）。見送り条件はデータ不足・風速・場のライブ成績だけ
