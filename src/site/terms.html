@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0b72c4">
+<title>利用規約・ご利用上の注意｜3連単 的中重視予想</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* トップページ（template.html）と同じ色・文字。静的なページなので build_site.py がそのまま site/ に写す */
+:root{color-scheme:only light;--bg:#ffffff;--page:#eef8fd;--ink:#132a44;--sub:#56708a;--rule:#dbe7f1;--panel:#f3f9fe;--blue:#0b72c4;--band:#0b72c4;--yellow:#ffd966;--red:#ff6550;--ok:#0a8a4a;--grey:#8a9aab;--wave-bot:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23000' transform='translate(0 24) scale(1 -1)'/></svg>");--wave-top:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23000'/></svg>")}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif}
+h1,h2{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--band);color:#fff;padding:18px 0 20px}
+.top h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 12px;font-weight:900}
+.back{display:inline-flex;align-items:center;background:#fff;color:#123854;padding:8px 16px;min-height:44px;border-radius:8px;font-weight:700;text-decoration:none}
+a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+main{padding:20px 0 40px}
+h2{font-size:20px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--blue)}
+.toc{background:var(--panel);border-radius:8px;padding:10px 14px;font-size:15px}
+.toc a{display:inline-block;margin:4px 14px 4px 0;font-weight:700}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+details p{margin:0 0 8px}
+ul{margin:0 0 8px;padding-inline-start:1.4em}
+li{margin:3px 0}
+.note{background:var(--panel);border-left:4px solid var(--blue);padding:10px 14px;margin:20px 0;font-size:14.5px}
+footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color:var(--sub)}
+/* 上部バーと3本線メニュー（template.html と同じ作り） */
+.appbar{position:sticky;top:0;z-index:30;background:var(--band);color:#fff;box-shadow:0 2px 6px #0003}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{color:#fff;text-decoration:none;font:900 clamp(17px,2.6vw,22px)/1.2 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:60px;min-height:52px;padding:2px 8px;background:transparent;border:0;color:#fff;font:700 11px/1.2 "Noto Sans JP",sans-serif;border-radius:8px;cursor:pointer;flex:none}
+.menu-btn:hover{background:#ffffff26}
+.burger{display:block;width:24px;height:3px;background:currentColor;border-radius:2px;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor;margin:9px 0 8px}
+.drawer-bg{position:fixed;inset:0;background:#000a;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--bg);color:var(--ink);z-index:41;overflow-y:auto;overscroll-behavior:contain;box-shadow:-8px 0 24px #0005;padding-bottom:24px}
+.drawer[hidden],.drawer-bg[hidden]{display:none}
+.drawer>header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;min-height:56px;background:var(--band);color:#fff;position:sticky;top:0}
+.drawer>header b{font:900 18px "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.drawer .close{min-width:52px;min-height:52px;font-size:22px;border:0;background:transparent;color:#fff;cursor:pointer}
+.drawer .dgrp{font-size:12.5px;color:var(--sub);font-weight:700;padding:16px 16px 6px;letter-spacing:.05em}
+.drawer a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;min-height:52px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;line-height:1.5;border-top:1px solid var(--rule)}
+.drawer a::after{content:"›";color:var(--sub);font-size:22px;line-height:1;flex:none}
+.drawer a small{display:block;font-weight:400;font-size:12.5px;color:var(--sub);margin-top:1px}
+.drawer a:hover{background:var(--panel)}
+.drawer a[aria-current=page]{background:color-mix(in srgb,var(--blue) 12%,var(--bg));box-shadow:inset 5px 0 0 var(--blue)}
+button:focus-visible,.drawer a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+body.menu-open{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.drawer:not([hidden]){animation:slidein .18s ease-out}}
+@keyframes slidein{from{transform:translateX(100%)}}
+[id]{scroll-margin-top:72px}
+.pagetitle{font-size:clamp(24px,3.4vw,30px);margin:6px 0 12px;font-weight:900}
+/* ===== 2026-12 案R「明るい水色」 =====
+   スマホのダークモードでも明るいまま（色は固定）。黒い面は使わない（2号艇の枠色だけは公式の色）。
+   上部バー・メニュー見出し・合計欄に波の帯、本命・抑え・穴は色付きの見出しで分ける */
+body{background:var(--page)}
+.appbar{background:linear-gradient(120deg,#0b72c4,#27aae2 70%,#62d6ef);box-shadow:none}
+.appbar{padding-bottom:14px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,var(--wave-bot) bottom/100% 15px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,var(--wave-bot) bottom/100% 15px no-repeat}
+.brand{color:#fff}
+.menu-btn{background:#ffffff2e;border-radius:10px}
+.drawer-bg{background:#0b3a6659}
+.drawer{box-shadow:-6px 0 18px #0a3a6633}
+.drawer>header{background:linear-gradient(120deg,#0b72c4,#27aae2);min-height:70px;z-index:1}
+.drawer>header{padding-bottom:14px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,var(--wave-bot) bottom/100% 13px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,var(--wave-bot) bottom/100% 13px no-repeat}
+.drawer .dgrp{color:#27aae2;font-weight:900;padding-top:20px}
+.drawer a{border-top-color:#eef3f8}
+.drawer a[aria-current=page]{background:#eef7fd;box-shadow:inset 4px 0 0 #27aae2}
+/* ===== 2026-12 案R 静止画どおり（トップと同じ上部） ===== */
+.appbar{position:relative;top:auto;-webkit-mask:none;mask:none;padding:12px 0 28px;box-shadow:none}
+.appbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23eef8fd'/></svg>") center/100% 100% no-repeat}
+.appbar .wrap{display:block;min-height:0;position:relative;z-index:1}
+.bt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font:900 19px/1.25 "Noto Sans JP",sans-serif;letter-spacing:0}.brand i{font-style:normal;color:#ffd966}
+.menu-btn{min-width:44px;width:44px;height:40px;min-height:40px;padding:0;background:#ffffff33;border-radius:10px}
+.burger{width:20px;height:2.5px;margin:0;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.hsub{font-size:12.5px;font-weight:700;color:#fff;opacity:.95;margin:4px 0 0}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:#ffffff2e;color:#fff;text-decoration:none}
+.drawer{width:min(84vw,320px)}
+.drawer>header{min-height:74px;padding:0 6px 16px 18px}
+.drawer>header b{font:900 18px "Noto Sans JP",sans-serif}
+.drawer .dgrp{font-size:12px;padding:14px 18px 5px}
+.drawer a{padding:8px 18px;min-height:50px;font-size:16px}
+.drawer a small{font-size:12px;color:#56708a}
+.drawer a::after{color:#a6b8c9}
+/* フッター：利用規約などへのリンクと注意（全ページ共通） */
+footer .flinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px}
+footer .flinks a{color:var(--blue);font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+footer .fwarn{margin:0 0 6px;color:var(--ink);font-weight:700}
+footer p{margin:0 0 4px}
+/* 利用規約・ご利用上の注意（terms.html） */
+.url{overflow-wrap:anywhere;word-break:break-all}
+.must{background:#fff;border:2px solid #ff6550;border-radius:14px;padding:12px 16px;margin:6px 0 16px}
+.must b{display:block;color:#d6402c;font-size:16px;margin-bottom:4px}
+.must ul{margin:0}
+.arts{counter-reset:art;list-style:none;padding:0;margin:0}
+.arts>li{counter-increment:art;background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 0 #dbe7f1}
+.arts>li>b{display:block;font-size:16px}
+.arts>li>b::before{content:"第" counter(art) "条　";color:#0b72c4}
+#privacy+.arts>li>b::before{content:counter(art) ". "}
+.arts p{margin:4px 0 0}
+.help{background:#eef7fd;border-left:5px solid #27aae2;border-radius:10px;padding:12px 16px;margin:12px 0}
+.help>b{display:block;font-size:16px;margin-bottom:6px}
+.help p{margin:0 0 8px}
+.hl{font-weight:700}
+.tel{font:900 24px/1.3 "Noto Sans JP",sans-serif;color:#0b72c4;letter-spacing:.02em}
+.small{font-size:13px;color:var(--sub)}
+.cbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:#0b72c4;color:#fff;font-weight:700;text-decoration:none}
+.dates{font-size:13px;color:var(--sub);margin-top:28px}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="wrap">
+    <div class="bt"><a class="brand" href="./#today">競艇3連単 <i>的中重視</i>予想</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニュー"><span class="burger" aria-hidden="true"></span></button></div>
+    <p class="hsub">利用規約・ご利用上の注意</p>
+    <nav class="tabs" aria-label="表示の切り替え"><a href="./#today">おすすめ</a><a href="./#races">判定待ち</a><a href="./#races">見送り</a><a href="./#history">結果</a></nav>
+  </div>
+</header>
+<div class="drawer-bg" id="drawer-bg" hidden></div>
+<nav class="drawer" id="drawer" aria-label="メニュー" hidden>
+  <header><b>メニュー</b><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
+  <div class="dgrp">予想</div>
+  <a href="./#today"><span>今日のおすすめ<small>12点の買い目（本命・抑え・穴）</small></span></a>
+  <a href="./#races"><span>開催中のレース<small>会場・締切・見送りレースの参考予想</small></span></a>
+  <a href="./#video"><span>ライブ映像<small>会場ごとのレースLIVE</small></span></a>
+  <div class="dgrp">成績・記録</div>
+  <a href="./#record"><span>成績<small>ライブ実績と過去の検証</small></span></a>
+  <a href="./#history"><span>おすすめの履歴<small>予想と結果</small></span></a>
+  <a href="./#history/h-skip"><span>見送りレースの記録<small>参考予想と別枠の成績</small></span></a>
+  <a href="./#history/h-miss"><span>外れの分析<small>外れた理由と傾向</small></span></a>
+  <a href="./#history/h-how"><span>しくみ・調整の記録</span></a>
+  <div class="dgrp">ヘルプ・設定</div>
+  <a href="./#guide"><span>使い方<small>説明動画あり</small></span></a>
+  <a href="faq.html"><span>よくある質問</span></a>
+  <a href="./#settings"><span>設定<small>1レースの予算</small></span></a>
+  <div class="dgrp">このサイトについて</div>
+  <a href="terms.html" aria-current="page"><span>利用規約・ご利用上の注意<small>免責・20歳未満・のめり込み注意</small></span></a>
+  <a href="terms.html#privacy"><span>プライバシーポリシー<small>個人情報は集めていません</small></span></a>
+</nav>
+<main class="wrap">
+<h1 class="pagetitle">利用規約・ご利用上の注意</h1>
+<div class="must" role="note"><b>はじめにお読みください</b><ul>
+<li>20歳未満の方は、舟券を買うことも、人から譲り受けることもできません。</li>
+<li>予想は過去のデータから計算した参考情報です。的中や利益を約束するものではありません。</li>
+<li>舟券を買うかどうか、いくら買うかは、ご自身の判断と責任でお決めください。</li>
+<li>無理のない金額で。やめたくてもやめられない時は、<a href="#help">相談窓口</a>があります。</li></ul></div>
+<nav class="toc" aria-label="このページの項目"><a href="#terms">利用規約</a><a href="#age">20歳未満の方へ</a><a href="#help">のめり込みに注意</a><a href="#numbers">成績の数字について</a><a href="#data">データの出どころ</a><a href="#privacy">プライバシーポリシー</a><a href="#contact">お問い合わせ</a></nav>
+
+<h2 id="terms">利用規約</h2>
+<ol class="arts">
+<li><b>このサイトについて</b><p>「競艇3連単 的中重視予想」（以下「本サイト」）は、個人が無料で公開している、ボートレースの3連単予想の情報サイトです。舟券の販売や購入の代行、お金の預かりはしていません。有料の会員制度や広告もありません。BOATRACE振興会、ボートレース場、施行者などの公式サイトではなく、これらとは関係のない非公式のサイトです。</p></li>
+<li><b>この規約が使われる場面</b><p>この規約は、本サイトを見る方・使う方（以下「利用者」）と運営者との間で、本サイトの使い方について定めるものです。この規約はすべてのページの下からいつでも読めます。内容をご確認のうえ、ご同意いただける場合にご利用ください。</p></li>
+<li><b>予想の性質</b><p>予想・確率・自信度・買い目・金額の配分は、公式に公開されている過去のデータをもとに、プログラムが自動で計算した参考情報です。レースの結果を約束するものではありません。データの取得の遅れや誤り、プログラムの不具合によって、内容が正しくない、古い、表示されないことがあります。</p></li>
+<li><b>ご自身の判断で</b><p>舟券を買うかどうか、いくら買うかは、利用者ご自身の判断と責任でお決めください。舟券の払戻しや購入は、ボートレースの施行者と利用者との間のことで、運営者は関わっていません。</p></li>
+<li><b>運営者の責任</b><p>運営者は、本サイトの情報ができるだけ正確になるよう努めますが、正しさ・新しさ・的中・利益を約束するものではありません。</p><p>運営者のわざと（故意）、または重大な不注意（重過失）によって利用者に損害が出た場合は、運営者は法律に従って責任を負います。</p><p>運営者の軽い不注意（軽過失。故意・重過失にあたらないもの）によって利用者に損害が出た場合、運営者が賠償するのは、その不注意から通常生じる直接の損害までとします。特別な事情から生じた損害や、得られたはずの利益は含みません。</p></li>
+<li><b>してはいけないこと</b><ul>
+<li>法令や公の秩序・善良な風俗に反する使い方</li>
+<li>20歳未満の方に舟券をすすめること、代わりに買うこと</li>
+<li>本サイトの予想を使って、人から舟券の購入を頼まれて代わりに買うこと（購入代行。法律で禁じられています）</li>
+<li>運営者や公式機関のふりをすること</li>
+<li>本サイトの予想を有料で売ること、有料の情報のように見せて広めること</li>
+<li>自動で大量に読み込むなど、本サイトや公開先に過度の負担をかけること</li>
+<li>運営者や他の人の権利を侵害すること</li></ul></li>
+<li><b>文章や画像の扱い</b><p>本サイトの文章・画面のデザイン・プログラムは運営者が作ったものです。法律で認められた引用などを除いて、無断で転載しないでください。本サイトへのリンクは自由です。レースのデータの権利は、各提供元にあります（<a href="#data">データの出どころ</a>）。</p></li>
+<li><b>内容の変更・停止</b><p>本サイトは無料で公開しているため、内容を変えたり、更新を止めたり、サイトを閉じたりすることがあります。できるだけ事前にこのページでお知らせしますが、データの提供元の変更や障害など、急ぎの場合はお知らせが後になることがあります。</p></li>
+<li><b>規約の変更</b><p>法令の変更やサイトの内容の変更などで必要なときは、この規約を変えることがあります。変える時は、変えること・変えた後の内容・変更が効力を持つ日を、その日より前にこのページでお知らせします。ただし、利用者の不利益にならない変更（誤字の直しなど）は、載せた日から効力を持ちます。</p></li>
+<li><b>一部が無効になった場合</b><p>この規約の一部が法律により無効とされても、残りの部分は引き続き効力を持ちます。</p></li>
+<li><b>準拠法</b><p>この規約は日本の法律に従って解釈します。</p></li>
+</ol>
+
+<h2 id="age">20歳未満の方へ</h2>
+<p>法律（モーターボート競走法）により、20歳未満の方は舟券を買うことも、人から譲り受けることもできません。民法の成年年齢は18歳になりましたが、ボートレースなどの公営競技は20歳のまま変わっていません。</p>
+
+<h2 id="help">のめり込みに注意</h2>
+<p>舟券は、生活に影響しない、余裕のあるお金の範囲で楽しみましょう。負けを取り返そうとして金額を増やすのは危険です。本サイトの「<a href="./#settings">設定</a>」で1レースの予算を決めておけます。</p>
+<div class="help"><b>ひとりで悩まずに相談を</b>
+<p><span class="hl">サポートコール</span>（ギャンブル等の相談窓口）<br><span class="tel">0120-683-705</span><br><span class="small">24時間・365日・無料。本人だけでなく、家族や友人からの相談もできます。運営：一般財団法人ギャンブル依存症予防回復支援センター</span></p>
+<p>お住まいの都道府県・政令指定都市の<b>精神保健福祉センター</b>や<b>保健所</b>でも相談できます。</p>
+<p>テレボート（ネット投票）は、本人や家族の申し出で利用を止めたり、1日に入金できる額に上限を付けたりできます（アクセス制限）。くわしくはボートレースの公式サイトでご確認ください。</p></div>
+
+<h2 id="numbers">成績の数字について</h2>
+<ul>
+<li>「的中率」「回収率」は、モデルの調整に使っていない期間（最終テスト期間）の過去のレースに当てはめて計算した値（バックテスト）です。実際にお金を賭けた記録ではありません。期間・レース数は<a href="./#record">成績</a>のページに出しています。</li>
+<li>回収率は、12点すべてを「どれが当たっても払戻がほぼそろう」ように金額を分けて買った場合の計算です。過去のレースには締切時のオッズしか残っていないため、そのオッズで配分を計算しています。実際に買うのは締切前なので、実際の回収率はこれより下がることがあります。</li>
+<li>「ライブ実績」は、本サイトで公開した予想の実際の結果です。100レースに届くまでは参考値です。</li>
+<li>的中率80%・回収率90%は運営者の目標で、達成を約束するものではありません。回収率が100%を下回る間は、買い続けるほど、平均すると手元のお金は減ります。</li></ul>
+
+<h2 id="data">データの出どころ</h2>
+<ul>
+<li>出走表・直前情報・オッズ・レース結果など：一般財団法人BOATRACE振興会の公式サイト（boatrace.jp）と、公式のダウンロード（競走成績・番組表）</li>
+<li>天気予報：出典 気象庁ホームページ（<span class="url">https://www.jma.go.jp/bosai/forecast/</span>）。予報の文は発表のまま載せています。</li>
+<li>潮位：気象庁ホームページ「潮位表」（<span class="url">https://www.data.jma.go.jp/kaiyou/db/tide/suisan/</span>）を加工して作成。締切時刻の推算潮位を、近くの観測点の値から読み取り、平均との差に直しています。</li>
+<li>ライブ映像：BOATCAST・YouTube の各ページへのリンクです。本サイトには埋め込んでいません。</li></ul>
+<p>各データの権利は提供元にあります。本サイトは、これらのデータをもとに計算した結果を載せています。データは取得した時点のもので、公式の発表と違う場合は公式の発表が正しいものとします。本サイトは独自の天気予報は行っていません。本サイトの内容は、気象庁や BOATRACE振興会が作ったり保証したりしたものではありません。</p>
+
+<h2 id="privacy">プライバシーポリシー</h2>
+<ol class="arts">
+<li><b>集めている情報</b><p>本サイトは、名前・メールアドレスなどの個人情報を集めていません。会員登録・入力フォーム・アクセス解析・広告・Cookie は使っていません。</p></li>
+<li><b>端末に保存するもの</b><p>「設定」で決めた1レースの予算は、お使いのブラウザの中（localStorage）にだけ保存されます。運営者には送られません。ブラウザのサイトデータを消すと消えます。</p></li>
+<li><b>外部のサービスに送られる情報</b><p>文字を読みやすく表示するために、Google Fonts（Google LLC）を使っています。ページを開くと、お使いの端末から Google のサーバーに接続し、IPアドレスやブラウザの種類などが送られます。その扱いは Google のプライバシーポリシーに従います。</p>
+<p>本サイトは GitHub Pages（GitHub, Inc.）で公開しています。GitHub は、安全のためにアクセスした方のIPアドレスなどを記録することがあります。運営者はこの記録を見ることができません。</p>
+<p>「ライブ映像」のボタンを押すと、BOATCAST や YouTube のページに移ります。移った先での情報の扱いは、それぞれのサイトの方針に従います。</p></li>
+<li><b>お問い合わせでいただいた情報</b><p>お問い合わせは Google フォーム（Google LLC）で受け付け、内容は運営者の Google アカウントに保存されます。フォームではメールアドレスやお名前をお聞きしていません。お問い合わせの内容は、本サイトの不具合の修正と改善のためだけに使い、法令で必要な場合を除いて他の人に渡しません。</p></li>
+<li><b>このポリシーの変更</b><p>内容を変える時は、変えた後の内容と変更の日を、このページでお知らせします。</p></li>
+</ol>
+
+<h2 id="contact">お問い合わせ</h2>
+<p>本サイトへのご意見・不具合のお知らせは、下のフォームから受け付けます。返信先をお聞きしていないため、個別のお返事はしていません。お名前・電話番号などの個人情報は書かないでください。予想の結果や舟券の損失についてのご相談はお受けできません。</p>
+<p id="cform">お問い合わせフォームは準備中です。もうしばらくお待ちください。</p>
+
+<p class="dates">制定：2026年12月3日</p>
+</main>
+<footer class="wrap"><nav class="flinks" aria-label="サイトについて"><a href="terms.html">利用規約・ご利用上の注意</a><a href="terms.html#privacy">プライバシーポリシー</a><a href="faq.html">よくある質問</a><a href="terms.html#contact">お問い合わせ</a></nav><p class="fwarn">20歳未満の方は舟券を購入できません。舟券は無理のない範囲で楽しみましょう。</p><p>3連単 的中重視予想（非公式）・利用規約・ご利用上の注意</p></footer>
+<script>
+{ // 3本線メニュー（右から出る一覧）。Esc・背景・✕・項目で閉じる
+const b = document.getElementById('menu-btn'), d = document.getElementById('drawer'), g = document.getElementById('drawer-bg');
+const menu = (open, back) => { d.hidden = g.hidden = !open; b.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); if (open) d.querySelector('[aria-current]').focus(); else if (back) b.focus(); };
+b.onclick = () => menu(true); g.onclick = () => menu(false, true); d.querySelector('.close').onclick = () => menu(false, true);
+d.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) menu(false, true); });
+}
+</script>
+</body>
+</html>

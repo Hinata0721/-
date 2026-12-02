@@ -342,6 +342,11 @@ body.has-pay{padding-bottom:84px}
 .drawer a small{font-size:12px;color:#56708a}
 .drawer a::after{color:#a6b8c9}
 @media(max-width:380px){.rh h3{font-size:23px}.tc .t{grid-template-columns:auto minmax(0,1fr) 48px 68px;gap:7px;padding:4px 10px}.tc .b{width:22px;height:22px;font-size:13px}}
+/* フッター：利用規約などへのリンクと注意（全ページ共通） */
+footer .flinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px}
+footer .flinks a{color:var(--blue);font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+footer .fwarn{margin:0 0 6px;color:var(--ink);font-weight:700}
+footer p{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -370,6 +375,9 @@ body.has-pay{padding-bottom:84px}
   <a href="#guide"><span>使い方<small>説明動画あり</small></span></a>
   <a href="faq.html"><span>よくある質問</span></a>
   <a href="#settings"><span>設定<small>1レースの予算</small></span></a>
+  <div class="dgrp">このサイトについて</div>
+  <a href="terms.html"><span>利用規約・ご利用上の注意<small>免責・20歳未満・のめり込み注意</small></span></a>
+  <a href="terms.html#privacy"><span>プライバシーポリシー<small>個人情報は集めていません</small></span></a>
 </nav>
 <main class="wrap">
   <section id="v-guide" aria-labelledby="guide-title"><h2 id="guide-title" tabindex="-1">使い方</h2>
@@ -388,7 +396,7 @@ body.has-pay{padding-bottom:84px}
   <section id="v-settings" tabindex="-1"></section>
   <section id="v-history" tabindex="-1"></section>
 </main>
-<footer class="wrap" id="foot"></footer>
+<footer class="wrap"><nav class="flinks" aria-label="サイトについて"><a href="terms.html">利用規約・ご利用上の注意</a><a href="terms.html#privacy">プライバシーポリシー</a><a href="faq.html">よくある質問</a><a href="terms.html#contact">お問い合わせ</a></nav><p class="fwarn">20歳未満の方は舟券を購入できません。舟券は無理のない範囲で楽しみましょう。</p><p id="foot"></p></footer>
 <div class="paybar" id="paybar" hidden><div><span id="pb-l">合計</span><b id="pb-inv">—</b></div><div class="hit"><span>的中したときの払戻</span><b id="pb-rg">—</b></div></div>
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -780,7 +788,7 @@ let sig = '';
 const stateSig = () => (L.races || []).map(r => isClosed(r) ? 'c' : 'o').join('');
 sig = stateSig();
 setInterval(() => { tick(); const s = stateSig(); if (s !== sig) { sig = s; renderToday(); renderVideo(); } }, 1000);
-document.getElementById('foot').textContent = `v${C.version}・ページ作成 ${D.built}（日本時間）・データ：boatrace.jp／公式ダウンロード（mbrace）`;
+document.getElementById('foot').textContent = `v${C.version}・ページ作成 ${D.built}（日本時間）・データ：boatrace.jp／公式ダウンロード（mbrace）／気象庁・非公式サイト`;
 // 新しい版が公開されていたら自動で読み直す（開いたままのタブが古いまま残らないように。2026-12-02）
 // stamp.json はページと同時に作る小さなファイル。1分ごとと、画面に戻ってきたときに確かめる。メニューを開いている間は読み直さない
 const checkNew = () => { if (document.visibilityState !== 'visible') return;

@@ -91,6 +91,11 @@ body{background:var(--page)}
 .drawer a{padding:8px 18px;min-height:50px;font-size:16px}
 .drawer a small{font-size:12px;color:#56708a}
 .drawer a::after{color:#a6b8c9}
+/* フッター：利用規約などへのリンクと注意（全ページ共通） */
+footer .flinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px}
+footer .flinks a{color:var(--blue);font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+footer .fwarn{margin:0 0 6px;color:var(--ink);font-weight:700}
+footer p{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -119,6 +124,9 @@ body{background:var(--page)}
   <a href="./#guide"><span>使い方<small>説明動画あり</small></span></a>
   <a href="faq.html" aria-current="page"><span>よくある質問</span></a>
   <a href="./#settings"><span>設定<small>1レースの予算</small></span></a>
+  <div class="dgrp">このサイトについて</div>
+  <a href="terms.html"><span>利用規約・ご利用上の注意<small>免責・20歳未満・のめり込み注意</small></span></a>
+  <a href="terms.html#privacy"><span>プライバシーポリシー<small>個人情報は集めていません</small></span></a>
 </nav>
 <main class="wrap">
 <h1 class="pagetitle">よくある質問</h1>
@@ -233,11 +241,12 @@ body{background:var(--page)}
 <details open><summary>予想は当たりますか？</summary><div>
 <p>当たることを保証するものではありません。表示している成績は過去のもので、これからの的中や利益を約束するものではありません。舟券の購入はご自身の判断と責任でお願いします。</p>
 <p>20歳未満の方は舟券を購入できません。</p>
+<p>くわしくは<a href="terms.html">利用規約・ご利用上の注意</a>をご覧ください。のめり込みが心配な時の<a href="terms.html#help">相談窓口</a>も載せています。</p>
 </div></details>
 
 <div class="note">ここにない質問は、メニューの「使い方」や「しくみ・調整の記録」もご覧ください。</div>
 </main>
-<footer class="wrap">3連単 的中重視予想・よくある質問</footer>
+<footer class="wrap"><nav class="flinks" aria-label="サイトについて"><a href="terms.html">利用規約・ご利用上の注意</a><a href="terms.html#privacy">プライバシーポリシー</a><a href="terms.html#contact">お問い合わせ</a></nav><p class="fwarn">20歳未満の方は舟券を購入できません。舟券は無理のない範囲で楽しみましょう。</p><p>3連単 的中重視予想（非公式）・よくある質問</p></footer>
 <script>
 { // 3本線メニュー（右から出る一覧）。Esc・背景・✕・項目で閉じる
 const b = document.getElementById('menu-btn'), d = document.getElementById('drawer'), g = document.getElementById('drawer-bg');
