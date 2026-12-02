@@ -375,7 +375,9 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
     tp = top(a2)
     t.append(f"2着は{a2}号艇が最有力（2着の確率{_pct(M[1][a2 - 1])}）" + (f"：{tp}。" if tp else "。"))
     tp = top(a3)
-    t.append(f"3着は{a3}号艇（3着の確率{_pct(M[2][a3 - 1])}）" + (f"：{tp}。" if tp else "。"))
+    alt = [l for l in range(1, 7) if l != a3 and M[2][l - 1] > M[2][a3 - 1] + 1e-9]
+    t.append(f"3着は{a3}号艇（3着の確率{_pct(M[2][a3 - 1])}）" + (f"：{tp}。" if tp else "。")
+             + (f"表の3着の確率で上回る" + "・".join(f"{l}号艇" for l in alt) + "は、1着・2着の本線と重なるため除いています。" if alt else ""))
     if M[1][a2 - 1] < 0.3:
         t.append(f"2着の最有力でも{_pct(M[1][a2 - 1])}で、2着・3着が割れています。")
     steps.append(dict(k="place", title="2着・3着", text="".join(t)))
@@ -385,6 +387,8 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
     conf = item.get("conf")
     if conf is not None:
         t.append(f"12点に入らない着順で決まる確率は{_pct(1 - conf)}。")
+        if item.get("state") == "skip" and kind == "main" and P[axis - 1] >= 0.55 and M[1][a2 - 1] < 0.35:
+            t.append(f"1着は{axis}号艇が有力でも、2着・3着が割れていて12点に収まりきりません。")
     cnt = {l: 0 for l in range(1, 7)}
     for cb in combos:
         for x in cb.split("-"):
@@ -401,6 +405,8 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
     if P[axis - 1] >= 0.55:
         how = "逃げ" if c1 == 1 else f"{c1}コースから1着"
         lead = f"{axis}号艇の{how}が本線。2着は{a2}号艇、3着は{a3}号艇が最有力。"
+        if item.get("state") == "skip" and kind == "main" and M[1][a2 - 1] < 0.35:
+            lead = f"{axis}号艇の{how}が本線。ただし2着・3着が割れていて、12点に収まりにくい展開。"
     elif not close:
         lead = f"{axis}号艇が1着の最有力。ただし{_pct(P[axis - 1])}で、本命と言い切れない展開。"
     else:
