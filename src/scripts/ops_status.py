@@ -76,7 +76,9 @@ def main():
             final_ff = sorted(f"{v}{r}R" for (v, r), x in last.items() if x.get("skip_kind") == "fetchfail" and x["deadline"] <= now[11:16])
             st["fetch_today"] = dict(day=today, runs=d["runs"], pages=d["pages"], failed=d["failed"], ok_after_retry=d["ok_after_retry"],
                                      races_with_failure=len(d["failed_races"]), races_shown_as_fetchfail=len(d["fetchfail_judged"]),
-                                     races_fetchfail_at_deadline=len(final_ff), fetchfail_at_deadline=final_ff)
+                                     races_fetchfail_at_deadline=len(final_ff), fetchfail_at_deadline=final_ff,
+                                     requests=d.get("requests"), peak_per_min=d.get("peak_per_min"),          # 公式サイトへの実際のアクセス数（2026-12-03 から）
+                                     max_requests_in_run=d.get("max_requests_in_run"), refused_runs=d.get("refused_runs", 0), held=d.get("held", 0))
     except Exception:
         pass
     json.dump(st, open(P, "w"), ensure_ascii=False, indent=1)

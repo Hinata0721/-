@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 360
     env:
       YOSO_ROOT: ${{ github.workspace }}
+      FETCH_GAP: "2"            # 過去レースのページを取る時も、公式サイトへのアクセスは2秒以上あける（2026-12-03）
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {persist-credentials: false}

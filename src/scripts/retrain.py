@@ -63,8 +63,10 @@ def candidates(r, thr):
 
 def ensure_pages(rows):
     jobs = [(k, x.date.strftime("%Y%m%d"), int(x.jcd), int(x.rno)) for _, x in rows.iterrows() for k in ("beforeinfo", "odds3t")]
-    with ThreadPoolExecutor(16) as ex:
-        list(ex.map(lambda j: fetch(*j), jobs))   # fetch() はキャッシュ（cache/）があれば取りに行かない
+    # fetch() はキャッシュ（cache/）があれば取りに行かない。公式サイトへの負担を抑えるため同時3本まで、
+    # アクセスの開始は FETCH_GAP 秒以上あける（scrape_official。2026-12-03、以前は同時16本）
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(lambda j: fetch(*j), jobs))
 
 def backtest(rows, feats_df):
     """本番と同じ見送り条件 + 払戻をそろえる配分で、レースごとの投資・払戻を出す。"""
