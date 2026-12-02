@@ -1,0 +1,22 @@
+name: diag
+# 調査用（手動実行のみ）：直前情報ページの取得と解析結果をログに出す。本番の更新には関係しない
+on:
+  workflow_dispatch:
+    inputs:
+      hd: {description: "日付 YYYYMMDD", required: true}
+      races: {description: "場とRの組（例: 11 1 11 12）", required: true}
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install beautifulsoup4 lxml
+      - env: {HD: "${{ inputs.hd }}", RACES: "${{ inputs.races }}"}
+        run: |
+          [[ "$HD" =~ ^[0-9]{8}$ && "$RACES" =~ ^[0-9\ ]+$ ]] || { echo bad input; exit 1; }
+          cd src/scripts && YOSO_ROOT=$GITHUB_WORKSPACE python3 diag_beforeinfo.py $HD $RACES

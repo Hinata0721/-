@@ -30,6 +30,12 @@ VENUES = {1:'桐生',2:'戸田',3:'江戸川',4:'平和島',5:'多摩川',6:'浜
 def now_jst():
     return dt.datetime.now(JST)
 
+import time as _time
+_T0 = _time.time()
+def _t(label):
+    """所要時間の記録（更新を速くするための調査用。ログに出すだけ）"""
+    print(f"[time] {_time.time() - _T0:6.1f}s {label}", flush=True)
+
 def get_b(day):
     fn = ROOT + f"/raw/B/b{day:%y%m%d}.lzh"
     if not os.path.exists(fn):
@@ -90,6 +96,7 @@ def run(day=None, now=None):
         return (int(x.jcd), int(x.rno)), info
     with ThreadPoolExecutor(16) as ex:
         bi = dict(ex.map(get_bi, [x for _, x in open_races.iterrows()]))
+    _t(f"直前情報 {len(bi)}R")
 
     live_kb, live_kr = [], []
     for (jcd, rno), info in bi.items():
@@ -108,6 +115,7 @@ def run(day=None, now=None):
     preds = {}
     if live_kb:
         kr, kb, br, bb = features.load()
+        _t("過去データ読み込み")
         dts = pd.Timestamp(day)
         kr, kb, br, bb = kr[kr.date < dts], kb[kb.date < dts], br[br.date < dts], bb[bb.date < dts]  # history strictly before the day
         kb = pd.concat([kb, pd.DataFrame(live_kb)], ignore_index=True)
@@ -116,6 +124,7 @@ def run(day=None, now=None):
         bb = pd.concat([bb, bb_today], ignore_index=True)
         bb = bb[bb.date >= pd.Timestamp(day) - pd.Timedelta(days=1)]  # only need today's boats as rows
         df = features.build((kr, kb, br, bb))
+        _t("特徴量の計算")
         df = df[df.date == pd.Timestamp(day)]
         df = df[df.groupby(["jcd", "rno"])["lane"].transform("size") == 6].sort_values(["jcd", "rno", "lane"])
         if len(df):
@@ -125,6 +134,7 @@ def run(day=None, now=None):
             for n, ((jcd, rno), g) in enumerate(df.groupby(["jcd", "rno"], sort=False)):
                 preds[(jcd, rno)] = (P[n], C[n], g.reset_index(drop=True))
 
+    _t(f"モデル {len(preds)}R")
     N = CFG["N"]; thr = CFG["thr"]
     bfile = ROOT + f"/raw/B/b{day:%y%m%d}.lzh"
     b_time = dt.datetime.fromtimestamp(os.path.getmtime(bfile), JST).strftime("%m/%d %H:%M")
@@ -167,6 +177,7 @@ def run(day=None, now=None):
         rl_map = dict(ex.map(get_rl, open_keys))
         other_map = dict(ex.map(get_other, keys))
         pr_map = dict(ex.map(get_pr, sorted({k[0] for k in open_keys})))
+    _t(f"オッズ・出走表 {len(keys)}R/{len(open_keys)}R")
     # odds history (every refresh appends a snapshot)
     snap_n = {}
     try:
@@ -425,3 +436,12 @@ if __name__ == "__main__":
                                         version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))
+    # 締切が近いのに展示が取れず予想できていないレース（取りこぼしの調査用。ログに出すだけ）
+    _now = dt.datetime.fromisoformat(out["generated"])
+    for r in out["races"]:
+        if r["state"] == "waiting" and r.get("deadline"):
+            h, m = map(int, r["deadline"].split(":"))
+            left = (h * 60 + m) - (_now.hour * 60 + _now.minute)
+            if 0 < left <= 12:
+                print(f"[waiting-near] {r['venue']}{r['rno']}R 締切{r['deadline']}（あと{left}分）展示未取得")
+    _t("完了")
