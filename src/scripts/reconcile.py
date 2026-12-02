@@ -72,6 +72,8 @@ def main():
         if d.get("skip_kind") == "data": return "データ不足"
         if d.get("skip_kind") == "value": return "割が悪い"
         rs = "／".join(d.get("skip_reason") or [])
+        if "レース選びの点数" in rs:
+            return "レース選びの点数が基準に届かない"
         if "自信度" in rs:
             c = d.get("conf") or 0
             return "自信度不足（基準まで3ポイント以内）" if c >= CFG_THR - 0.03 else "自信度不足（基準より3ポイント以上低い）"

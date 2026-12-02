@@ -44,7 +44,11 @@ def main():
         # 最終テスト・検証期間の対象レース数（見送り率の分母）。retrain.py が bt_totals.json に書く
         return int(json.load(open(f"{W}/bt_totals.json"))[nm])
     tot_te, tot_va = tot("test"), tot("valid")
-    bt_te = pd.read_parquet(f"{W}/bt_test_current.parquet"); bt_va = pd.read_parquet(f"{W}/bt_valid_current.parquet")
+    bf = cfg.get("bt_files")   # 2026-12-02〜：レース選びの二段目の過去の検証（csv）。なければ従来の parquet
+    if bf:
+        bt_te = pd.read_csv(f"{W}/{bf['test']}", parse_dates=["date"]); bt_va = pd.read_csv(f"{W}/{bf['valid']}", parse_dates=["date"])
+    else:
+        bt_te = pd.read_parquet(f"{W}/bt_test_current.parquet"); bt_va = pd.read_parquet(f"{W}/bt_valid_current.parquet")
     def ag(d, m, total=None):
         s = d[d[f"{m}_n"] > 0]; n = len(s); k = int(s[f"{m}_hit"].sum()); lo, hi = wilson(k, n) if n else (None, None)
         o = dict(n=n, k=k, hit=k / n if n else None, lo=lo, hi=hi, roi=float(s[f"{m}_ret"].sum() / s[f"{m}_inv"].sum()) if n else None,

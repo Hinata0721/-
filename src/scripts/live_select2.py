@@ -38,7 +38,7 @@ def main():
     verdict = f"判定前（判定日 {JUDGE_DATES[0]}、今{n2}R）" if not due else (f"判定保留（{n2}R／{MIN_N}R未満）" if n2 < MIN_N else "判定日：DATA_SPEC 17 の基準で判定")
     out = dict(updated=today, records=logged, races_settled=len(last) - pending, races_pending=pending, days=len(days),
                current=tot["current"], select2=tot["select2"], judge_dates=JUDGE_DATES, min_n=MIN_N, verdict=verdict,
-               note="レース選びの二段目（表示・購入には使わない並行記録）。買い目と配分は現行と同じ。各レースの締切前の最後の記録で比べる")
+               note="レース選びの二段目の並行記録。2026-12-02 にユーザーの選択で本番のおすすめに切り替えたため、それ以降は「current」と同じになる。買い目と配分は同じ。各レースの締切前の最後の記録で比べる")
     fn = f"{W}/live_record.json"
     rec = json.load(open(fn, encoding="utf-8")) if os.path.exists(fn) else {}
     rec["select2"] = out

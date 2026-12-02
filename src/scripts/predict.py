@@ -310,14 +310,29 @@ def run(day=None, now=None):
         if vrec and vrec["n"] >= CFG.get("cat_min_n", 50) and vrec["roi"] < CFG.get("roi_target", 0.9):
             flags.append(f"この場のライブ回収率 {vrec['roi']*100:.0f}%（{vrec['n']}R）が90%未満のため絞り込み")
         item["flags"] = flags
-        go = conf >= thr and not flags
-        item["state"] = "bet" if go else "skip"
-        if not go:
-            reasons = [f for f in flags if f.startswith("データ不足")]
-            if conf < thr: reasons.append(f"自信度 {conf*100:.1f}% が基準 {thr*100:.1f}% 未満")
-            reasons += [f for f in flags if not f.startswith("データ不足")]
-            item["skip_reason"] = reasons
-            item["skip_kind"] = "data" if missing else "conf"
+        if CFG.get("select") == "select2" and S2CFG:
+            # 2026-12-02 からの本番：レース選びの二段目（work/select2.json）。見送り条件はデータ不足・風速・場のライブ成績だけ
+            # （検証と同じ条件。軸艇の枠なり・部品交換は表示だけで見送りにはしない）
+            sc2 = float(_S2.score(P, C, S2CFG)[0]); th2 = float(S2CFG["thr"])
+            hard = [f for f in flags if f.startswith("データ不足") or f.startswith("風速") or f.startswith("この場のライブ回収率")]
+            item["info_flags"] = [f for f in flags if f not in hard]
+            go = sc2 >= th2 and not hard
+            item["state"] = "bet" if go else "skip"
+            if not go:
+                reasons = [f for f in hard if f.startswith("データ不足")]
+                if sc2 < th2: reasons.append(f"レース選びの点数 {sc2:.2f} が基準 {th2:.2f} 未満（自信度 {conf*100:.1f}%）")
+                reasons += [f for f in hard if not f.startswith("データ不足")]
+                item["skip_reason"] = reasons
+                item["skip_kind"] = "data" if missing else "conf"
+        else:
+            go = conf >= thr and not flags
+            item["state"] = "bet" if go else "skip"
+            if not go:
+                reasons = [f for f in flags if f.startswith("データ不足")]
+                if conf < thr: reasons.append(f"自信度 {conf*100:.1f}% が基準 {thr*100:.1f}% 未満")
+                reasons += [f for f in flags if not f.startswith("データ不足")]
+                item["skip_reason"] = reasons
+                item["skip_kind"] = "data" if missing else "conf"
         rows = {int(r.lane): r for _, r in g.iterrows()}
         tickets = []
         for rank, ci in enumerate(order, 1):
@@ -341,7 +356,7 @@ def run(day=None, now=None):
         item["shadow"] = dict(combos18=c18, probs18=[round(v, 6) for v in p18], odds_at=item.get("odds_fetched"),
                               odds18=[odds.get(c) for c in c18] if odds else None, swap=sw,
                               stake_cur=_stk(c18[:12]), stake_swap=_stk(sw))
-        # ⑤の並行記録（表示・購入・見送りには使わない）：レース選びの二段目。ルールは2026-12-02に固定（docs/DATA_SPEC.md 17、work/select2.json）
+        # ⑤ レース選びの二段目の点数（2026-12-02 からは本番の判定にも使う。上の select2 の分岐を参照）
         if S2CFG:
             try:
                 sc = float(_S2.score(P, C, S2CFG)[0])

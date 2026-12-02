@@ -54,6 +54,13 @@ def frame():
     df = df[ok].copy(); df["win"] = (df["finish"] == 1).astype(int)
     return df.sort_values(key + ["lane"]).reset_index(drop=True)
 
+def _s2cfg():
+    try:
+        cfg = json.load(open(f"{W}/engine_config.json"))
+        return json.load(open(f"{W}/select2.json")) if cfg.get("select") == "select2" else None
+    except Exception:
+        return None
+
 def evaluate(m, feats, ev, a, b, thr):
     from model import combo_probs, race_table
     raw = m.predict(ev[feats], num_iteration=m.best_iteration or None).reshape(-1, 6); P = raw / raw.sum(1, keepdims=True)
@@ -63,7 +70,14 @@ def evaluate(m, feats, ev, a, b, thr):
     ia = actual_index(r)
     ll = float(np.log(C[np.arange(len(ia))[ia >= 0], ia[ia >= 0]] + 1e-12).mean())
     conf = np.array([c[N - 1] for c in r.cum])
-    s = r[(conf >= thr) & v]
+    sel = (conf >= thr) & v
+    s2 = _s2cfg()
+    if s2:   # 本番がレース選びの二段目のときは、同じ点数・同じ基準・風速4m以下で比べる（点数の係数と基準は固定）
+        import select2 as S2
+        sc = S2.score(P, C, s2)
+        wind = r["wind"].fillna(0).values if "wind" in r else np.zeros(len(r))
+        sel = (sc >= s2["thr"]) & (wind <= s2.get("max_wind", 4)) & v
+    s = r[sel]
     hit = s.rank_actual <= N
     return dict(races=int(v.sum()), ll=ll, bets=len(s), hit=float(hit.mean()) if len(s) else None,
                 roi_equal=float(s.loc[hit, "tri_pay"].sum() / (len(s) * N * 100)) if len(s) else None, thr=float(thr))

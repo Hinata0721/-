@@ -129,7 +129,7 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 <ol class="guide-list"><li><b>「今日のレース」で最終判定時刻を見る。</b> 締切の残り時間は端末の時計で動きます。最終判定時刻はサイト側で予想を計算した時刻です。</li>
 <li><b>会場を選んでレースの状態を見る。</b> 「予想あり」のレースがあれば、ページ上部のレース名から直接開けます。予想は自動で計算されます。</li>
 <li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「見送り」は必要なデータが足りない場合や条件を満たさなかった場合で、理由がレースに表示されます。見送りでも「参考予想」（おすすめではない12点）を記録用に出しています。「締切済」は受付終了です。</li></ol>
-<h3>どうやって予想する？</h3><p>展示タイム、モーターの成績、選手のコース別成績などから、3連単の組み合わせごとに確率を推定します。上位の組み合わせの合計確率と、展示進入・風などの見送り条件を確認して判定します。</p>
+<h3>どうやって予想する？</h3><p>展示タイム、モーターの成績、選手のコース別成績などから、3連単の組み合わせごとに確率を推定します。上位12点の確率の合計（自信度）と確率の形から「12点が当たる見込み」（レース選びの点数）を出し、基準に届くか、データがそろっているか、風が強すぎないかを確認して判定します。</p>
 <h3>取得時刻が古いのはなぜ？</h3><p>出走表は事前に取得できます。展示やオッズは別のタイミングで取得します。更新が遅れると前回公開したデータが残ります。画面の再読み込みで確認できるのは、すでに公開された最新版です。</p>
 <p>ほかの疑問は<a href="faq.html">よくある質問</a>にまとめています。</p>
 <a class="guide-back" href="#today">今日のレースに戻る</a></section><section id="v-today"></section>
@@ -202,13 +202,18 @@ function dcHTML(r){
   const rows = G.map((g, i) => { const ds = (r.datacheck || []).filter(d => grp(d) === i); return ds.length ? `<tr class="grp"><th colspan="4" scope="colgroup">${esc(g)}</th></tr>` + ds.map(one).join('') : ''; }).join('');
   return `<details><summary>データの取得状況（全${(r.datacheck||[]).length}項目中、${(r.datacheck||[]).filter(d => d.ok === true).length}項目を取得）</summary><div class="scroll"><table class="dc"><thead><tr><th>区分・項目</th><th>状態</th><th class="r hide-s">取得時刻</th><th class="hide-s">出所</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
 }
+function selTxt(r){
+  const s = r.select2;
+  if (C.select === 'select2' && s && s.score != null) return `レース選びの点数 ${s.score.toFixed(2)}（基準 ${s.thr.toFixed(2)}）・自信度 ${pct(r.conf)}`;
+  return `自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）`;
+}
 function raceHTML(r){
   const [vt, vc] = verdict(r);
   let body = '';
   if (r.state === 'bet' && !isClosed(r)) {
     const tix = stakes(r.tickets, r);
     const pickHTML = r.pick ? `<p class="pick">★厳選（${esc(r.grade === 'G3' ? 'G3' : r.venue)}）：過去の検証（2026年1〜11月・128R）で的中率83.6%・回収率91.7%だった種類のレースです。まだ件数が少ないため、目安としてご覧ください。買い方はいつもと同じです。</p>` : '';
-    body = pickHTML + `<p class="reason">自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）・${tix.length}点${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
+    body = pickHTML + `<p class="reason">${selTxt(r)}・${tix.length}点${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
       <div class="scroll"><table class="tk"><thead><tr><th>区分</th><th>買い目と理由</th><th class="r">想定オッズ</th><th class="r hide-s">期待値</th><th class="r">金額</th></tr></thead><tbody>${tix.map((t,i) => `
         <tr data-o="${t.odds ?? ''}" data-p="${t.prob}"><td><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span></td><td>${boats(t.combo)} <span class="small">確率${pct(t.prob)}</span></td>
         <td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td><td class="r hide-s">${t.ev != null ? t.ev.toFixed(2) : '—'}</td>
@@ -221,7 +226,7 @@ function raceHTML(r){
       <details class="refp"><summary>参考予想 ${rt.length}点（見送り・おすすめではありません）</summary>
       <p class="small">見送ったレースでも、あとで結果と照らして次に活かすために予想を立てて記録しています。おすすめの成績には含めません。金額の配分は出しません。</p>
       <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${rt.map((t,i) => `<tr><td>${i+1}</td><td>${boats(t.combo)}</td><td class="r">${pct(t.prob)}</td><td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
-      <p class="small">自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）</p></details>` : '');
+      <p class="small">${selTxt(r)}</p></details>` : '');
   } else if (r.state === 'waiting' && !isClosed(r)) {
     body = `<p class="reason">最終判定時点では予想がありません。展示などの直前情報を取り込んだ更新で、自動判定します。</p>`;
   }
@@ -378,7 +383,7 @@ function renderHistory(){
   <h3>予想のしくみ</h3>
   <ol><li>公式データ（番組表・競走成績・直前情報・オッズ）だけを使用。取れない項目は「取得できません」と表示し、推測で埋めません。</li>
   <li>各艇の1着確率を、勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波から計算し、3連単120通りの確率に変換。</li>
-  <li>上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。</li>
+  <li>${C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
   <li>締切を過ぎたレースは予想を閉じます。結果は翌日以降、公式の競走成績と自動照合します。</li></ol>
   <div class="note">バックテストとの違い：過去のオッズは締切時のものしか残っていないため、オッズを使う検証は締切時オッズで行いました。前走成績は過去分の公式ページに記載がないことが多く、モデルには使っていません。風・波は過去分がレース時の値、ライブは直前情報の値です。</div>
   <div class="note red">20歳未満は購入できません。表示している成績は過去のもので、今後の的中や利益を保証しません。</div>`;
