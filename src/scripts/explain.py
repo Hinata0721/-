@@ -222,7 +222,7 @@ def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, 
                 rows_d.append(dict(label="この場のライブ成績", value=f.split("（")[0].replace("この場のライブ回収率 ", "回収率 "), rule="90%以上（50R以上の場）", ok=False))
     ex["checks"] = rows_d
     ex["info"] = list(item.get("info_flags") or [])
-    if parts:
+    if parts and kind != "noex":
         ex["score"] = dict(value=round(score, 3), thr=round(float(s2cfg["thr"]), 3),
                            parts=[p for p in sorted(parts, key=lambda p: -abs(p["eff"])) if abs(p["eff"]) >= 0.1][:3], need=need)
 

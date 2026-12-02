@@ -284,6 +284,22 @@ main.wrap{padding-top:0}
 .tc .s .amt::-webkit-inner-spin-button,.tc .s .amt::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .tc .s .amt:focus{background:#eef7fd}
 .tc .why{grid-column:1/-1;margin:0 0 3px;font-size:12.5px;color:#36506a}
+.wy .wb{padding:8px 14px 10px;font-size:13px;color:#36506a}
+.wy .hd{margin:0 0 2px;color:#132a44;font-weight:700;font-size:13.5px;line-height:1.65}
+.wy h4{margin:10px 0 2px;font-size:12px;color:#56708a;font-weight:700}
+.wy ul{list-style:none;margin:0;padding:0}
+.wy li{position:relative;padding:4px 0 4px 18px;line-height:1.5;border-top:1px solid #eef3f8}.wy li:first-child{border-top:0}
+.wy li.up:before,.wy li.dn:before{position:absolute;left:3px;top:9px;font-size:9px;line-height:1}
+.wy li.up:before{content:"▲";color:#0b72c4}.wy li.dn:before{content:"▼";color:#ff8a3d}
+.wy .ax{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:2px 0 2px;color:#132a44}.wy .ax b{font-weight:900;font-size:14px}.wy .ax .p2{font-size:12px;color:#56708a}
+.wy li.pt{padding-left:0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.wy li.pt span{font-size:12.5px}
+.wy .ck li{padding-left:22px;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.wy .ck li:before{position:absolute;left:3px;top:4px;font-weight:900}.wy .ck li.y:before{content:"✓";color:#0a8a4a}.wy .ck li.n:before{content:"✕";color:#ff6550}
+.wy .ck b{color:#132a44}.wy .ck small{color:#56708a;font-size:12px}
+.wy .sp summary{min-height:36px;padding:8px 0 2px;font-size:12.5px;color:#0b72c4;font-weight:700;cursor:pointer}
+.wy .b{width:22px;height:22px;font-size:13px;border-radius:4px}
+.tc.s .g{background:#eef3f8}.tc.s .g>span:before{background:#8a9aab}
+.wy .note2{font-size:12px;color:#56708a;margin:8px 0 0}
 .rx{background:#fff;border-radius:14px;box-shadow:0 1px 5px #0b72c412;padding:10px 14px;margin-top:8px;font-size:13px;color:#36506a}
 .rx p{margin:4px 0}.rx .rb{padding:0}.rx .ml b{color:#132a44}.rx .ml .neg{color:#c0392b}
 .nob .rh h3{font-size:24px}
@@ -423,6 +439,26 @@ function selTxt(r){
   if (C.select === 'select2' && s && s.score != null) return `レース選びの点数 ${s.score.toFixed(2)}（基準 ${s.thr.toFixed(2)}）・自信度 ${pct(r.conf)}`;
   return `自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）`;
 }
+// 予想・見送りの理由（predict.py の explain。判断に使った数字だけから作っている）
+function whyHTML(r){
+  const x = r.explain; if (!x || !x.axis) return '';
+  const bet = r.state === 'bet', pre = r.skip_kind === 'noex' || r.skip_kind === 'fetchfail';
+  const ttl = bet ? 'なぜこの予想？' : pre ? 'まだ判定していない理由' : 'なぜ見送り？';
+  const ax = x.axis, nm = (l, n) => `<span class="b b${esc(l)}">${esc(l)}</span>${n ? `<b>${esc(n)}</b>` : ''}`;
+  const li = (c, t) => `<li class="${c}">${esc(t)}</li>`;
+  const plus = ax.plus || [], minus = ax.minus || [];
+  const axH = `<h4>${bet ? '' : '参考予想の'}1着の本命${pre ? '（展示を使わない予想）' : ''}</h4><p class="ax">${nm(ax.lane, ax.name)}<b>1着確率 ${pct(ax.p)}</b><span class="p2">2番手は${esc(ax.second)}号艇 ${pct(ax.p2)}</span></p>`
+    + (plus.length || minus.length ? `<ul>${plus.map(t => li('up', t)).join('')}${minus.map(t => li('dn', '不安な点：' + t)).join('')}</ul>` : '');
+  const pts = x.partners || [];
+  const ptH = pts.length ? `<h4>${bet ? '' : '参考予想の'}2着・3着の相手（12点のうち2・3着に入る回数）</h4><ul>${pts.map(p => `<li class="pt">${nm(p.lane, p.name)}<span>${esc(p.n)}回・1着確率 ${pct(p.p)}${p.top ? '・' + esc(p.top) : ''}</span></li>`).join('')}</ul>` : '';
+  const ckH = (x.checks || []).length ? `<h4>判定の条件</h4><ul class="ck">${x.checks.map(c => `<li class="${c.ok ? 'y' : 'n'}"><span>${esc(c.label)}</span><b>${esc(c.value)}</b><small>${esc(c.rule)}${c.note ? '・' + esc(c.note) : ''}</small></li>`).join('')}</ul>` : '';
+  const sc = x.score;
+  const scH = sc && (sc.parts || []).length ? `<details class="sp"><summary>点数を動かした数字</summary><ul>${sc.parts.map(p => li(p.eff > 0 ? 'up' : 'dn', `${p.label} ${p.value}（点数 ${p.eff > 0 ? '+' : '−'}${Math.abs(p.eff).toFixed(2)}）`)).join('')}</ul><p class="note2">レース選びの点数は、これらの数字を全レースの平均と比べて足し合わせたものです（▲上げた・▼下げた）。</p></details>` : '';
+  const info = (x.info || []).length ? `<p class="note2">参考（見送りの条件ではありません）：${esc(x.info.join('／'))}</p>` : '';
+  const how = plus.length || minus.length ? '<p class="note2">本命の▲▼は、予想のモデルがその艇の1着確率を上げた・下げた主な項目です（大きい順）。</p>' : '';
+  const body = bet ? axH + ptH + ckH + scH : ckH + scH + axH + ptH;
+  return `<div class="tc wy ${bet ? 'h' : 's'}" role="group" aria-label="${ttl}"><div class="g"><span>${ttl}</span></div><div class="wb"><p class="hd">${esc(x.head || '')}</p>${body}${info}${how}</div></div>`;
+}
 function raceHTML(r, bare){
   const [vt, vc] = verdict(r);
   let body = '';
@@ -438,7 +474,7 @@ function raceHTML(r, bare){
       <p class="small"><strong>注意：予想払戻・予想利益はモデルの計算値です。過去の実績では、実際の回収率は約${pct(M[mode].test.roi,0)}でした（モデルは高配当の確率を高めに見積もりがち）。</strong>期待値は「予測確率×オッズ」。オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。</p>`;
   } else if (r.state === 'skip' && !isClosed(r)) {
     const rt = r.tickets || [];
-    body = `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>` + (rt.length ? `
+    body = (whyHTML(r) || `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>`) + (rt.length ? `
       <details class="refp"><summary>参考予想 ${rt.length}点（${r.skip_kind === 'noex' ? '展示前' : r.skip_kind === 'fetchfail' ? '取得失敗' : '見送り'}・おすすめではありません）</summary>
       <p class="small">${r.skip_kind === 'fetchfail' ? '公式ページを読み込めなかったため、展示を使わない予想で出しています。締切まで次の更新で取り直し、取れたら本番の予想で判定します。' : r.skip_kind === 'noex' ? '展示タイムがまだ出ていないため、展示を使わない予想で出しています。展示が出たら本番の予想で判定し直し、条件を満たせばおすすめになります。' : '見送ったレースでも、あとで結果と照らして次に活かすために予想を立てて記録しています。'}おすすめの成績には含めません。金額の配分は出しません。</p>
       <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${rt.map((t,i) => `<tr><td>${i+1}</td><td>${boats(t.combo)}</td><td class="r">${pct(t.prob)}</td><td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
@@ -474,8 +510,9 @@ function betHTML(r){
     <div class="kv"><div>自信度<b>${pct(r.conf)}</b></div><div>買い目<b>${tix.length}点</b></div><div>オッズ<b>${ods.length ? Math.min(...ods).toFixed(1) + '〜' + Math.max(...ods).toFixed(1) + '倍' : '—'}</b></div></div></div>
     ${tiers.map(tr => { const xs = tix.map((t, i) => [t, i]).filter(([t]) => t.tier === tr);
       return `<div class="tc ${TCLS[tr] || 'o'}"><div class="g"><span>${TSYM[tr] || ''} ${esc(tr)}</span><em>${xs.length}点・<b class="ts">—</b></em></div>${xs.map(([t, i]) => `<div class="t" data-o="${t.odds ?? ''}" data-p="${t.prob}"><button type="button" class="cmbb" aria-expanded="false" aria-label="${esc(t.combo)}の理由を見る">${boats(t.combo)}</button><span><span class="pb"><i style="width:${Math.round(t.prob / mx * 100)}%"></i></span><span class="pc">${pct(t.prob)}</span></span>${t.odds ? `<span class="o2">${t.odds.toFixed(1)}倍</span>` : '<span class="o2 na">取得できません</span>'}<label class="s"><input class="amt" type="number" inputmode="numeric" min="0" step="100" value="${t.amt}" id="a-${r.jcd}-${r.rno}-${i}" aria-label="${esc(t.combo)}の金額">円</label><p class="why" hidden>理由：${esc(t.why || '')}${t.ev != null ? '・期待値' + t.ev.toFixed(2) : ''}</p></div>`).join('')}</div>`; }).join('')}
+    ${whyHTML(r)}
     <div class="rx">${pickHTML}<p class="ml">モデル上の予想払戻 <b class="s-ev">—</b>・予想利益 <b class="s-pf">—</b></p>
-      <p class="small"><strong>注意：予想払戻・予想利益はモデルの計算値です。過去の実績では、実際の回収率は約${pct(M[mode].test.roi,0)}でした（モデルは高配当の確率を高めに見積もりがち）。</strong>オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。金額は押すと変えられます。買い目を押すと理由が出ます。</p>
+      <p class="small"><strong>注意：予想払戻・予想利益はモデルの計算値です。過去の実績では、実際の回収率は約${pct(M[mode].test.roi,0)}でした（モデルは高配当の確率を高めに見積もりがち）。</strong>オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。金額は押すと変えられます。買い目を押すとその買い目の理由が出ます。</p>
       <p class="small">${selTxt(r)}${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
       ${raceHTML({...r, state: 'detail'}, true)}</div></article>`;
 }
@@ -541,7 +578,7 @@ function renderRaces(){
     h += `<h2 class="sec">${esc(v.venue)}のレース（残り${rs.length}）</h2><p class="small">${esc(v.title || '')}・データ更新 ${esc((L.generated || '').slice(11,16))}（出走表は${esc(L.b_fetched || '')}取得）。レースを押すと中身が開きます。</p>
       <div class="rl">${rs.map(r => { const [vt, vc] = verdict(r), bet = r.state === 'bet' && !isClosed(r);
         return `<details${bet ? ' open' : ''}><summary><span class="rno">${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${r.pick && bet ? '<span class="pickb">★厳選</span>' : ''}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${bet
-          ? `<div class="rb"><p class="reason">おすすめのレースです。12点の買い目と金額は「今日のおすすめ」に出ています。</p><a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">12点の買い目を見る</a></div>`
+          ? `<div class="rb"><p class="reason">おすすめのレースです。12点の買い目と金額は「今日のおすすめ」に出ています。</p>${r.explain && r.explain.head ? `<p class="small">${esc(r.explain.head)}</p>` : ''}<a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">12点の買い目を見る</a></div>`
           : raceHTML(r, true)}</details>`; }).join('')}</div>`;
   }
   el.innerHTML = h;
