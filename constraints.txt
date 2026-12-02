@@ -1,0 +1,20 @@
+# 自動更新（GitHub Actions）で入れるパッケージの版を固定する（2026-12-02 の本番で動いていた版）。
+# 新しい版を勝手に取り込まないため（乗っ取られた新版が入る危険を避ける）。更新は Dependabot の提案を確かめてから。
+# requirements.txt の先頭の -c constraints.txt で読み込まれる（pip install -r requirements.txt だけで固定が効く）。
+beautifulsoup4==4.15.0
+cloudpickle==3.1.3
+joblib==1.6.0
+lhafile==0.3.1
+lightgbm==4.7.0
+lxml==6.2.1
+narwhals==2.30.0
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+python-dateutil==4.0.0
+scikit-learn==1.9.1
+scipy==1.18.1
+soupsieve==4.1.4
+threadpoolctl==3.8.0
+typing_extensions==4.16.0
+tzdata==2026.6

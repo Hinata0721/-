@@ -1,3 +1,5 @@
+# 版は constraints.txt で固定（自動更新で入る版を変えないため。2026-12-02）
+-c constraints.txt
 lhafile==0.3.1
 lightgbm>=4.3
 pandas>=2.2

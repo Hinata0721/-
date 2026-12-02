@@ -1,0 +1,14 @@
+# 版を固定した外部アクション（.github/workflows）とパッケージ（constraints.txt）に新しい版や修正が出たら、
+# Dependabot が更新の提案（プルリクエスト）を月1回まとめて出す。勝手に本番へは入らない（取り込むかは確かめてから）。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    groups:
+      actions: {patterns: ["*"]}
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: monthly}
+    groups:
+      python: {patterns: ["*"]}
