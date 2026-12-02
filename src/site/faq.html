@@ -73,13 +73,33 @@ body{background:var(--page)}
 .drawer .dgrp{color:#27aae2;font-weight:900;padding-top:20px}
 .drawer a{border-top-color:#eef3f8}
 .drawer a[aria-current=page]{background:#eef7fd;box-shadow:inset 4px 0 0 #27aae2}
+/* ===== 2026-12 案R 静止画どおり（トップと同じ上部） ===== */
+.appbar{position:relative;top:auto;-webkit-mask:none;mask:none;padding:12px 0 28px;box-shadow:none}
+.appbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23eef8fd'/></svg>") center/100% 100% no-repeat}
+.appbar .wrap{display:block;min-height:0;position:relative;z-index:1}
+.bt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font:900 19px/1.25 "Noto Sans JP",sans-serif;letter-spacing:0}.brand i{font-style:normal;color:#ffd966}
+.menu-btn{min-width:44px;width:44px;height:40px;min-height:40px;padding:0;background:#ffffff33;border-radius:10px}
+.burger{width:20px;height:2.5px;margin:0;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.hsub{font-size:12.5px;font-weight:700;color:#fff;opacity:.95;margin:4px 0 0}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:#ffffff2e;color:#fff;text-decoration:none}
+.drawer{width:min(84vw,320px)}
+.drawer>header{min-height:74px;padding:0 6px 16px 18px}
+.drawer>header b{font:900 18px "Noto Sans JP",sans-serif}
+.drawer .dgrp{font-size:12px;padding:14px 18px 5px}
+.drawer a{padding:8px 18px;min-height:50px;font-size:16px}
+.drawer a small{font-size:12px;color:#56708a}
+.drawer a::after{color:#a6b8c9}
 </style>
 </head>
 <body>
 <header class="appbar">
   <div class="wrap">
-    <a class="brand" href="./#today">競艇 3連単 的中重視予想</a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"></span>メニュー</button>
+    <div class="bt"><a class="brand" href="./#today">競艇3連単 <i>的中重視</i>予想</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニュー"><span class="burger" aria-hidden="true"></span></button></div>
+    <p class="hsub">よくある質問</p>
+    <nav class="tabs" aria-label="表示の切り替え"><a href="./#today">おすすめ</a><a href="./#races">判定待ち</a><a href="./#races">見送り</a><a href="./#history">結果</a></nav>
   </div>
 </header>
 <div class="drawer-bg" id="drawer-bg" hidden></div>
