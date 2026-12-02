@@ -13,9 +13,16 @@ def fetch(kind, hd, jcd, rno, use_cache=True):
     if use_cache and os.path.exists(fn) and os.path.getsize(fn) > 1000:
         return open(fn, encoding="utf-8").read()
     url = f"https://www.boatrace.jp/owpc/pc/race/{kind}?rno={rno}&jcd={jcd:02d}&hd={hd}"
+    t0 = time.time()
     r = subprocess.run(["curl", "-s", "-f", "-m", "60", url], capture_output=True)
+    if r.returncode != 0:  # 一時的な失敗に備えて1回だけ取り直す（2026-12-02 17:43 の回で全ページが一瞬で失敗したため）
+        time.sleep(2)
+        r = subprocess.run(["curl", "-s", "-f", "-m", "60", url], capture_output=True)
     if r.returncode != 0:
+        print(f"[fetch-fail] {kind} jcd={jcd} R{rno} curl={r.returncode}", flush=True)
         return None
+    if time.time() - t0 > 8:  # 遅いページをログに出す（更新を速くするための調査用）
+        print(f"[fetch-slow] {kind} jcd={jcd} R{rno} {time.time() - t0:.0f}s", flush=True)
     t = r.stdout.decode("utf-8", errors="replace")
     if use_cache:
         open(fn, "w", encoding="utf-8").write(t)

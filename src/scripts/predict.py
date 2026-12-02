@@ -178,7 +178,9 @@ def run(day=None, now=None):
     def get_pr(jcd):
         html = fetch("pointrank", hd, jcd, 0, use_cache=False) if False else None
         import subprocess as _sp
+        _t0 = _time.time()
         r = _sp.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"], capture_output=True)
+        if _time.time() - _t0 > 8: print(f"[fetch-slow] pointrank jcd={jcd} {_time.time() - _t0:.0f}s curl={r.returncode}", flush=True)
         html = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
         return jcd, ((parse_pointrank(html) if html else None), now_jst().strftime("%H:%M"))
     with ThreadPoolExecutor(16) as ex:
