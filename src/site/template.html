@@ -137,7 +137,7 @@ body.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.drawer:not([hidden]){animation:slidein .18s ease-out}}
 @keyframes slidein{from{transform:translateX(100%)}}
 section{padding-top:18px}
-section:focus{outline:none}
+section:focus,section:focus-visible{outline:none;box-shadow:none}
 [id^=h-],.race[id]{scroll-margin-top:72px}
 .pagehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 6px}
 .pagehead h2{margin:0}
