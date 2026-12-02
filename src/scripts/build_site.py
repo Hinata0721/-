@@ -82,6 +82,7 @@ def main():
     tpl = open(ROOT + "/src/site/template.html", encoding="utf-8").read()
     os.makedirs(ROOT + "/site", exist_ok=True)
     open(ROOT + "/site/index.html", "w", encoding="utf-8").write(tpl.replace("__DATA__", data))
+    json.dump({"built": out["built"]}, open(ROOT + "/site/stamp.json", "w"))  # 開いたままのページが新しい版に気づくための目印
     import shutil
     shutil.copy(ROOT + "/src/site/faq.html", ROOT + "/site/faq.html")  # よくある質問（静的なページ）
     for f in ("guide.mp4", "guide.webm", "guide.jpg"):  # 使い方の説明動画と、その表紙

@@ -28,3 +28,8 @@ jobs:
           for o in "" "-4" "-6"; do echo "curl $o"; curl -s -o /dev/null $o -m 30 -w "$F" "$U" || echo "fail $?"; done
           echo "keep-alive 3回（1つの接続で）"; curl -s -o /dev/null -m 60 -w "$F" "$U" -w "$F" "$U" "$U" 2>&1 | head -3 || true
           getent ahosts www.boatrace.jp | head -5
+      - name: 公開中のページの作成時刻とキャッシュ設定
+        run: |
+          curl -sI "https://hinata0721.github.io/-/" | grep -i "last-modified\|cache-control\|^age\|^date" || true
+          curl -s "https://hinata0721.github.io/-/" | grep -o '"built": *"[^"]*"' | head -1 || true
+          curl -s "https://hinata0721.github.io/-/stamp.json" || true

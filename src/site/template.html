@@ -526,6 +526,14 @@ const stateSig = () => (L.races || []).map(r => isClosed(r) ? 'c' : 'o').join(''
 sig = stateSig();
 setInterval(() => { tick(); const s = stateSig(); if (s !== sig) { sig = s; renderToday(); renderVideo(); } }, 1000);
 document.getElementById('foot').textContent = `v${C.version}・ページ作成 ${D.built}（日本時間）・データ：boatrace.jp／公式ダウンロード（mbrace）`;
+// 新しい版が公開されていたら自動で読み直す（開いたままのタブが古いまま残らないように。2026-12-02）
+// stamp.json はページと同時に作る小さなファイル。1分ごとと、画面に戻ってきたときに確かめる。メニューを開いている間は読み直さない
+const checkNew = () => { if (document.visibilityState !== 'visible') return;
+  fetch('stamp.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (j && j.built && j.built !== D.built && drw.hidden) location.reload(); }).catch(() => {}); };
+setInterval(checkNew, 60000);
+document.addEventListener('visibilitychange', checkNew);
+window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
 }
 </script>
 </body>
