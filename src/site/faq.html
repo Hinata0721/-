@@ -31,16 +31,60 @@ ul{margin:0 0 8px;padding-inline-start:1.4em}
 li{margin:3px 0}
 .note{background:var(--panel);border-left:4px solid var(--blue);padding:10px 14px;margin:20px 0;font-size:14.5px}
 footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color:var(--sub)}
+/* 上部バーと3本線メニュー（template.html と同じ作り） */
+.appbar{position:sticky;top:0;z-index:30;background:var(--band);color:#fff;box-shadow:0 2px 6px #0003}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{color:#fff;text-decoration:none;font:900 clamp(17px,2.6vw,22px)/1.2 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:60px;min-height:52px;padding:2px 8px;background:transparent;border:0;color:#fff;font:700 11px/1.2 "Noto Sans JP",sans-serif;border-radius:8px;cursor:pointer;flex:none}
+.menu-btn:hover{background:#ffffff26}
+.burger{display:block;width:24px;height:3px;background:currentColor;border-radius:2px;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor;margin:9px 0 8px}
+.drawer-bg{position:fixed;inset:0;background:#000a;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--bg);color:var(--ink);z-index:41;overflow-y:auto;overscroll-behavior:contain;box-shadow:-8px 0 24px #0005;padding-bottom:24px}
+.drawer[hidden],.drawer-bg[hidden]{display:none}
+.drawer>header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;min-height:56px;background:var(--band);color:#fff;position:sticky;top:0}
+.drawer>header b{font:900 18px "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.drawer .close{min-width:52px;min-height:52px;font-size:22px;border:0;background:transparent;color:#fff;cursor:pointer}
+.drawer .dgrp{font-size:12.5px;color:var(--sub);font-weight:700;padding:16px 16px 6px;letter-spacing:.05em}
+.drawer a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;min-height:52px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;line-height:1.5;border-top:1px solid var(--rule)}
+.drawer a::after{content:"›";color:var(--sub);font-size:22px;line-height:1;flex:none}
+.drawer a small{display:block;font-weight:400;font-size:12.5px;color:var(--sub);margin-top:1px}
+.drawer a:hover{background:var(--panel)}
+.drawer a[aria-current=page]{background:color-mix(in srgb,var(--blue) 12%,var(--bg));box-shadow:inset 5px 0 0 var(--blue)}
+button:focus-visible,.drawer a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+body.menu-open{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.drawer:not([hidden]){animation:slidein .18s ease-out}}
+@keyframes slidein{from{transform:translateX(100%)}}
+[id]{scroll-margin-top:72px}
+.pagetitle{font-size:clamp(24px,3.4vw,30px);margin:6px 0 12px;font-weight:900}
 </style>
 </head>
 <body>
-<div class="top">
+<header class="appbar">
   <div class="wrap">
-    <h1>よくある質問</h1>
-    <a class="back" href="./">予想のページに戻る</a>
+    <a class="brand" href="./#today">競艇 3連単 的中重視予想</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"></span>メニュー</button>
   </div>
-</div>
+</header>
+<div class="drawer-bg" id="drawer-bg" hidden></div>
+<nav class="drawer" id="drawer" aria-label="メニュー" hidden>
+  <header><b>メニュー</b><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
+  <div class="dgrp">予想</div>
+  <a href="./#today"><span>今日のおすすめ<small>12点の買い目（本命・抑え・穴）</small></span></a>
+  <a href="./#races"><span>開催中のレース<small>会場・締切・見送りレースの参考予想</small></span></a>
+  <a href="./#video"><span>ライブ映像<small>会場ごとのレースLIVE</small></span></a>
+  <div class="dgrp">成績・記録</div>
+  <a href="./#record"><span>成績<small>ライブ実績と過去の検証</small></span></a>
+  <a href="./#history"><span>おすすめの履歴<small>予想と結果</small></span></a>
+  <a href="./#history/h-skip"><span>見送りレースの記録<small>参考予想と別枠の成績</small></span></a>
+  <a href="./#history/h-miss"><span>外れの分析<small>外れた理由と傾向</small></span></a>
+  <a href="./#history/h-how"><span>しくみ・調整の記録</span></a>
+  <div class="dgrp">ヘルプ・設定</div>
+  <a href="./#guide"><span>使い方<small>説明動画あり</small></span></a>
+  <a href="faq.html" aria-current="page"><span>よくある質問</span></a>
+  <a href="./#settings"><span>設定<small>1レースの予算</small></span></a>
+</nav>
 <main class="wrap">
+<h1 class="pagetitle">よくある質問</h1>
 <nav class="toc" aria-label="質問の分類"><a href="#basic">サイトについて</a><a href="#race">予想と見送り</a><a href="#buy">買い方</a><a href="#numbers">数字の見方</a><a href="#update">更新・しくみ</a><a href="#caution">注意</a></nav>
 
 <h2 id="basic">サイトについて</h2>
@@ -49,11 +93,11 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 </div></details>
 <details><summary>どうやって使えばいいですか？</summary><div>
 <ul>
-<li>「今日のレース」で、開催中の会場と次のレースの締切を見ます。</li>
-<li>「予想あり」のレースがあれば、ページ上部の黄色い帯から直接開けます。</li>
+<li>トップページの「今日のおすすめ」に、締切前の「予想あり」のレースが締切の早い順に並びます。</li>
+<li>ほかのページ（開催中のレース、ライブ映像、成績、履歴など）は、右上の「メニュー」（3本線）から開けます。</li>
 <li>レースを開くと、12点の買い目と、予算に合わせた金額が出ます。</li>
 </ul>
-<p>詳しくはトップページの「使い方を見る」にもまとめています。</p>
+<p>詳しくはメニューの「使い方」（説明動画あり）にもまとめています。</p>
 </div></details>
 <details><summary>予想はどうやって出していますか？</summary><div>
 <p>展示タイム、モーターの成績、選手のコース別成績などから、各艇が何着に来るかの確率を計算し、3連単の組み合わせごとの確率に直します。確率の高い順に12点を選びます。その12点の確率の合計（自信度）に加えて、確率の形（上位の買い目の確率や1着候補の偏り）と2着・3着の並びの傾向から「12点が当たる見込み」（レース選びの点数）を出し、基準に届くかで予想を出すか見送るかを決めます。</p>
@@ -104,7 +148,7 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 <p>12点買うので、当たっても払戻が買った金額を下回ること（いわゆるトリガミ）があります。的中率が高くても回収率が100%を下回るのはこのためです。</p>
 </div></details>
 <details><summary>目標の80%と90%は？</summary><div>
-<p>このサイトの目標は、的中率80%以上・回収率90%以上です。いまの値と、目標に届いているかどうかは、トップページの「成績の概要を見る」に表示しています。届いていないものは「未達成」と出ます。</p>
+<p>このサイトの目標は、的中率80%以上・回収率90%以上です。いまの値と、目標に届いているかどうかは、メニューの「成績」に表示しています。届いていないものは「未達成」と出ます。</p>
 </div></details>
 <details><summary>「最終テスト」「バックテスト」とは？</summary><div>
 <p>過去のレースに対して、今の予想方法をそのまま当てはめたときの成績です。「最終テスト」は、予想方法の調整には使っていない期間で確かめた値で、いちばん信頼できる数字として表示しています。それでも過去の成績なので、これからも同じになるとは限りません。</p>
@@ -141,8 +185,17 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 <p>20歳未満の方は舟券を購入できません。</p>
 </div></details>
 
-<div class="note">ここにない質問は、トップページの「使い方を見る」や「履歴・しくみ」もご覧ください。</div>
+<div class="note">ここにない質問は、メニューの「使い方」や「しくみ・調整の記録」もご覧ください。</div>
 </main>
 <footer class="wrap">3連単 的中重視予想・よくある質問</footer>
+<script>
+{ // 3本線メニュー（右から出る一覧）。Esc・背景・✕・項目で閉じる
+const b = document.getElementById('menu-btn'), d = document.getElementById('drawer'), g = document.getElementById('drawer-bg');
+const menu = (open, back) => { d.hidden = g.hidden = !open; b.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); if (open) d.querySelector('[aria-current]').focus(); else if (back) b.focus(); };
+b.onclick = () => menu(true); g.onclick = () => menu(false, true); d.querySelector('.close').onclick = () => menu(false, true);
+d.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) menu(false, true); });
+}
+</script>
 </body>
 </html>

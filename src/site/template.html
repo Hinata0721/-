@@ -23,16 +23,13 @@ h1,h2,h3,.num{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
 .top{background:var(--band);color:#fff;padding:18px 0 0}
 .top h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
-.k{background:#00000026;border-radius:8px;padding:10px 12px}
-.k span{display:block;font-size:13px;color:#dbe8f6}
+.k{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.k span{display:block;font-size:13px;color:var(--sub)}
 .k b{font:900 26px/1.15 "Zen Kaku Gothic New";white-space:nowrap}
-.k b em{font-style:normal;font-size:16px;font-weight:700;color:#dbe8f6}
-.k small{display:block;font-size:12.5px;color:#dbe8f6}
-.k .gap{color:var(--yellow);font-weight:700}
-.basis{font-size:13px;color:#dbe8f6;margin:8px 0 0}
-nav{display:flex;flex-wrap:wrap;gap:2px;margin-top:14px}
-nav a{color:#fff;text-decoration:none;padding:11px 16px;font-weight:700;border-radius:8px 8px 0 0;min-height:44px}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.k b em{font-style:normal;font-size:16px;font-weight:700;color:var(--sub)}
+.k small{display:block;font-size:12.5px;color:var(--sub)}
+.k .gap{color:var(--ink);font-weight:700}
+.basis{font-size:13px;color:var(--sub);margin:8px 0 18px}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 section{display:none;padding:22px 0 60px}
 section.on{display:block}
@@ -102,7 +99,7 @@ button:hover{border-color:var(--blue)}
 .empty{border:2px dashed var(--rule);border-radius:10px;padding:18px}
 footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color:var(--sub)}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k b{font-size:20px}.k b em{font-size:13px}.tk th:first-child,.tk tr[data-o] td:first-child{display:none}.tk tr.wr td{padding-left:6px}.tk th.hide-s,.tk td.hide-s{display:none}.mob{display:inline}.hide-s{display:none}.dc td:first-child{width:7.5em}nav a{padding:10px 11px;font-size:15px}.k b{font-size:22px}.dc td,.tk td,.list td{font-size:13px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ven .vn b{font-size:19px}.cd{font-size:20px}.ven .cd{font-size:16px}}
+@media(max-width:600px){.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k b{font-size:20px}.k b em{font-size:13px}.tk th.hide-s,.tk td.hide-s{display:none}.mob{display:inline}.hide-s{display:none}.dc td:first-child{width:7.5em}.k b{font-size:22px}.dc td,.tk td,.list td{font-size:13px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ven .vn b{font-size:19px}.cd{font-size:20px}.ven .cd{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.cd.soon{animation:blink 1s steps(2) infinite}}
 @keyframes blink{50%{opacity:.55}}
 .pick{background:#fff6d6;border:1px solid #e8c547;border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
@@ -110,33 +107,122 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 .guide-button{display:inline-flex;align-items:center;background:#fff;color:#123854;padding:8px 16px;min-height:44px;border-radius:8px;font-weight:700}.past summary,main summary{min-height:44px;padding-block:10px;cursor:pointer}.past{margin-top:8px}.fresh{padding:14px 16px;border:2px solid var(--rule);border-radius:10px;margin-bottom:16px}.fresh p{margin:4px 0}.guide-list{line-height:1.8;padding-inline-start:1.6em}.guide-list li{margin:.7em 0}.alert button{min-height:44px}.guide-back{display:inline-block;padding:12px 0;color:var(--ink)}:focus-visible{outline:3px solid #1683cd;outline-offset:2px;box-shadow:0 0 0 5px white}
 .guide-video{margin:8px 0 6px}.guide-video video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:10px;background:#000}.guide-video figcaption{font-size:13px;color:var(--sub);margin-top:6px;max-width:42em}
 .dc tr.grp th{background:#eef3f7;text-align:left;font-size:13px;padding:6px 8px}
+/* ===== 2026-12 デザイン改修 =====
+   調べた他サイト（公式 boatrace.jp スマホ版・データ系の予想サイト）に共通する作り：
+   ・上部は細いバー＋右上の「メニュー」（3本線）。押すと右から一覧が出る。PCでも同じ
+   ・トップは「今すぐ使うもの」だけ。成績・履歴・説明はメニューの奥
+   ・レースは番号と締切を大きく、状態は色付きの札。買い目は枠色のチップ
+   ここでは、トップ＝今日のおすすめ（12点を本命・抑え・穴に分けて表示）、それ以外はメニューから開く */
+main.wrap,.appbar .wrap,footer.wrap{max-width:980px}
+.appbar{position:sticky;top:0;z-index:30;background:var(--band);color:#fff;box-shadow:0 2px 6px #0003}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{color:#fff;text-decoration:none;font:900 clamp(17px,2.6vw,22px)/1.2 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:-.01em}
+.menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:60px;min-height:52px;padding:2px 8px;background:transparent;border:0;color:#fff;font-size:11px;font-weight:700;line-height:1.2;border-radius:8px;flex:none}
+.menu-btn:hover{background:#ffffff26;border:0}
+.burger{display:block;width:24px;height:3px;background:currentColor;border-radius:2px;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor;margin:9px 0 8px}
+.drawer-bg{position:fixed;inset:0;background:#000a;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--bg);color:var(--ink);z-index:41;overflow-y:auto;overscroll-behavior:contain;box-shadow:-8px 0 24px #0005;padding-bottom:24px}
+.drawer[hidden],.drawer-bg[hidden]{display:none}
+.drawer>header{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;min-height:56px;background:var(--band);color:#fff;position:sticky;top:0}
+.drawer>header b{font:900 18px "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.drawer .close{min-width:52px;min-height:52px;font-size:22px;border:0;background:transparent;color:#fff}
+.drawer .dgrp{font-size:12.5px;color:var(--sub);font-weight:700;padding:16px 16px 6px;letter-spacing:.05em}
+.drawer a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;min-height:52px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;border-top:1px solid var(--rule)}
+.drawer a::after{content:"›";color:var(--sub);font-size:22px;line-height:1;flex:none}
+.drawer a small{display:block;font-weight:400;font-size:12.5px;color:var(--sub);margin-top:1px}
+.drawer a:hover{background:var(--panel)}
+.drawer a[aria-current=page]{background:color-mix(in srgb,var(--blue) 12%,var(--bg));box-shadow:inset 5px 0 0 var(--blue)}
+body.menu-open{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.drawer:not([hidden]){animation:slidein .18s ease-out}}
+@keyframes slidein{from{transform:translateX(100%)}}
+section{padding-top:18px}
+section:focus{outline:none}
+[id^=h-],.race[id]{scroll-margin-top:72px}
+.pagehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 6px}
+.pagehead h2{margin:0}
+.count{font:900 15px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;border-radius:99px;padding:6px 12px;background:var(--ok);color:#fff;white-space:nowrap}
+.count.zero{background:var(--panel);color:var(--sub);border:1px solid var(--rule)}
+.status{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+.status b{color:var(--ink)}
+.status .age{display:inline;margin:0}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.jump a{flex:none;border:1px solid var(--rule);border-radius:99px;padding:8px 14px;min-height:42px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;background:var(--bg)}
+.race>header{background:var(--panel)}
+.race.rec{border:2px solid var(--ok)}
+.race.rec>header{background:color-mix(in srgb,var(--ok) 9%,var(--bg))}
+.tk tr.tg td{padding:14px 6px 6px;border-bottom:2px solid var(--rule);font-weight:700}
+.tk tr.tg:first-child td{padding-top:6px}
+.tk tr.tg .tier{font-size:14px;padding:3px 10px}
+.tk tr.tg .small{font-weight:400;margin-left:6px}
+.b{width:26px;height:26px;font-size:15px}
+.nobet{border:2px dashed var(--rule);border-radius:12px;padding:18px 16px;margin:0 0 18px}
+.nobet b{font:900 18px "Zen Kaku Gothic New","Noto Sans JP",sans-serif;display:block;margin-bottom:4px}
+.nobet p{margin:6px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn.solid{background:var(--blue);color:#fff}
+.more{font-size:14px;color:var(--sub);margin:4px 0 20px}
+.rl{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0 0 18px}
+.rl>details+details{border-top:1px solid var(--rule)}
+.rl summary{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;min-height:58px;list-style:none}
+.rl summary::-webkit-details-marker{display:none}
+.rl summary:hover{background:var(--panel)}
+.rl details[open]>summary{background:var(--panel);border-bottom:1px solid var(--rule)}
+.rl .rno{font:900 22px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.rl .tm{font-size:14px;line-height:1.35}
+.rl .tm .cd{display:block;font-size:13.5px}
+.rl .verdict{font-size:14px;padding:7px 10px}
+.rl .rb{padding:12px}
+.rl .pickb{margin-left:4px}
+h2.sec{font-size:21px;margin:26px 0 10px;padding-left:10px;border-left:6px solid var(--blue)}
+@media(max-width:600px){.brand{font-size:17px}.race>header h3{font-size:20px}.rl summary{grid-template-columns:3em minmax(0,1fr) auto;gap:8px}}
+table.list th,table.list td.r{white-space:nowrap}
+table.list td:first-child{min-width:8.5em}
+/* 区分は群見出し（本命 3点 など）で示すので、各行の区分列は全幅で省く */
+.tiered th:first-child,.tiered tr[data-o] td:first-child{display:none}
+.tiered tr.wr td{padding-left:6px}
 </style>
 </head>
 <body>
-<div class="top">
+<header class="appbar">
   <div class="wrap">
-    <h1>競艇 3連単 的中重視予想</h1>
-    <a class="guide-button" href="#guide">使い方を見る</a>
-    <details class="past"><summary>成績の概要を見る</summary><div class="kpi" id="kpi"></div>
-    <p class="basis" id="basis"></p></details>
-    <nav id="nav"><a href="#today">今日のレース</a><a href="#record">成績</a><a href="#video">ライブ映像</a><a href="#settings">設定</a><a href="#history">履歴・しくみ</a><a href="faq.html">よくある質問</a></nav>
+    <a class="brand" href="#today">競艇 3連単 的中重視予想</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"></span>メニュー</button>
   </div>
-</div>
+</header>
+<div class="drawer-bg" id="drawer-bg" hidden></div>
+<nav class="drawer" id="drawer" aria-label="メニュー" hidden>
+  <header><b>メニュー</b><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
+  <div class="dgrp">予想</div>
+  <a href="#today"><span>今日のおすすめ<small>12点の買い目（本命・抑え・穴）</small></span></a>
+  <a href="#races"><span>開催中のレース<small>会場・締切・見送りレースの参考予想</small></span></a>
+  <a href="#video"><span>ライブ映像<small>会場ごとのレースLIVE</small></span></a>
+  <div class="dgrp">成績・記録</div>
+  <a href="#record"><span>成績<small>ライブ実績と過去の検証</small></span></a>
+  <a href="#history"><span>おすすめの履歴<small>予想と結果</small></span></a>
+  <a href="#history/h-skip"><span>見送りレースの記録<small>参考予想と別枠の成績</small></span></a>
+  <a href="#history/h-miss"><span>外れの分析<small>外れた理由と傾向</small></span></a>
+  <a href="#history/h-how"><span>しくみ・調整の記録</span></a>
+  <div class="dgrp">ヘルプ・設定</div>
+  <a href="#guide"><span>使い方<small>説明動画あり</small></span></a>
+  <a href="faq.html"><span>よくある質問</span></a>
+  <a href="#settings"><span>設定<small>1レースの予算</small></span></a>
+</nav>
 <main class="wrap">
   <section id="v-guide" aria-labelledby="guide-title"><h2 id="guide-title" tabindex="-1">使い方</h2>
 <figure class="guide-video"><video controls playsinline preload="none" poster="guide.jpg" width="360" height="640" aria-describedby="guide-video-cap"><source src="guide.mp4" type="video/mp4"><source src="guide.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="guide-video-cap">動画で見る使い方（約50秒・音なし、字幕で説明）。①おすすめを見つける ②12点の買い目を見る ③結果を確かめる。画面は2026年12月2日の多摩川9Rで、実際に出た予想です。</figcaption></figure>
 <h3>文章で読む</h3>
-<ol class="guide-list"><li><b>「今日のレース」で最終判定時刻を見る。</b> 締切の残り時間は端末の時計で動きます。最終判定時刻はサイト側で予想を計算した時刻です。</li>
-<li><b>会場を選んでレースの状態を見る。</b> 「予想あり」のレースがあれば、ページ上部のレース名から直接開けます。予想は自動で計算されます。</li>
+<ol class="guide-list"><li><b>トップの「今日のおすすめ」を見る。</b> 締切前の「予想あり」のレースが締切の早い順に並び、12点の買い目が本命・抑え・穴に分かれて出ます。最終判定時刻はサイト側で予想を計算した時刻、締切の残り時間は端末の時計で動きます。</li>
+<li><b>ほかのページは右上の「メニュー」（3本線）から開く。</b> 開催中のレース（会場ごとの状態・見送りの参考予想）、ライブ映像、成績、履歴、外れの分析、よくある質問、予算の設定があります。予想は自動で計算されます。</li>
 <li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「見送り」は必要なデータが足りない場合や条件を満たさなかった場合で、理由がレースに表示されます。見送りでも「参考予想」（おすすめではない12点）を記録用に出しています。「締切済」は受付終了です。</li></ol>
 <h3>どうやって予想する？</h3><p>展示タイム、モーターの成績、選手のコース別成績などから、3連単の組み合わせごとに確率を推定します。上位12点の確率の合計（自信度）と確率の形から「12点が当たる見込み」（レース選びの点数）を出し、基準に届くか、データがそろっているか、風が強すぎないかを確認して判定します。</p>
 <h3>取得時刻が古いのはなぜ？</h3><p>出走表は事前に取得できます。展示やオッズは別のタイミングで取得します。更新が遅れると前回公開したデータが残ります。画面の再読み込みで確認できるのは、すでに公開された最新版です。</p>
 <p>ほかの疑問は<a href="faq.html">よくある質問</a>にまとめています。</p>
-<a class="guide-back" href="#today">今日のレースに戻る</a></section><section id="v-today"></section>
-  <section id="v-record"></section>
-  <section id="v-video"></section>
-  <section id="v-settings"></section>
-  <section id="v-history"></section>
+<a class="guide-back" href="#today">今日のおすすめに戻る</a></section><section id="v-today" tabindex="-1"></section>
+  <section id="v-races" tabindex="-1"></section>
+  <section id="v-record" tabindex="-1"></section>
+  <section id="v-video" tabindex="-1"></section>
+  <section id="v-settings" tabindex="-1"></section>
+  <section id="v-history" tabindex="-1"></section>
 </main>
 <footer class="wrap" id="foot"></footer>
 <script type="application/json" id="data">__DATA__</script>
@@ -207,14 +293,14 @@ function selTxt(r){
   if (C.select === 'select2' && s && s.score != null) return `レース選びの点数 ${s.score.toFixed(2)}（基準 ${s.thr.toFixed(2)}）・自信度 ${pct(r.conf)}`;
   return `自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）`;
 }
-function raceHTML(r){
+function raceHTML(r, bare){
   const [vt, vc] = verdict(r);
   let body = '';
   if (r.state === 'bet' && !isClosed(r)) {
     const tix = stakes(r.tickets, r);
     const pickHTML = r.pick ? `<p class="pick">★厳選（${esc(r.grade === 'G3' ? 'G3' : r.venue)}）：過去の検証（2026年1〜11月・128R）で的中率83.6%・回収率91.7%だった種類のレースです。まだ件数が少ないため、目安としてご覧ください。買い方はいつもと同じです。</p>` : '';
     body = pickHTML + `<p class="reason">${selTxt(r)}・${tix.length}点${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
-      <div class="scroll"><table class="tk"><thead><tr><th>区分</th><th>買い目と理由</th><th class="r">想定オッズ</th><th class="r hide-s">期待値</th><th class="r">金額</th></tr></thead><tbody>${tix.map((t,i) => `
+      <div class="scroll"><table class="tk tiered"><thead><tr><th>区分</th><th>買い目と理由</th><th class="r">想定オッズ</th><th class="r hide-s">期待値</th><th class="r">金額</th></tr></thead><tbody>${tix.map((t,i) => `${i === 0 || tix[i-1].tier !== t.tier ? `<tr class="tg"><td colspan="5"><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span><span class="small">${tix.filter(x => x.tier === t.tier).length}点</span></td></tr>` : ''}
         <tr data-o="${t.odds ?? ''}" data-p="${t.prob}"><td><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span></td><td>${boats(t.combo)} <span class="small">確率${pct(t.prob)}</span></td>
         <td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td><td class="r hide-s">${t.ev != null ? t.ev.toFixed(2) : '—'}</td>
         <td class="r"><input class="amt" type="number" inputmode="numeric" min="0" step="100" value="${t.amt}" id="a-${r.jcd}-${r.rno}-${i}" aria-label="${esc(t.combo)}の金額"></td></tr><tr class="wr"><td colspan="5"><span class="why">理由：${esc(t.why || '')}${t.ev != null ? '・期待値' + t.ev.toFixed(2) : ''}</span></td></tr>`).join('')}</tbody></table></div>
@@ -240,8 +326,10 @@ function raceHTML(r){
     <tr><td><span class="kd k-of">公式</span> 同じ月の平均風速（過去の年）</td><td>${vtr.v_wind_month != null ? vtr.v_wind_month.toFixed(1) + 'm' : '取得できません'}</td></tr>
     <tr><td><span class="kd k-of">公式</span> 新モーター期間か</td><td>${vv.newmotor != null ? (vv.newmotor >= 0.3 ? '<span class="ng">新モーター期間（モーター実績なしが' + pct(vv.newmotor,0) + '）</span>' : 'いいえ（実績なし ' + pct(vv.newmotor,0) + '）') : '取得できません'}</td></tr>
     </tbody></table></div><p class="small">出所：公式ダウンロード（競走成績・番組表）と boatrace.jp の場データから計算。</p></details>` : '';
-  return `<article class="race" data-k="${r.jcd}-${r.rno}"><header><div><h3>${esc(r.venue)} ${esc(r.rno)}R${r.pick && !isClosed(r) ? ' <span class="pickb">★厳選</span>' : ''}</h3><span class="small">締切 ${esc(r.deadline)}　<span class="cd" data-dl="${esc(r.deadline)}"></span></span></div><span class="verdict ${vc}">${vt}</span></header>
-    <div class="rb">${body}${isClosed(r) ? '<p class="reason">締切を過ぎたため予想を閉じました</p>' : dcHTML(r) + vtHTML}</div></article>`;
+  const rb = `<div class="rb">${body}${isClosed(r) ? '<p class="reason">締切を過ぎたため予想を閉じました</p>' : dcHTML(r) + vtHTML}</div>`;
+  if (bare) return rb;
+  return `<article class="race${r.state === 'bet' && !isClosed(r) ? ' rec' : ''}" id="r-${r.jcd}-${r.rno}" data-k="${r.jcd}-${r.rno}"><header><div><h3>${esc(r.venue)} ${esc(r.rno)}R${r.pick && !isClosed(r) ? ' <span class="pickb">★厳選</span>' : ''}</h3><span class="small">締切 ${esc(r.deadline)}　<span class="cd" data-dl="${esc(r.deadline)}"></span></span></div><span class="verdict ${vc}">${vt}</span></header>
+    ${rb}</article>`;
 }
 function bindSim(el){
   el.querySelectorAll('.race').forEach(card => {
@@ -257,18 +345,37 @@ function bindSim(el){
     card.addEventListener('input', upd); upd();
   });
 }
-function renderToday(){
-  const el = document.getElementById('v-today');
-  const races = L.races || [];
+function openRaces(){ const races = L.races || [];
   const open = (L.venues || []).filter(v => races.some(r => r.jcd === v.jcd && !isClosed(r)));
-  const done = (L.venues || []).filter(v => !open.includes(v));
   const nextOf = v => races.filter(r => r.jcd === v.jcd && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline))[0];
   open.sort((a,b) => nextOf(a).deadline.localeCompare(nextOf(b).deadline));
+  return {races, open, nextOf, done: (L.venues || []).filter(v => !open.includes(v))}; }
+function renderToday(){
+  // トップ：今日のおすすめ（締切前の「予想あり」）だけを、締切の早い順に大きく出す
+  const el = document.getElementById('v-today');
+  const {races, open} = openRaces();
+  const bets = races.filter(r => r.state === 'bet' && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline));
+  const waiting = races.filter(r => r.state === 'waiting' && !isClosed(r)).length;
+  let h = `<div class="pagehead"><h2>今日のおすすめ</h2><span class="count${bets.length ? '' : ' zero'}">${bets.length}レース</span></div>
+    <p class="status">最終判定 <b>${esc(jstStamp(L.generated).slice(11))}</b>（日本時間）・開催中 ${open.length}場${waiting ? `・判定待ち ${waiting}R` : ''}<br><span class="age"></span></p>`;
+  if (bets.length > 1) h += `<nav class="jump" aria-label="おすすめのレース">${bets.map(r => `<a href="#today/r-${r.jcd}-${r.rno}">${esc(r.venue)}${esc(r.rno)}R ${esc(r.deadline)}</a>`).join('')}</nav>`;
+  h += bets.length ? bets.map(r => raceHTML(r)).join('')
+    : `<div class="nobet"><b>いま締切前のおすすめはありません</b><p>${open.length ? (waiting ? `判定待ちのレースが${waiting}Rあります。展示などの直前情報が入ると自動で判定し、条件を満たしたレースがここに出ます。` : '開催中のレースは、いまのところすべて見送りか締切済みです。') : '今日のレースはすべて締切済みです。'}</p>
+      <p class="small">見送ったレースの参考予想（おすすめではない12点）は「開催中のレース」で見られます。</p>
+      <div class="actions"><a class="btn solid" href="#races">開催中のレースを見る</a><a class="btn" href="#record">これまでの成績</a></div></div>`;
+  h += `<p class="more">ほかのレース・ライブ映像・成績・使い方は、右上の「メニュー」から開けます。</p>`;
+  el.innerHTML = h;
+  bindSim(el);
+  renderRaces();
+  tick();
+}
+function renderRaces(){
+  // 開催中のレース：会場を選ぶ→レース番号の一覧（押すと中身が開く）
+  const el = document.getElementById('v-races');
+  const {races, open, nextOf, done} = openRaces();
   if (!selV || !open.some(v => v.jcd === selV)) { const withBet = open.find(v => races.some(r => r.jcd === v.jcd && r.state === 'bet' && !isClosed(r))); selV = (withBet || open[0])?.jcd ?? null; }
-  const bets = races.filter(r => r.state === 'bet' && !isClosed(r));
-  let h = `<div class="fresh"><b>サイトの最終判定（日本時間） ${esc(jstStamp(L.generated))}</b><p class="age"></p><p class="small">「締切まで」は端末の時計で動く残り時間です。各データの取得時刻はレースの「データの取得状況」で確認できます。</p><a href="#guide">表示の見方・使い方</a></div>`;
-  h += bets.length ? `<div class="alert">予想あり：${bets.map(r => `<button data-v="${r.jcd}" data-r="${r.jcd}-${r.rno}">${esc(r.venue)}${esc(r.rno)}R（締切${esc(r.deadline)}）</button>`).join('')}</div>` : '<p>現在、このページに締切前の「予想あり」はありません。</p>';
-  h += `<h2>今開催中の会場（${open.length}場）</h2>`;
+  let h = `<div class="pagehead"><h2>開催中のレース</h2><span class="count zero">${open.length}場</span></div>
+    <p class="status">最終判定 <b>${esc(jstStamp(L.generated).slice(11))}</b>（日本時間）。「締切まで」は端末の時計で動く残り時間です。各データの取得時刻はレースの「データの取得状況」で確認できます。</p>`;
   h += open.length ? `<div class="board">${open.map(v => { const n = nextOf(v); const [vt] = verdict(n);
       return `<button class="ven" data-v="${v.jcd}" aria-pressed="${v.jcd === selV}"><span class="vn"><b>${esc(v.venue)}</b><span class="kind ${esc(v.kind)}">${esc(v.kind)}</span></span><span class="nx">次は <strong>${esc(n.rno)}R</strong>・締切 ${esc(n.deadline)}</span><span class="cd" data-dl="${esc(n.deadline)}"></span><span class="vst ${n.state}">${vt}</span>${v.newmotor >= 0.3 ? '<span class="ng" style="font-size:12px;white-space:normal">新モーター期間（データ不足で見送りが増えます）</span>' : ''}</button>`; }).join('')}</div>`
     : `<div class="empty"><b>今開催中の会場はありません</b><p class="small">今日のレースはすべて締切済みです。</p></div>`;
@@ -276,11 +383,14 @@ function renderToday(){
   if (selV != null) {
     const v = open.find(x => x.jcd === selV);
     const rs = races.filter(r => r.jcd === selV && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline));
-    h += `<h2>${esc(v.venue)}のレース（残り${rs.length}）</h2><p class="small">${esc(v.title || '')}・データ更新 ${esc((L.generated || '').slice(11,16))}（出走表は${esc(L.b_fetched || '')}取得）</p>` + rs.map(raceHTML).join('');
+    h += `<h2 class="sec">${esc(v.venue)}のレース（残り${rs.length}）</h2><p class="small">${esc(v.title || '')}・データ更新 ${esc((L.generated || '').slice(11,16))}（出走表は${esc(L.b_fetched || '')}取得）。レースを押すと中身が開きます。</p>
+      <div class="rl">${rs.map(r => { const [vt, vc] = verdict(r), bet = r.state === 'bet' && !isClosed(r);
+        return `<details${bet ? ' open' : ''}><summary><span class="rno">${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${r.pick && bet ? '<span class="pickb">★厳選</span>' : ''}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${bet
+          ? `<div class="rb"><p class="reason">おすすめのレースです。12点の買い目と金額は「今日のおすすめ」に出ています。</p><a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">12点の買い目を見る</a></div>`
+          : raceHTML(r, true)}</details>`; }).join('')}</div>`;
   }
   el.innerHTML = h;
-  el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { selV = Number(b.dataset.v); renderToday(); const t = b.dataset.r ? document.querySelector(`.race[data-k="${b.dataset.r}"]`) : document.querySelector('#v-today h2 + p + .race, #v-today .race'); (t || document.querySelector('.race'))?.scrollIntoView({block: 'start'}); });
-  bindSim(el); tick();
+  el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { selV = Number(b.dataset.v); renderRaces(); tick(); document.querySelector('#v-races h2.sec')?.scrollIntoView({block: 'start'}); });
 }
 // サイトの最終判定（予想を計算した日時）からの経過。表示は日本時間。gen は "+09:00" 付きの ISO 文字列
 function jstStamp(gen){ const t = Date.parse(gen); if (!Number.isFinite(t)) return '不明'; const d = new Date(t + 9 * 3600000); const p = n => String(n).padStart(2, '0');
@@ -303,6 +413,7 @@ function renderRecord(){
   const m = M[mode], T = m.test, V = m.valid, live = D.live_record?.summary;
   document.getElementById('v-record').innerHTML = `
   <h2>成績（買い方：12点そのまま）</h2>
+  <div class="kpi" id="kpi"></div><p class="basis" id="basis"></p>
   <div class="scroll"><table class="list"><thead><tr><th>期間</th><th class="r">予想</th><th class="r">見送り</th><th class="r">的中率／目標${pct(TH,0)}</th><th class="r">95%区間</th><th class="r">回収率／目標${pct(TR,0)}</th><th class="r">平均点数</th></tr></thead><tbody>
     <tr><td>ライブ（このサイト）</td><td class="r">${live?.n || 0}R${!live?.n || live.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${live?.skipped ?? 0}R</td><td class="r">${pct(live?.hit)}</td><td class="r">—</td><td class="r">${pct(live?.roi)}</td><td class="r">—</td></tr>
     ${live?.pick?.n ? `<tr><td>ライブ ★厳選だけ</td><td class="r">${live.pick.n}R${live.pick.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">—</td><td class="r">${pct(live.pick.hit)}</td><td class="r">—</td><td class="r">${pct(live.pick.roi)}</td><td class="r">12点</td></tr>` : ''}
@@ -359,7 +470,7 @@ function trendHTML(t, label){
   const tb = (title, o) => { const e = Object.entries(o || {}); return e.length ? `<tr class="grp"><th colspan="3" scope="colgroup">${esc(title)}</th></tr>` + e.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${v.n}R${v.ref ? ' <span class="ref">参考</span>' : ''}</td><td class="r">${pct(v.hit)}</td></tr>`).join('') : ''; };
   const kinds = Object.entries(t.miss_kind || {}).map(([k, v]) => `${esc(k)} ${v}R`).join('・');
   const tags = Object.entries(t.miss_tags || {}).map(([k, v]) => `<li>${esc(k)}：${v}R</li>`).join('');
-  return `<details><summary>外れの傾向（${esc(label)}・結果が出た${t.n}R、外れ${t.misses}R）</summary>
+  return `<details class="trend"><summary>外れの傾向（${esc(label)}・結果が出た${t.n}R、外れ${t.misses}R）</summary>
     <p class="small">外れたレースごとに、公式の競走成績（着順・進入・スタート・決まり手・風・波・人気）と予想時点の記録を照らして理由を自動で付けています。${t.min_n}R未満の区分は「参考」です。予想やおすすめ、学習には使っていません。</p>
     ${kinds ? `<p>外れ方：${kinds}</p>` : ''}${tags ? `<p>よく出た理由</p><ul class="small">${tags}</ul>` : ''}
     <div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">レース数</th><th class="r">当たり率</th></tr></thead><tbody>${tb('自信度', t.by_conf)}${tb('風（結果時）', t.by_wind)}${tb('決まり手', t.by_kimarite)}${tb('軸艇', t.by_axis)}${tb('場', t.by_venue)}</tbody></table></div></details>`;
@@ -367,17 +478,19 @@ function trendHTML(t, label){
 function renderHistory(){
   const lr = D.live_record?.races || [];
   const fs = D.filter_study;
-  document.getElementById('v-history').innerHTML = `<h2>履歴・しくみ</h2>
-  <h3>予想と結果の履歴（ライブ）</h3>
-  ${lr.filter(x => x.state === 'bet').length ? `<div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${lr.filter(x => x.state === 'bet').slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.hit ? '<span class="ok">的中</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ')}` : '<p>まだ予想を出したレースはありません。</p>'}
-  <h3>見送りレースの参考予想と結果（おすすめとは別枠）</h3>
+  document.getElementById('v-history').innerHTML = `<h2>履歴・記録</h2>
+  <h2 class="sec" id="h-bet">おすすめの履歴（予想と結果）</h2>
+  ${lr.filter(x => x.state === 'bet').length ? `<div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${lr.filter(x => x.state === 'bet').slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.hit ? '<span class="ok">的中</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>` : '<p>まだ予想を出したレースはありません。</p>'}
+  <h2 class="sec" id="h-skip">見送りレースの参考予想と結果（おすすめとは別枠）</h2>
   ${(() => { const sp = D.live_record?.summary?.skip_pred, xs = lr.filter(x => x.state === 'skip' && (x.combos || []).length);
     if (!xs.length) return '<p>まだ記録はありません。</p>';
     const mi = sp?.misses ? Object.entries(sp.misses).map(([k,v]) => `${esc(k)} ${v}R`).join('・') : '';
     return `<p class="small">見送ったレースにも12点の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。</p>
     <p>結果が出た ${sp?.n ?? 0}R：当たり ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
-    <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.result && x.combos.includes(x.result) ? '<span class="ok">12点に入った</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想')}`; })()}
-  <h3>調整の記録</h3>
+    <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.result && x.combos.includes(x.result) ? '<span class="ok">12点に入った</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>`; })()}
+  <h2 class="sec" id="h-miss">外れの分析</h2>
+  ${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ') || ''}${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想') || ''}${D.live_record?.miss_trends?.bet?.n || D.live_record?.miss_trends?.skip?.n ? '' : '<p>結果が出たレースがたまると、外れた理由と傾向をここにまとめます。</p>'}
+  <h2 class="sec" id="h-how">調整の記録</h2>
   <div class="scroll"><table class="list"><thead><tr><th>版</th><th>日付</th><th>内容</th></tr></thead><tbody>${D.versions.slice().reverse().map(v => `<tr><td>v${esc(v.version)}</td><td>${esc(v.date)}</td><td>${esc(v.note)}</td></tr>`).join('')}</tbody></table></div>
   ${fs ? `<details><summary>見送り条件の検証結果（検証期間）</summary><div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">予想</th><th class="r">的中率</th><th class="r">回収率</th><th>採用</th></tr></thead><tbody>${fs.rows.map(x => `<tr><td>${esc(x.filter)}</td><td class="r">${x.races}R</td><td class="r">${pct(x.hit)}</td><td class="r">${pct(x.roi)}</td><td>${esc(x.adopted || '')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
   <h3>予想のしくみ</h3>
@@ -389,11 +502,25 @@ function renderHistory(){
   <div class="note red">20歳未満は購入できません。表示している成績は過去のもので、今後の的中や利益を保証しません。</div>`;
 }
 
-const views = ['today','record','video','settings','history','guide'];
-function show(){ const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'today'; views.forEach(id => document.getElementById('v-' + id).classList.toggle('on', id === v)); document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
-function renderAll(){ renderHead(); renderVideo(); renderToday(); renderRecord(); renderSettings(); renderHistory(); }
-renderAll(); show();
-window.addEventListener('hashchange', () => { show(); if(location.hash === '#guide') document.getElementById('guide-title').focus(); else if(location.hash === '#today') document.querySelector('.guide-button').focus(); });
+const views = ['today','races','record','video','settings','history','guide'];
+function route(){ const [v0, sub] = location.hash.slice(1).split('/'); return [views.includes(v0) ? v0 : 'today', sub]; }
+function show(jump){ const [v, sub] = route(); views.forEach(id => document.getElementById('v-' + id).classList.toggle('on', id === v));
+  const cur = location.hash || '#today';
+  document.querySelectorAll('#drawer a').forEach(a => { const h = a.getAttribute('href'); if (h === cur || (!sub && h === '#' + v)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if (!jump) return;
+  const t = sub && document.getElementById(sub);
+  if (t) { if (sub === 'h-miss') document.querySelectorAll('#v-history details.trend').forEach(d => d.open = true); t.scrollIntoView({block: 'start'}); }
+  else { window.scrollTo(0, 0); (v === 'guide' ? document.getElementById('guide-title') : document.getElementById('v-' + v)).focus({preventScroll: true}); } }
+function renderAll(){ renderVideo(); renderToday(); renderRecord(); renderHead(); renderSettings(); renderHistory(); }
+renderAll(); show(true);
+window.addEventListener('hashchange', () => show(true));
+// 3本線メニュー（右から出る一覧）。Esc・背景・✕・項目で閉じる
+const mBtn = document.getElementById('menu-btn'), drw = document.getElementById('drawer'), dBg = document.getElementById('drawer-bg');
+function menu(open, back){ drw.hidden = dBg.hidden = !open; mBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open);
+  if (open) (drw.querySelector('[aria-current]') || drw.querySelector('a')).focus(); else if (back) mBtn.focus(); }
+mBtn.onclick = () => menu(true); dBg.onclick = () => menu(false, true); drw.querySelector('.close').onclick = () => menu(false, true);
+drw.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; menu(false); if (a.getAttribute('href') === location.hash) show(true); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drw.hidden) menu(false, true); });
 let sig = '';
 const stateSig = () => (L.races || []).map(r => isClosed(r) ? 'c' : 'o').join('');
 sig = stateSig();
