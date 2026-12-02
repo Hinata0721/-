@@ -342,19 +342,33 @@ function renderSettings(){
 }
 
 // ----- history -----
+function missTxt(x){
+  const m = x.miss; if (!x.result || !m || m.kind === '的中' || m.error) return '';
+  return esc(m.kind) + ((m.tags || []).length ? '：' + m.tags.slice(0, 3).map(esc).join('／') : '');
+}
+function trendHTML(t, label){
+  if (!t || !t.n) return '';
+  const tb = (title, o) => { const e = Object.entries(o || {}); return e.length ? `<tr class="grp"><th colspan="3" scope="colgroup">${esc(title)}</th></tr>` + e.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${v.n}R${v.ref ? ' <span class="ref">参考</span>' : ''}</td><td class="r">${pct(v.hit)}</td></tr>`).join('') : ''; };
+  const kinds = Object.entries(t.miss_kind || {}).map(([k, v]) => `${esc(k)} ${v}R`).join('・');
+  const tags = Object.entries(t.miss_tags || {}).map(([k, v]) => `<li>${esc(k)}：${v}R</li>`).join('');
+  return `<details><summary>外れの傾向（${esc(label)}・結果が出た${t.n}R、外れ${t.misses}R）</summary>
+    <p class="small">外れたレースごとに、公式の競走成績（着順・進入・スタート・決まり手・風・波・人気）と予想時点の記録を照らして理由を自動で付けています。${t.min_n}R未満の区分は「参考」です。予想やおすすめ、学習には使っていません。</p>
+    ${kinds ? `<p>外れ方：${kinds}</p>` : ''}${tags ? `<p>よく出た理由</p><ul class="small">${tags}</ul>` : ''}
+    <div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">レース数</th><th class="r">当たり率</th></tr></thead><tbody>${tb('自信度', t.by_conf)}${tb('風（結果時）', t.by_wind)}${tb('決まり手', t.by_kimarite)}${tb('軸艇', t.by_axis)}${tb('場', t.by_venue)}</tbody></table></div></details>`;
+}
 function renderHistory(){
   const lr = D.live_record?.races || [];
   const fs = D.filter_study;
   document.getElementById('v-history').innerHTML = `<h2>履歴・しくみ</h2>
   <h3>予想と結果の履歴（ライブ）</h3>
-  ${lr.filter(x => x.state === 'bet').length ? `<div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>結果</th><th>判定</th></tr></thead><tbody>${lr.filter(x => x.state === 'bet').slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.hit ? '<span class="ok">的中</span>' : '<span class="ng">外れ</span>') : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p>まだ予想を出したレースはありません。</p>'}
+  ${lr.filter(x => x.state === 'bet').length ? `<div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${lr.filter(x => x.state === 'bet').slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.hit ? '<span class="ok">的中</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ')}` : '<p>まだ予想を出したレースはありません。</p>'}
   <h3>見送りレースの参考予想と結果（おすすめとは別枠）</h3>
   ${(() => { const sp = D.live_record?.summary?.skip_pred, xs = lr.filter(x => x.state === 'skip' && (x.combos || []).length);
     if (!xs.length) return '<p>まだ記録はありません。</p>';
     const mi = sp?.misses ? Object.entries(sp.misses).map(([k,v]) => `${esc(k)} ${v}R`).join('・') : '';
     return `<p class="small">見送ったレースにも12点の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。</p>
     <p>結果が出た ${sp?.n ?? 0}R：当たり ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
-    <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.result && x.combos.includes(x.result) ? '<span class="ok">12点に入った</span>' : '<span class="ng">外れ</span>') : '—'}</td></tr>`).join('')}</tbody></table></div>`; })()}
+    <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.result && x.combos.includes(x.result) ? '<span class="ok">12点に入った</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想')}`; })()}
   <h3>調整の記録</h3>
   <div class="scroll"><table class="list"><thead><tr><th>版</th><th>日付</th><th>内容</th></tr></thead><tbody>${D.versions.slice().reverse().map(v => `<tr><td>v${esc(v.version)}</td><td>${esc(v.date)}</td><td>${esc(v.note)}</td></tr>`).join('')}</tbody></table></div>
   ${fs ? `<details><summary>見送り条件の検証結果（検証期間）</summary><div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">予想</th><th class="r">的中率</th><th class="r">回収率</th><th>採用</th></tr></thead><tbody>${fs.rows.map(x => `<tr><td>${esc(x.filter)}</td><td class="r">${x.races}R</td><td class="r">${pct(x.hit)}</td><td class="r">${pct(x.roi)}</td><td>${esc(x.adopted || '')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}

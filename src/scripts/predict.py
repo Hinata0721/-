@@ -404,6 +404,9 @@ if __name__ == "__main__":
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
                                         skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"),
+                                        win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
+                                        wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
+                                        ex_st=r.get("ex_st"),
                                         version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))
