@@ -5,10 +5,11 @@ on:
     inputs:
       hd: {description: "日付 YYYYMMDD", required: true}
       races: {description: "場とRの組（例: 11 1 11 12）", required: true}
-permissions:
-  contents: read
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   diag:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -4,25 +4,32 @@ on:
   schedule:
     - cron: "0 0 * * 1"
   workflow_dispatch:
-permissions:
-  contents: write
-  issues: write
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   report:
+    permissions:
+      contents: write
+      issues: write
     runs-on: ubuntu-latest
     env:
       YOSO_ROOT: ${{ github.workspace }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - id: rep
         run: echo "file=$(python src/scripts/ops_report.py weekly)" >> "$GITHUB_OUTPUT"
-      - run: gh issue create --title "週報 $(TZ=Asia/Tokyo date +%F)" --body-file "${{ steps.rep.outputs.file }}"
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_FILE: ${{ steps.rep.outputs.file }}
+        run: gh issue create --title "週報 $(TZ=Asia/Tokyo date +%F)" --body-file "$REPORT_FILE"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git add reports && git commit -m "weekly report" || echo "変更なし"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done

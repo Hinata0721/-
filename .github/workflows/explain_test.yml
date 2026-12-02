@@ -5,10 +5,11 @@ on:
     inputs:
       day: {description: "試す日（YYYY-MM-DD、空なら前日）", required: false, default: ""}
       times: {description: "その日の時刻（JST、カンマ区切り）", required: false, default: "14:00,20:45"}
-permissions:
-  contents: read
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   test:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

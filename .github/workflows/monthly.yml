@@ -8,18 +8,19 @@ on:
   schedule:
     - cron: "0 18 1 * *"
   workflow_dispatch:
-permissions:
-  contents: write
-  issues: write
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   monthly:
+    permissions:
+      contents: write
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
       YOSO_ROOT: ${{ github.workspace }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
@@ -44,7 +45,12 @@ jobs:
           PY
       - name: 1) 再学習
         continue-on-error: true
-        run: python src/scripts/retrain.py --valid-from ${{ steps.per.outputs.valid_from }} --test-from ${{ steps.per.outputs.test_from }} --test-to ${{ steps.per.outputs.test_to }} --tag ${{ steps.per.outputs.tag }}
+        env:
+          VALID_FROM: ${{ steps.per.outputs.valid_from }}
+          TEST_FROM: ${{ steps.per.outputs.test_from }}
+          TEST_TO: ${{ steps.per.outputs.test_to }}
+          TAG: ${{ steps.per.outputs.tag }}
+        run: python src/scripts/retrain.py --valid-from "$VALID_FROM" --test-from "$TEST_FROM" --test-to "$TEST_TO" --tag "$TAG"
       - name: 2) 金額配分の再検証
         continue-on-error: true
         run: python src/scripts/stake_recheck.py
@@ -56,10 +62,16 @@ jobs:
         run: python src/scripts/live_compare.py
       - id: rep
         run: echo "file=$(python src/scripts/ops_report.py monthly)" >> "$GITHUB_OUTPUT"
-      - run: gh issue create --title "月報 $(TZ=Asia/Tokyo date +%Y-%m)" --body-file "${{ steps.rep.outputs.file }}"
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_FILE: ${{ steps.rep.outputs.file }}
+        run: gh issue create --title "月報 $(TZ=Asia/Tokyo date +%Y-%m)" --body-file "$REPORT_FILE"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git add reports work/engine_config.json work/versions.json work/win_model_*.txt work/bt_valid_current.parquet work/bt_test_current.parquet work/bt_totals.json work/retrain_report_*.json || true
           git commit -m "monthly $(date -u +%Y-%m)" || echo "変更なし"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done

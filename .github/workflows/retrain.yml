@@ -7,16 +7,18 @@ on:
       test_from:  { description: "最終テスト期間の開始日（例 2026-01-01）", required: true }
       test_to:    { description: "最終テスト期間の終了日（例 2026-11-30）", required: true }
       apply:      { description: "良くなったら切り替える", type: boolean, default: false }
-permissions:
-  contents: write
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   retrain:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
       YOSO_ROOT: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
@@ -43,9 +45,12 @@ jobs:
           path: work/retrain_report_*.json
       - name: 切り替えた場合はコミット
         if: ${{ inputs.apply }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git add work/engine_config.json work/win_model_*.txt work/versions.json work/bt_valid_current.parquet work/bt_test_current.parquet work/bt_totals.json work/retrain_report_*.json
           git commit -m "retrain $(date -u +%Y-%m-%d)" || echo "変更なし（切り替えなし）"
           git push

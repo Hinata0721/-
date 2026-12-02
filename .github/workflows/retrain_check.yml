@@ -4,10 +4,11 @@
 name: retrain-check
 on:
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   check:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

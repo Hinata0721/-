@@ -7,14 +7,16 @@ on:
   push:
     branches: [main]
     paths: [".github/workflows/check_macour.yml"]
-permissions:
-  contents: write
-  issues: write
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   check:
+    permissions:
+      contents: write
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
       - name: 接続確認
         continue-on-error: true
         run: |
@@ -38,9 +40,12 @@ jobs:
             gh issue create --title "マクールにつながるようになりました" --body "checks/macour.txt を確認し、利用条件と robots.txt を見たうえで取得項目を追加するか判断してください（DATA_SPEC.md 13章）。" || true
           fi
       - name: 結果をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git add checks/macour.txt
           git commit -m "check macour $(date -u +%FT%TZ)" || echo "no change"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
