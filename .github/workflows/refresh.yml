@@ -100,10 +100,20 @@ jobs:
           git add work/pointrank_absent.json 2>/dev/null || true
           git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "変更なし"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      # 公開用の荷造り（upload-pages-artifact と同じ中身）。あの部品は中で版を固定していない部品を呼ぶため、
+      # 「部品はすべて版の固定が必須」の設定（2026-12-03）で止まる。同じことを固定した部品だけで行う
+      - name: 公開用にまとめる
+        if: steps.refresh.outcome == 'success'
+        run: |
+          chmod -R +rX site
+          tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: steps.refresh.outcome == 'success'
         with:
-          path: site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   # 公開だけをする仕事。公開に要る権限（pages・id-token）はここにだけ持たせる
   deploy:
