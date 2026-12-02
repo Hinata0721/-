@@ -97,14 +97,14 @@
   }
  },
  "2026-12-03": {
-  "runs": 17,
-  "pages": 11,
-  "ok_first": 11,
+  "runs": 18,
+  "pages": 13,
+  "ok_first": 13,
   "ok_after_retry": 0,
   "failed": 0,
   "by_kind": {
    "beforeinfo": {
-    "pages": 2,
+    "pages": 4,
     "failed": 0,
     "retried_ok": 0
    },
@@ -141,7 +141,7 @@
   },
   "failed_races": {},
   "fetchfail_judged": {},
-  "requests": 11,
+  "requests": 13,
   "peak_per_min": 11,
   "max_requests_in_run": 11,
   "held": 0
