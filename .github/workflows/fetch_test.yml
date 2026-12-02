@@ -1,0 +1,22 @@
+# 公式ページの取得の作りの試験（src/tests/test_fetch_robust.py）。手動でだけ動く（ref に試すブランチを指定）。コミット・公開はしない。
+name: fetch-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      YOSO_ROOT: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python src/scripts/daily_update.py || true
+      - run: python src/scripts/parse.py > /dev/null
+      - run: python src/tests/test_fetch_robust.py
