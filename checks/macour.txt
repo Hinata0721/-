@@ -1,10 +1,10 @@
-checked_at_utc: 2026-12-02T14:32:49Z
+checked_at_utc: 2026-12-02T17:31:49Z
 ===== https://www.macour.jp/
-curl: (7) Failed to connect to www.macour.jp port 443 after 195 ms: Could not connect to server
+curl: (7) Failed to connect to www.macour.jp port 443 after 522 ms: Could not connect to server
 http_code=000 size=0 final_url=https://www.macour.jp/
 curl_failed
 ===== https://www.macour.jp/robots.txt
-curl: (7) Failed to connect to www.macour.jp port 443 after 177 ms: Could not connect to server
+curl: (7) Failed to connect to www.macour.jp port 443 after 204 ms: Could not connect to server
 http_code=000 size=0 final_url=https://www.macour.jp/robots.txt
 curl_failed
 head: cannot open '/tmp/body' for reading: No such file or directory
