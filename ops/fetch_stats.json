@@ -1,18 +1,18 @@
 {
  "2026-12-02": {
-  "runs": 14,
-  "pages": 221,
-  "ok_first": 200,
+  "runs": 15,
+  "pages": 223,
+  "ok_first": 202,
   "ok_after_retry": 0,
   "failed": 21,
   "by_kind": {
    "beforeinfo": {
-    "pages": 58,
+    "pages": 59,
     "failed": 12,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 55,
+    "pages": 56,
     "failed": 9,
     "retried_ok": 0
    },
