@@ -23,6 +23,9 @@ except Exception:
     S2CFG = None
 
 W = ROOT + "/work"
+# 締切までこの分数以内のレースだけ公式ページ（直前情報・出走表・オッズ）を取りに行く。
+# 展示は締切の約15〜25分前に出るので、それより先のレースは取っても予想できない。取得を減らして更新を速くするため（2026-12-02）
+NEAR_MIN = int(os.environ.get("PREDICT_NEAR_MIN", "35"))
 CFG = json.load(open(f"{W}/engine_config.json"))
 JST = dt.timezone(dt.timedelta(hours=9))
 VENUES = {1:'桐生',2:'戸田',3:'江戸川',4:'平和島',5:'多摩川',6:'浜名湖',7:'蒲郡',8:'常滑',9:'津',10:'三国',11:'びわこ',12:'住之江',13:'尼崎',14:'鳴門',15:'丸亀',16:'児島',17:'宮島',18:'徳山',19:'下関',20:'若松',21:'芦屋',22:'福岡',23:'唐津',24:'大村'}
@@ -84,6 +87,11 @@ def run(day=None, now=None):
         return "closed" if now >= dl else "open"
     br_today["status"] = br_today.apply(status, axis=1)
     open_races = br_today[br_today.status == "open"]
+    def _near(x):
+        h, m = map(int, x["deadline"].split(":"))
+        return dt.datetime.combine(day, dt.time(h, m), JST) <= now + dt.timedelta(minutes=NEAR_MIN)
+    near_races = open_races[open_races.apply(_near, axis=1)] if len(open_races) else open_races
+    near_set = {(int(x.jcd), int(x.rno)) for _, x in near_races.iterrows()}
 
     def get_bi(x):
         html = fetch("beforeinfo", f"{day:%Y%m%d}", int(x.jcd), int(x.rno), use_cache=False)
@@ -95,7 +103,7 @@ def run(day=None, now=None):
             info["grade"] = "SG" if "is-SG" in cl else "G1" if ("is-G1" in cl or "is-PG1" in cl) else "G2" if "is-G2" in cl else "G3" if "is-G3" in cl else "一般"
         return (int(x.jcd), int(x.rno)), info
     with ThreadPoolExecutor(16) as ex:
-        bi = dict(ex.map(get_bi, [x for _, x in open_races.iterrows()]))
+        bi = dict(ex.map(get_bi, [x for _, x in near_races.iterrows()]))
     _t(f"直前情報 {len(bi)}R")
 
     live_kb, live_kr = [], []
@@ -153,14 +161,14 @@ def run(day=None, now=None):
     def get_odds(key):
         html = fetch("odds3t", f"{day:%Y%m%d}", key[0], key[1], use_cache=False)
         return key, ((parse_odds3t(html)[0] if html else {}), now_jst().strftime("%H:%M"))
-    keys = [(int(x.jcd), int(x.rno)) for _, x in open_races.iterrows() if ex_ready((int(x.jcd), int(x.rno)))]
+    keys = [(int(x.jcd), int(x.rno)) for _, x in near_races.iterrows() if ex_ready((int(x.jcd), int(x.rno)))]
     with ThreadPoolExecutor(16) as ex:
         odds_map = dict(ex.map(get_odds, keys))
     hd = f"{day:%Y%m%d}"
     def get_rl(key):
         html = fetch("racelist", hd, key[0], key[1], use_cache=False)
         return key, ((parse_racelist(html) if html else None), now_jst().strftime("%H:%M"))
-    open_keys = [(int(x.jcd), int(x.rno)) for _, x in open_races.iterrows()]
+    open_keys = sorted(near_set)  # 出走表・得点率も締切の近いレース（その場）だけ
     def get_other(key):
         res = {}
         for kind in ("odds3f", "odds2tf", "oddstf"):
@@ -194,6 +202,23 @@ def run(day=None, now=None):
             f.write(json.dumps(rec_, ensure_ascii=False) + "\n")
             snap_n[key] = snap_n.get(key, 0) + 1
 
+    # 過去に残らないデータの保存（以前は snapshot.py が同じページをもう一度取っていた。取得を1回にまとめて更新を速くする）
+    # 形式は snapshot.py と同じ：snapshots/YYYY/MM/YYYYMMDD.jsonl.gz に、展示が出たレースを1行ずつ追記
+    if keys and os.environ.get("PREDICT_SNAPSHOT", "1") == "1":
+        import gzip
+        snap_out = f"{ROOT}/snapshots/{day:%Y}/{day:%m}/{day:%Y%m%d}.jsonl.gz"
+        os.makedirs(os.path.dirname(snap_out), exist_ok=True)
+        dl_of = {(int(x.jcd), int(x.rno)): x.deadline for _, x in near_races.iterrows()}
+        with gzip.open(snap_out, "at", encoding="utf-8") as f:
+            for key in keys:
+                b_ = {k: v for k, v in (bi.get(key) or {}).items() if k in ("boats", "st", "weather")}
+                o3, _ = odds_map.get(key, ({}, None))
+                rec_ = dict(at=now.strftime("%H:%M"), day=str(day), jcd=key[0], rno=key[1], deadline=dl_of.get(key),
+                            beforeinfo=b_, racelist=rl_map.get(key, (None, None))[0], odds3t=o3 or None,
+                            odds_other={k: v[0] for k, v in other_map.get(key, {}).items()})
+                f.write(json.dumps(rec_, ensure_ascii=False, default=str) + "\n")
+        print(f"snapshot {len(keys)}R → {snap_out}")
+
     def chk(name, ok, at, src, note="", kind="公式"):
         return dict(item=name, ok=ok, at=at, src=src, note=note, kind=kind)
     # 非公式：気象庁（潮位表・天気予報）。都府県ごとに1回だけ取得
@@ -224,6 +249,8 @@ def run(day=None, now=None):
         w = (info or {}).get("weather", {})
         parts_txt = "／".join(f"{l}号艇 {info['boats'][l]['parts']}" for l in range(1, 7) if info and info["boats"].get(l, {}).get("parts")) if info else ""
         rl, rlt = rl_map.get(key, (None, None))
+        far = x.status != "closed" and key not in near_set
+        FAR = f"締切の{NEAR_MIN}分前から取得"
         SRC_RL = "boatrace.jp 出走表"
         fl_ok = bool(rl) and all("F" in rl.get(l, {}) and rl.get(l, {}).get("avg_st") is not None for l in range(1, 7))
         r3_ok = bool(rl) and all("nat" in rl.get(l, {}) for l in range(1, 7))
@@ -242,12 +269,12 @@ def run(day=None, now=None):
             ok = bool(v[0] and v[0]["n"] > 0)
             return chk(name, ok, v[1] if ok else None, f"boatrace.jp {kind}", "" if ok else "取得できません")
         dc = [chk("出走表（級別・勝率・2連率・体重）", len(boats) == 6, b_time, SRC_B),
-              chk("全国・当地の3連対率", r3_ok, rlt, SRC_RL, "" if r3_ok else "取得できません"),
-              chk("F・L・平均ST", fl_ok, rlt, SRC_RL, "" if fl_ok else "取得できません"),
+              chk("全国・当地の3連対率", None if far else r3_ok, rlt, SRC_RL, FAR if far else "" if r3_ok else "取得できません"),
+              chk("F・L・平均ST", None if far else fl_ok, rlt, SRC_RL, FAR if far else "" if fl_ok else "取得できません"),
               chk("モーター番号・2連対率", motor_ok, b_time, SRC_B, "" if motor_ok else f"{motor_zero}号艇は実績なし（0.00・新モーター等）"),
               chk("ボート番号・2連対率", bool(len(boats) == 6 and boats.boat_2.notna().all()), b_time, SRC_B),
-              chk("今節成績（各レースの着順）", bool(rl), rlt, SRC_RL, (f"今節の着順 {ser_cnt}件" if ser_cnt else "今節はまだ出走なし") if rl else "取得できません"),
-              chk("得点率", bool(pr_hit), prt, "boatrace.jp 得点率一覧", f"{len(pr_hit)}艇分" if pr_hit else "取得できません（この開催は公式ページに得点率の掲載なし）"),
+              chk("今節成績（各レースの着順）", None if far else bool(rl), rlt, SRC_RL, FAR if far else (f"今節の着順 {ser_cnt}件" if ser_cnt else "今節はまだ出走なし") if rl else "取得できません"),
+              chk("得点率", None if (far and pr is None) else bool(pr_hit), prt, "boatrace.jp 得点率一覧", f"{len(pr_hit)}艇分" if pr_hit else FAR if (far and pr is None) else "取得できません（この開催は公式ページに得点率の掲載なし）"),
               chk("準優進出の目安", False, None, "—", "取得できません（公式サイトに掲載なし）"),
               chk("展示タイム・展示ST", ex_ok, bt, SRC_BI, "" if ex_ok else "このサイトでは未取得（公式の展示は通常、締切の約15〜20分前に出ます）"),
               chk("チルト・プロペラ", tilt_ok if info else None, bt, SRC_BI, "" if tilt_ok else ("このサイトでは未取得" if not ex_ok else "取得できません")),

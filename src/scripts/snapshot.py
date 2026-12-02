@@ -16,6 +16,7 @@ import parse
 from scrape_official import parse_beforeinfo, parse_racelist, parse_odds3t, parse_odds_simple
 
 JST = dt.timezone(dt.timedelta(hours=9))
+NEAR_MIN = int(os.environ.get("SNAP_NEAR_MIN", "35"))
 
 def get(kind, hd, jcd, rno):
     r = subprocess.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/{kind}?rno={rno}&jcd={jcd:02d}&hd={hd}"],
@@ -32,7 +33,9 @@ def main():
     todo = []
     for r in races:
         h, m = map(int, r["deadline"].split(":"))
-        if now < dt.datetime.combine(day, dt.time(h, m), JST):
+        dl = dt.datetime.combine(day, dt.time(h, m), JST)
+        # 展示は締切の約15〜25分前に出るので、締切まで35分を超えるレースは見に行かない（取得時間の短縮）
+        if now < dl <= now + dt.timedelta(minutes=NEAR_MIN):
             todo.append(r)
     def one(r):
         jcd, rno = r["jcd"], r["rno"]

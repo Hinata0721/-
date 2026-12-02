@@ -1,4 +1,4 @@
-# 10分ごとに（各回の最後に次の回を起動。GitHubの定時起動が動かないため）：過去に残らないデータの保存 → 予想の更新 → 結果の照合 → GitHub Pages へ公開
+# 日中は5分ごとに（各回の最後に次の回を起動。GitHubの定時起動が動かないため）：予想の更新（過去に残らないデータの保存を含む）→ 結果の照合 → GitHub Pages へ公開
 name: refresh
 on:
   schedule:
@@ -36,11 +36,35 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: 過去に残らないデータを保存（展示・オッズ）
-        run: python src/scripts/snapshot.py || echo "snapshot failed (続行)"
+      # 過去に残らないデータ（展示・オッズ）の保存は予想の更新（predict.py）の中で行う（同じページを2回取らないため。2026-12-02）
+      # 番組表・成績の解析結果（work/*.parquet）を前回の回から引き継ぐ。中身が変わっていれば refresh.sh が解析し直す
+      - name: 解析済みデータの引き継ぎ
+        id: pqcache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            work/k_races.parquet
+            work/k_boats.parquet
+            work/b_races.parquet
+            work/b_boats.parquet
+            work/parsed.stamp
+          key: parsed-${{ hashFiles('raw/B/*.lzh', 'raw/K/*.lzh', 'src/scripts/parse.py') }}
+          restore-keys: parsed-
       - name: 予想の更新
         id: refresh
         run: bash src/refresh.sh
+      - name: 解析済みデータを次の回へ
+        if: steps.refresh.outcome == 'success' && steps.pqcache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            work/k_races.parquet
+            work/k_boats.parquet
+            work/b_races.parquet
+            work/b_boats.parquet
+            work/parsed.stamp
+          key: parsed-${{ hashFiles('raw/B/*.lzh', 'raw/K/*.lzh', 'src/scripts/parse.py') }}
       - name: 成否の記録（失敗が3回続いたら Issue を作る）
         if: always()
         env:
@@ -73,7 +97,8 @@ jobs:
         if: steps.refresh.outcome == 'success' && steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
       # GitHub の定時起動（schedule）が一度も動かないため、毎回の最後に次の回を自分で起動する。
-      # 日本時間 9:00〜24:59 は開始から10分後に、夜は朝8:55まで（1回最大4時間ずつ）待ってから起動する。
+      # 日本時間 9:00〜24:59 は開始から5分後に（締切の近いレースを5分以内に計算し直すため。2026-12-02 に10分から変更）、
+      # 夜は朝8:55まで（1回最大4時間ずつ）待ってから起動する。
       # 待っている回が残っていても concurrency: refresh で待ちは1件だけになるので、流れが増え続けることはない。
       - name: 次の回を起動
         if: always() && github.ref == 'refs/heads/main'
@@ -82,7 +107,7 @@ jobs:
         run: |
           H=$(TZ=Asia/Tokyo date +%-H)
           if [ "$H" -ge 9 ] || [ "$H" -lt 1 ]; then
-            WAIT=$(( 600 - ($(date +%s) - START_EPOCH) ))
+            WAIT=$(( 300 - ($(date +%s) - START_EPOCH) ))
           else
             WAIT=$(( $(TZ=Asia/Tokyo date -d 'today 08:55' +%s) - $(date +%s) ))
             [ "$WAIT" -gt 14400 ] && WAIT=14400
