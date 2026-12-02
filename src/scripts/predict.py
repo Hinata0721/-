@@ -102,8 +102,24 @@ def run(day=None, now=None):
             cl = m_.group(1) if m_ else ""
             info["grade"] = "SG" if "is-SG" in cl else "G1" if ("is-G1" in cl or "is-PG1" in cl) else "G2" if "is-G2" in cl else "G3" if "is-G3" in cl else "一般"
         return (int(x.jcd), int(x.rno)), info
-    with ThreadPoolExecutor(16) as ex:
-        bi = dict(ex.map(get_bi, [x for _, x in near_races.iterrows()]))
+    hd = f"{day:%Y%m%d}"
+    def get_rl(key):
+        html = fetch("racelist", hd, key[0], key[1], use_cache=False)
+        return key, ((parse_racelist(html) if html else None), now_jst().strftime("%H:%M"))
+    open_keys = sorted(near_set)  # 出走表・得点率も締切の近いレース（その場）だけ
+    def get_pr(jcd):
+        html = fetch("pointrank", hd, jcd, 0, use_cache=False) if False else None
+        import subprocess as _sp
+        _t0 = _time.time()
+        r = _sp.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"], capture_output=True)
+        if _time.time() - _t0 > 8: print(f"[fetch-slow] pointrank jcd={jcd} {_time.time() - _t0:.0f}s curl={r.returncode}", flush=True)
+        html = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+        return jcd, ((parse_pointrank(html) if html else None), now_jst().strftime("%H:%M"))
+    # 公式ページは1ページ8〜10秒かかる（GitHub の実行環境から）。順番に待たず、まとめて同時に取る（2026-12-02）
+    EX = ThreadPoolExecutor(32)
+    f_rl = {k: EX.submit(get_rl, k) for k in open_keys}
+    f_pr = {j: EX.submit(get_pr, j) for j in sorted({k[0] for k in open_keys})}
+    bi = dict(EX.map(get_bi, [x for _, x in near_races.iterrows()]))
     _t(f"直前情報 {len(bi)}R")
 
     live_kb, live_kr = [], []
@@ -162,31 +178,17 @@ def run(day=None, now=None):
         html = fetch("odds3t", f"{day:%Y%m%d}", key[0], key[1], use_cache=False)
         return key, ((parse_odds3t(html)[0] if html else {}), now_jst().strftime("%H:%M"))
     keys = [(int(x.jcd), int(x.rno)) for _, x in near_races.iterrows() if ex_ready((int(x.jcd), int(x.rno)))]
-    with ThreadPoolExecutor(16) as ex:
-        odds_map = dict(ex.map(get_odds, keys))
-    hd = f"{day:%Y%m%d}"
-    def get_rl(key):
-        html = fetch("racelist", hd, key[0], key[1], use_cache=False)
-        return key, ((parse_racelist(html) if html else None), now_jst().strftime("%H:%M"))
-    open_keys = sorted(near_set)  # 出走表・得点率も締切の近いレース（その場）だけ
-    def get_other(key):
-        res = {}
-        for kind in ("odds3f", "odds2tf", "oddstf"):
-            html = fetch(kind, hd, key[0], key[1], use_cache=False)
-            res[kind] = (parse_odds_simple(html) if html else None, now_jst().strftime("%H:%M"))
-        return key, res
-    def get_pr(jcd):
-        html = fetch("pointrank", hd, jcd, 0, use_cache=False) if False else None
-        import subprocess as _sp
-        _t0 = _time.time()
-        r = _sp.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"], capture_output=True)
-        if _time.time() - _t0 > 8: print(f"[fetch-slow] pointrank jcd={jcd} {_time.time() - _t0:.0f}s curl={r.returncode}", flush=True)
-        html = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
-        return jcd, ((parse_pointrank(html) if html else None), now_jst().strftime("%H:%M"))
-    with ThreadPoolExecutor(16) as ex:
-        rl_map = dict(ex.map(get_rl, open_keys))
-        other_map = dict(ex.map(get_other, keys))
-        pr_map = dict(ex.map(get_pr, sorted({k[0] for k in open_keys})))
+    f_odds = {k: EX.submit(get_odds, k) for k in keys}
+    OTHER = ("odds3f", "odds2tf", "oddstf")
+    def get_other1(key, kind):
+        html = fetch(kind, hd, key[0], key[1], use_cache=False)
+        return (parse_odds_simple(html) if html else None, now_jst().strftime("%H:%M"))
+    f_oth = {(k, kind): EX.submit(get_other1, k, kind) for k in keys for kind in OTHER}
+    odds_map = dict(f.result() for f in f_odds.values())
+    rl_map = dict(f.result() for f in f_rl.values())
+    other_map = {k: {kind: f_oth[(k, kind)].result() for kind in OTHER} for k in keys}
+    pr_map = dict(f.result() for f in f_pr.values())
+    EX.shutdown(wait=True)
     _t(f"オッズ・出走表 {len(keys)}R/{len(open_keys)}R")
     # odds history (every refresh appends a snapshot)
     snap_n = {}
