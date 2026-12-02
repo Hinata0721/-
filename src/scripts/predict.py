@@ -143,6 +143,13 @@ def run(day=None, now=None):
         pr_absent = set()
     f_pr = {j: EX.submit(get_pr, j) for j in sorted({k[0] for k in open_keys}) if j not in pr_absent}
     bi = dict(EX.map(get_bi, [x for _, x in near_races.iterrows()]))
+    if bi_fail:
+        # 取れなかったレースは、少し待ってこの回のうちにもう一度だけ取り直す（公式側の一時的な拒否・混雑に備えて。2026-12-02）
+        _time.sleep(int(os.environ.get("PREDICT_REFETCH_WAIT", "20")))
+        again = [x for _, x in near_races.iterrows() if (int(x.jcd), int(x.rno)) in bi_fail]
+        bi_fail.clear()
+        bi.update(dict(EX.map(get_bi, again)))
+        print(f"[refetch] 直前情報を取り直し {len(again)}R → まだ取れない {len(bi_fail)}R", flush=True)
     _t(f"直前情報 {len(bi)}R")
 
     # 締切前のすべてのレースの特徴量を作る。展示タイムが6艇そろったレースは本番のモデル、
@@ -559,6 +566,12 @@ if __name__ == "__main__":
                 d["fetchfail_judged"][f"{r['venue']}{r['rno']}R"] = f"{out['generated'][11:16]}（締切{r['deadline']}）"
         for k_ in sorted(fs)[:-7]: fs.pop(k_)
         json.dump(fs, open(FS, "w"), ensure_ascii=False, indent=1)
+        nf = sum(1 for e in _SO.FETCH_LOG if not e["ok"])
+        # この回で半分以上のページが取れなかった時は、次の回をすぐ起動する（別の実行環境で取り直すため。refresh.yml が見る）
+        if len(_SO.FETCH_LOG) >= 4 and nf >= len(_SO.FETCH_LOG) / 2:
+            open(f"{W}/fetch_blocked", "w").write(out["generated"])
+        elif os.path.exists(f"{W}/fetch_blocked"):
+            os.remove(f"{W}/fetch_blocked")
         print(f"[fetch] この回 {len(_SO.FETCH_LOG)}ページ・失敗 {sum(1 for e in _SO.FETCH_LOG if not e['ok'])}・取り直して取得 {sum(1 for e in _SO.FETCH_LOG if e['ok'] and e['tries'] > 1)}", flush=True)
     except Exception as e_:
         print("WARN fetch_stats", e_)

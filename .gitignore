@@ -8,3 +8,4 @@ work/bt_*_new_*.parquet
 work/bt_*_current_*.parquet
 __pycache__/
 work/parsed.stamp
+work/fetch_blocked

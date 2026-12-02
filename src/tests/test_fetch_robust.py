@@ -32,6 +32,7 @@ esac
 case $R in
   timeout) exit 28;;
   error) exit 7;;
+  http403) echo "curl: (22) The requested URL returned error: 403" >&2; exit 22;;
   *) cat {tmp}/$R; exit 0;;
 esac
 """)
@@ -44,7 +45,7 @@ def unit():
     cases = [
         (["timeout", "good"], True, 2), (["error", "error", "good"], True, 3), (["empty", "good"], True, 2),
         (["partial", "good"], True, 2), (["errpage", "good"], True, 2),
-        (["timeout", "timeout", "timeout"], False, 3), (["error", "empty", "partial"], False, 3), (["good"], True, 1),
+        (["timeout", "timeout", "timeout"], False, 3), (["http403", "http403", "http403"], False, 3), (["http403", "good"], True, 2), (["error", "empty", "partial"], False, 3), (["good"], True, 1),
     ]
     for plan, ok, tries in cases:
         with tempfile.TemporaryDirectory() as tmp:
@@ -54,6 +55,7 @@ def unit():
             t = SO.fetch("beforeinfo", "20261202", 1, 1, use_cache=False)
             n = int(open(st).read())
             e = SO.FETCH_LOG[-1]
+            if plan[0] == "http403" and not ok: check("fetch 403 の理由がログに残る", "HTTP 403" in e["reason"], e["reason"])
             check(f"fetch {'→'.join(plan)}：{'取れる' if ok else '取れない'}・{tries}回試す",
                   (t is not None) == ok and n == tries and e["ok"] == ok and e["tries"] == tries,
                   f"結果={'ページ' if t else None} 試行={n} 記録={e}")
@@ -65,7 +67,7 @@ def whole():
     JST = dt.timezone(dt.timedelta(hours=9))
     day = dt.datetime.now(JST).date()
     now = dt.datetime.combine(day, dt.time(15, 0), JST)
-    os.environ["PREDICT_SNAPSHOT"] = "0"; os.environ["FETCH_BACKOFF"] = "0.2,0.5"
+    os.environ["PREDICT_SNAPSHOT"] = "0"; os.environ["FETCH_BACKOFF"] = "0.2,0.5"; os.environ["PREDICT_REFETCH_WAIT"] = "2"
     real = subprocess.run(["which", "curl"], capture_output=True, text=True).stdout.strip()
     with tempfile.TemporaryDirectory() as tmp:
         sh = os.path.join(tmp, "curl")
@@ -93,8 +95,10 @@ exec {real} "$@"
           str([(r["venue"], r["rno"], r["state"], r.get("skip_kind")) for r in near if r.get("skip_kind") != "fetchfail"]))
     check("壊した回：おすすめ・通常の見送り・データ不足は0", not any(r["state"] == "bet" or r.get("skip_kind") in ("conf", "data", "value") for r in near))
     check("壊した回：取得失敗のレースにも参考予想12点", all(len(r.get("tickets") or []) == 12 for r in near))
-    check("壊した回：取得の記録に直前情報の失敗が残る", sum(1 for e in SO.FETCH_LOG if e["kind"] == "beforeinfo" and not e["ok"]) == len(near),
-          f"{sum(1 for e in SO.FETCH_LOG if e['kind'] == 'beforeinfo' and not e['ok'])} 件")
+    failed = {(e["jcd"], e["rno"]) for e in SO.FETCH_LOG if e["kind"] == "beforeinfo" and not e["ok"]}
+    nfail = sum(1 for e in SO.FETCH_LOG if e["kind"] == "beforeinfo" and not e["ok"])
+    check("壊した回：取得の記録に直前情報の失敗が全レース分残る", failed == {(r["jcd"], r["rno"]) for r in near}, f"{len(failed)}R")
+    check("壊した回：同じ回のうちに少し待ってもう一度取り直している（1レース2回）", nfail == 2 * len(near), f"{nfail} 件")
     check("壊した回：時間切れは3回試している", all(e["tries"] == 3 for e in SO.FETCH_LOG if e["kind"] == "beforeinfo" and e["rno"] % 2 == 1))
     # 壊さない回（同じ時刻）
     os.environ.pop("FETCH_CURL", None)

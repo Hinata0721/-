@@ -109,6 +109,8 @@ jobs:
           H=$(TZ=Asia/Tokyo date +%-H)
           if [ "$H" -ge 9 ] || [ "$H" -lt 1 ]; then
             WAIT=$(( 300 - ($(date +%s) - START_EPOCH) ))
+            # この回で公式ページの半分以上が取れなかった時は、すぐ次の回を起動して別の実行環境で取り直す（predict.py が印を残す）
+            [ -f work/fetch_blocked ] && { echo "取得失敗が多かったため、次の回をすぐ起動します"; WAIT=15; }
           else
             WAIT=$(( $(TZ=Asia/Tokyo date -d 'today 08:55' +%s) - $(date +%s) ))
             [ "$WAIT" -gt 14400 ] && WAIT=14400

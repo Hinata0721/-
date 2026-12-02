@@ -35,9 +35,10 @@ def fetch(kind, hd, jcd, rno, use_cache=True):
     t0 = time.time(); reason = ""; t = None
     for i in range(FETCH_TRIES):
         if i: time.sleep(FETCH_BACKOFF[min(i - 1, len(FETCH_BACKOFF) - 1)])
-        r = subprocess.run([CURL, "-s", "-f", "-m", FETCH_TIMEOUT, url], capture_output=True)
+        r = subprocess.run([CURL, "-sS", "-f", "-m", FETCH_TIMEOUT, url], capture_output=True)
         if r.returncode != 0:
-            reason = "時間切れ" if r.returncode == 28 else f"通信エラー（curl {r.returncode}）"
+            m_ = re.search(r"error: (\d{3})", r.stderr.decode("utf-8", "replace"))
+            reason = "時間切れ" if r.returncode == 28 else f"公式サイトがHTTP {m_.group(1)}を返した" if m_ else f"通信エラー（curl {r.returncode}）"
             continue
         t = r.stdout.decode("utf-8", errors="replace")
         ok, why = page_ok(t)
