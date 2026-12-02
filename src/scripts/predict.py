@@ -514,7 +514,7 @@ def run(day=None, now=None):
         try:
             sh_, fs_e = contribs.get(key, (None, FEATS))
             item["explain"] = _EX.build(item, P, C, preds[key][2], sh_, fs_e, [t["combo"] for t in tickets], pkind, S2CFG, CFG,
-                                        near_min=NEAR_MIN, venue=item["venue"])
+                                        near_min=NEAR_MIN, venue=item["venue"], rl=rl)
         except Exception as e_:
             print("WARN explain", key, e_)
         results.append(item)

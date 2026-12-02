@@ -148,7 +148,7 @@ def s2_parts(P, C, cfg):
     return score, parts, need
 
 
-def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, venue=""):
+def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, venue="", rl=None):
     """1レース分の理由。item は predict.py のレース（state・flags・weather・evidence などが入った後）"""
     P = np.asarray(P, float)
     order = list(np.argsort(-P))
@@ -257,4 +257,147 @@ def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, 
                 bad.append(f"{r_['label']}が{r_['value']}（基準 {rr(r_)}）です")
         head = lead + ("。また、".join(bad) if bad else "見送りの条件に当たりました") + "。"
     ex["head"] = head
+    try:
+        ex["tenkai"] = tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl)
+    except Exception as e_:
+        ex["tenkai_error"] = str(e_)[:120]
     return ex
+
+
+def _marg(C):
+    """3連単の確率（120通り）から、各艇の1着・2着・3着の確率"""
+    from itertools import permutations
+    PM = np.array(list(permutations(range(6), 3)))
+    C = np.asarray(C, float)
+    out = np.zeros((3, 6))
+    for k in range(3):
+        np.add.at(out[k], PM[:, k], C)
+    return out
+
+
+def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
+    """展開予想：スタート→1マーク→2着・3着→波乱の芽 の筋書きを、実際のデータとモデルの確率だけで組み立てる。
+    使うもの：展示の進入と展示ST（公式の直前情報）、平均ST（過去の結果から計算）、F（公式の出走表）、
+    モデルの1着・2着・3着の確率（3連単の確率から）、各艇の確率を上げた項目（寄与）、場の決まり手の割合（直近90日）。"""
+    P = np.asarray(P, float)
+    M = _marg(C)
+    rows = {int(r.lane): r for _, r in g.iterrows()}
+    names = {e["lane"]: e.get("name") for e in item.get("entries", [])}
+    order = [int(i) + 1 for i in np.argsort(-P)]
+    axis, l2 = order[0], order[1]
+    num = lambda l, c: _num(rows[l].get(c)) if l in rows else None
+    facs = {}
+    if contrib is not None:
+        for l in range(1, 7):
+            facs[l] = boat_factors(contrib[l - 1], feats, rows[l], g, venue)
+    def top(l, skip=("lane",)):
+        return next((t for k, c, t in facs.get(l, []) if c > 0.05 and k not in skip), None)
+    def weak(l):
+        return next((t for k, c, t in facs.get(l, [])[::-1] if c < -0.1), None)
+    st_ = {int(k): v for k, v in (item.get("ex_st") or {}).items()}
+    w = item.get("weather") or {}
+    r0 = g.iloc[0]
+    vtr = {k: _num(r0.get(k)) for k in ("v_nige_90", "v_sashi_90", "v_makuri_90")}
+    steps = []
+
+    # ① 進入とスタート
+    t = []
+    strip = []
+    if kind == "main" and len(st_) == 6 and all(v.get("course") for v in st_.values()):
+        ordl = [l for l, v in sorted(st_.items(), key=lambda kv: kv[1]["course"])]
+        txt = "".join(map(str, ordl[:3])) + "/" + "".join(map(str, ordl[3:]))
+        moved = [l for l in ordl if st_[l]["course"] != l]
+        t.append(f"展示は枠なり進入（{txt}）。" if not moved else
+                 f"展示の進入は{txt}（" + "・".join(f"{l}号艇が{st_[l]['course']}コース" for l in moved) + "）。")
+        ok = {l: v for l, v in st_.items() if v.get("st") is not None and not str(v.get("raw", "")).startswith("F")}
+        if ok:
+            mn = min(v["st"] for v in ok.values())
+            fls_ = sorted(l for l in ok if ok[l]["st"] == mn)
+            fl = fls_[0] if len(fls_) == 1 else None
+            t.append(f"展示STは" + "・".join(f"{l}号艇" for l in fls_) + f"の{ok[fls_[0]]['raw']}が最速。")
+        fls = [l for l, v in st_.items() if str(v.get("raw", "")).startswith("F")]
+        if fls:
+            t.append("展示でフライング：" + "・".join(f"{l}号艇" for l in sorted(fls)) + "（展示なので本番の罰則はありません）。")
+        for l in ordl:
+            v = st_[l]
+            strip.append(dict(lane=l, course=v["course"], raw=v.get("raw") or "", fast=bool(ok) and l in fls_,
+                              f=str(v.get("raw", "")).startswith("F")))
+    else:
+        t.append("展示前のため、進入と展示STはまだ分かりません。")
+    a = num(axis, "avg_st")
+    if a is not None:
+        t.append(f"{'本命' if P[axis - 1] >= 0.55 else '1着確率トップの'}{axis}号艇の平均STは{a:.2f}（6艇中{_rank(g, 'avg_st', axis, asc=True)}位）。")
+    fh = []
+    for l in range(1, 7):
+        f_ = ((rl or {}).get(l) or {}).get("F")
+        if f_:
+            fh.append(f"{l}号艇（F{f_}）")
+    if fh:
+        t.append("F持ち：" + "・".join(fh) + "。フライングの罰則が重くなるため、スタートを攻めにくい立場です。")
+    if w.get("wind") is not None:
+        t.append(f"水面は風{w.get('wind')}m・波{w.get('wave')}cm。")
+    steps.append(dict(k="start", title="進入とスタート", text="".join(t), strip=strip))
+
+    # ② 1マーク（1着争い）
+    t = []
+    c1 = st_.get(axis, {}).get("course") or axis
+    if P[axis - 1] >= 0.55:
+        how = "逃げ" if c1 == 1 else f"{c1}コースからの1着"
+        t.append(f"{axis}号艇の{how}が本線（1着確率{_pct(P[axis - 1])}）。")
+        tp = top(axis)
+        if tp: t.append(f"決め手は{tp}。")
+    else:
+        t.append(f"1着は{axis}号艇{_pct(P[axis - 1])}と{l2}号艇{_pct(P[l2 - 1])}が競り合い、本命が絞り切れません。")
+        for l in (axis, l2):
+            tp = top(l)
+            if tp: t.append(f"{l}号艇は{tp}。")
+    if axis != 1 and 1 in rows:
+        wk = weak(1)
+        t.append(f"1号艇の1着確率は{_pct(P[0])}" + (f"（下げた項目：{wk}）。" if wk else "。"))
+    ch = l2 if P[axis - 1] >= 0.55 else (order[2] if len(order) > 2 else None)
+    if ch:
+        t.append(f"{'対抗' if P[axis - 1] >= 0.55 else '次点'}は{ch}号艇（1着確率{_pct(P[ch - 1])}）。")
+    if vtr["v_nige_90"] is not None:
+        t.append(f"{venue}の直近90日は逃げ{_pct(vtr['v_nige_90'])}・差し{_pct(vtr['v_sashi_90'])}・まくり系{_pct(vtr['v_makuri_90'])}。")
+    steps.append(dict(k="turn1", title="1マーク（1着争い）", text="".join(t)))
+
+    # ③ 2着・3着
+    t = []
+    s2 = sorted((l for l in range(1, 7) if l != axis), key=lambda l: -M[1][l - 1])
+    a2 = s2[0]
+    s3 = sorted((l for l in range(1, 7) if l not in (axis, a2)), key=lambda l: -M[2][l - 1])
+    a3 = s3[0]
+    tp = top(a2)
+    t.append(f"2着は{a2}号艇が最有力（2着の確率{_pct(M[1][a2 - 1])}）" + (f"：{tp}。" if tp else "。"))
+    tp = top(a3)
+    t.append(f"3着は{a3}号艇（3着の確率{_pct(M[2][a3 - 1])}）" + (f"：{tp}。" if tp else "。"))
+    if M[1][a2 - 1] < 0.3:
+        t.append(f"2着の最有力でも{_pct(M[1][a2 - 1])}で、2着・3着が割れています。")
+    steps.append(dict(k="place", title="2着・3着", text="".join(t)))
+
+    # ④ 波乱の芽：12点に入らない確率と、3着内の確率が高いのに買い目に少ない艇
+    t = []
+    conf = item.get("conf")
+    if conf is not None:
+        t.append(f"12点に入らない着順で決まる確率は{_pct(1 - conf)}。")
+    cnt = {l: 0 for l in range(1, 7)}
+    for cb in combos:
+        for x in cb.split("-"):
+            cnt[int(x)] += 1
+    top3 = M.sum(0)
+    cand = [l for l in range(1, 7) if l not in (axis, a2, a3) and cnt[l] <= 2]
+    if cand:
+        l = max(cand, key=lambda l: top3[l - 1])
+        tp = top(l)
+        t.append(f"穴は{l}号艇（3着内の確率{_pct(top3[l - 1])}・12点では{cnt[l]}回）" + (f"：{tp}。" if tp else "。"))
+    steps.append(dict(k="upset", title="波乱の芽", text="".join(t)))
+
+    # ひと言の筋書き（下の4段の要約。数字は上と同じもの）
+    if P[axis - 1] >= 0.55:
+        how = "逃げ" if c1 == 1 else f"{c1}コースから1着"
+        lead = f"{axis}号艇の{how}が本線。2着は{a2}号艇、3着は{a3}号艇が最有力。"
+    else:
+        lead = f"{axis}号艇と{l2}号艇の1着争いで、本命を絞り切れない展開。"
+    tbl = [dict(lane=l, name=names.get(l), p1=round(float(M[0][l - 1]), 4), p2=round(float(M[1][l - 1]), 4),
+                p3=round(float(M[2][l - 1]), 4)) for l in range(1, 7)]
+    return dict(lead=lead, steps=steps, table=tbl, line=list(combos[:3]))

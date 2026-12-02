@@ -27,20 +27,20 @@ from model import combo_probs, PERMS
 CFG = json.load(open(ROOT + "/work/engine_config.json")); S2C = S2.load(ROOT)
 JST = dt.timezone(dt.timedelta(hours=9))
 
-def fake_race(P, state, skip_kind=None, wind=2, flags=(), near=True, model="main"):
+def fake_race(P, state, skip_kind=None, wind=2, flags=(), near=True, model="main", ex_st=None, rl=None):
     P = np.asarray(P, float); P = P / P.sum()
     C = combo_probs(P[None], CFG["a"], CFG["b"])[0]
     order = np.argsort(-C)[:12]
     combos = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in order]
     g = pd.DataFrame([dict(lane=l, vc_win=.5 if l == 1 else .1, rc_win=.4, rc_top2=.6, rc_top3=.7, rc_n=20, cls_n=4 - (l > 3),
                            nat_win=7 - l * .3, motor_2=40 + l, boat_2=30, ex_time=6.7 + l * .01, ex_diff=l * .01, avg_st=.15, rc_st=.14,
-                           ser_n=3, ser_avg=2.5, loc_win=6, weight=52, age=30, wind=wind, wave=2, v_c1_90=.55) for l in range(1, 7)])
+                           ser_n=3, ser_avg=2.5, loc_win=6, weight=52, age=30, wind=wind, wave=2, v_c1_90=.55, v_nige_90=.5, v_sashi_90=.15, v_makuri_90=.2) for l in range(1, 7)])
     feats = ["lane", "vc_win", "rc_win", "nat_win", "motor_2", "ex_time", "wind"]
     sh = np.zeros((6, len(feats) + 1)); sh[:, 0] = [1.2, -.1, -.2, -.3, -.4, -.5]; sh[:, 2] = [.3, .2, -.1, 0, 0, 0]; sh[:, 4] = [-.3, .1, .1, 0, 0, 0]
     item = dict(state=state, skip_kind=skip_kind, flags=list(flags), info_flags=[], near=near, conf=float(C[order].sum()),
                 weather=dict(wind=wind, wave=2), evidence=dict(ex_n=6 if model == "main" else 3, wind=wind, wave=2, fetch={"beforeinfo": "失敗：HTTP 403"}),
-                entries=[dict(lane=l, name=f"選手{l}") for l in range(1, 7)])
-    return E.build(item, P, C, g, sh, feats, combos, model, S2C, CFG, venue="テスト")
+                entries=[dict(lane=l, name=f"選手{l}") for l in range(1, 7)], ex_st=ex_st or {})
+    return E.build(item, P, C, g, sh, feats, combos, model, S2C, CFG, venue="テスト", rl=rl)
 
 print("== 作り物のデータ")
 ex = fake_race([.8, .08, .06, .03, .02, .01], "bet")
@@ -58,6 +58,29 @@ ex = fake_race([.5, .2, .1, .1, .05, .05], "skip", "fetchfail", model="noex")
 check("取得失敗：結論が取得失敗", "読み込めなかった" in ex["head"] and ex["checks"][0]["note"].startswith("失敗"), ex["head"])
 ex = fake_race([.5, .2, .1, .1, .05, .05], "skip", "noex", model="noex")
 check("展示前：結論が展示前", "展示がまだ出ていない" in ex["head"] and ex["checks"][0]["value"] == "3/6艇", ex["head"])
+
+print("== 展開予想（作り物）")
+EXST = {1: dict(course=1, st=.12, raw=".12"), 2: dict(course=2, st=.09, raw=".09"), 3: dict(course=3, st=-.01, raw="F.01"),
+        4: dict(course=4, st=.15, raw=".15"), 5: dict(course=5, st=.11, raw=".11"), 6: dict(course=6, st=.13, raw=".13")}
+ex = fake_race([.8, .08, .06, .03, .02, .01], "bet", ex_st=EXST, rl={4: dict(F=1)})
+tk = ex.get("tenkai") or {}
+txt = " ".join(s["text"] for s in tk.get("steps", []))
+check("展開：4つの段がそろう", [s["k"] for s in tk.get("steps", [])] == ["start", "turn1", "place", "upset"], str(ex.get("tenkai_error")))
+check("展開：枠なり・展示ST最速（Fを除く）", "枠なり" in txt and "2号艇の.09が最速" in txt, tk["steps"][0]["text"])
+check("展開：展示のFを書く", "展示でフライング：3号艇" in txt)
+check("展開：F持ちは出走表のFから", "4号艇（F1）" in txt)
+check("展開：逃げが本線", "1号艇の逃げが本線" in txt, tk["steps"][1]["text"])
+check("展開：場の決まり手", "逃げ50%" in txt)
+check("展開：値の抜けがない", all(w not in txt for w in ("None", "nan", "{", "}")), txt)
+check("展開：着順の確率の合計が1", all(abs(sum(r[k] for r in tk["table"]) - 1) < 1e-3 for k in ("p1", "p2", "p3")))
+ex = fake_race([.35, .3, .15, .1, .06, .04], "skip", "conf", ex_st={1: dict(course=1, st=.1, raw=".10"), 2: dict(course=3, st=.1, raw=".10"),
+               3: dict(course=2, st=.1, raw=".10"), 4: dict(course=4, st=.1, raw=".10"), 5: dict(course=5, st=.1, raw=".10"), 6: dict(course=6, st=.1, raw=".10")})
+txt = " ".join(s["text"] for s in ex["tenkai"]["steps"])
+check("展開（見送り）：本命が絞れない理由", "競り合い、本命が絞り切れません" in txt, ex["tenkai"]["steps"][1]["text"])
+check("展開（見送り）：進入の変化", "2号艇が3コース" in txt, ex["tenkai"]["steps"][0]["text"])
+check("展開（見送り）：F持ちなしなら書かない", "F持ち" not in txt)
+ex = fake_race([.5, .2, .1, .1, .05, .05], "skip", "noex", model="noex")
+check("展開（展示前）：進入は分からない", "展示前のため" in ex["tenkai"]["steps"][0]["text"])
 
 if HAVE_LGB and os.environ.get("EXPLAIN_LIVE", "1") == "1":
     import lightgbm as lgb
@@ -86,7 +109,7 @@ if HAVE_LGB and os.environ.get("EXPLAIN_LIVE", "1") == "1":
                 if r.get("select2") and x.get("score"):
                     check(f"{tag} 点数の分解が判定の点数と一致", abs(x["score"]["value"] - r["select2"]["score"]) < 2e-3, f"{x['score']['value']} vs {r['select2']['score']}")
             print("  ", tag, x.get("head"))
-            print("     本命", x.get("axis")); print("     相手", x.get("partners")); print("     条件", x.get("checks")); print("     点数", x.get("score"))
+            print("     本命", x.get("axis")); print("     相手", x.get("partners")); print("     条件", x.get("checks")); print("     点数", x.get("score")); print("     展開", x.get("tenkai") or x.get("tenkai_error"))
             if len(sample) < 12: sample.append(r)
     # 寄与の合計がモデルの出力と一致するか（理由がモデルの中身そのものであることの確認）
     import features as F

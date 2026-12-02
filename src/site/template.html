@@ -300,6 +300,29 @@ main.wrap{padding-top:0}
 .wy .b{width:22px;height:22px;font-size:13px;border-radius:4px}
 .tc.s .g{background:#eef3f8}.tc.s .g>span:before{background:#8a9aab}
 .wy .note2{font-size:12px;color:#56708a;margin:8px 0 0}
+.tk2 .g>span:before{background:linear-gradient(135deg,#0b72c4,#3cc3e6)}.tk2 .g{background:linear-gradient(90deg,#e1f0fc,#e4f8fc)}
+.tk2 .wb{padding:8px 14px 12px;font-size:13px;color:#36506a}
+.tk2 .ld{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#f2f8fd;color:#132a44;font-weight:900;font-size:14px;line-height:1.55}
+.tk2 ol{list-style:none;margin:0;padding:0;counter-reset:tk}
+.tk2 ol>li{position:relative;padding:0 0 10px 30px;counter-increment:tk}
+.tk2 ol>li:before{content:counter(tk);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#0b72c4;color:#fff;font:900 12px/20px "Noto Sans JP",sans-serif;text-align:center}
+.tk2 ol>li:after{content:"";position:absolute;left:9px;top:22px;bottom:2px;width:2px;background:#d6e9f7}
+.tk2 ol>li:last-child:after{display:none}.tk2 ol>li.u:before{background:#ff8a3d}
+.tk2 h5{margin:0 0 2px;font-size:13.5px;color:#132a44;font-weight:900;line-height:20px}
+.tk2 .tx{margin:0;line-height:1.6}.tk2 .tx span{display:block}
+.tk2 .stp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 6px}
+.tk2 .stp div{text-align:center;border-radius:8px;background:#f2f8fd;padding:4px 0 3px;font-size:10.5px;letter-spacing:-.03em;line-height:1.3;color:#56708a}
+.tk2 .stp div b{display:block;font-size:12.5px;color:#132a44}.tk2 .stp .b{display:grid;margin:0 auto 2px}
+.tk2 .stp .fs{background:#dff0fc;box-shadow:inset 0 0 0 1.5px #0b72c4}.tk2 .stp .fs b{color:#0b72c4}.tk2 .stp .ff b{color:#ff6550}
+.tk2 .cap{font-size:11.5px;color:#8197ad;margin:0 0 4px}
+.tk2 h4{margin:4px 0 4px;font-size:12px;color:#56708a;font-weight:700}
+.tk2 table{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px;table-layout:fixed}
+.tk2 th{font-size:11.5px;color:#56708a;font-weight:700;padding:0}.tk2 th:first-child{width:34%;text-align:left}
+.tk2 td{text-align:center;border-radius:6px;padding:4px 0;color:#132a44}.tk2 td:first-child{text-align:left;background:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk2 td.mx{font-weight:900;box-shadow:inset 0 0 0 1.5px #0b72c4}
+.tk2 .ln{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:12.5px;color:#56708a}.tk2 .ln b{color:#132a44}
+.tk2 .b{width:20px;height:20px;font-size:12px;border-radius:4px}
+.wy details.ax2 summary{min-height:36px;padding:8px 0 2px;font-size:12.5px;color:#0b72c4;font-weight:700;cursor:pointer}
 .rx{background:#fff;border-radius:14px;box-shadow:0 1px 5px #0b72c412;padding:10px 14px;margin-top:8px;font-size:13px;color:#36506a}
 .rx p{margin:4px 0}.rx .rb{padding:0}.rx .ml b{color:#132a44}.rx .ml .neg{color:#c0392b}
 .nob .rh h3{font-size:24px}
@@ -440,6 +463,20 @@ function selTxt(r){
   return `自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）`;
 }
 // 予想・見送りの理由（predict.py の explain。判断に使った数字だけから作っている）
+// 展開予想（案R）：ひと言の筋書き→①〜④のタイムライン→着順の見込み（各艇の1着・2着・3着の確率）→本線
+function tenkaiHTML(r){
+  const k = r.explain && r.explain.tenkai; if (!k || !(k.steps || []).length) return '';
+  const bet = r.state === 'bet', pre = r.skip_kind === 'noex' || r.skip_kind === 'fetchfail';
+  const ttl = '展開予想' + (bet ? '' : pre ? '（展示を使わない参考）' : '（参考）');
+  const sen = t => String(t || '').split('。').filter(x => x.trim()).map(x => `<span>${esc(x)}。</span>`).join('');
+  const strip = st => (st || []).length ? `<div class="stp" aria-label="展示の進入と展示ST">${st.map(v => `<div class="${v.fast ? 'fs' : ''}${v.f ? ' ff' : ''}">${esc(v.course)}コース<span class="b b${esc(v.lane)}">${esc(v.lane)}</span><b>${esc(v.raw || '—')}</b></div>`).join('')}</div><p class="cap">展示の進入（コース順）と展示ST。青枠が最速。展示STは参考で、予想の計算には使っていません。</p>` : '';
+  const steps = `<ol>${k.steps.map(s => `<li class="${s.k === 'upset' ? 'u' : ''}"><h5>${esc(s.title)}</h5>${s.k === 'start' ? strip(s.strip) : ''}<p class="tx">${sen(s.text)}</p></li>`).join('')}</ol>`;
+  const tb = k.table || [], mx = c => Math.max(...tb.map(x => x[c] || 0));
+  const cell = (x, c) => { const v = x[c] || 0; return `<td class="${v === mx(c) ? 'mx' : ''}" style="background:rgba(11,114,196,${(0.06 + 0.5 * v).toFixed(2)})">${pct(v, 0)}</td>`; };
+  const tbl = tb.length ? `<h4>着順の見込み（モデルの確率）</h4><table><thead><tr><th>艇</th><th>1着</th><th>2着</th><th>3着</th></tr></thead><tbody>${tb.map(x => `<tr><td><span class="b b${esc(x.lane)}">${esc(x.lane)}</span> ${esc(x.name || '')}</td>${cell(x, 'p1')}${cell(x, 'p2')}${cell(x, 'p3')}</tr>`).join('')}</tbody></table>` : '';
+  const ln = (k.line || []).length ? `<p class="ln"><b>${bet ? '本線' : '参考の本線'}</b>${k.line.map(c => boats(c)).join('<span>／</span>')}</p>` : '';
+  return `<div class="tc tk2" role="group" aria-label="${ttl}"><div class="g"><span>${ttl}</span></div><div class="wb">${k.lead ? `<p class="ld">${esc(k.lead)}</p>` : ''}${steps}${tbl}${ln}</div></div>`;
+}
 function whyHTML(r){
   const x = r.explain; if (!x || !x.axis) return '';
   const bet = r.state === 'bet', pre = r.skip_kind === 'noex' || r.skip_kind === 'fetchfail';
@@ -456,8 +493,10 @@ function whyHTML(r){
   const scH = sc && (sc.parts || []).length ? `<details class="sp"><summary>点数を動かした数字</summary><ul>${sc.parts.map(p => li(p.eff > 0 ? 'up' : 'dn', `${p.label} ${p.value}（点数 ${p.eff > 0 ? '+' : '−'}${Math.abs(p.eff).toFixed(2)}）`)).join('')}</ul><p class="note2">レース選びの点数は、これらの数字を全レースの平均と比べて足し合わせたものです（▲上げた・▼下げた）。</p></details>` : '';
   const info = (x.info || []).length ? `<p class="note2">参考（見送りの条件ではありません）：${esc(x.info.join('／'))}</p>` : '';
   const how = plus.length || minus.length ? '<p class="note2">本命の▲▼は、予想のモデルがその艇の1着確率を上げた・下げた主な項目です（大きい順）。</p>' : '';
-  const body = bet ? axH + ptH + ckH + scH : ckH + scH + axH + ptH;
-  return `<div class="tc wy ${bet ? 'h' : 's'}" role="group" aria-label="${ttl}"><div class="g"><span>${ttl}</span></div><div class="wb"><p class="hd">${esc(x.head || '')}</p>${body}${info}${how}</div></div>`;
+  const tk = x.tenkai && (x.tenkai.steps || []).length;
+  const apH = tk && (axH + ptH) ? `<details class="ax2"><summary>${bet ? '' : '参考予想の'}本命と相手の決め手（くわしく）</summary>${axH}${ptH}${how}</details>` : axH + ptH;
+  const body = bet ? apH + ckH + scH : ckH + scH + apH;
+  return `<div class="tc wy ${bet ? 'h' : 's'}" role="group" aria-label="${ttl}"><div class="g"><span>${ttl}</span></div><div class="wb"><p class="hd">${esc(x.head || '')}</p>${body}${info}${tk ? '' : how}</div></div>`;
 }
 function raceHTML(r, bare){
   const [vt, vc] = verdict(r);
@@ -474,7 +513,7 @@ function raceHTML(r, bare){
       <p class="small"><strong>注意：予想払戻・予想利益はモデルの計算値です。過去の実績では、実際の回収率は約${pct(M[mode].test.roi,0)}でした（モデルは高配当の確率を高めに見積もりがち）。</strong>期待値は「予測確率×オッズ」。オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。</p>`;
   } else if (r.state === 'skip' && !isClosed(r)) {
     const rt = r.tickets || [];
-    body = (whyHTML(r) || `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>`) + (rt.length ? `
+    body = (whyHTML(r) || `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>`) + tenkaiHTML(r) + (rt.length ? `
       <details class="refp"><summary>参考予想 ${rt.length}点（${r.skip_kind === 'noex' ? '展示前' : r.skip_kind === 'fetchfail' ? '取得失敗' : '見送り'}・おすすめではありません）</summary>
       <p class="small">${r.skip_kind === 'fetchfail' ? '公式ページを読み込めなかったため、展示を使わない予想で出しています。締切まで次の更新で取り直し、取れたら本番の予想で判定します。' : r.skip_kind === 'noex' ? '展示タイムがまだ出ていないため、展示を使わない予想で出しています。展示が出たら本番の予想で判定し直し、条件を満たせばおすすめになります。' : '見送ったレースでも、あとで結果と照らして次に活かすために予想を立てて記録しています。'}おすすめの成績には含めません。金額の配分は出しません。</p>
       <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${rt.map((t,i) => `<tr><td>${i+1}</td><td>${boats(t.combo)}</td><td class="r">${pct(t.prob)}</td><td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
@@ -510,7 +549,7 @@ function betHTML(r){
     <div class="kv"><div>自信度<b>${pct(r.conf)}</b></div><div>買い目<b>${tix.length}点</b></div><div>オッズ<b>${ods.length ? Math.min(...ods).toFixed(1) + '〜' + Math.max(...ods).toFixed(1) + '倍' : '—'}</b></div></div></div>
     ${tiers.map(tr => { const xs = tix.map((t, i) => [t, i]).filter(([t]) => t.tier === tr);
       return `<div class="tc ${TCLS[tr] || 'o'}"><div class="g"><span>${TSYM[tr] || ''} ${esc(tr)}</span><em>${xs.length}点・<b class="ts">—</b></em></div>${xs.map(([t, i]) => `<div class="t" data-o="${t.odds ?? ''}" data-p="${t.prob}"><button type="button" class="cmbb" aria-expanded="false" aria-label="${esc(t.combo)}の理由を見る">${boats(t.combo)}</button><span><span class="pb"><i style="width:${Math.round(t.prob / mx * 100)}%"></i></span><span class="pc">${pct(t.prob)}</span></span>${t.odds ? `<span class="o2">${t.odds.toFixed(1)}倍</span>` : '<span class="o2 na">取得できません</span>'}<label class="s"><input class="amt" type="number" inputmode="numeric" min="0" step="100" value="${t.amt}" id="a-${r.jcd}-${r.rno}-${i}" aria-label="${esc(t.combo)}の金額">円</label><p class="why" hidden>理由：${esc(t.why || '')}${t.ev != null ? '・期待値' + t.ev.toFixed(2) : ''}</p></div>`).join('')}</div>`; }).join('')}
-    ${whyHTML(r)}
+    ${tenkaiHTML(r)}${whyHTML(r)}
     <div class="rx">${pickHTML}<p class="ml">モデル上の予想払戻 <b class="s-ev">—</b>・予想利益 <b class="s-pf">—</b></p>
       <p class="small"><strong>注意：予想払戻・予想利益はモデルの計算値です。過去の実績では、実際の回収率は約${pct(M[mode].test.roi,0)}でした（モデルは高配当の確率を高めに見積もりがち）。</strong>オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。金額は押すと変えられます。買い目を押すとその買い目の理由が出ます。</p>
       <p class="small">${selTxt(r)}${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
