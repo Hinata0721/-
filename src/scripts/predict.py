@@ -16,6 +16,11 @@ import features as _F
 FEATS = getattr(_F, json.load(open(ROOT + '/work/engine_config.json')).get('feats', 'FEATS_V2'))
 from model import combo_probs, PERMS
 from scrape_official import fetch, parse_beforeinfo, parse_odds3t, parse_racelist, parse_odds_simple, parse_pointrank
+import select2 as _S2
+try:
+    S2CFG = _S2.load(ROOT)
+except Exception:
+    S2CFG = None
 
 W = ROOT + "/work"
 CFG = json.load(open(f"{W}/engine_config.json"))
@@ -336,6 +341,14 @@ def run(day=None, now=None):
         item["shadow"] = dict(combos18=c18, probs18=[round(v, 6) for v in p18], odds_at=item.get("odds_fetched"),
                               odds18=[odds.get(c) for c in c18] if odds else None, swap=sw,
                               stake_cur=_stk(c18[:12]), stake_swap=_stk(sw))
+        # ⑤の並行記録（表示・購入・見送りには使わない）：レース選びの二段目。ルールは2026-12-02に固定（docs/DATA_SPEC.md 17、work/select2.json）
+        if S2CFG:
+            try:
+                sc = float(_S2.score(P, C, S2CFG)[0])
+                item["select2"] = dict(score=round(sc, 4), thr=round(S2CFG["thr"], 4),
+                                       go=bool(sc >= S2CFG["thr"] and not missing and (w.get("wind") or 0) <= S2CFG.get("max_wind", 4)))
+            except Exception as e:
+                item["select2"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。今の配分（払戻をそろえる）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
@@ -390,7 +403,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"),
                                         version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))
