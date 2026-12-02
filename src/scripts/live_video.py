@@ -19,7 +19,18 @@ def get(url):
 def main():
     now = dt.datetime.now(JST)
     today = now.strftime("%Y-%m-%d")
-    out = dict(fetched=now.strftime("%H:%M"), source="https://boatcast.jp/assets/data/live.json", venues={})
+    # BOATCAST も公式（BOAT RACE）のサイトなので、取りすぎない（2026-12-03）：中継の動画IDは開催日ごとに決まるため、
+    # その日に一度そろえば60分は取り直さない。IDが取れていない場がある時だけ15分ごとに取り直す
+    try:
+        prev = json.load(open(f"{W}/live_video.json"))
+        if prev.get("day") == today and prev.get("ok"):
+            age = now.timestamp() - prev.get("fetched_epoch", 0)
+            missing = any(not v.get("youtube_id") for v in prev.get("venues", {}).values())
+            if age < (15 if missing else 60) * 60:
+                print("live_video: 前回の結果を使う", prev.get("fetched")); return prev
+    except Exception:
+        pass
+    out = dict(day=today, fetched_epoch=now.timestamp(), fetched=now.strftime("%H:%M"), source="https://boatcast.jp/assets/data/live.json", venues={})
     raw = get("https://boatcast.jp/assets/data/live.json")
     out["ok"] = raw is not None
     if raw:

@@ -11,11 +11,35 @@ os.makedirs(CACHE, exist_ok=True)
 # 公式ページの取得（2026-12-02 見直し）：失敗・時間切れ・中身のないページは、待ち時間を延ばしながら取り直す。
 # 取れなかった時は None を返し、FETCH_LOG に1件ずつ残す（predict.py がレースごとの記録と1日の件数に使う）。
 # 取れないことを「データがない」と扱わない：呼び出し側は None を「取得失敗」として扱い、次の更新で取り直す。
+#
+# 公式サイトへの負担を抑える（2026-12-03。公式サイトの利用規約は「大量のアクセス」を禁じている）：
+# - 公式サイトへのアクセスは、この実行の中で必ず FETCH_GAP 秒（既定3秒）以上の間をあけて1件ずつ始める（同時に取る数にかかわらず）。
+# - 公式サイトが HTTP 403（アクセス拒否）・429（アクセスが多すぎる）を返したら、その場で取り直さない。
+#   FETCH_REFUSED_PAUSE 秒（既定60秒）待って1回だけ確かめ、まだ断られたら、この回は公式サイトへのアクセスをやめる（次の回は通常の5分後）。
+#   確かめて取れた時は、この回の残りは間隔を2倍にする。断られたのを別の手段で回り込むことはしない。
 FETCH_TRIES = int(os.environ.get("FETCH_TRIES", "3"))
-FETCH_BACKOFF = [float(x) for x in os.environ.get("FETCH_BACKOFF", "2,6").split(",")]
+FETCH_BACKOFF = [float(x) for x in os.environ.get("FETCH_BACKOFF", "5,15").split(",")]
 FETCH_TIMEOUT = os.environ.get("FETCH_TIMEOUT", "30")
+FETCH_GAP = float(os.environ.get("FETCH_GAP", "3"))
+FETCH_REFUSED_PAUSE = float(os.environ.get("FETCH_REFUSED_PAUSE", "60"))
 FETCH_LOG = []   # dict(kind, jcd, rno, ok, tries, reason)
+REQ_LOG = []     # 公式サイトへの実際のアクセス1件ごとの開始時刻（epoch秒）。1日・1分あたりの件数の記録用
+REFUSED = dict(state=None, code=None, at=None)   # None → "paused"（確かめ待ち）→ "stopped"（この回は止める）
 CURL = os.environ.get("FETCH_CURL", "curl")   # 試験で差し替えるため
+import threading as _th
+_LOCK = _th.Lock()
+_NEXT = [0.0]          # 次のアクセスを始めてよい時刻
+_GAP = [FETCH_GAP]
+_PROBER = [None]
+
+def _wait_turn():
+    """公式サイトへのアクセスを FETCH_GAP 秒以上あけて1件ずつ始める。"""
+    with _LOCK:
+        now = time.time()
+        start = max(now, _NEXT[0])
+        _NEXT[0] = start + _GAP[0]
+    if start > now: time.sleep(start - now)
+    REQ_LOG.append(time.time())
 
 def page_ok(t):
     """ページとして最後まで読めたか（空・途中で切れた・エラー画面を弾く）。"""
@@ -23,6 +47,25 @@ def page_ok(t):
     if "</html>" not in t[-2000:].lower(): return False, "ページの途中で切れている"
     if "heading2_title" not in t and "table" not in t: return False, "レースのページではない"
     return True, ""
+
+def _refused_gate():
+    """断られた後の扱い。この回はもう取らない時は理由を返す。取りに行ってよい時は None
+    （断られた直後の最初の1件は、待ってから確かめの1件になる。確かめの間、ほかのページは結果を待つ）。"""
+    while True:
+        with _LOCK:
+            st = REFUSED["state"]
+            if st is None: return None
+            if st == "stopped":
+                return f"公式サイトに断られた（HTTP {REFUSED['code']}）ため、この回は取得を控えた"
+            if st == "paused":
+                REFUSED["state"] = "probing"; _PROBER[0] = _th.get_ident()
+                wait = REFUSED["at"] + FETCH_REFUSED_PAUSE - time.time()
+                break
+        time.sleep(1)   # 確かめの最中：結果を待つ
+    if wait > 0:
+        print(f"[fetch-refused] 公式サイトに断られたため {wait:.0f}秒待ってから1回だけ確かめます", flush=True)
+        time.sleep(wait)
+    return None
 
 def fetch(kind, hd, jcd, rno, use_cache=True):
     fn = f"{CACHE}/{kind}_{hd}_{jcd:02d}_{rno:02d}.html"
@@ -32,29 +75,58 @@ def fetch(kind, hd, jcd, rno, use_cache=True):
         url = f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"
     else:
         url = f"https://www.boatrace.jp/owpc/pc/race/{kind}?rno={rno}&jcd={jcd:02d}&hd={hd}"
-    t0 = time.time(); reason = ""; t = None
-    for i in range(FETCH_TRIES):
+    held = _refused_gate()
+    if held:
+        FETCH_LOG.append(dict(kind=kind, jcd=jcd, rno=rno, ok=False, tries=0, reason=held, held=True))
+        print(f"[fetch-held] {kind} jcd={jcd} R{rno} {held}", flush=True)
+        return None
+    probing = REFUSED["state"] == "probing" and _PROBER[0] == _th.get_ident()
+    t0 = time.time(); reason = ""; t = None; refused = None
+    for i in range(1 if probing else FETCH_TRIES):
         if i: time.sleep(FETCH_BACKOFF[min(i - 1, len(FETCH_BACKOFF) - 1)])
+        _wait_turn()
         r = subprocess.run([CURL, "-sS", "-f", "-m", FETCH_TIMEOUT, url], capture_output=True)
         if r.returncode != 0:
             m_ = re.search(r"error: (\d{3})", r.stderr.decode("utf-8", "replace"))
             reason = "時間切れ" if r.returncode == 28 else f"公式サイトがHTTP {m_.group(1)}を返した" if m_ else f"通信エラー（curl {r.returncode}）"
+            if m_ and m_.group(1) in ("403", "429"):
+                refused = m_.group(1); break      # 断られた時はその場で取り直さない
             continue
         t = r.stdout.decode("utf-8", errors="replace")
         ok, why = page_ok(t)
         if ok: break
         reason = why; t = None
-    FETCH_LOG.append(dict(kind=kind, jcd=jcd, rno=rno, ok=t is not None, tries=i + 1, reason="" if t is not None else reason))
+    with _LOCK:
+        if refused:
+            if probing or (REFUSED["state"] is None and FETCH_REFUSED_PAUSE <= 0):
+                REFUSED.update(state="stopped", code=refused, at=time.time())
+            elif REFUSED["state"] is None:
+                REFUSED.update(state="paused", code=refused, at=time.time())
+        elif probing:
+            REFUSED.update(state=None)
+            _GAP[0] = FETCH_GAP * 2
+            print(f"[fetch-refused] 確かめたら取れたので続けます（この回の残りは {_GAP[0]:.0f}秒間隔）", flush=True)
+    FETCH_LOG.append(dict(kind=kind, jcd=jcd, rno=rno, ok=t is not None, tries=i + 1, reason="" if t is not None else reason,
+                          refused=bool(refused)))
     if t is None:
         print(f"[fetch-fail] {kind} jcd={jcd} R{rno} {reason}（{i + 1}回試して失敗）", flush=True)
         return None
     if i:
         print(f"[fetch-retry-ok] {kind} jcd={jcd} R{rno} {i + 1}回目で取得（直前の失敗：{reason}）", flush=True)
-    if time.time() - t0 > 8:  # 遅いページをログに出す（更新を速くするための調査用）
+    if time.time() - t0 > 12:  # 遅いページをログに出す（待ち時間を含む）
         print(f"[fetch-slow] {kind} jcd={jcd} R{rno} {time.time() - t0:.0f}s", flush=True)
     if use_cache:
         open(fn, "w", encoding="utf-8").write(t)
     return t
+
+def access_summary():
+    """この実行の公式サイトへのアクセス数と、1分あたりの最大件数。"""
+    ts = sorted(REQ_LOG)
+    peak = 0; j = 0
+    for i, x in enumerate(ts):
+        while ts[j] < x - 60: j += 1
+        peak = max(peak, i - j + 1)
+    return dict(requests=len(ts), peak_per_min=peak, refused=REFUSED["code"], stopped=REFUSED["state"] == "stopped")
 
 def fnum(s):
     try: return float(s)

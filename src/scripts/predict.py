@@ -28,6 +28,30 @@ W = ROOT + "/work"
 # 締切までこの分数以内のレースだけ公式ページ（直前情報・出走表・オッズ）を取りに行く。
 # 展示は締切の約15〜25分前に出るので、それより先のレースは取っても予想できない。取得を減らして更新を速くするため（2026-12-02）
 NEAR_MIN = int(os.environ.get("PREDICT_NEAR_MIN", "35"))
+# 公式サイトへの負担を抑える取り方（2026-12-03。公式の利用規約が「大量のアクセス」を禁じているため）
+# - 直前情報：締切 BI_LEAD 分前（既定30分）から、展示・水面気象がそろうまで毎回取る。そろった後は BI_REFRESH 分（既定9分）たつまで取り直さない
+# - 出走表：レースごとに1日1回。得点率：場ごとに1日1回（取れた結果を work/fetch_state.json に残して次の回で使う）
+# - オッズ（4種類）：その回に直前情報を取り直して展示がそろっていたレースだけ（展示が出るまではオッズを使わない）
+BI_LEAD = int(os.environ.get("PREDICT_BI_LEAD", "30"))
+BI_REFRESH = int(os.environ.get("PREDICT_BI_REFRESH", "9"))
+STATE_FN = os.environ.get("PREDICT_STATE", W + "/fetch_state.json")
+
+def _lanes(d):
+    """JSON で文字になった艇番のキーを数に戻す。"""
+    return {(int(k) if isinstance(k, str) and k.isdigit() else k): v for k, v in (d or {}).items()}
+
+def load_state(day):
+    try:
+        st = json.load(open(STATE_FN))
+        if st.get("day") != str(day): raise ValueError
+    except Exception:
+        st = dict(day=str(day), bi={}, rl={}, pr={}, odds={})
+    for k, v in st["bi"].items():
+        if v.get("info"):
+            v["info"]["boats"] = _lanes(v["info"].get("boats")); v["info"]["st"] = _lanes(v["info"].get("st"))
+    for k, v in st["rl"].items():
+        v[0] = _lanes(v[0])
+    return st
 CFG = json.load(open(f"{W}/engine_config.json"))
 # 展示タイムがまだ出ていない（または公式に出なかった）レース用の「展示なしの予想」（2026-12-02）。
 # work/win_model_noex.txt：本番と同じ学習範囲・作り方で、展示タイム（4項目）と風・波を除いて学習（src/scripts/fallback_study.py）。
@@ -106,6 +130,11 @@ def run(day=None, now=None):
     near_set = {(int(x.jcd), int(x.rno)) for _, x in near_races.iterrows()}
 
     bi_fail = set()   # 直前情報のページを取れなかったレース（この回）
+    STATE = load_state(day)
+    sk = lambda k: f"{k[0]}-{k[1]}"
+    def _lead(x):
+        h, m = map(int, x["deadline"].split(":"))
+        return (dt.datetime.combine(day, dt.time(h, m), JST) - now).total_seconds() / 60
     def get_bi(x):
         html = fetch("beforeinfo", f"{day:%Y%m%d}", int(x.jcd), int(x.rno), use_cache=False)
         info = parse_beforeinfo(html) if html else None
@@ -127,15 +156,17 @@ def run(day=None, now=None):
         html = fetch("racelist", hd, key[0], key[1], use_cache=False)
         return key, ((parse_racelist(html) if html else None), now_jst().strftime("%H:%M"))
     open_keys = sorted(near_set)  # 出走表・得点率も締切の近いレース（その場）だけ
+    _ord = {(int(x.jcd), int(x.rno)): x.deadline for _, x in near_races.iterrows()}
+    rl_keys = sorted([k for k in open_keys if sk(k) not in STATE["rl"]], key=lambda k: (_ord[k], k))  # 出走表はレースごとに1日1回
     def get_pr(jcd):
         html = fetch("pointrank", hd, jcd, 0, use_cache=False)
         v = parse_pointrank(html) if html else None
         if v == {} and "heading2_title" not in html: v = None  # 開催ページとして読めていない時は「掲載なし」と決めない
         return jcd, (v, now_jst().strftime("%H:%M"))
-    # 公式ページは1ページ8〜10秒かかる（GitHub の実行環境から）。順番に待たず、まとめて同時に取る（2026-12-02）
-    # 同時に取るページ数（2026-12-02 夜：20:40 の回で公式サイトが全ページに HTTP 403 を返したため、32→12 に減らして公式への負担を下げる）
-    EX = ThreadPoolExecutor(int(os.environ.get("PREDICT_WORKERS", "12")))
-    f_rl = {k: EX.submit(get_rl, k) for k in open_keys}
+    # 公式ページは1ページ8〜10秒かかる（GitHub の実行環境から）。待ち時間が重なるよう少しだけ同時に取る（3本まで）。
+    # 2026-12-03：公式の利用規約（大量のアクセスの禁止）に合わせ、同時32本→12本→3本に。アクセスの開始は3秒以上あける（scrape_official）
+    EX = ThreadPoolExecutor(int(os.environ.get("PREDICT_WORKERS", "3")))
+    # 公式サイトへのアクセスは scrape_official が3秒以上あけて1件ずつ始める。締切の早いレースの直前情報から先に取る
     # 得点率は、その開催の公式ページに掲載がないと分かった場はその日のうちは取りに行かない（掲載なしは日中変わらないため。2026-12-02）
     PR_ABSENT_FN = f"{W}/pointrank_absent.json"
     try:
@@ -143,15 +174,39 @@ def run(day=None, now=None):
         pr_absent = set(pr_absent.get(str(day), [])) if isinstance(pr_absent, dict) else set()
     except Exception:
         pr_absent = set()
-    f_pr = {j: EX.submit(get_pr, j) for j in sorted({k[0] for k in open_keys}) if j not in pr_absent}
-    bi = dict(EX.map(get_bi, [x for _, x in near_races.iterrows()]))
-    if bi_fail:
+    # 直前情報を取るレース：締切 BI_LEAD 分前から。展示・水面気象がそろっていて、取ってから BI_REFRESH 分たっていなければ前回の結果を使う
+    bi_cached = {}   # 前回までの取得結果を使ったレース → 取得時刻
+    bi_targets = []
+    for _, x in near_races.sort_values(["deadline", "jcd", "rno"]).iterrows():
+        k = (int(x.jcd), int(x.rno)); c = STATE["bi"].get(sk(k))
+        if c and c.get("full") and _time.time() - c["t"] < BI_REFRESH * 60:
+            continue
+        if _lead(x) <= BI_LEAD: bi_targets.append(x)
+    bi = dict(EX.map(get_bi, bi_targets))
+    pr_jobs = [j for j in sorted({k[0] for k in open_keys}) if j not in pr_absent and str(j) not in STATE["pr"]]
+    f_rl = {k: EX.submit(get_rl, k) for k in rl_keys}
+    f_pr = {j: EX.submit(get_pr, j) for j in pr_jobs}
+    if bi_fail and not _SO.REFUSED["state"] == "stopped":
         # 取れなかったレースは、少し待ってこの回のうちにもう一度だけ取り直す（公式側の一時的な拒否・混雑に備えて。2026-12-02）
-        _time.sleep(int(os.environ.get("PREDICT_REFETCH_WAIT", "20")))
-        again = [x for _, x in near_races.iterrows() if (int(x.jcd), int(x.rno)) in bi_fail]
+        _time.sleep(int(os.environ.get("PREDICT_REFETCH_WAIT", "30")))
+        again = [x for x in bi_targets if (int(x.jcd), int(x.rno)) in bi_fail]
         bi_fail.clear()
         bi.update(dict(EX.map(get_bi, again)))
         print(f"[refetch] 直前情報を取り直し {len(again)}R → まだ取れない {len(bi_fail)}R", flush=True)
+    bi_fresh_full = set()
+    for k, info in list(bi.items()):
+        if info is not None:
+            full_ = all((info.get("boats") or {}).get(l, {}).get("ex_time") is not None for l in range(1, 7)) \
+                and (info.get("weather") or {}).get("wind") is not None and (info.get("weather") or {}).get("wave") is not None
+            STATE["bi"][sk(k)] = dict(info=info, t=_time.time(), full=full_)
+            if full_: bi_fresh_full.add(k)
+    for k in near_set:
+        c = STATE["bi"].get(sk(k))
+        if bi.get(k) is None and c and c.get("info"):
+            # 今回取らなかった・取れなかったレースは、前回取れた結果を使う（取れなかったのを「展示なし」とは扱わない）
+            if k in bi_fail and not c.get("full"): continue
+            bi[k] = c["info"]; bi_cached[k] = c["info"].get("fetched"); bi_fail.discard(k)
+    print(f"[bi] 直前情報 取得 {len(bi_targets)}R（そろった {len(bi_fresh_full)}R）・前回の結果を使用 {len(bi_cached)}R・取れない {len(bi_fail)}R", flush=True)
     _t(f"直前情報 {len(bi)}R")
 
     # 締切前のすべてのレースの特徴量を作る。展示タイムが6艇そろったレースは本番のモデル、
@@ -228,17 +283,45 @@ def run(day=None, now=None):
     def get_odds(key):
         html = fetch("odds3t", f"{day:%Y%m%d}", key[0], key[1], use_cache=False)
         return key, ((parse_odds3t(html)[0] if html else {}), now_jst().strftime("%H:%M"))
-    keys = [(int(x.jcd), int(x.rno)) for _, x in near_races.iterrows() if ex_ready((int(x.jcd), int(x.rno)))]
+    # オッズは、この回に直前情報を取り直して展示がそろっていたレースだけ取る（ほかは前回取ったオッズを表示に使う）
+    keys = sorted([k for k in bi_fresh_full if k in near_set], key=lambda k: (_ord[k], k))
     f_odds = {k: EX.submit(get_odds, k) for k in keys}
     OTHER = ("odds3f", "odds2tf", "oddstf")
     def get_other1(key, kind):
         html = fetch(kind, hd, key[0], key[1], use_cache=False)
         return (parse_odds_simple(html) if html else None, now_jst().strftime("%H:%M"))
-    f_oth = {(k, kind): EX.submit(get_other1, k, kind) for k in keys for kind in OTHER}
+    # 3連単以外のオッズ（表示と記録用）は、レースごとに1回だけ取る（予想には使わないため。2026-12-03）
+    f_oth = {(k, kind): EX.submit(get_other1, k, kind) for k in keys for kind in OTHER
+             if kind not in (STATE["odds"].get(sk(k)) or {}).get("other", {})}
     odds_map = dict(f.result() for f in f_odds.values())
     rl_map = dict(f.result() for f in f_rl.values())
-    other_map = {k: {kind: f_oth[(k, kind)].result() for kind in OTHER} for k in keys}
+    other_map = {k: {kind: f_oth[(k, kind)].result() for kind in OTHER if (k, kind) in f_oth} for k in keys}
     pr_map = dict(f.result() for f in f_pr.values())
+    # 取れた結果を残し、今回取らなかった分は前回の結果を使う
+    for k, (v, at_) in rl_map.items():
+        if v: STATE["rl"][sk(k)] = [v, at_]
+    for k in open_keys:
+        if not (rl_map.get(k) or (None,))[0] and sk(k) in STATE["rl"]: rl_map[k] = tuple(STATE["rl"][sk(k)])
+    for j, (v, at_) in pr_map.items():
+        if v: STATE["pr"][str(j)] = [v, at_]
+    for j in {k[0] for k in open_keys}:
+        if pr_map.get(j, (None,))[0] is None and str(j) in STATE["pr"]: pr_map[j] = tuple(STATE["pr"][str(j)])
+    for k in keys:
+        o3_, ot_ = odds_map.get(k, ({}, None))
+        if o3_:
+            prev_ = (STATE["odds"].get(sk(k)) or {}).get("other", {})
+            STATE["odds"][sk(k)] = dict(o3=[o3_, ot_], other={**prev_, **{kd: list(v) for kd, v in other_map[k].items() if v[0]}})
+    odds_shown = dict(odds_map)
+    for k in near_set:
+        c = STATE["odds"].get(sk(k))
+        if c and not (odds_shown.get(k) or ({},))[0]:
+            odds_shown[k] = tuple(c["o3"])
+        if c:
+            other_map.setdefault(k, {}); [other_map[k].setdefault(kd, tuple(v)) for kd, v in c.get("other", {}).items()]
+    try:
+        json.dump(STATE, open(STATE_FN, "w"), ensure_ascii=False, default=str)
+    except Exception as e_:
+        print("WARN fetch_state", e_)
     new_absent = pr_absent | {j for j, (v, _) in pr_map.items() if v == {}}
     for j in pr_absent: pr_map[j] = ({}, None)
     if new_absent != pr_absent:
@@ -346,7 +429,7 @@ def run(day=None, now=None):
               chk("部品交換", bool(info and info["boats"]), bt, SRC_BI, (parts_txt or "交換なし") if info and info["boats"] else "このサイトでは未取得"),
               None,  # odds 3t（下の IDX_O3）
               ochk("オッズ 3連複", "odds3f"), ochk("オッズ 2連単・2連複", "odds2tf"), ochk("オッズ 単勝・複勝", "oddstf"),
-              chk("オッズの変化記録", (snap_n.get(key, 0) > 0) if key in odds_map else None, None, "このサイトの記録", f"{snap_n.get(key, 0)}回取得（10分ごと）" if key in odds_map else "展示の取得後に記録開始"),
+              chk("オッズの変化記録", (snap_n.get(key, 0) > 0) if key in odds_shown else None, None, "このサイトの記録", f"{snap_n.get(key, 0)}回取得" if key in odds_shown else "展示の取得後に記録開始"),
               chk("結果（着順・決まり手・ST・払戻）", None, None, SRC_K, "レース後、翌日に照合")]
         IDX_RC = next(i for i, d in enumerate(dc) if d is None); IDX_O3 = next(i for i, d in enumerate(dc) if d is None and i > IDX_RC)
         pkind = None
@@ -359,8 +442,8 @@ def run(day=None, now=None):
             P = None
             dc[IDX_RC] = chk("選手のコース別成績（1着率・連対率・平均ST）", None, f"{hist_to}までの結果", SRC_K, "予想の計算後に判定")
         odds = {}
-        if key in odds_map:
-            odds, ot = odds_map[key]
+        if key in odds_shown:
+            odds, ot = odds_shown[key]
             dc[IDX_O3] = chk("オッズ 3連単", bool(odds), ot if odds else None, SRC_O, "" if odds else "取得できません")
             item["odds_fetched"] = ot if odds else None
         else:
@@ -416,6 +499,8 @@ def run(day=None, now=None):
         for e in _SO.FETCH_LOG:
             if e["jcd"] == key[0] and e["rno"] == key[1]:
                 fl[e["kind"]] = "ok" if e["ok"] else f"失敗：{e['reason']}"
+        if "beforeinfo" not in fl and key in bi_cached:
+            fl["beforeinfo"] = f"前回の取得（{bi_cached[key]}）を使用"
         exn = sum(1 for l in range(1, 7) if ((info or {}).get("boats") or {}).get(l, {}).get("ex_time") is not None)
         item["evidence"] = dict(fetch=fl, ex_n=exn, wind=w.get("wind"), wave=w.get("wave"),
                                 complete=bool(pkind == "main" and key not in bi_fail and exn == 6 and w.get("wind") is not None and w.get("wave") is not None))
@@ -565,6 +650,12 @@ if __name__ == "__main__":
         fs = json.load(open(FS)) if os.path.exists(FS) else {}
         d = fs.setdefault(out["day"], dict(runs=0, pages=0, ok_first=0, ok_after_retry=0, failed=0, by_kind={}, failed_races={}, fetchfail_judged={}))
         d["runs"] += 1
+        acc = _SO.access_summary()
+        d["requests"] = d.get("requests", 0) + acc["requests"]           # 公式サイトへの実際のアクセス数（取り直しを含む）
+        d["peak_per_min"] = max(d.get("peak_per_min", 0), acc["peak_per_min"])
+        d["max_requests_in_run"] = max(d.get("max_requests_in_run", 0), acc["requests"])
+        if acc["refused"]: d["refused_runs"] = d.get("refused_runs", 0) + 1
+        d["held"] = d.get("held", 0) + sum(1 for e in _SO.FETCH_LOG if e.get("held"))
         for e in _SO.FETCH_LOG:
             d["pages"] += 1
             k = d["by_kind"].setdefault(e["kind"], dict(pages=0, failed=0, retried_ok=0))
@@ -582,14 +673,14 @@ if __name__ == "__main__":
                 d["fetchfail_judged"][f"{r['venue']}{r['rno']}R"] = f"{out['generated'][11:16]}（締切{r['deadline']}）"
         for k_ in sorted(fs)[:-7]: fs.pop(k_)
         json.dump(fs, open(FS, "w"), ensure_ascii=False, indent=1)
-        nf = sum(1 for e in _SO.FETCH_LOG if not e["ok"])
-        # この回で半分以上のページが取れなかった時、または直前情報が取れないレースがある時は、次の回をすぐ起動する（別の実行環境で取り直すため。refresh.yml が見る）
-        # 直前情報が取れなかったレースが1つでもある時も同じ（締切までに取り直すため。2026-12-02 21:14 の回は1レース分の403で印が付かなかった）
-        if (len(_SO.FETCH_LOG) >= 4 and nf >= len(_SO.FETCH_LOG) / 2) or any(r.get("skip_kind") == "fetchfail" for r in out["races"]):
+        # 直前情報が取れないレースがある時は、次の回を少し早めに（1分後）起動する（refresh.yml が見る）。
+        # ただし公式サイトに断られた（403・429）回は早めない：断られたのは控えるべき合図なので、次の回は通常どおり5分後（2026-12-03）
+        if acc["refused"] is None and any(r.get("skip_kind") == "fetchfail" for r in out["races"]):
             open(f"{W}/fetch_blocked", "w").write(out["generated"])
         elif os.path.exists(f"{W}/fetch_blocked"):
             os.remove(f"{W}/fetch_blocked")
-        print(f"[fetch] この回 {len(_SO.FETCH_LOG)}ページ・失敗 {sum(1 for e in _SO.FETCH_LOG if not e['ok'])}・取り直して取得 {sum(1 for e in _SO.FETCH_LOG if e['ok'] and e['tries'] > 1)}", flush=True)
+        print(f"[fetch] この回 {len(_SO.FETCH_LOG)}ページ・公式へのアクセス {acc['requests']}件（1分あたり最大 {acc['peak_per_min']}件）・失敗 {sum(1 for e in _SO.FETCH_LOG if not e['ok'])}・取り直して取得 {sum(1 for e in _SO.FETCH_LOG if e['ok'] and e['tries'] > 1)}"
+              + (f"・公式に断られた（HTTP {acc['refused']}）{'→この回は取得を控えた' if acc['stopped'] else ''}" if acc["refused"] else ""), flush=True)
     except Exception as e_:
         print("WARN fetch_stats", e_)
     # 締切が近いのに展示が取れず予想できていないレース（取りこぼしの調査用。ログに出すだけ）

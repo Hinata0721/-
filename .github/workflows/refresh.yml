@@ -77,7 +77,7 @@ jobs:
       - name: 取得失敗の印
         id: fb
         if: always()
-        # この回で公式ページの半分以上が取れなかった時は、次の回をすぐ起動して別の実行環境で取り直す（predict.py が印を残す）
+        # 直前情報が取れないレースがあった時は、次の回を1分後に起動する（predict.py が印を残す。公式に断られた回は印を残さず、通常どおり5分後）
         run: if [ -f work/fetch_blocked ]; then echo "blocked=1" >> "$GITHUB_OUTPUT"; fi
       - name: 成否の記録（失敗が3回続いたら Issue を作る）
         if: always()
@@ -98,6 +98,7 @@ jobs:
           git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git add raw work/live_log.jsonl work/live_record.json work/odds_history.jsonl work/live_video.json work/venue_static.json snapshots ops || true
           git add work/pointrank_absent.json 2>/dev/null || true
+          git add work/fetch_state.json 2>/dev/null || true
           git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "変更なし"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
       # 公開用の荷造り（upload-pages-artifact と同じ中身）。あの部品は中で版を固定していない部品を呼ぶため、
@@ -163,7 +164,7 @@ jobs:
           H=$(TZ=Asia/Tokyo date +%-H)
           if [ "$H" -ge 9 ] || [ "$H" -lt 1 ]; then
             WAIT=$(( 300 - ($(date +%s) - START_EPOCH) ))
-            [ "$FETCH_BLOCKED" = "1" ] && { echo "取得失敗が多かったため、次の回をすぐ起動します"; WAIT=15; }
+            [ "$FETCH_BLOCKED" = "1" ] && [ "$WAIT" -gt 60 ] && { echo "直前情報が取れないレースがあるため、次の回を1分後に起動します（公式に断られた回は早めない）"; WAIT=60; }
           else
             WAIT=$(( $(TZ=Asia/Tokyo date -d 'today 08:55' +%s) - $(date +%s) ))
             [ "$WAIT" -gt 14400 ] && WAIT=14400
