@@ -290,7 +290,7 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
     if contrib is not None:
         for l in range(1, 7):
             facs[l] = boat_factors(contrib[l - 1], feats, rows[l], g, venue)
-    def top(l, skip=("lane",)):
+    def top(l, skip=("lane", "body", "venue", "tide", "water")):
         return next((t for k, c, t in facs.get(l, []) if c > 0.05 and k not in skip), None)
     def weak(l):
         return next((t for k, c, t in facs.get(l, [])[::-1] if c < -0.1), None)
@@ -323,7 +323,7 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
             strip.append(dict(lane=l, course=v["course"], raw=v.get("raw") or "", fast=bool(ok) and l in fls_,
                               f=str(v.get("raw", "")).startswith("F")))
     else:
-        t.append("展示前のため、進入と展示STはまだ分かりません。")
+        t.append("展示前のため、進入と展示STはまだ分かりません。" if kind != "main" else "展示の進入・展示STは取得できていません。")
     a = num(axis, "avg_st")
     if a is not None:
         t.append(f"{'本命' if P[axis - 1] >= 0.55 else '1着確率トップの'}{axis}号艇の平均STは{a:.2f}（6艇中{_rank(g, 'avg_st', axis, asc=True)}位）。")
@@ -346,17 +346,22 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
         t.append(f"{axis}号艇の{how}が本線（1着確率{_pct(P[axis - 1])}）。")
         tp = top(axis)
         if tp: t.append(f"決め手は{tp}。")
+    elif P[axis - 1] - P[l2 - 1] >= 0.15:
+        t.append(f"1着は{axis}号艇が{_pct(P[axis - 1])}で最有力ですが、本命と言い切れるほどの確率ではありません（2番手は{l2}号艇{_pct(P[l2 - 1])}）。")
+        tp = top(axis)
+        if tp: t.append(f"{axis}号艇は{tp}。")
     else:
         t.append(f"1着は{axis}号艇{_pct(P[axis - 1])}と{l2}号艇{_pct(P[l2 - 1])}が競り合い、本命が絞り切れません。")
         for l in (axis, l2):
             tp = top(l)
             if tp: t.append(f"{l}号艇は{tp}。")
+    close = P[axis - 1] < 0.55 and P[axis - 1] - P[l2 - 1] < 0.15
+    ch = l2 if not close else (order[2] if len(order) > 2 else None)
     if axis != 1 and 1 in rows:
         wk = weak(1)
-        t.append(f"1号艇の1着確率は{_pct(P[0])}" + (f"（下げた項目：{wk}）。" if wk else "。"))
-    ch = l2 if P[axis - 1] >= 0.55 else (order[2] if len(order) > 2 else None)
-    if ch:
-        t.append(f"{'対抗' if P[axis - 1] >= 0.55 else '次点'}は{ch}号艇（1着確率{_pct(P[ch - 1])}）。")
+        t.append(f"1号艇の1着確率は{_pct(P[0])}にとどまります" + (f"。下げた主な項目は{wk}。" if wk else "。"))
+    if ch and ch != 1 or (ch == 1 and axis == 1):
+        t.append(f"{'次点' if close else '対抗'}は{ch}号艇（1着確率{_pct(P[ch - 1])}）。")
     if vtr["v_nige_90"] is not None:
         t.append(f"{venue}の直近90日は逃げ{_pct(vtr['v_nige_90'])}・差し{_pct(vtr['v_sashi_90'])}・まくり系{_pct(vtr['v_makuri_90'])}。")
     steps.append(dict(k="turn1", title="1マーク（1着争い）", text="".join(t)))
@@ -385,7 +390,7 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
         for x in cb.split("-"):
             cnt[int(x)] += 1
     top3 = M.sum(0)
-    cand = [l for l in range(1, 7) if l not in (axis, a2, a3) and cnt[l] <= 2]
+    cand = [l for l in range(1, 7) if l not in (axis, a2, a3) and cnt[l] <= 2 and top3[l - 1] >= 0.2]
     if cand:
         l = max(cand, key=lambda l: top3[l - 1])
         tp = top(l)
@@ -396,6 +401,8 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
     if P[axis - 1] >= 0.55:
         how = "逃げ" if c1 == 1 else f"{c1}コースから1着"
         lead = f"{axis}号艇の{how}が本線。2着は{a2}号艇、3着は{a3}号艇が最有力。"
+    elif not close:
+        lead = f"{axis}号艇が1着の最有力。ただし{_pct(P[axis - 1])}で、本命と言い切れない展開。"
     else:
         lead = f"{axis}号艇と{l2}号艇の1着争いで、本命を絞り切れない展開。"
     tbl = [dict(lane=l, name=names.get(l), p1=round(float(M[0][l - 1]), 4), p2=round(float(M[1][l - 1]), 4),
