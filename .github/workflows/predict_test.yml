@@ -1,0 +1,38 @@
+# 予想の変更を本番に入れる前の確認用。手動でだけ動く（ref に試すブランチを指定）。コミット・公開はしない。
+name: predict-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      YOSO_ROOT: ${{ github.workspace }}
+      PREDICT_SNAPSHOT: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python src/scripts/daily_update.py || true
+      - run: python src/scripts/parse.py > /dev/null
+      - run: python src/scripts/predict.py
+      - run: python src/scripts/reconcile.py && python src/scripts/live_select2.py && python src/scripts/miss_analysis.py && python src/scripts/build_site.py
+      - name: summary
+        run: |
+          python - <<'PY'
+          import json, collections
+          d = json.load(open("work/live_today.json"))
+          rs = d["races"]
+          print("states", collections.Counter((r["state"], r.get("skip_kind"), r.get("model")) for r in rs))
+          for r in rs:
+              if r["state"] in ("bet", "skip") and r.get("near"):
+                  print(r["venue"], r["rno"], r["deadline"], r["state"], r.get("skip_kind"), r.get("model"), round(r.get("conf") or 0, 3), r.get("select2"), (r.get("skip_reason") or [""])[0][:60], len(r.get("tickets") or []))
+          x = [r for r in rs if r.get("model") == "noex"][:1]
+          if x: print(json.dumps({k: x[0][k] for k in ("venue", "rno", "skip_reason", "tickets") if k in x[0]}, ensure_ascii=False)[:1500])
+          print([ (c["item"], c["ok"], c["note"][:40]) for c in (x[0]["datacheck"] if x else [])])
+          PY
