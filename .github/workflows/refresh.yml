@@ -1,4 +1,4 @@
-# 10分ごとに：過去に残らないデータの保存 → 予想の更新 → 結果の照合 → GitHub Pages へ公開
+# 10分ごとに（各回の最後に次の回を起動。GitHubの定時起動が動かないため）：過去に残らないデータの保存 → 予想の更新 → 結果の照合 → GitHub Pages へ公開
 name: refresh
 on:
   schedule:
@@ -12,13 +12,14 @@ permissions:
   pages: write                    # GitHub Pages に公開するため
   id-token: write                 # 同上（deploy-pages が使う）
   issues: write                   # 失敗が続いたとき Issue で知らせるため
+  actions: write                  # 次の回を起動するため（workflow_dispatch）
 concurrency:
   group: refresh                  # 前の回が終わる前に次の回が始まらないようにする
   cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 270            # 夜は朝まで最大4時間ずつ待ってから次の回を起動するため
     environment:
       name: github-pages
       url: ${{ steps.deploy1.outputs.page_url || steps.deployment.outputs.page_url }}
@@ -26,7 +27,9 @@ jobs:
       YOSO_ROOT: ${{ github.workspace }}
     steps:
       - name: 開始時刻の記録
-        run: echo "RUN_STARTED=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S')" >> "$GITHUB_ENV"
+        run: |
+          echo "RUN_STARTED=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S')" >> "$GITHUB_ENV"
+          echo "START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -69,3 +72,21 @@ jobs:
       - id: deployment
         if: steps.refresh.outcome == 'success' && steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # GitHub の定時起動（schedule）が一度も動かないため、毎回の最後に次の回を自分で起動する。
+      # 日本時間 9:00〜24:59 は開始から10分後に、夜は朝8:55まで（1回最大4時間ずつ）待ってから起動する。
+      # 待っている回が残っていても concurrency: refresh で待ちは1件だけになるので、流れが増え続けることはない。
+      - name: 次の回を起動
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(TZ=Asia/Tokyo date +%-H)
+          if [ "$H" -ge 9 ] || [ "$H" -lt 1 ]; then
+            WAIT=$(( 600 - ($(date +%s) - START_EPOCH) ))
+          else
+            WAIT=$(( $(TZ=Asia/Tokyo date -d 'today 08:55' +%s) - $(date +%s) ))
+            [ "$WAIT" -gt 14400 ] && WAIT=14400
+          fi
+          [ "$WAIT" -gt 0 ] && { echo "次の回まで ${WAIT} 秒待ちます"; sleep "$WAIT"; }
+          for i in 1 2 3; do gh workflow run refresh.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0; sleep 20; done
+          echo "::error::次の回を起動できませんでした"; exit 1
