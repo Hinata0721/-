@@ -80,6 +80,8 @@ def main():
     open(ROOT + "/site/index.html", "w", encoding="utf-8").write(tpl.replace("__DATA__", data))
     import shutil
     shutil.copy(ROOT + "/src/site/faq.html", ROOT + "/site/faq.html")  # よくある質問（静的なページ）
+    for f in ("guide.mp4", "guide.jpg"):  # 使い方の説明動画と、その表紙
+        shutil.copy(ROOT + "/src/site/" + f, ROOT + "/site/" + f)
     print("ok", len(data))
 
 if __name__ == "__main__":

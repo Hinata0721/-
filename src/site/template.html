@@ -108,6 +108,7 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 .pick{background:#fff6d6;border:1px solid #e8c547;border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
 .pickb{background:#e8a500;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;white-space:nowrap;vertical-align:middle}
 .guide-button{display:inline-flex;align-items:center;background:#fff;color:#123854;padding:8px 16px;min-height:44px;border-radius:8px;font-weight:700}.past summary,main summary{min-height:44px;padding-block:10px;cursor:pointer}.past{margin-top:8px}.fresh{padding:14px 16px;border:2px solid var(--rule);border-radius:10px;margin-bottom:16px}.fresh p{margin:4px 0}.guide-list{line-height:1.8;padding-inline-start:1.6em}.guide-list li{margin:.7em 0}.alert button{min-height:44px}.guide-back{display:inline-block;padding:12px 0;color:var(--ink)}:focus-visible{outline:3px solid #1683cd;outline-offset:2px;box-shadow:0 0 0 5px white}
+.guide-video{margin:8px 0 6px}.guide-video video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:10px;background:#000}.guide-video figcaption{font-size:13px;color:var(--sub);margin-top:6px;max-width:42em}
 .dc tr.grp th{background:#eef3f7;text-align:left;font-size:13px;padding:6px 8px}
 </style>
 </head>
@@ -123,6 +124,8 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 </div>
 <main class="wrap">
   <section id="v-guide" aria-labelledby="guide-title"><h2 id="guide-title" tabindex="-1">使い方</h2>
+<figure class="guide-video"><video controls playsinline preload="none" poster="guide.jpg" width="360" height="640" aria-describedby="guide-video-cap"><source src="guide.mp4" type="video/mp4">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="guide-video-cap">動画で見る使い方（約50秒・音なし、字幕で説明）。①おすすめを見つける ②12点の買い目を見る ③結果を確かめる。画面は2026年12月2日の多摩川9Rで、実際に出た予想です。</figcaption></figure>
+<h3>文章で読む</h3>
 <ol class="guide-list"><li><b>「今日のレース」で最終判定時刻を見る。</b> 締切の残り時間は端末の時計で動きます。最終判定時刻はサイト側で予想を計算した時刻です。</li>
 <li><b>会場を選んでレースの状態を見る。</b> 「予想あり」のレースがあれば、ページ上部のレース名から直接開けます。予想は自動で計算されます。</li>
 <li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「見送り」は必要なデータが足りない場合や条件を満たさなかった場合で、理由がレースに表示されます。見送りでも「参考予想」（おすすめではない12点）を記録用に出しています。「締切済」は受付終了です。</li></ol>
