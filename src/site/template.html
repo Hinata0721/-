@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0b72c4">
 <title>3連単 的中重視予想</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,8 +15,7 @@
    COLOUR 白地と墨、4号艇の青を面に、5号艇の黄は要の数字だけ、枠色はチップのみ
    TYPE Zen Kaku Gothic New 900 ＋ Noto Sans JP
    LAYOUT 細い青帯に成績の現在値と目標→会場ボード→使い方3ステップ→選んだ会場のレース */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1218);--ink:light-dark(#121419,#e9edf2);--sub:light-dark(#545b66,#a3acb8);--rule:light-dark(#d9dde3,#2a313b);--panel:light-dark(#f4f6f9,#161c24);--blue:light-dark(#0068b7,#2f86d4);--band:light-dark(#0068b7,#0b3a66);--yellow:#ffe100;--red:light-dark(#c4001a,#ff6b78);--ok:light-dark(#0a7a3f,#4fd18b);--grey:light-dark(#8a919b,#6b7480)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#ffffff;--page:#eef8fd;--ink:#132a44;--sub:#56708a;--rule:#dbe7f1;--panel:#f3f9fe;--blue:#0b72c4;--band:#0b72c4;--yellow:#ffd966;--red:#ff6550;--ok:#0a8a4a;--grey:#8a9aab;--wave-bot:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23000' transform='translate(0 24) scale(1 -1)'/></svg>");--wave-top:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23000'/></svg>")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
@@ -180,6 +181,56 @@ table.list td:first-child{min-width:8.5em}
 /* 区分は群見出し（本命 3点 など）で示すので、各行の区分列は全幅で省く */
 .tiered th:first-child,.tiered tr[data-o] td:first-child{display:none}
 .tiered tr.wr td{padding-left:6px}
+/* ===== 2026-12 案R「明るい水色」 =====
+   スマホのダークモードでも明るいまま（色は固定）。黒い面は使わない（2号艇の枠色だけは公式の色）。
+   上部バー・メニュー見出し・合計欄に波の帯、本命・抑え・穴は色付きの見出しで分ける */
+body{background:var(--page)}
+.appbar{background:linear-gradient(120deg,#0b72c4,#27aae2 70%,#62d6ef);box-shadow:none}
+.appbar{padding-bottom:14px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,var(--wave-bot) bottom/100% 15px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,var(--wave-bot) bottom/100% 15px no-repeat}
+.brand{color:#fff}
+.menu-btn{background:#ffffff2e;border-radius:10px}
+.drawer-bg{background:#0b3a6659}
+.drawer{box-shadow:-6px 0 18px #0a3a6633}
+.drawer>header{background:linear-gradient(120deg,#0b72c4,#27aae2);min-height:70px;z-index:1}
+.drawer>header{padding-bottom:14px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,var(--wave-bot) bottom/100% 13px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,var(--wave-bot) bottom/100% 13px no-repeat}
+.drawer .dgrp{color:#27aae2;font-weight:900;padding-top:20px}
+.drawer a{border-top-color:#eef3f8}
+.drawer a[aria-current=page]{background:#eef7fd;box-shadow:inset 4px 0 0 #27aae2}
+main.wrap{padding-top:14px}
+.race,.nobet,.rl,.empty,.k,.fresh{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 8px #0b72c414}
+.race{overflow:hidden}
+.race>header{background:#fff;border-bottom:1px solid #e6eef6}
+.race.rec{border:0;box-shadow:0 2px 10px #0b72c41f}
+.race.rec>header{background:#fff}
+.race>header .cd:not(:empty){display:inline-block;background:var(--red);color:#fff;border-radius:10px;padding:3px 10px;margin-left:4px;font-size:15px;line-height:1.4;font-weight:900}
+.v-bet{background:#0b72c4}
+.nobet{border:2px dashed #bfe0f4}
+.count{background:#0b72c4}
+.reason{color:#132a44}
+.tk tr.tg td{border-bottom:0;padding:7px 10px;font-weight:900}
+.tk tr.tg-本命 td{background:#e1f0fc}.tk tr.tg-抑え td{background:#e4f8fc}.tk tr.tg-穴 td{background:#fff0e4}
+.tk tr.tg td::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#0b72c4}
+.tk tr.tg-抑え td::before{background:#3cc3e6}.tk tr.tg-穴 td::before{background:#ff8a3d}
+.tk tr.tg .tier{background:transparent;border:0;color:#132a44;padding:0 4px 0 0;font-size:15px}
+.tk th,.tk td{border-bottom-color:#eef3f8}
+.pbar{display:block;height:6px;border-radius:3px;background:#e8f0f7;margin:5px 0 1px;max-width:150px;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#0b72c4,#62d6ef)}
+tr.p-穴 .pbar i{background:linear-gradient(90deg,#ff8a3d,#ffc08f)}
+.amt{border-color:#cfe3f2;border-radius:8px}
+.sim{position:relative;background:linear-gradient(120deg,#0b72c4,#27aae2);color:#fff;border-radius:0 0 14px 14px;margin-top:22px}
+.sim{padding-top:22px;-webkit-mask:var(--wave-top) top/100% 13px no-repeat,linear-gradient(#000,#000) bottom/100% calc(100% - 12px) no-repeat;mask:var(--wave-top) top/100% 13px no-repeat,linear-gradient(#000,#000) bottom/100% calc(100% - 12px) no-repeat}
+.sim span{color:#dff1fc}.sim b{color:#fff}.sim .s-rg{color:#fff3b0}.sim .neg{color:#ffd2cc}
+.t本命{background:#0b72c4}.t抑え{background:#3cc3e6;color:#fff;border:0}.t穴{background:#ff8a3d;color:#fff}
+.kind.ナイター{background:#12396b;color:#ffe9a8}
+.ven{background:#fff;border-color:#d6e8f5;border-radius:14px}
+.ven[aria-pressed=true]{background:#eef7fd}
+.rl>details>summary:hover,.rl details[open]>summary{background:#f3f9fe}
+.jump a{background:#fff;border-color:#cfe3f2}
+.note{background:#fff;border-radius:0 12px 12px 0}
+.dc tr.grp th{background:#eef7fd}
+h2.sec{border-left-color:#27aae2}
+.guide-video video{background:#dbeef9}
+footer{border-top:0}
 </style>
 </head>
 <body>
@@ -300,8 +351,8 @@ function raceHTML(r, bare){
     const tix = stakes(r.tickets, r);
     const pickHTML = r.pick ? `<p class="pick">★厳選（${esc(r.grade === 'G3' ? 'G3' : r.venue)}）：過去の検証（2026年1〜11月・128R）で的中率83.6%・回収率91.7%だった種類のレースです。まだ件数が少ないため、目安としてご覧ください。買い方はいつもと同じです。</p>` : '';
     body = pickHTML + `<p class="reason">${selTxt(r)}・${tix.length}点${r.value != null ? '・レースの割 ' + r.value.toFixed(2) : ''}</p>
-      <div class="scroll"><table class="tk tiered"><thead><tr><th>区分</th><th>買い目と理由</th><th class="r">想定オッズ</th><th class="r hide-s">期待値</th><th class="r">金額</th></tr></thead><tbody>${tix.map((t,i) => `${i === 0 || tix[i-1].tier !== t.tier ? `<tr class="tg"><td colspan="5"><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span><span class="small">${tix.filter(x => x.tier === t.tier).length}点</span></td></tr>` : ''}
-        <tr data-o="${t.odds ?? ''}" data-p="${t.prob}"><td><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span></td><td>${boats(t.combo)} <span class="small">確率${pct(t.prob)}</span></td>
+      <div class="scroll"><table class="tk tiered"><thead><tr><th>区分</th><th>買い目と理由</th><th class="r">想定オッズ</th><th class="r hide-s">期待値</th><th class="r">金額</th></tr></thead><tbody>${tix.map((t,i) => `${i === 0 || tix[i-1].tier !== t.tier ? `<tr class="tg tg-${esc(t.tier)}"><td colspan="5"><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span><span class="small">${tix.filter(x => x.tier === t.tier).length}点</span></td></tr>` : ''}
+        <tr class="p-${esc(t.tier)}" data-o="${t.odds ?? ''}" data-p="${t.prob}"><td><span class="tier t${esc(t.tier)}">${esc(t.tier)}</span></td><td>${boats(t.combo)} <span class="small">確率${pct(t.prob)}</span><span class="pbar"><i style="width:${Math.round(t.prob / Math.max(...tix.map(x => x.prob || 0), 1e-9) * 100)}%"></i></span></td>
         <td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td><td class="r hide-s">${t.ev != null ? t.ev.toFixed(2) : '—'}</td>
         <td class="r"><input class="amt" type="number" inputmode="numeric" min="0" step="100" value="${t.amt}" id="a-${r.jcd}-${r.rno}-${i}" aria-label="${esc(t.combo)}の金額"></td></tr><tr class="wr"><td colspan="5"><span class="why">理由：${esc(t.why || '')}${t.ev != null ? '・期待値' + t.ev.toFixed(2) : ''}</span></td></tr>`).join('')}</tbody></table></div>
       <div class="sim"><div><span>合計投資</span><b class="s-inv">—</b></div><div><span>予想払戻（モデルの確率×オッズ）</span><b class="s-ev">—</b></div><div><span>予想利益（モデル上）</span><b class="s-pf">—</b></div><div><span>的中時の払戻</span><b class="s-rg">—</b></div></div>

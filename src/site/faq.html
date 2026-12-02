@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0b72c4">
 <title>よくある質問｜3連単 的中重視予想</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* トップページ（template.html）と同じ色・文字。静的なページなので build_site.py がそのまま site/ に写す */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1218);--ink:light-dark(#121419,#e9edf2);--sub:light-dark(#545b66,#a3acb8);--rule:light-dark(#d9dde3,#2a313b);--panel:light-dark(#f4f6f9,#161c24);--blue:light-dark(#0068b7,#2f86d4);--band:light-dark(#0068b7,#0b3a66);--yellow:#ffe100}
+:root{color-scheme:only light;--bg:#ffffff;--page:#eef8fd;--ink:#132a44;--sub:#56708a;--rule:#dbe7f1;--panel:#f3f9fe;--blue:#0b72c4;--band:#0b72c4;--yellow:#ffd966;--red:#ff6550;--ok:#0a8a4a;--grey:#8a9aab;--wave-bot:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23000' transform='translate(0 24) scale(1 -1)'/></svg>");--wave-top:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%23000'/></svg>")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif}
@@ -56,6 +58,21 @@ body.menu-open{overflow:hidden}
 @keyframes slidein{from{transform:translateX(100%)}}
 [id]{scroll-margin-top:72px}
 .pagetitle{font-size:clamp(24px,3.4vw,30px);margin:6px 0 12px;font-weight:900}
+/* ===== 2026-12 案R「明るい水色」 =====
+   スマホのダークモードでも明るいまま（色は固定）。黒い面は使わない（2号艇の枠色だけは公式の色）。
+   上部バー・メニュー見出し・合計欄に波の帯、本命・抑え・穴は色付きの見出しで分ける */
+body{background:var(--page)}
+.appbar{background:linear-gradient(120deg,#0b72c4,#27aae2 70%,#62d6ef);box-shadow:none}
+.appbar{padding-bottom:14px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,var(--wave-bot) bottom/100% 15px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,var(--wave-bot) bottom/100% 15px no-repeat}
+.brand{color:#fff}
+.menu-btn{background:#ffffff2e;border-radius:10px}
+.drawer-bg{background:#0b3a6659}
+.drawer{box-shadow:-6px 0 18px #0a3a6633}
+.drawer>header{background:linear-gradient(120deg,#0b72c4,#27aae2);min-height:70px;z-index:1}
+.drawer>header{padding-bottom:14px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,var(--wave-bot) bottom/100% 13px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,var(--wave-bot) bottom/100% 13px no-repeat}
+.drawer .dgrp{color:#27aae2;font-weight:900;padding-top:20px}
+.drawer a{border-top-color:#eef3f8}
+.drawer a[aria-current=page]{background:#eef7fd;box-shadow:inset 4px 0 0 #27aae2}
 </style>
 </head>
 <body>
