@@ -69,6 +69,7 @@ def main():
             else: miss["3着が買い目外"] += 1
     # 見送りの検証：見送ったレースの12点が当たっていたか（＝見送りで逃した）、外れていたか（＝見送って正解）
     def skip_cat(d):
+        if d.get("skip_kind") == "noex": return "展示が出ないまま締切（展示なしの予想）"
         if d.get("skip_kind") == "data": return "データ不足"
         if d.get("skip_kind") == "value": return "割が悪い"
         rs = "／".join(d.get("skip_reason") or [])

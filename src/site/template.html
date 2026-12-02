@@ -264,7 +264,7 @@ footer{border-top:0}
 <h3>文章で読む</h3>
 <ol class="guide-list"><li><b>トップの「今日のおすすめ」を見る。</b> 締切前の「予想あり」のレースが締切の早い順に並び、12点の買い目が本命・抑え・穴に分かれて出ます。最終判定時刻はサイト側で予想を計算した時刻、締切の残り時間は端末の時計で動きます。</li>
 <li><b>ほかのページは右上の「メニュー」（3本線）から開く。</b> 開催中のレース（会場ごとの状態・見送りの参考予想）、ライブ映像、成績、履歴、外れの分析、よくある質問、予算の設定があります。予想は自動で計算されます。</li>
-<li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「見送り」は必要なデータが足りない場合や条件を満たさなかった場合で、理由がレースに表示されます。見送りでも「参考予想」（おすすめではない12点）を記録用に出しています。「締切済」は受付終了です。</li></ol>
+<li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「展示前（参考予想）」は展示タイムがまだ出ていないレースで、展示を使わない予想を参考として出しています（展示が出たら判定し直します）。「見送り」は条件を満たさなかった場合などで、理由がレースに表示されます。見送りでも「参考予想」（おすすめではない12点）を記録用に出しています。「締切済」は受付終了です。</li></ol>
 <h3>どうやって予想する？</h3><p>展示タイム、モーターの成績、選手のコース別成績などから、3連単の組み合わせごとに確率を推定します。上位12点の確率の合計（自信度）と確率の形から「12点が当たる見込み」（レース選びの点数）を出し、基準に届くか、データがそろっているか、風が強すぎないかを確認して判定します。</p>
 <h3>取得時刻が古いのはなぜ？</h3><p>出走表は事前に取得できます。展示やオッズは別のタイミングで取得します。更新が遅れると前回公開したデータが残ります。画面の再読み込みで確認できるのは、すでに公開された最新版です。</p>
 <p>ほかの疑問は<a href="faq.html">よくある質問</a>にまとめています。</p>
@@ -323,13 +323,14 @@ function stakes(tix, r){
 function verdict(r){
   if (isClosed(r)) return ['締切済', 'v-wait'];
   if (r.state === 'waiting') return ['判定待ち', 'v-wait'];
+  if (r.state === 'skip' && r.skip_kind === 'noex') return ['展示前（参考予想）', 'v-wait'];
   if (r.state === 'skip') return [r.skip_kind === 'data' ? '見送り（データ不足）' : '見送り', r.skip_kind === 'data' ? 'v-data' : 'v-skip'];
   return ['予想あり', 'v-bet'];
 }
 function dcHTML(r){
   const now = jstNow();
   const one = d => {
-    const st = d.ok === true ? '<span class="ok">取得済み</span>' : d.ok === false ? '<span class="ng">取得できません</span>' : '<span class="na">未判定</span>';
+    const st = d.ok === true ? '<span class="ok">取得済み</span>' : d.ok === false ? '<span class="ng">取得できません</span>' : d.ok === 'none' ? '<span class="na">公式に掲載なし</span>' : '<span class="na">未判定</span>';
     let stale = '';
     if (d.ok === true && /^(オッズ |水面気象)/.test(d.item) && d.at && /^\d\d:\d\d$/.test(d.at) && !isClosed(r) && (now - at(d.at)) > 15 * 60000) stale = '<br><span class="stale">取得から15分以上経過</span>';
     return `<tr><td><span class="kd ${d.kind === '非公式' ? 'k-un' : 'k-of'}">${esc(d.kind || '公式')}</span> ${esc(d.item)}</td><td>${st}${d.note ? '<br><span class="small">' + esc(d.note) + '</span>' : ''}<span class="mob small"><br>${esc(d.at || '—')}・${esc(d.src)}</span>${stale ? '<span class="mob">' + stale + '</span>' : ''}</td><td class="r hide-s">${esc(d.at || '—')}${stale}</td><td class="small hide-s">${esc(d.src)}</td></tr>`;
@@ -341,6 +342,7 @@ function dcHTML(r){
 }
 function selTxt(r){
   const s = r.select2;
+  if (r.model === 'noex') return `自信度 ${pct(r.conf)}（展示タイムを使わない予想）`;
   if (C.select === 'select2' && s && s.score != null) return `レース選びの点数 ${s.score.toFixed(2)}（基準 ${s.thr.toFixed(2)}）・自信度 ${pct(r.conf)}`;
   return `自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）`;
 }
@@ -360,8 +362,8 @@ function raceHTML(r, bare){
   } else if (r.state === 'skip' && !isClosed(r)) {
     const rt = r.tickets || [];
     body = `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>` + (rt.length ? `
-      <details class="refp"><summary>参考予想 ${rt.length}点（見送り・おすすめではありません）</summary>
-      <p class="small">見送ったレースでも、あとで結果と照らして次に活かすために予想を立てて記録しています。おすすめの成績には含めません。金額の配分は出しません。</p>
+      <details class="refp"><summary>参考予想 ${rt.length}点（${r.skip_kind === 'noex' ? '展示前' : '見送り'}・おすすめではありません）</summary>
+      <p class="small">${r.skip_kind === 'noex' ? '展示タイムがまだ出ていないため、展示を使わない予想で出しています。展示が出たら本番の予想で判定し直し、条件を満たせばおすすめになります。' : '見送ったレースでも、あとで結果と照らして次に活かすために予想を立てて記録しています。'}おすすめの成績には含めません。金額の配分は出しません。</p>
       <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${rt.map((t,i) => `<tr><td>${i+1}</td><td>${boats(t.combo)}</td><td class="r">${pct(t.prob)}</td><td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
       <p class="small">${selTxt(r)}</p></details>` : '');
   } else if (r.state === 'waiting' && !isClosed(r)) {
@@ -406,7 +408,7 @@ function renderToday(){
   const el = document.getElementById('v-today');
   const {races, open} = openRaces();
   const bets = races.filter(r => r.state === 'bet' && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline));
-  const waiting = races.filter(r => r.state === 'waiting' && !isClosed(r)).length;
+  const waiting = races.filter(r => (r.state === 'waiting' || r.skip_kind === 'noex') && !isClosed(r)).length;
   let h = `<div class="pagehead"><h2>今日のおすすめ</h2><span class="count${bets.length ? '' : ' zero'}">${bets.length}レース</span></div>
     <p class="status">最終判定 <b>${esc(jstStamp(L.generated).slice(11))}</b>（日本時間）・開催中 ${open.length}場${waiting ? `・判定待ち ${waiting}R` : ''}<br><span class="age"></span></p>`;
   if (bets.length > 1) h += `<nav class="jump" aria-label="おすすめのレース">${bets.map(r => `<a href="#today/r-${r.jcd}-${r.rno}">${esc(r.venue)}${esc(r.rno)}R ${esc(r.deadline)}</a>`).join('')}</nav>`;
@@ -428,7 +430,7 @@ function renderRaces(){
   let h = `<div class="pagehead"><h2>開催中のレース</h2><span class="count zero">${open.length}場</span></div>
     <p class="status">最終判定 <b>${esc(jstStamp(L.generated).slice(11))}</b>（日本時間）。「締切まで」は端末の時計で動く残り時間です。各データの取得時刻はレースの「データの取得状況」で確認できます。</p>`;
   h += open.length ? `<div class="board">${open.map(v => { const n = nextOf(v); const [vt] = verdict(n);
-      return `<button class="ven" data-v="${v.jcd}" aria-pressed="${v.jcd === selV}"><span class="vn"><b>${esc(v.venue)}</b><span class="kind ${esc(v.kind)}">${esc(v.kind)}</span></span><span class="nx">次は <strong>${esc(n.rno)}R</strong>・締切 ${esc(n.deadline)}</span><span class="cd" data-dl="${esc(n.deadline)}"></span><span class="vst ${n.state}">${vt}</span>${v.newmotor >= 0.3 ? '<span class="ng" style="font-size:12px;white-space:normal">新モーター期間（データ不足で見送りが増えます）</span>' : ''}</button>`; }).join('')}</div>`
+      return `<button class="ven" data-v="${v.jcd}" aria-pressed="${v.jcd === selV}"><span class="vn"><b>${esc(v.venue)}</b><span class="kind ${esc(v.kind)}">${esc(v.kind)}</span></span><span class="nx">次は <strong>${esc(n.rno)}R</strong>・締切 ${esc(n.deadline)}</span><span class="cd" data-dl="${esc(n.deadline)}"></span><span class="vst ${n.state}">${vt}</span>${v.newmotor >= 0.3 ? '<span class="ng" style="font-size:12px;white-space:normal">新モーター期間（モーター実績0.00の艇が多い時期）</span>' : ''}</button>`; }).join('')}</div>`
     : `<div class="empty"><b>今開催中の会場はありません</b><p class="small">今日のレースはすべて締切済みです。</p></div>`;
   if (done.length) h += `<p class="done">本日終了：${done.map(v => esc(v.venue)).join('・')}</p>`;
   if (selV != null) {

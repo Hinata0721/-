@@ -27,6 +27,16 @@ W = ROOT + "/work"
 # 展示は締切の約15〜25分前に出るので、それより先のレースは取っても予想できない。取得を減らして更新を速くするため（2026-12-02）
 NEAR_MIN = int(os.environ.get("PREDICT_NEAR_MIN", "35"))
 CFG = json.load(open(f"{W}/engine_config.json"))
+# 展示タイムがまだ出ていない（または公式に出なかった）レース用の「展示なしの予想」（2026-12-02）。
+# work/win_model_noex.txt：本番と同じ学習範囲・作り方で、展示タイム（4項目）と風・波を除いて学習（src/scripts/fallback_study.py）。
+# 過去の検証：基準を超えたレースは最終テスト（2026-01〜11）1,992R・的中81.1%だが、実際に展示が出なかったレースでは16R・75%。
+# そのため参考予想としてだけ出し、おすすめにはしない（展示が出たら本番の予想に切り替わる）。
+NOEX_REMOVED = ["ex_time", "ex_rank", "ex_diff", "ex_dev", "wind", "wave"]
+NOEX_FILE = f"{W}/win_model_noex.txt"
+try:
+    NOEX = json.load(open(f"{W}/fallback_study.json"))["noex"]
+except Exception:
+    NOEX = None
 JST = dt.timezone(dt.timedelta(hours=9))
 VENUES = {1:'桐生',2:'戸田',3:'江戸川',4:'平和島',5:'多摩川',6:'浜名湖',7:'蒲郡',8:'常滑',9:'津',10:'三国',11:'びわこ',12:'住之江',13:'尼崎',14:'鳴門',15:'丸亀',16:'児島',17:'宮島',18:'徳山',19:'下関',20:'若松',21:'芦屋',22:'福岡',23:'唐津',24:'大村'}
 
@@ -52,7 +62,7 @@ def reasons_for(row, role):
     else:
         r.append(f"{int(row.lane)}コース3着内率 {row.rc_top3*100:.0f}%")
     r.append(f"全国勝率 {row.nat_win:.2f}（{int(row.nat_win_rank)}位）")
-    r.append(f"展示タイム {row.ex_time:.2f}（{int(row.ex_rank)}位）")
+    if pd.notna(row.ex_time): r.append(f"展示タイム {row.ex_time:.2f}（{int(row.ex_rank)}位）")
     r.append(f"モーター2連率 {row.motor_2:.1f}%（{int(row.motor_2_rank)}位）")
     if row.loc_win > 0:
         r.append(f"当地勝率 {row.loc_win:.2f}")
@@ -114,24 +124,38 @@ def run(day=None, now=None):
         r = _sp.run(["curl", "-s", "-f", "-m", "60", f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"], capture_output=True)
         if _time.time() - _t0 > 8: print(f"[fetch-slow] pointrank jcd={jcd} {_time.time() - _t0:.0f}s curl={r.returncode}", flush=True)
         html = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
-        return jcd, ((parse_pointrank(html) if html else None), now_jst().strftime("%H:%M"))
+        v = parse_pointrank(html) if html else None
+        if v == {} and "heading2_title" not in html: v = None  # 開催ページとして読めていない時は「掲載なし」と決めない
+        return jcd, (v, now_jst().strftime("%H:%M"))
     # 公式ページは1ページ8〜10秒かかる（GitHub の実行環境から）。順番に待たず、まとめて同時に取る（2026-12-02）
     EX = ThreadPoolExecutor(32)
     f_rl = {k: EX.submit(get_rl, k) for k in open_keys}
-    f_pr = {j: EX.submit(get_pr, j) for j in sorted({k[0] for k in open_keys})}
+    # 得点率は、その開催の公式ページに掲載がないと分かった場はその日のうちは取りに行かない（掲載なしは日中変わらないため。2026-12-02）
+    PR_ABSENT_FN = f"{W}/pointrank_absent.json"
+    try:
+        pr_absent = json.load(open(PR_ABSENT_FN))
+        pr_absent = set(pr_absent.get(str(day), [])) if isinstance(pr_absent, dict) else set()
+    except Exception:
+        pr_absent = set()
+    f_pr = {j: EX.submit(get_pr, j) for j in sorted({k[0] for k in open_keys}) if j not in pr_absent}
     bi = dict(EX.map(get_bi, [x for _, x in near_races.iterrows()]))
     _t(f"直前情報 {len(bi)}R")
 
+    # 締切前のすべてのレースの特徴量を作る。展示タイムが6艇そろったレースは本番のモデル、
+    # そろわないレース（締切の遠いレース・展示がまだ出ていない／出なかったレース）は展示なしの予想（参考）を出す（2026-12-02）
+    use_noex = os.path.exists(NOEX_FILE) and os.environ.get("PREDICT_NOEX", "1") == "1"
     live_kb, live_kr = [], []
-    for (jcd, rno), info in bi.items():
-        if not info or not info["boats"]: continue
-        ext = [info["boats"].get(l, {}).get("ex_time") for l in range(1, 7)]
-        if any(e is None for e in ext): continue
+    for _, x in open_races.iterrows():
+        jcd, rno = int(x.jcd), int(x.rno)
+        info = bi.get((jcd, rno))
+        ext = [((info or {}).get("boats") or {}).get(l, {}).get("ex_time") for l in range(1, 7)]
+        full = all(e is not None for e in ext)
+        if not full and not use_noex: continue
         for _, b in bb_today[(bb_today.jcd == jcd) & (bb_today.rno == rno)].iterrows():
             live_kb.append(dict(date=pd.Timestamp(day), jcd=jcd, rno=rno, finish=None, finish_raw=None, lane=b.lane,
-                                toban=b.toban, motor_no=b.motor, boat_no=b.boat, ex_time=info["boats"][b.lane]["ex_time"],
+                                toban=b.toban, motor_no=b.motor, boat_no=b.boat, ex_time=info["boats"][b.lane]["ex_time"] if full else np.nan,
                                 course=None, st_race=None))
-        w = info.get("weather", {})
+        w = (info or {}).get("weather", {}) if full else {}
         live_kr.append(dict(date=pd.Timestamp(day), jcd=jcd, rno=rno, race_name="", weather="", wind_dir="",
                             wind=w.get("wind") or 0, wave=w.get("wave") or 0, tri=None, tri_pay=None, tri_pop=None,
                             trio=None, trio_pay=None, exa=None, exa_pay=None))
@@ -152,13 +176,19 @@ def run(day=None, now=None):
         df = df[df.date == pd.Timestamp(day)]
         df = df[df.groupby(["jcd", "rno"])["lane"].transform("size") == 6].sort_values(["jcd", "rno", "lane"])
         if len(df):
-            m = lgb.Booster(model_file=f"{W}/{CFG.get('model_file', 'win_model.txt')}")
-            P = m.predict(df[FEATS]).reshape(-1, 6); P = P / P.sum(1, keepdims=True)
-            C = combo_probs(P, CFG["a"], CFG["b"])
-            for n, ((jcd, rno), g) in enumerate(df.groupby(["jcd", "rno"], sort=False)):
-                preds[(jcd, rno)] = (P[n], C[n], g.reset_index(drop=True))
+            exn = df.groupby(["jcd", "rno"])["ex_time"].transform("count")
+            for kind_, part in (("main", df[exn == 6]), ("noex", df[exn < 6])):
+                if not len(part): continue
+                if kind_ == "main":
+                    m = lgb.Booster(model_file=f"{W}/{CFG.get('model_file', 'win_model.txt')}"); fs_ = FEATS
+                else:
+                    m = lgb.Booster(model_file=NOEX_FILE); fs_ = [f for f in FEATS if f not in NOEX_REMOVED]
+                P = m.predict(part[fs_]).reshape(-1, 6); P = P / P.sum(1, keepdims=True)
+                C = combo_probs(P, CFG["a"], CFG["b"])
+                for n, ((jcd, rno), g) in enumerate(part.groupby(["jcd", "rno"], sort=False)):
+                    preds[(jcd, rno)] = (P[n], C[n], g.reset_index(drop=True), kind_)
 
-    _t(f"モデル {len(preds)}R")
+    _t(f"モデル {len(preds)}R（展示なしの予想 {sum(1 for v in preds.values() if v[3] == 'noex')}R）")
     N = CFG["N"]; thr = CFG["thr"]
     bfile = ROOT + f"/raw/B/b{day:%y%m%d}.lzh"
     b_time = dt.datetime.fromtimestamp(os.path.getmtime(bfile), JST).strftime("%m/%d %H:%M")
@@ -188,6 +218,10 @@ def run(day=None, now=None):
     rl_map = dict(f.result() for f in f_rl.values())
     other_map = {k: {kind: f_oth[(k, kind)].result() for kind in OTHER} for k in keys}
     pr_map = dict(f.result() for f in f_pr.values())
+    new_absent = pr_absent | {j for j, (v, _) in pr_map.items() if v == {}}
+    for j in pr_absent: pr_map[j] = ({}, None)
+    if new_absent != pr_absent:
+        json.dump({str(day): sorted(new_absent)}, open(PR_ABSENT_FN, "w"))
     EX.shutdown(wait=True)
     _t(f"オッズ・出走表 {len(keys)}R/{len(open_keys)}R")
     # odds history (every refresh appends a snapshot)
@@ -275,40 +309,41 @@ def run(day=None, now=None):
         dc = [chk("出走表（級別・勝率・2連率・体重）", len(boats) == 6, b_time, SRC_B),
               chk("全国・当地の3連対率", None if far else r3_ok, rlt, SRC_RL, FAR if far else "" if r3_ok else "取得できません"),
               chk("F・L・平均ST", None if far else fl_ok, rlt, SRC_RL, FAR if far else "" if fl_ok else "取得できません"),
-              chk("モーター番号・2連対率", motor_ok, b_time, SRC_B, "" if motor_ok else f"{motor_zero}号艇は実績なし（0.00・新モーター等）"),
+              chk("モーター番号・2連対率", len(boats) == 6, b_time, SRC_B, "" if motor_ok else f"{motor_zero}号艇は公式の値が0.00（新モーターでまだ実績なし）。0.00のまま予想に使います（過去の検証でこの種のレースも的中80%以上）"),
               chk("ボート番号・2連対率", bool(len(boats) == 6 and boats.boat_2.notna().all()), b_time, SRC_B),
               chk("今節成績（各レースの着順）", None if far else bool(rl), rlt, SRC_RL, FAR if far else (f"今節の着順 {ser_cnt}件" if ser_cnt else "今節はまだ出走なし") if rl else "取得できません"),
-              chk("得点率", None if (far and pr is None) else bool(pr_hit), prt, "boatrace.jp 得点率一覧", f"{len(pr_hit)}艇分" if pr_hit else FAR if (far and pr is None) else "取得できません（この開催は公式ページに得点率の掲載なし）"),
-              chk("準優進出の目安", False, None, "—", "取得できません（公式サイトに掲載なし）"),
-              chk("展示タイム・展示ST", ex_ok, bt, SRC_BI, "" if ex_ok else "このサイトでは未取得（公式の展示は通常、締切の約15〜20分前に出ます）"),
+              chk("得点率", None if (far and pr is None) else True if pr_hit else "none" if pr == {} else False, prt, "boatrace.jp 得点率一覧",
+                  f"{len(pr_hit)}艇分" if pr_hit else FAR if (far and pr is None) else "この開催は公式ページに得点率の掲載がありません（予想には使わない項目です）" if pr == {} else "取得できません"),
+              chk("展示タイム・展示ST", None if far else ex_ok, bt, SRC_BI, FAR if far else "" if ex_ok else "公式にまだ出ていません（展示は締切の2〜25分前ごろに出ます。出るまでは展示を使わない予想を参考として出します）" if info else "公式ページを読み込めませんでした（次の更新で取り直します）"),
               chk("チルト・プロペラ", tilt_ok if info else None, bt, SRC_BI, "" if tilt_ok else ("このサイトでは未取得" if not ex_ok else "取得できません")),
               chk("スタート展示の進入・並び", bool(entry_txt) if ex_ok else None, bt, SRC_BI, f"進入 {entry_txt}" if entry_txt else "このサイトでは未取得"),
-              None,  # course stats
+              None,  # course stats（下の IDX_RC）
               chk("場のコース別1着率", True, f"{hist_to}までの結果", SRC_K),
               chk("水面気象（風向・風速・波高・気温・水温）", wx_ok if info else None, bt, SRC_BI,
                   f"風{w.get('wind')}m・波{w.get('wave')}cm・気温{w.get('temp')}℃・水温{w.get('water')}℃" + (f"・風向コード{wd.split('is-wind')[-1]}（公式ページの風向表示の番号）" if "is-wind" in wd else "・風向は取得できません") if w.get("wind") is not None else "このサイトでは未取得"),
-              chk("前走成績（着順・ST）", prev_any, bt, SRC_BI, "公式ページに前走の記載なし" if not prev_any else ""),
+              chk("前走成績（着順・ST）", None if far else prev_any if not info else (True if prev_any else "none"), bt, SRC_BI, FAR if far else "" if prev_any else "公式ページに前走の記載がありません（節の初日など）" if info else "取得できません"),
               chk("部品交換", bool(info and info["boats"]), bt, SRC_BI, (parts_txt or "交換なし") if info and info["boats"] else "このサイトでは未取得"),
-              chk("前検タイム", False, None, "—", "取得できません（公式サイトに掲載なし）"),
-              None,  # odds 3t
+              None,  # odds 3t（下の IDX_O3）
               ochk("オッズ 3連複", "odds3f"), ochk("オッズ 2連単・2連複", "odds2tf"), ochk("オッズ 単勝・複勝", "oddstf"),
               chk("オッズの変化記録", (snap_n.get(key, 0) > 0) if key in odds_map else None, None, "このサイトの記録", f"{snap_n.get(key, 0)}回取得（10分ごと）" if key in odds_map else "展示の取得後に記録開始"),
               chk("結果（着順・決まり手・ST・払戻）", None, None, SRC_K, "レース後、翌日に照合")]
+        IDX_RC = next(i for i, d in enumerate(dc) if d is None); IDX_O3 = next(i for i, d in enumerate(dc) if d is None and i > IDX_RC)
+        pkind = None
         if key in preds:
-            P, C, g = preds[key]
+            P, C, g, pkind = preds[key]
             rc_ok = bool((g.rc_n >= 1).all())
             short = [int(r.lane) for _, r in g.iterrows() if r.rc_n < 1]
-            dc[11] = chk("選手のコース別成績（1着率・連対率・平均ST）", rc_ok, f"{hist_to}までの結果", SRC_K, "" if rc_ok else f"{short}号艇は該当コースの記録なし")
+            dc[IDX_RC] = chk("選手のコース別成績（1着率・連対率・平均ST）", True, f"{hist_to}までの結果", SRC_K, "" if rc_ok else f"{short}号艇はこのコースで走った記録がまだありません（記録なしとして予想に使います。過去の検証でこの種のレースも的中80%以上）")
         else:
             P = None
-            dc[11] = chk("選手のコース別成績（1着率・連対率・平均ST）", None, f"{hist_to}までの結果", SRC_K, "展示の取得後に判定")
+            dc[IDX_RC] = chk("選手のコース別成績（1着率・連対率・平均ST）", None, f"{hist_to}までの結果", SRC_K, "予想の計算後に判定")
         odds = {}
         if key in odds_map:
             odds, ot = odds_map[key]
-            dc[17] = chk("オッズ 3連単", bool(odds), ot if odds else None, SRC_O, "" if odds else "取得できません")
+            dc[IDX_O3] = chk("オッズ 3連単", bool(odds), ot if odds else None, SRC_O, "" if odds else "取得できません")
             item["odds_fetched"] = ot if odds else None
         else:
-            dc[17] = chk("オッズ 3連単", None, None, SRC_O, "展示の取得後に取得")
+            dc[IDX_O3] = chk("オッズ 3連単", None, None, SRC_O, "展示の取得後に取得")
         vs = vstat.get(str(key[0]), {})
         if vs.get("tide") == "あり":
             if key[0] in tide_mod.STATION:
@@ -323,13 +358,13 @@ def run(day=None, now=None):
         fc, fct = jma_fc(key[0])
         dc.append(chk("天気予報（今日）", bool(fc), fct if fc else None, f"気象庁 天気予報・{fc['office']}" if fc else "気象庁 天気予報",
                       (f"{fc['area']}：{fc['weather']}／{fc['wind']}（{fc['reported']}発表）。公式の水面気象と同じ項目ではないため照合なし" if fc else "取得できません"), "非公式"))
-        dc.append(chk("マクールのレース情報", False, None, "マクール（macour.jp）", "取得できません（この作業環境からは接続できません）", "非公式"))
-        dc.append(chk("新聞の展示評価・記者コメント", False, None, "日刊スポーツ ほか", "取得できません（サイトの取得ルールでAIによる取得が禁止されているため取得していません）", "非公式"))
         dc = [d if d is not None else chk("（未判定）", None, None, "—") for d in dc]
         item["datacheck"] = dc
         if P is None:
             item["state"] = "waiting"; results.append(item); continue
-        missing = [d["item"] for d in dc if d["item"] in ("展示タイム・展示ST", "モーター番号・2連対率", "選手のコース別成績（1着率・連対率・平均ST）") and not d["ok"]]
+        # 見送りの理由になる「データ不足」は、取得できなかった項目だけ。モーター0.00（新モーター）とコース記録なしは
+        # 公式の値・過去の記録そのもので、欠けているわけではない。本番の検証（select2：2,087R・81.8%）もこれらを含めた数字（2026-12-02）
+        missing = [] if pkind == "noex" else [d["item"] for d in dc if d["item"] == "展示タイム・展示ST" and not d["ok"]]
         order = np.argsort(-C)[:N]
         conf = float(C[order].sum())
         st = info.get("st", {}) if info else {}
@@ -352,7 +387,14 @@ def run(day=None, now=None):
         if vrec and vrec["n"] >= CFG.get("cat_min_n", 50) and vrec["roi"] < CFG.get("roi_target", 0.9):
             flags.append(f"この場のライブ回収率 {vrec['roi']*100:.0f}%（{vrec['n']}R）が90%未満のため絞り込み")
         item["flags"] = flags
-        if CFG.get("select") == "select2" and S2CFG:
+        item["model"] = pkind; item["near"] = key in near_set
+        if pkind == "noex":
+            # 展示なしの予想：参考予想としてだけ出す（おすすめにはしない）。展示が6艇そろったら本番の予想に切り替わる
+            item["state"] = "skip"; item["skip_kind"] = "noex"
+            item["info_flags"] = []
+            exnote = f"締切の{NEAR_MIN}分前から展示を取得します" if far else "展示タイムがまだ出ていません" if info else "公式ページを読み込めませんでした。次の更新で取り直します"
+            item["skip_reason"] = [f"展示前の予想（{exnote}）。展示が出たら本番の予想で判定します"]
+        elif CFG.get("select") == "select2" and S2CFG:
             # 2026-12-02 からの本番：レース選びの二段目（work/select2.json）。見送り条件はデータ不足・風速・場のライブ成績だけ
             # （検証と同じ条件。軸艇の枠なり・部品交換は表示だけで見送りにはしない）
             sc2 = float(_S2.score(P, C, S2CFG)[0]); th2 = float(S2CFG["thr"])
@@ -382,7 +424,8 @@ def run(day=None, now=None):
             tier = "本命" if rank <= CFG["tiers"][0] else ("抑え" if rank <= CFG["tiers"][1] else "穴")
             od = odds.get(f"{a}-{b}-{c}")
             ra, rb, rc = rows[a], rows[b], rows[c]
-            why = (f"{a}号艇1着：{a}コース1着率{ra.rc_win*100:.0f}%・展示{int(ra.ex_rank)}位／"
+            exr = f"展示{int(ra.ex_rank)}位" if pd.notna(ra.ex_rank) else "展示前"
+            why = (f"{a}号艇1着：{a}コース1着率{ra.rc_win*100:.0f}%・{exr}／"
                    f"{b}号艇2着：{b}コース2連率{rb.rc_top2*100:.0f}%・勝率{rb.nat_win:.2f}／"
                    f"{c}号艇3着：{c}コース3着内率{rc.rc_top3*100:.0f}%・モーター{rc.motor_2:.0f}%")
             tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(C[ci]), tier=tier, odds=od,
@@ -402,8 +445,13 @@ def run(day=None, now=None):
         if S2CFG:
             try:
                 sc = float(_S2.score(P, C, S2CFG)[0])
-                item["select2"] = dict(score=round(sc, 4), thr=round(S2CFG["thr"], 4),
-                                       go=bool(sc >= S2CFG["thr"] and not missing and (w.get("wind") or 0) <= S2CFG.get("max_wind", 4)))
+                if pkind == "noex":
+                    th_ = (NOEX or {}).get("thr")
+                    item["select2"] = dict(score=round(sc, 4), thr=round(th_, 4) if th_ is not None else None, model="noex",
+                                           go=False, would_go=bool(th_ is not None and sc >= th_))
+                else:
+                    item["select2"] = dict(score=round(sc, 4), thr=round(S2CFG["thr"], 4),
+                                           go=bool(sc >= S2CFG["thr"] and not missing and (w.get("wind") or 0) <= S2CFG.get("max_wind", 4)))
             except Exception as e:
                 item["select2"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。今の配分（払戻をそろえる）で買った場合の期待払戻÷投資
@@ -430,7 +478,7 @@ def run(day=None, now=None):
     # 場の特性（公式データから計算）: features の v_* 列（その日より前の結果から）
     vt = {}
     if live_kb:
-        for (jcd, rno), (P_, C_, g_) in preds.items():
+        for (jcd, rno), (P_, C_, g_, _k) in preds.items():
             r0 = g_.iloc[0]
             vt[jcd] = {k: (None if pd.isna(r0.get(k)) else float(r0.get(k))) for k in _F.VENUE_FEATS}
     for it in results:
@@ -456,7 +504,7 @@ if __name__ == "__main__":
     json.dump(out, open(f"{W}/live_today.json", "w"), ensure_ascii=False, default=float)
     with open(f"{W}/live_log.jsonl", "a", encoding="utf-8") as f:
         for r in out["races"]:
-            if r["state"] in ("bet", "skip"):
+            if r["state"] in ("bet", "skip") and not (r.get("model") == "noex" and not r.get("near")):
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
@@ -464,7 +512,7 @@ if __name__ == "__main__":
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
-                                        version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
+                                        model=r.get("model"), version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))
     # 締切が近いのに展示が取れず予想できていないレース（取りこぼしの調査用。ログに出すだけ）
@@ -475,4 +523,9 @@ if __name__ == "__main__":
             left = (h * 60 + m) - (_now.hour * 60 + _now.minute)
             if 0 < left <= 12:
                 print(f"[waiting-near] {r['venue']}{r['rno']}R 締切{r['deadline']}（あと{left}分）展示未取得")
+        if r.get("model") == "noex" and r.get("near") and r.get("deadline"):
+            h, m = map(int, r["deadline"].split(":"))
+            left = (h * 60 + m) - (_now.hour * 60 + _now.minute)
+            if 0 < left <= 12:
+                print(f"[noex-near] {r['venue']}{r['rno']}R 締切{r['deadline']}（あと{left}分）展示なしの予想で記録")
     _t("完了")
