@@ -42,7 +42,7 @@ def main():
     fn = f"{W}/live_record.json"
     rec = json.load(open(fn, encoding="utf-8")) if os.path.exists(fn) else {}
     rec["select2"] = out
-    json.dump(rec, open(fn, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float)
+    json.dump(rec, open(fn, "w", encoding="utf-8"), ensure_ascii=False, default=float)
     print(json.dumps(out, ensure_ascii=False, default=float))
 
 if __name__ == "__main__":
