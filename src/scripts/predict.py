@@ -18,6 +18,7 @@ from model import combo_probs, PERMS
 from scrape_official import fetch, parse_beforeinfo, parse_odds3t, parse_racelist, parse_odds_simple, parse_pointrank
 import scrape_official as _SO
 import select2 as _S2
+import explain as _EX
 try:
     S2CFG = _S2.load(ROOT)
 except Exception:
@@ -174,6 +175,7 @@ def run(day=None, now=None):
                             trio=None, trio_pay=None, exa=None, exa_pay=None))
     results = []
     preds = {}
+    contribs = {}
     if live_kb:
         kr, kb, br, bb = features.load()
         _t("過去データ読み込み")
@@ -198,8 +200,14 @@ def run(day=None, now=None):
                     m = lgb.Booster(model_file=NOEX_FILE); fs_ = [f for f in FEATS if f not in NOEX_REMOVED]
                 P = m.predict(part[fs_]).reshape(-1, 6); P = P / P.sum(1, keepdims=True)
                 C = combo_probs(P, CFG["a"], CFG["b"])
+                # 各艇の確率への項目ごとの寄与（理由の表示用。explain.py）。失敗しても予想は続ける
+                try:
+                    SH = np.asarray(m.predict(part[fs_], pred_contrib=True)).reshape(-1, 6, len(fs_) + 1)
+                except Exception as e_:
+                    print("WARN contrib", e_); SH = None
                 for n, ((jcd, rno), g) in enumerate(part.groupby(["jcd", "rno"], sort=False)):
                     preds[(jcd, rno)] = (P[n], C[n], g.reset_index(drop=True), kind_)
+                    contribs[(jcd, rno)] = (SH[n] if SH is not None else None, fs_)
 
     _t(f"モデル {len(preds)}R（展示なしの予想 {sum(1 for v in preds.values() if v[3] == 'noex')}R）")
     N = CFG["N"]; thr = CFG["thr"]
@@ -502,6 +510,13 @@ def run(day=None, now=None):
         item["pick"] = bool(item["state"] == "bet" and (int(item["jcd"]) in pk.get("jcd", []) or grade in pk.get("grade", [])))
         item["boat_reasons"] = {l: reasons_for(rows[l], "1着" if l == axis else "2-3着") for l in rows}
         item["axis"] = axis
+        # 予想・見送りの理由（判断に使った数字だけから作る。explain.py）
+        try:
+            sh_, fs_e = contribs.get(key, (None, FEATS))
+            item["explain"] = _EX.build(item, P, C, preds[key][2], sh_, fs_e, [t["combo"] for t in tickets], pkind, S2CFG, CFG,
+                                        near_min=NEAR_MIN, venue=item["venue"])
+        except Exception as e_:
+            print("WARN explain", key, e_)
         results.append(item)
     # 場の特性（公式データから計算）: features の v_* 列（その日より前の結果から）
     vt = {}
