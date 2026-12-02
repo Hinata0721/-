@@ -290,10 +290,12 @@ def run(day=None, now=None):
     def get_other1(key, kind):
         html = fetch(kind, hd, key[0], key[1], use_cache=False)
         return (parse_odds_simple(html) if html else None, now_jst().strftime("%H:%M"))
-    f_oth = {(k, kind): EX.submit(get_other1, k, kind) for k in keys for kind in OTHER}
+    # 3連単以外のオッズ（表示と記録用）は、レースごとに1回だけ取る（予想には使わないため。2026-12-03）
+    f_oth = {(k, kind): EX.submit(get_other1, k, kind) for k in keys for kind in OTHER
+             if kind not in (STATE["odds"].get(sk(k)) or {}).get("other", {})}
     odds_map = dict(f.result() for f in f_odds.values())
     rl_map = dict(f.result() for f in f_rl.values())
-    other_map = {k: {kind: f_oth[(k, kind)].result() for kind in OTHER} for k in keys}
+    other_map = {k: {kind: f_oth[(k, kind)].result() for kind in OTHER if (k, kind) in f_oth} for k in keys}
     pr_map = dict(f.result() for f in f_pr.values())
     # 取れた結果を残し、今回取らなかった分は前回の結果を使う
     for k, (v, at_) in rl_map.items():
@@ -306,12 +308,15 @@ def run(day=None, now=None):
         if pr_map.get(j, (None,))[0] is None and str(j) in STATE["pr"]: pr_map[j] = tuple(STATE["pr"][str(j)])
     for k in keys:
         o3_, ot_ = odds_map.get(k, ({}, None))
-        if o3_: STATE["odds"][sk(k)] = dict(o3=[o3_, ot_], other={kd: list(other_map[k][kd]) for kd in OTHER if other_map[k][kd][0]})
+        if o3_:
+            prev_ = (STATE["odds"].get(sk(k)) or {}).get("other", {})
+            STATE["odds"][sk(k)] = dict(o3=[o3_, ot_], other={**prev_, **{kd: list(v) for kd, v in other_map[k].items() if v[0]}})
     odds_shown = dict(odds_map)
     for k in near_set:
         c = STATE["odds"].get(sk(k))
         if c and not (odds_shown.get(k) or ({},))[0]:
             odds_shown[k] = tuple(c["o3"])
+        if c:
             other_map.setdefault(k, {}); [other_map[k].setdefault(kd, tuple(v)) for kd, v in c.get("other", {}).items()]
     try:
         json.dump(STATE, open(STATE_FN, "w"), ensure_ascii=False, default=str)
