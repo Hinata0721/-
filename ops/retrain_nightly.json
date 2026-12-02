@@ -1,0 +1,67 @@
+{
+ "nights": [
+  {
+   "day": "2026-12-02",
+   "started": "2026-12-03 05:10",
+   "new_days": 2,
+   "new_races": 273,
+   "eval_from": "2026-11-05",
+   "eval_to": "2026-12-02",
+   "eval_races": 4048,
+   "new_before_eval_races": 0,
+   "champion": {
+    "model": "win_model_B.txt",
+    "version": "1.7",
+    "thr_live": 0.7050621630157891,
+    "races": 4045,
+    "ll": -3.8188613077665354,
+    "bets": 183,
+    "hit": 0.8415300546448088,
+    "roi_equal": 0.8262295081967214,
+    "thr": 0.7050621630157891
+   },
+   "challenger": null,
+   "verdict": "比べる材料がまだない（評価期間 2026-11-05〜2026-12-02 より前の新しいレースが0R。新しいデータで判定できるのは 2026-12-29 の夜から）",
+   "full": {
+    "train_races": 188581,
+    "trees": 350,
+    "thr": 0.7047303130541247
+   },
+   "adopted": null,
+   "status": "done",
+   "minutes": 1.0
+  }
+ ],
+ "latest": {
+  "day": "2026-12-02",
+  "started": "2026-12-03 05:10",
+  "new_days": 2,
+  "new_races": 273,
+  "eval_from": "2026-11-05",
+  "eval_to": "2026-12-02",
+  "eval_races": 4048,
+  "new_before_eval_races": 0,
+  "champion": {
+   "model": "win_model_B.txt",
+   "version": "1.7",
+   "thr_live": 0.7050621630157891,
+   "races": 4045,
+   "ll": -3.8188613077665354,
+   "bets": 183,
+   "hit": 0.8415300546448088,
+   "roi_equal": 0.8262295081967214,
+   "thr": 0.7050621630157891
+  },
+  "challenger": null,
+  "verdict": "比べる材料がまだない（評価期間 2026-11-05〜2026-12-02 より前の新しいレースが0R。新しいデータで判定できるのは 2026-12-29 の夜から）",
+  "full": {
+   "train_races": 188581,
+   "trees": 350,
+   "thr": 0.7047303130541247
+  },
+  "adopted": null,
+  "status": "done",
+  "minutes": 1.0
+ },
+ "note": "毎晩の学習し直しの記録。予想の記録は使わず、公式の競走成績だけで学習。入れ替えは直近28日の比較で勝った時だけ"
+}
