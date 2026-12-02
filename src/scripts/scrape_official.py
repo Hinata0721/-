@@ -8,22 +8,49 @@ warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 CACHE = ROOT + "/cache"
 os.makedirs(CACHE, exist_ok=True)
 
+# 公式ページの取得（2026-12-02 見直し）：失敗・時間切れ・中身のないページは、待ち時間を延ばしながら取り直す。
+# 取れなかった時は None を返し、FETCH_LOG に1件ずつ残す（predict.py がレースごとの記録と1日の件数に使う）。
+# 取れないことを「データがない」と扱わない：呼び出し側は None を「取得失敗」として扱い、次の更新で取り直す。
+FETCH_TRIES = int(os.environ.get("FETCH_TRIES", "3"))
+FETCH_BACKOFF = [float(x) for x in os.environ.get("FETCH_BACKOFF", "2,6").split(",")]
+FETCH_TIMEOUT = os.environ.get("FETCH_TIMEOUT", "30")
+FETCH_LOG = []   # dict(kind, jcd, rno, ok, tries, reason)
+CURL = os.environ.get("FETCH_CURL", "curl")   # 試験で差し替えるため
+
+def page_ok(t):
+    """ページとして最後まで読めたか（空・途中で切れた・エラー画面を弾く）。"""
+    if not t or len(t) < 3000: return False, "中身が空か短すぎる"
+    if "</html>" not in t[-2000:].lower(): return False, "ページの途中で切れている"
+    if "heading2_title" not in t and "table" not in t: return False, "レースのページではない"
+    return True, ""
+
 def fetch(kind, hd, jcd, rno, use_cache=True):
     fn = f"{CACHE}/{kind}_{hd}_{jcd:02d}_{rno:02d}.html"
     if use_cache and os.path.exists(fn) and os.path.getsize(fn) > 1000:
         return open(fn, encoding="utf-8").read()
-    url = f"https://www.boatrace.jp/owpc/pc/race/{kind}?rno={rno}&jcd={jcd:02d}&hd={hd}"
-    t0 = time.time()
-    r = subprocess.run(["curl", "-s", "-f", "-m", "60", url], capture_output=True)
-    if r.returncode != 0:  # 一時的な失敗に備えて1回だけ取り直す（2026-12-02 17:43 の回で全ページが一瞬で失敗したため）
-        time.sleep(2)
-        r = subprocess.run(["curl", "-s", "-f", "-m", "60", url], capture_output=True)
-    if r.returncode != 0:
-        print(f"[fetch-fail] {kind} jcd={jcd} R{rno} curl={r.returncode}", flush=True)
+    if kind == "pointrank":
+        url = f"https://www.boatrace.jp/owpc/pc/race/pointrank?hd={hd}&jcd={jcd:02d}"
+    else:
+        url = f"https://www.boatrace.jp/owpc/pc/race/{kind}?rno={rno}&jcd={jcd:02d}&hd={hd}"
+    t0 = time.time(); reason = ""; t = None
+    for i in range(FETCH_TRIES):
+        if i: time.sleep(FETCH_BACKOFF[min(i - 1, len(FETCH_BACKOFF) - 1)])
+        r = subprocess.run([CURL, "-s", "-f", "-m", FETCH_TIMEOUT, url], capture_output=True)
+        if r.returncode != 0:
+            reason = "時間切れ" if r.returncode == 28 else f"通信エラー（curl {r.returncode}）"
+            continue
+        t = r.stdout.decode("utf-8", errors="replace")
+        ok, why = page_ok(t)
+        if ok: break
+        reason = why; t = None
+    FETCH_LOG.append(dict(kind=kind, jcd=jcd, rno=rno, ok=t is not None, tries=i + 1, reason="" if t is not None else reason))
+    if t is None:
+        print(f"[fetch-fail] {kind} jcd={jcd} R{rno} {reason}（{i + 1}回試して失敗）", flush=True)
         return None
+    if i:
+        print(f"[fetch-retry-ok] {kind} jcd={jcd} R{rno} {i + 1}回目で取得（直前の失敗：{reason}）", flush=True)
     if time.time() - t0 > 8:  # 遅いページをログに出す（更新を速くするための調査用）
         print(f"[fetch-slow] {kind} jcd={jcd} R{rno} {time.time() - t0:.0f}s", flush=True)
-    t = r.stdout.decode("utf-8", errors="replace")
     if use_cache:
         open(fn, "w", encoding="utf-8").write(t)
     return t
