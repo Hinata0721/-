@@ -1,0 +1,46 @@
+# 1日1回のバックアップ（refresh.yml の夜の回が起動する。GitHub の定時起動が動かないため）。
+# リポジトリの中身（プログラム・データ・学習済みモデル）をまとめて、下書きのリリース backup-日付 に置く。
+# 下書きなので公開されず、通知も飛ばない。新しい14日分を残し、古いものは消す。
+name: backup
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    name: バックアップ
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write               # 下書きのリリースを作る・古いものを消すため
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: main
+      - name: バックアップを作る
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=$(TZ=Asia/Tokyo date +%F)
+          TAG="backup-$D"
+          names=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].name')
+          if grep -qx "$TAG" <<<"$names"; then echo "$TAG は作成済みです"; exit 0; fi
+          F="$RUNNER_TEMP/$TAG.tar.gz"
+          git archive --format=tar.gz -o "$F" HEAD
+          echo "大きさ: $(du -h "$F" | cut -f1)・コミット $(git rev-parse --short HEAD)"
+          gh release create "$TAG" "$F" --repo "$GITHUB_REPOSITORY" --draft --title "$TAG" \
+            --target "$(git rev-parse HEAD)" \
+            --notes "自動バックアップ（$D・コミット $(git rev-parse --short HEAD)）。戻すときは Actions の restore で日付 $D を選ぶ。"
+      - name: 古いバックアップを消す（新しい14日分を残す）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft and (.name|test("^backup-[0-9]{4}-[0-9]{2}-[0-9]{2}$"))) | "\(.name) \(.id)"' \
+            | sort -r | tail -n +15 | while read -r name id; do
+                echo "消す: $name"; gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+              done

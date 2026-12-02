@@ -1,0 +1,568 @@
+// 鍵の中身を持つ場所（Cloudflare Durable Object・SQLite）。登録した端末の公開鍵、パスワードの照合用の値、
+// 認証アプリの秘密、予備コードの照合用の値、記録（90日）をここだけに置く。重い計算（パスワードの照合）もここで行う。
+import { DurableObject } from "cloudflare:workers";
+import {
+  generateRegistrationOptions, verifyRegistrationResponse,
+  generateAuthenticationOptions, verifyAuthenticationResponse,
+} from "@simplewebauthn/server";
+import qrcode from "qrcode-generator";
+import {
+  b64u, unb64u, randBytes, randId, recoveryCode, normCode, sha256hex, sameText,
+  hashPassword, checkPassword, json, guessDevice,
+} from "./util.js";
+import { newTotpSecret, checkTotp, totpUri } from "./totp.js";
+import {
+  SESSION_COOKIE, ADMIN_COOKIE, ADMIN_SEC, IDLE_SEC, keyFrom, sign, verify, readCookie, setCookie, clearCookie, nowSec,
+} from "./session.js";
+import { setupPage, adminPage, notFoundPage, pageCSP } from "./ui.js";
+
+const RP_NAME = "競艇3連単予想";
+const DEVICE_DAYS = 365;               // 利用者の端末の登録は1年
+const LOG_DAYS = 90;                   // 記録は90日
+const DAY = 86400000;
+
+export class AuthStore extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    ctx.blockConcurrencyWhile(async () => this.migrate());
+  }
+
+  migrate() {
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
+      CREATE TABLE IF NOT EXISTS creds (
+        id TEXT PRIMARY KEY, role TEXT NOT NULL, name TEXT, pubkey TEXT NOT NULL, counter INTEGER NOT NULL DEFAULT 0,
+        transports TEXT, created INTEGER NOT NULL, expires INTEGER, last_seen INTEGER, revoked INTEGER, pending INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS chal (id TEXT PRIMARY KEY, kind TEXT NOT NULL, challenge TEXT NOT NULL, data TEXT, exp INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS codes (h TEXT PRIMARY KEY, used INTEGER);
+      CREATE TABLE IF NOT EXISTS logs (ts INTEGER NOT NULL, kind TEXT NOT NULL, ok INTEGER NOT NULL, text TEXT, dev TEXT, where_ TEXT);
+      CREATE INDEX IF NOT EXISTS logs_ts ON logs(ts);
+    `);
+  }
+
+  // ---------- 小さな道具 ----------
+  get(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray(); return r.length ? JSON.parse(r[0].v) : null; }
+  set(k, v) { this.sql.exec("INSERT INTO kv(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", k, JSON.stringify(v)); }
+  del(k) { this.sql.exec("DELETE FROM kv WHERE k=?", k); }
+
+  sessionKeyRaw() {
+    let k = this.get("hmac");
+    if (!k) { k = b64u(randBytes(32)); this.set("hmac", k); }
+    return k;
+  }
+  epoch() { return this.get("epoch") || 1; }
+  lockdown() { return !!this.get("lockdown"); }
+  ownerReady() { return !!this.get("owner_done"); }
+
+  log(kind, ok, text, meta = {}) {
+    this.sql.exec("INSERT INTO logs(ts,kind,ok,text,dev,where_) VALUES(?,?,?,?,?,?)", Date.now(), kind, ok ? 1 : 0, text, meta.dev || null, meta.where || null);
+    if (Math.random() < 0.05) this.sql.exec("DELETE FROM logs WHERE ts<?", Date.now() - LOG_DAYS * DAY);
+  }
+
+  // 回数の上限（窓の中で limit 回まで）。超えたら false
+  hit(key, limit, windowMs) {
+    const now = Date.now();
+    const r = this.sql.exec("SELECT n,reset FROM rl WHERE k=?", key).toArray()[0];
+    if (!r || r.reset < now) { this.sql.exec("INSERT INTO rl(k,n,reset) VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET n=1,reset=excluded.reset", key, now + windowMs); return true; }
+    if (r.n >= limit) return false;
+    this.sql.exec("UPDATE rl SET n=n+1 WHERE k=?", key);
+    return true;
+  }
+  blocked(key, limit) {
+    const r = this.sql.exec("SELECT n,reset FROM rl WHERE k=?", key).toArray()[0];
+    return !!(r && r.reset >= Date.now() && r.n >= limit);
+  }
+
+  newChal(kind, challenge, data, ttlMs = 5 * 60000) {
+    const now = Date.now();
+    this.sql.exec("DELETE FROM chal WHERE exp<?", now);
+    const n = this.sql.exec("SELECT COUNT(*) AS n FROM chal").one().n;
+    if (n > 2000) throw new Error("busy");
+    const id = randId();
+    this.sql.exec("INSERT INTO chal(id,kind,challenge,data,exp) VALUES(?,?,?,?,?)", id, kind, challenge, JSON.stringify(data || {}), now + ttlMs);
+    return id;
+  }
+  takeChal(id, kind) {
+    if (typeof id !== "string") return null;
+    const r = this.sql.exec("SELECT * FROM chal WHERE id=?", id).toArray()[0];
+    if (!r) return null;
+    this.sql.exec("DELETE FROM chal WHERE id=?", id);
+    if (r.kind !== kind || r.exp < Date.now()) return null;
+    return { challenge: r.challenge, data: JSON.parse(r.data || "{}") };
+  }
+
+  cred(id) { return this.sql.exec("SELECT * FROM creds WHERE id=?", id).toArray()[0] || null; }
+  activeCreds(role) {
+    return this.sql.exec("SELECT * FROM creds WHERE role=? AND revoked IS NULL AND pending=0", role).toArray();
+  }
+  usable(c, now = Date.now()) {
+    return c && !c.revoked && !c.pending && (!c.expires || c.expires > now);
+  }
+
+  // ---------- Worker から呼ばれる（RPC） ----------
+  async hmacRaw() { return this.sessionKeyRaw(); }
+
+  // ログイン中のしるしが今も有効か（端末を外した・全員ログアウト・止めている、を反映）
+  async check(credId, role, epoch) {
+    if (epoch !== this.epoch()) return { ok: false };
+    if (this.lockdown() && role !== "o") return { ok: false, lockdown: true };
+    const c = this.cred(credId);
+    if (!this.usable(c) || c.role !== role) return { ok: false };
+    if (!c.last_seen || Date.now() - c.last_seen > 10 * 60000) this.sql.exec("UPDATE creds SET last_seen=? WHERE id=?", Date.now(), credId);
+    return { ok: true, admin: role === "o" ? this.get("admin_path") : null };
+  }
+
+  async status() {
+    return { ready: this.ownerReady() && !!this.get("site_pw"), lockdown: this.lockdown() };
+  }
+
+  // ---------- /_auth/* の受け口 ----------
+  async fetch(req) {
+    try {
+      return await this.route(req);
+    } catch (e) {
+      console.log("auth error", e && e.stack || e);
+      return json({ error: "うまくいきませんでした。もう一度お試しください。" }, 500);
+    }
+  }
+
+  async route(req) {
+    const url = new URL(req.url);
+    const p = url.pathname;
+    const meta = { dev: guessDevice(req.headers.get("user-agent")), where: req.headers.get("x-where") || "" };
+    const ip = req.headers.get("x-ip") || "?";
+    const ctx = { req, url, ip, meta, rpID: url.hostname, origin: url.origin };
+
+    if (req.method === "POST") {
+      // ほかのサイトから送られた要求は受け付けない
+      const o = req.headers.get("origin"), sfs = req.headers.get("sec-fetch-site");
+      if (o ? o !== url.origin : sfs && sfs !== "same-origin") return json({ error: "forbidden" }, 403);
+      if (!(req.headers.get("content-type") || "").startsWith("application/json")) return json({ error: "bad" }, 400);
+      let body = {};
+      try { body = await req.json(); } catch { return json({ error: "bad" }, 400); }
+      if (body === null || typeof body !== "object") return json({ error: "bad" }, 400);
+      ctx.body = body;
+    }
+
+    if (req.method === "GET" && (p === "/_auth/setup" || p === "/_auth/recover")) {
+      if (p === "/_auth/setup" && this.ownerReady()) return this.notFound();
+      if (p === "/_auth/recover" && !this.ownerReady()) return this.notFound();
+      return this.html(setupPage, p === "/_auth/recover" ? "recover" : "setup");
+    }
+    if (req.method === "POST") {
+      switch (p) {
+        case "/_auth/login/options": return this.loginOptions(ctx);
+        case "/_auth/login": return this.login(ctx);
+        case "/_auth/password": return this.password(ctx);
+        case "/_auth/register": return this.register(ctx);
+        case "/_auth/logout": return json({ ok: true }, 200, { "set-cookie": clearCookie(SESSION_COOKIE) });
+        case "/_auth/setup/code": return this.setupCode(ctx, "setup");
+        case "/_auth/recover/code": return this.setupCode(ctx, "recover");
+        case "/_auth/setup/passkey": return this.setupPasskey(ctx, "setup");
+        case "/_auth/recover/passkey": return this.setupPasskey(ctx, "recover");
+        case "/_auth/owner/totp": return this.ownerTotp(ctx);
+        case "/_auth/owner/finish": return this.ownerFinish(ctx);
+      }
+    }
+    // 管理ページ：/_auth/a/<持ち主しか知らない文字列>
+    const m = p.match(/^\/_auth\/a\/([A-Za-z0-9_-]{20,64})(\/.*)?$/);
+    if (m) {
+      const ap = this.get("admin_path");
+      if (!ap || !(await sameText(m[1], ap))) return this.notFound();
+      ctx.base = `/_auth/a/${ap}`;
+      const sub = m[2] || "";
+      if (req.method === "GET" && sub === "") return this.html(adminPage, ctx.base);
+      if (req.method === "POST") {
+        switch (sub) {
+          case "/login/options": return this.adminLoginOptions(ctx);
+          case "/login": return this.adminLogin(ctx);
+          case "/logout": return json({ ok: true }, 200, { "set-cookie": clearCookie(ADMIN_COOKIE, "/", "Strict") });
+          case "/data": return this.adminData(ctx);
+          case "/act/options": return this.actOptions(ctx);
+          case "/act": return this.act(ctx);
+        }
+      }
+    }
+    return this.notFound();
+  }
+
+  html(fn, arg) {
+    const nonce = b64u(randBytes(16));
+    return new Response(fn(nonce, arg), {
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": pageCSP(nonce) },
+    });
+  }
+  notFound() {
+    return new Response(notFoundPage(), { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  }
+
+  async sessionCookie(c) {
+    const key = await keyFrom(this.sessionKeyRaw());
+    const now = nowSec();
+    const tok = await sign(key, "s", { c: c.id, r: c.role, e: this.epoch(), i: now, l: now });
+    return setCookie(SESSION_COOKIE, tok, IDLE_SEC);
+  }
+
+  // ---------- ふだんのログイン（Face ID） ----------
+  async loginOptions({ rpID, ip }) {
+    if (!this.hit("lo:" + ip, 60, 10 * 60000)) return json({ error: "回数が多すぎます。少し待ってください。" }, 429);
+    const options = await generateAuthenticationOptions({ rpID, userVerification: "required", timeout: 120000 });
+    const cid = this.newChal("login", options.challenge);
+    return json({ cid, options });
+  }
+
+  async verifyAssertion(ctx, chal, allowRoles) {
+    const resp = ctx.body.response;
+    if (!resp || typeof resp.id !== "string") return { err: "bad" };
+    const c = this.cred(resp.id);
+    if (!this.usable(c) || !allowRoles.includes(c.role)) return { err: "unknown", c };
+    let v;
+    try {
+      v = await verifyAuthenticationResponse({
+        response: resp, expectedChallenge: chal.challenge, expectedOrigin: ctx.origin, expectedRPID: ctx.rpID,
+        credential: { id: c.id, publicKey: unb64u(c.pubkey), counter: c.counter, transports: c.transports ? JSON.parse(c.transports) : undefined },
+        requireUserVerification: true,
+      });
+    } catch (e) { return { err: "verify", c }; }
+    if (!v.verified) return { err: "verify", c };
+    this.sql.exec("UPDATE creds SET counter=?, last_seen=? WHERE id=?", v.authenticationInfo.newCounter, Date.now(), c.id);
+    return { c };
+  }
+
+  async login(ctx) {
+    const { ip, meta } = ctx;
+    if (this.blocked("lf:" + ip, 10)) return json({ error: "失敗が続いたので、15分ほど待ってからお試しください。" }, 429);
+    const chal = this.takeChal(ctx.body.cid, "login");
+    if (!chal) return json({ error: "時間切れです。もう一度押してください。" }, 400);
+    const r = await this.verifyAssertion(ctx, chal, ["u", "o"]);
+    if (r.err) {
+      this.hit("lf:" + ip, 10, 15 * 60000);
+      this.log("login", false, r.err === "unknown" ? "知らない鍵・外した端末・期限切れの端末で開こうとした" : "Face ID の確認に失敗", meta);
+      return json({ error: r.err === "unknown" ? "この端末の登録が見つかりません（外されたか、1年の期限が切れました）。「この端末で初めて開く」から登録し直してください。" : "確認できませんでした。もう一度お試しください。" }, 403);
+    }
+    if (this.lockdown() && r.c.role !== "o") { this.log("login", false, `止めている間に開こうとした（${r.c.name}）`, meta); return json({ error: "ただいま一時的に止めています。" }, 403); }
+    this.log("login", true, `開いた（${r.c.name}）`, meta);
+    return json({ ok: true }, 200, { "set-cookie": await this.sessionCookie(r.c) });
+  }
+
+  // ---------- 初めての端末：パスワード → Face ID 登録 ----------
+  async password(ctx) {
+    const { ip, meta, rpID } = ctx;
+    if (!this.ownerReady() || !this.get("site_pw")) return json({ error: "ただいま準備中です。" }, 503);
+    if (this.lockdown()) return json({ error: "ただいま一時的に止めています。" }, 403);
+    // 同じ場所から15分に5回、全体で1時間に30回まで。超えたら待つ
+    if (this.blocked("pw:" + ip, 5) || this.blocked("pwall", 30)) {
+      this.log("password", false, "パスワードの失敗が多いため止めた", meta);
+      return json({ error: "失敗が多いので、しばらく待ってからお試しください。" }, 429);
+    }
+    const pw = String(ctx.body.pw || "");
+    if (!pw || pw.length > 200 || !(await checkPassword(pw, this.get("site_pw")))) {
+      this.hit("pw:" + ip, 5, 15 * 60000); this.hit("pwall", 30, 60 * 60000);
+      this.log("password", false, "パスワードが違った", meta);
+      return json({ error: "パスワードが違います。" }, 403);
+    }
+    const name = (String(ctx.body.name || "").trim().slice(0, 30)) || meta.dev;
+    const userID = randBytes(16);
+    const options = await generateRegistrationOptions({
+      rpName: RP_NAME, rpID, userName: name, userDisplayName: name, userID, attestationType: "none", timeout: 180000,
+      authenticatorSelection: { residentKey: "required", userVerification: "required" },
+      supportedAlgorithmIDs: [-7, -257],
+    });
+    const cid = this.newChal("reg", options.challenge, { name, role: "u" }, 10 * 60000);
+    this.log("password", true, `パスワードが合った（${name}）`, meta);
+    return json({ cid, options });
+  }
+
+  async verifyRegistration(ctx, chal) {
+    const resp = ctx.body.response;
+    if (!resp || typeof resp.id !== "string") return null;
+    let v;
+    try {
+      v = await verifyRegistrationResponse({ response: resp, expectedChallenge: chal.challenge, expectedOrigin: ctx.origin, expectedRPID: ctx.rpID, requireUserVerification: true });
+    } catch (e) { return null; }
+    if (!v.verified) return null;
+    const cr = v.registrationInfo.credential;
+    if (this.cred(cr.id)) return null;
+    return cr;
+  }
+
+  saveCred(cr, role, name, pending = 0) {
+    const now = Date.now();
+    this.sql.exec(
+      "INSERT INTO creds(id,role,name,pubkey,counter,transports,created,expires,last_seen,pending) VALUES(?,?,?,?,?,?,?,?,?,?)",
+      cr.id, role, name, b64u(cr.publicKey), cr.counter || 0, JSON.stringify(cr.transports || []), now,
+      role === "u" ? now + DEVICE_DAYS * DAY : null, now, pending,
+    );
+    return this.cred(cr.id);
+  }
+
+  async register(ctx) {
+    const chal = this.takeChal(ctx.body.cid, "reg");
+    if (!chal) return json({ error: "時間切れです。パスワードからやり直してください。" }, 400);
+    if (this.lockdown()) return json({ error: "ただいま一時的に止めています。" }, 403);
+    const cr = await this.verifyRegistration(ctx, chal);
+    if (!cr) { this.log("register", false, "Face ID の登録に失敗", ctx.meta); return json({ error: "登録できませんでした。" }, 400); }
+    const c = this.saveCred(cr, "u", chal.data.name);
+    this.log("register", true, `新しい端末を登録（${c.name}・1年）`, ctx.meta);
+    return json({ ok: true }, 200, { "set-cookie": await this.sessionCookie(c) });
+  }
+
+  // ---------- 持ち主の準備・予備コードでの作り直し ----------
+  async setupCode(ctx, mode) {
+    const { meta, rpID } = ctx;
+    if (mode === "setup" && this.ownerReady()) return this.notFound();
+    if (mode === "recover" && !this.ownerReady()) return this.notFound();
+    // 全体で1時間に5回まで（どこから試しても合計で数える）
+    const rk = mode === "setup" ? "setupall" : "recall";
+    if (this.blocked(rk, 5)) { this.log(mode, false, "コードの失敗が多いため止めた", meta); return json({ error: "失敗が多いので、1時間ほど待ってからお試しください。" }, 429); }
+    const code = String(ctx.body.code || "");
+    let ok = false, codeHash = null;
+    if (mode === "setup") {
+      const want = this.env.OWNER_SETUP_CODE;
+      ok = !!want && want.length >= 16 && code.length > 0 && (await sameText(code, want));
+    } else {
+      codeHash = await sha256hex("rc|" + normCode(code));
+      const r = this.sql.exec("SELECT used FROM codes WHERE h=?", codeHash).toArray()[0];
+      ok = !!r && !r.used;
+    }
+    if (!ok) {
+      this.hit(rk, 5, 60 * 60000);
+      this.log(mode, false, mode === "setup" ? "準備用コードが違った" : "予備コードが違った", meta);
+      return json({ error: mode === "setup" && !this.env.OWNER_SETUP_CODE ? "準備用コードがまだ設定されていません。" : "コードが違います。" }, 403);
+    }
+    this.log(mode, true, mode === "setup" ? "準備用コードが合った" : "予備コードが合った", meta);
+    const options = await generateRegistrationOptions({
+      rpName: RP_NAME, rpID, userName: "持ち主", userDisplayName: "持ち主（管理）", userID: randBytes(16), attestationType: "none", timeout: 180000,
+      authenticatorSelection: { residentKey: "required", userVerification: "required" }, supportedAlgorithmIDs: [-7, -257],
+    });
+    const cid = this.newChal("own-" + mode, options.challenge, { codeHash }, 15 * 60000);
+    return json({ cid, options });
+  }
+
+  async setupPasskey(ctx, mode) {
+    const chal = this.takeChal(ctx.body.cid, "own-" + mode);
+    if (!chal) return json({ error: "時間切れです。最初からやり直してください。" }, 400);
+    if (mode === "setup" && this.ownerReady()) return this.notFound();
+    const cr = await this.verifyRegistration(ctx, chal);
+    if (!cr) { this.log(mode, false, "持ち主の Face ID 登録に失敗", ctx.meta); return json({ error: "登録できませんでした。" }, 400); }
+    if (mode === "recover") {
+      // 予備コードは1回きり。使った時点で消す
+      const used = this.sql.exec("UPDATE codes SET used=? WHERE h=? AND used IS NULL", Date.now(), chal.data.codeHash).rowsWritten;
+      if (!used) return json({ error: "この予備コードはもう使われています。" }, 400);
+    } else {
+      this.sql.exec("DELETE FROM creds WHERE role='o' AND pending=1"); // 途中でやめた準備のやり直し
+    }
+    const name = (mode === "recover" ? "持ち主（作り直し）・" : "持ち主・") + ctx.meta.dev;
+    this.saveCred(cr, "o", name, 1);
+    const secret = newTotpSecret();
+    const sid = randId();
+    this.set("owner_flow", { sid, mode, cred: cr.id, secret, step: "totp", exp: Date.now() + 30 * 60000 });
+    const uri = totpUri(secret, "管理ページ");
+    return json({ sid, secret, uri, qr: qrDataUrl(uri) });
+  }
+
+  flow(sid) {
+    const f = this.get("owner_flow");
+    if (!f || typeof sid !== "string" || f.sid !== sid || f.exp < Date.now()) return null;
+    return f;
+  }
+
+  async ownerTotp(ctx) {
+    const f = this.flow(ctx.body.sid);
+    if (!f || f.step !== "totp") return json({ error: "時間切れです。最初からやり直してください。" }, 400);
+    if (!this.hit("ftotp", 10, 15 * 60000)) return json({ error: "失敗が多いので、少し待ってください。" }, 429);
+    const ctr = await checkTotp(f.secret, ctx.body.code);
+    if (ctr === null) return json({ error: "コードが違います。アプリの最新の6桁を入れてください。" }, 403);
+    f.step = "codes"; f.ctr = ctr;
+    const codes = await this.newCodesFor(f);
+    this.set("owner_flow", f);
+    return json({ codes });
+  }
+
+  async newCodesFor(f) {
+    const codes = Array.from({ length: 10 }, recoveryCode);
+    f.codeHashes = [];
+    for (const c of codes) f.codeHashes.push(await sha256hex("rc|" + normCode(c)));
+    return codes;
+  }
+
+  async ownerFinish(ctx) {
+    const f = this.flow(ctx.body.sid);
+    if (!f || f.step !== "codes") return json({ error: "時間切れです。最初からやり直してください。" }, 400);
+    if (f.mode === "setup") {
+      const pw = String(ctx.body.pw || "");
+      if (pw.length < 10 || pw.length > 200) return json({ error: "パスワードは10文字以上にしてください。" }, 400);
+      this.set("site_pw", await hashPassword(pw));
+      this.set("admin_path", randId(24));
+    } else {
+      // なくしたスマホの持ち主の鍵は全部使えなくし、全員をログアウトさせる
+      this.sql.exec("UPDATE creds SET revoked=? WHERE role='o' AND revoked IS NULL AND id<>?", Date.now(), f.cred);
+      this.set("epoch", this.epoch() + 1);
+      this.set("admin_path", randId(24)); // 管理ページの場所も変える
+    }
+    this.sql.exec("DELETE FROM codes");
+    for (const h of f.codeHashes) this.sql.exec("INSERT INTO codes(h,used) VALUES(?,NULL)", h);
+    this.set("totp", { secret: f.secret, last: f.ctr });
+    this.sql.exec("UPDATE creds SET pending=0 WHERE id=?", f.cred);
+    this.set("owner_done", true);
+    this.del("owner_flow");
+    this.log(f.mode, true, f.mode === "setup" ? "持ち主の準備が終わった" : "予備コードで持ち主の鍵を作り直した（前の持ち主の鍵は無効）", ctx.meta);
+    const c = this.cred(f.cred);
+    return json({ ok: true, admin: `/_auth/a/${this.get("admin_path")}` }, 200, { "set-cookie": await this.sessionCookie(c) });
+  }
+
+  // ---------- 管理ページ ----------
+  async ownerOptions(rpID) {
+    const owners = this.activeCreds("o");
+    return generateAuthenticationOptions({
+      rpID, userVerification: "required", timeout: 120000,
+      allowCredentials: owners.map((c) => ({ id: c.id, transports: c.transports ? JSON.parse(c.transports) : undefined })),
+    });
+  }
+
+  async adminLoginOptions(ctx) {
+    if (!this.hit("alo:" + ctx.ip, 30, 10 * 60000)) return json({ error: "回数が多すぎます。" }, 429);
+    const options = await this.ownerOptions(ctx.rpID);
+    return json({ cid: this.newChal("admin", options.challenge), options });
+  }
+
+  async adminLogin(ctx) {
+    const { meta } = ctx;
+    if (this.blocked("adm", 5)) { this.log("admin", false, "管理ページの失敗が多いため止めた", meta); return json({ error: "失敗が続いたので、15分ほど待ってください。" }, 429); }
+    const chal = this.takeChal(ctx.body.cid, "admin");
+    if (!chal) return json({ error: "時間切れです。もう一度押してください。" }, 400);
+    const r = await this.verifyAssertion(ctx, chal, ["o"]);
+    const t = this.get("totp");
+    const ctr = r.err || !t ? null : await checkTotp(t.secret, ctx.body.totp, t.last);
+    if (r.err || ctr === null) {
+      this.hit("adm", 5, 15 * 60000);
+      this.log("admin", false, r.err ? "管理ページ：持ち主の Face ID で確認できなかった" : "管理ページ：認証アプリのコードが違った", meta);
+      return json({ error: r.err ? "持ち主の Face ID で確認できませんでした。" : "認証アプリのコードが違うか、もう使われたコードです。次の6桁でお試しください。" }, 403);
+    }
+    this.set("totp", { secret: t.secret, last: ctr });
+    const key = await keyFrom(this.sessionKeyRaw());
+    const tok = await sign(key, "a", { c: r.c.id, e: this.epoch(), x: nowSec() + ADMIN_SEC });
+    this.log("admin", true, "管理ページに入った", meta);
+    return json({ ok: true }, 200, { "set-cookie": setCookie(ADMIN_COOKIE, tok, ADMIN_SEC, "/", "Strict") });
+  }
+
+  async adminSession(ctx) {
+    const key = await keyFrom(this.sessionKeyRaw());
+    const p = await verify(key, "a", readCookie(ctx.req, ADMIN_COOKIE));
+    if (!p || p.x < nowSec() || p.e !== this.epoch()) return null;
+    const c = this.cred(p.c);
+    if (!this.usable(c) || c.role !== "o") return null;
+    return p;
+  }
+
+  async adminData(ctx) {
+    const s = await this.adminSession(ctx);
+    if (!s) return json({ error: "入り直してください。" }, 401);
+    const devices = this.sql.exec("SELECT id,role,name,created,expires,last_seen,revoked FROM creds WHERE pending=0 ORDER BY revoked IS NOT NULL, role DESC, created DESC LIMIT 300").toArray()
+      .map((d) => ({ id: d.id, role: d.role, name: d.name, created: d.created, expires: d.expires, lastSeen: d.last_seen, revoked: !!d.revoked, me: d.id === s.c }));
+    const logs = this.sql.exec("SELECT ts,kind,ok,text,dev,where_ FROM logs ORDER BY ts DESC LIMIT 300").toArray()
+      .map((l) => ({ ts: l.ts, kind: l.kind, ok: !!l.ok, text: l.text, dev: l.dev, where: l.where_ }));
+    const since = Date.now() - DAY;
+    const ok24 = this.sql.exec("SELECT COUNT(*) AS n FROM logs WHERE ts>? AND ok=1 AND kind IN ('login','register')", since).one().n;
+    const ng24 = this.sql.exec("SELECT COUNT(*) AS n FROM logs WHERE ts>? AND ok=0", since).one().n;
+    const codesLeft = this.sql.exec("SELECT COUNT(*) AS n FROM codes WHERE used IS NULL").one().n;
+    return json({ devices, logs, stats: { ok24, ng24 }, state: { lockdown: this.lockdown(), codesLeft } });
+  }
+
+  // 変更のたびに Face ID で確かめる。確かめた内容（どの操作か）を問いかけに結びつけ、別の操作には使えないようにする
+  async actOptions(ctx) {
+    const s = await this.adminSession(ctx);
+    if (!s) return json({ error: "入り直してください。" }, 401);
+    const action = String(ctx.body.action || "");
+    if (!["revoke", "sitepw", "lockdown", "kick", "codes", "addowner"].includes(action)) return json({ error: "bad" }, 400);
+    const bind = await sha256hex(action + "|" + JSON.stringify(ctx.body.params || {}));
+    const options = await this.ownerOptions(ctx.rpID);
+    const out = { cid: this.newChal("act", options.challenge, { bind, action }), options };
+    if (action === "addowner") {
+      const others = this.activeCreds("o").concat(this.activeCreds("u"));
+      const ro = await generateRegistrationOptions({
+        rpName: RP_NAME, rpID: ctx.rpID, userName: "持ち主", userDisplayName: "持ち主（管理）", userID: randBytes(16), attestationType: "none", timeout: 180000,
+        authenticatorSelection: { residentKey: "required", userVerification: "required" }, supportedAlgorithmIDs: [-7, -257],
+        excludeCredentials: others.map((c) => ({ id: c.id })),
+      });
+      out.reg = { cid: this.newChal("own-add", ro.challenge, {}), options: ro };
+    }
+    return json(out);
+  }
+
+  async act(ctx) {
+    const { meta } = ctx;
+    const s = await this.adminSession(ctx);
+    if (!s) return json({ error: "入り直してください。" }, 401);
+    const chal = this.takeChal(ctx.body.cid, "act");
+    if (!chal) return json({ error: "時間切れです。もう一度押してください。" }, 400);
+    const action = String(ctx.body.action || "");
+    const params = ctx.body.params || {};
+    const bind = await sha256hex(action + "|" + JSON.stringify(params));
+    if (bind !== chal.data.bind) return json({ error: "bad" }, 400);
+    const r = await this.verifyAssertion(ctx, chal, ["o"]);
+    if (r.err) { this.log("act", false, "管理の操作：Face ID で確認できなかった", meta); return json({ error: "持ち主の Face ID で確認できませんでした。" }, 403); }
+
+    if (action === "revoke") {
+      const d = this.cred(String(params.id || ""));
+      if (!d || d.revoked) return json({ error: "見つかりません。" }, 404);
+      if (d.role === "o" && this.activeCreds("o").length < 2) return json({ error: "最後の持ち主の鍵は外せません。" }, 400);
+      this.sql.exec("UPDATE creds SET revoked=? WHERE id=?", Date.now(), d.id);
+      this.log("act", true, `端末を外した（${d.name}）`, meta);
+      return json({ ok: true });
+    }
+    if (action === "sitepw") {
+      const pw = String(params.pw || "");
+      if (pw.length < 10 || pw.length > 200) return json({ error: "パスワードは10文字以上にしてください。" }, 400);
+      this.set("site_pw", await hashPassword(pw));
+      this.log("act", true, "サイトのパスワードを変えた", meta);
+      return json({ ok: true });
+    }
+    if (action === "lockdown") {
+      const on = params.on === true;
+      this.set("lockdown", on);
+      if (on) this.set("epoch", this.epoch() + 1);
+      this.log("act", true, on ? "すぐ止めた（持ち主以外を締め出し）" : "止めるのをやめた", meta);
+      const extra = on ? { "set-cookie": clearCookie(ADMIN_COOKIE, "/", "Strict") } : {};
+      return json({ ok: true, relogin: on }, 200, extra);
+    }
+    if (action === "kick") {
+      this.set("epoch", this.epoch() + 1);
+      this.log("act", true, "全員をログアウトさせた", meta);
+      return json({ ok: true, relogin: true }, 200, { "set-cookie": clearCookie(ADMIN_COOKIE, "/", "Strict") });
+    }
+    if (action === "codes") {
+      const f = {};
+      const codes = await this.newCodesFor(f);
+      this.sql.exec("DELETE FROM codes");
+      for (const h of f.codeHashes) this.sql.exec("INSERT INTO codes(h,used) VALUES(?,NULL)", h);
+      this.log("act", true, "予備コードを作り直した", meta);
+      return json({ ok: true, codes });
+    }
+    if (action === "addowner") {
+      const reg = ctx.body.reg || {};
+      const rc = this.takeChal(reg.cid, "own-add");
+      if (!rc) return json({ error: "時間切れです。もう一度押してください。" }, 400);
+      const cr = await this.verifyRegistration({ ...ctx, body: reg }, rc);
+      if (!cr) return json({ error: "登録できませんでした。" }, 400);
+      this.saveCred(cr, "o", "持ち主・" + meta.dev);
+      this.log("act", true, `持ち主の鍵を追加（${meta.dev}）`, meta);
+      return json({ ok: true });
+    }
+    return json({ error: "bad" }, 400);
+  }
+}
+
+// 認証アプリ用の QR。黒は使わず、サイトの文字色（濃い紺）で描く
+function qrDataUrl(text) {
+  const qr = qrcode(0, "M");
+  qr.addData(text);
+  qr.make();
+  const n = qr.getModuleCount(), m = 3;
+  let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) d += `M${x + m},${y + m}h1v1h-1z`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#ffffff"/><path d="${d}" fill="#132a44"/></svg>`;
+  return "data:image/svg+xml;base64," + btoa(svg);
+}

@@ -9,3 +9,7 @@ work/bt_*_current_*.parquet
 __pycache__/
 work/parsed.stamp
 work/fetch_blocked
+site/
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars

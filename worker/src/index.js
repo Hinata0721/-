@@ -1,0 +1,98 @@
+// サイトの入口。すべての要求がまずここを通る。
+// ・/_auth/… は鍵の手続き（中身は Durable Object の AuthStore）
+// ・それ以外は、ログイン中のしるし（署名付き Cookie）を確かめてからサイトのファイルを返す
+// ・しるしが無い・切れた・外された端末なら、ファイルの代わりに Face ID の画面を返す
+import { AuthStore } from "./store.js";
+import { loginPage, pageCSP } from "./ui.js";
+import { randBytes, b64u, json } from "./util.js";
+import { SESSION_COOKIE, REFRESH_SEC, IDLE_SEC, keyFrom, sign, verify, readCookie, setCookie, nowSec, fresh } from "./session.js";
+
+export { AuthStore };
+
+// 鍵なしで見られるのは利用規約だけ（法律上の表示はだれでも読めるように）
+const PUBLIC = new Set(["/terms.html", "/terms", "/robots.txt", "/_auth/health"]);
+
+function store(env) {
+  return env.AUTH.get(env.AUTH.idFromName("main"));
+}
+
+function secure(res, extra = {}) {
+  const h = new Headers(res.headers);
+  h.set("strict-transport-security", "max-age=31536000");
+  h.set("x-content-type-options", "nosniff");
+  h.set("x-frame-options", "DENY");
+  h.set("referrer-policy", "strict-origin-when-cross-origin");
+  h.set("permissions-policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  h.set("x-robots-tag", "noindex, nofollow");
+  for (const [k, v] of Object.entries(extra)) (k === "set-cookie" ? h.append(k, v) : h.set(k, v));
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+
+function where(req) {
+  const cf = req.cf || {};
+  return [cf.country, cf.city].filter(Boolean).join(" ");
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const path = url.pathname;
+    const s = store(env);
+
+    if (path === "/_auth/health") {
+      // 書き換えの見張り用：今動いている版の番号だけを返す（中身は返さない）
+      const v = env.VERSION || {};
+      return secure(json({ version: v.id || null, tag: v.tag || null }));
+    }
+    if (path === "/robots.txt") return secure(new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } }));
+
+    if (path.startsWith("/_auth/")) {
+      const h = new Headers(req.headers);
+      h.set("x-ip", req.headers.get("cf-connecting-ip") || "?");
+      h.set("x-where", where(req));
+      const res = await s.fetch(new Request(req, { headers: h }));
+      return secure(res);
+    }
+
+    if (PUBLIC.has(path)) return secure(await env.ASSETS.fetch(req), { "cache-control": "public, max-age=300" });
+
+    // ---- ここから先は鍵が要る ----
+    const key = await keyFrom(await s.hmacRaw());
+    const now = nowSec();
+    const p = await verify(key, "s", readCookie(req, SESSION_COOKIE));
+    const isDoc = req.headers.get("sec-fetch-dest") === "document" || (req.headers.get("accept") || "").includes("text/html");
+    let cookie = null, admin = null;
+
+    let ok = fresh(p, now);
+    if (ok && (isDoc || now - p.l >= REFRESH_SEC)) {
+      // ページを開くたび・5分ごとに、端末が外されていないか・止めていないかをサーバーで確かめる
+      const r = await s.check(p.c, p.r, p.e);
+      ok = r.ok;
+      admin = r.admin;
+      if (ok) cookie = setCookie(SESSION_COOKIE, await sign(key, "s", { ...p, l: now }), IDLE_SEC);
+    }
+
+    if (!ok) {
+      if (!isDoc) return secure(json({ error: "login" }, 401));
+      const st = await s.status();
+      const nonce = b64u(randBytes(16));
+      return secure(new Response(loginPage(nonce, st), {
+        status: 401,
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": pageCSP(nonce) },
+      }));
+    }
+
+    let res = await env.ASSETS.fetch(req);
+    const extra = { "cache-control": "private, no-store" };
+    if (cookie) extra["set-cookie"] = cookie;
+    // 持ち主にだけ、サイトの右下に「管理」ボタンを出す
+    if (admin && isDoc && (res.headers.get("content-type") || "").includes("text/html")) {
+      res = new HTMLRewriter().on("body", {
+        element(el) {
+          el.append(`<a href="/_auth/a/${admin}" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#fff;color:#0b72c4;border:2px solid #9cc7e4;border-radius:999px;padding:8px 16px;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:none;box-shadow:0 2px 8px #0b72c42e">管理</a>`, { html: true });
+        },
+      }).transform(res);
+    }
+    return secure(res, extra);
+  },
+};

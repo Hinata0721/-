@@ -1,0 +1,17 @@
+{
+  "name": "boatrace-lock",
+  "private": true,
+  "description": "サイトの鍵（初回パスワード＋Face ID〈パスキー〉）と、持ち主専用の管理ページ。Cloudflare Workers で動く",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

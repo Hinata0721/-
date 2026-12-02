@@ -792,7 +792,8 @@ document.getElementById('foot').textContent = `v${C.version}・ページ作成 $
 // 新しい版が公開されていたら自動で読み直す（開いたままのタブが古いまま残らないように。2026-12-02）
 // stamp.json はページと同時に作る小さなファイル。1分ごとと、画面に戻ってきたときに確かめる。メニューを開いている間は読み直さない
 const checkNew = () => { if (document.visibilityState !== 'visible') return;
-  fetch('stamp.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+  // 鍵（Face ID）の時間が切れていたら（401）、読み直して Face ID の画面を出す
+  fetch('stamp.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (r.status === 401) { location.reload(); return null; } return r.ok ? r.json() : null; }).then(j => {
     if (j && j.built && j.built !== D.built && drw.hidden) location.reload(); }).catch(() => {}); };
 setInterval(checkNew, 60000);
 document.addEventListener('visibilitychange', checkNew);

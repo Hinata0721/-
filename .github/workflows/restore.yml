@@ -1,0 +1,62 @@
+# バックアップから元に戻す（持ち主が Actions の画面で「Run workflow」を押し、日付を入れて動かす。管理ページからリンクあり）。
+# プログラム（src・worker）と予想の設定・学習済みモデルを、その日のバックアップの中身に戻してから、予想の更新と公開をやり直す。
+# データ（raw・snapshots など）は戻さない（日々たまる記録を消さないため）。
+# .github（自動処理の設定）は GitHub の決まりでここからは書き換えられないので、必要なら別に戻す。
+name: restore
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "戻す日付（例 2026-12-03）。Releases にある backup-日付 から選ぶ"
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: restore                    # 予想の更新の待ち行列とは分ける（同じ行列だと、待っている回が取り消されて自動更新の流れが切れるため）
+  cancel-in-progress: false
+jobs:
+  restore:
+    name: バックアップから戻す
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write               # 戻した中身をコミットするため
+      actions: write                # 予想の更新（refresh）を起動し直すため
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: main
+      - name: バックアップを取り出して戻す
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::日付は 2026-12-03 の形で入れてください"; exit 1; }
+          TAG="backup-$D"
+          AID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.name == \"$TAG\") | .assets[] | select(.name == \"$TAG.tar.gz\") | .id" | head -1)
+          [ -n "$AID" ] || { echo "::error::$TAG が見つかりません（残っているのは新しい14日分です）"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/old"
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$AID" > "$RUNNER_TEMP/b.tar.gz"
+          tar -xzf "$RUNNER_TEMP/b.tar.gz" -C "$RUNNER_TEMP/old"
+          O="$RUNNER_TEMP/old"
+          rsync -a --delete "$O/src/" src/
+          rsync -a --delete --exclude node_modules --exclude .wrangler "$O/worker/" worker/
+          for f in requirements.txt work/engine_config.json; do [ -f "$O/$f" ] && cp "$O/$f" "$f"; done
+          for f in "$O"/work/win_model_*.txt; do [ -f "$f" ] && cp "$f" work/; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src worker requirements.txt work/engine_config.json work/win_model_*.txt
+          if git diff --cached --quiet; then echo "$TAG と同じ中身なので、変更はありません"; else
+            git commit -m "restore: $TAG の中身に戻した"
+            git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 15; done
+          fi
+          if [ -d "$O/.github" ] && ! diff -rq "$O/.github" .github >/dev/null; then
+            echo "::warning::自動処理の設定（.github）がバックアップと違います。ここからは戻せないので、確認してください"
+          fi
+      - name: 予想の更新と公開をやり直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh.yml --repo "$GITHUB_REPOSITORY" --ref main

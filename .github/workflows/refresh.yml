@@ -1,4 +1,4 @@
-# 日中は5分ごとに（各回の最後に次の回を起動。GitHubの定時起動が動かないため）：予想の更新（過去に残らないデータの保存を含む）→ 結果の照合 → GitHub Pages へ公開
+# 日中は5分ごとに（各回の最後に次の回を起動。GitHubの定時起動が動かないため）：予想の更新（過去に残らないデータの保存を含む）→ 結果の照合 → GitHub Pages と Cloudflare（鍵つき）へ公開
 name: refresh
 on:
   schedule:
@@ -10,7 +10,7 @@ on:
         default: false
   push:                           # プログラムや設定を更新したとき、その場で1回動かす（ボットのコミットでは動かない）
     branches: [main]
-    paths: ["src/**", ".github/workflows/refresh.yml", "work/engine_config.json"]
+    paths: ["src/**", "worker/**", ".github/workflows/refresh.yml", "work/engine_config.json"]
 # 権限は仕事ごとに分ける（2026-12-02）。予想の計算（外部のページや部品を扱う）には公開・起動の権限を持たせない
 permissions: {}
 concurrency:
@@ -103,16 +103,34 @@ jobs:
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
       # 公開用の荷造り（upload-pages-artifact と同じ中身）。あの部品は中で版を固定していない部品を呼ぶため、
       # 「部品はすべて版の固定が必須」の設定（2026-12-03）で止まる。同じことを固定した部品だけで行う
+      # 鍵つきのサイト（Cloudflare）へ切り替えた後は、リポジトリの変数 PAGES_MODE を moved にすると、
+      # GitHub Pages には「移転しました」のページだけを置く（Cloudflare が止まった緊急時は full に戻せば鍵なしで出せる）
       - name: 公開用にまとめる
         if: steps.refresh.outcome == 'success'
+        env:
+          PAGES_MODE: ${{ vars.PAGES_MODE }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           chmod -R +rX site
-          tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+          tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/site.tar" --exclude=.git --exclude=.github .
+          if [ "$PAGES_MODE" = "moved" ]; then
+            python3 worker/ci/moved_page.py "$RUNNER_TEMP/moved" "$SITE_URL"
+            tar --directory "$RUNNER_TEMP/moved" -cf "$RUNNER_TEMP/artifact.tar" .
+          else
+            cp "$RUNNER_TEMP/site.tar" "$RUNNER_TEMP/artifact.tar"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: steps.refresh.outcome == 'success'
         with:
           name: github-pages
           path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.refresh.outcome == 'success'
+        with:
+          name: site
+          path: ${{ runner.temp }}/site.tar
           retention-days: 1
           if-no-files-found: error
 
@@ -140,13 +158,71 @@ jobs:
         if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
+  # 鍵（パスワードと Face ID）つきのサイトを Cloudflare に公開する仕事。Cloudflare の鍵（API トークン）はここにだけ渡す。
+  # 鍵がまだ登録されていない間は何もしない（GitHub Pages への公開はそのまま続く）。公開のたびに書き換えの見張りも動かす
+  cloudflare:
+    name: 鍵つきで公開（Cloudflare）
+    needs: refresh
+    if: needs.refresh.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write                 # 見張りが異常を見つけたとき Issue で知らせるため
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - if: env.HAS_CF != 'true'
+        run: echo "Cloudflare の鍵がまだ登録されていないので、鍵つきの公開は飛ばします"
+      - if: env.HAS_CF == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: worker
+      - if: env.HAS_CF == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site
+          path: ${{ runner.temp }}/site-art
+      - name: 準備
+        if: env.HAS_CF == 'true'
+        run: |
+          mkdir -p site && tar -xf "$RUNNER_TEMP/site-art/site.tar" -C site
+          cd worker && npm ci --ignore-scripts --no-audit --no-fund
+      - name: 公開
+        id: cf
+        if: env.HAS_CF == 'true'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OWNER_SETUP_CODE: ${{ secrets.OWNER_SETUP_CODE }}
+          RUN_ID: ${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -o pipefail
+          umask 077
+          SF="$RUNNER_TEMP/cf-secrets.json"
+          trap 'rm -f "$SF"' EXIT
+          if [ -n "$OWNER_SETUP_CODE" ]; then jq -n --arg c "$OWNER_SETUP_CODE" '{OWNER_SETUP_CODE:$c}' > "$SF"; else echo '{}' > "$SF"; fi
+          npx wrangler deploy --message "gh-actions run $RUN_ID ${SHA:0:12}" --secrets-file "$SF" 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+      - name: 書き換えの見張り
+        if: env.HAS_CF == 'true' && steps.cf.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_LOG: ${{ runner.temp }}/deploy.log
+          GH_TOKEN: ${{ github.token }}
+        run: bash worker/ci/integrity.sh
+
   # GitHub の定時起動（schedule）が一度も動かないため、毎回の最後に次の回を自分で起動する。
   # 日本時間 9:00〜24:59 は開始から5分後に（締切の近いレースを5分以内に計算し直すため。2026-12-02 に10分から変更）、
   # 夜は朝8:55まで（1回最大4時間ずつ）待ってから起動する。
   # 待っている回が残っていても concurrency: refresh で待ちは1件だけになるので、流れが増え続けることはない。
   next:
     name: 次の回を起動
-    needs: [refresh, deploy]
+    needs: [refresh, deploy, cloudflare]
     if: always() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 250            # 夜は最大4時間待つため
@@ -166,6 +242,8 @@ jobs:
             WAIT=$(( 300 - ($(date +%s) - START_EPOCH) ))
             [ "$FETCH_BLOCKED" = "1" ] && [ "$WAIT" -gt 60 ] && { echo "直前情報が取れないレースがあるため、次の回を1分後に起動します（公式に断られた回は早めない）"; WAIT=60; }
           else
+            # 夜のうちに1日1回のバックアップを起動する（その日の分が既にあれば backup.yml の中で何もしない）
+            [ "$NO_CHAIN" = "true" ] || gh workflow run backup.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "::warning::バックアップを起動できませんでした"
             WAIT=$(( $(TZ=Asia/Tokyo date -d 'today 08:55' +%s) - $(date +%s) ))
             [ "$WAIT" -gt 14400 ] && WAIT=14400
           fi
