@@ -78,6 +78,8 @@ def main():
     tpl = open(ROOT + "/src/site/template.html", encoding="utf-8").read()
     os.makedirs(ROOT + "/site", exist_ok=True)
     open(ROOT + "/site/index.html", "w", encoding="utf-8").write(tpl.replace("__DATA__", data))
+    import shutil
+    shutil.copy(ROOT + "/src/site/faq.html", ROOT + "/site/faq.html")  # よくある質問（静的なページ）
     print("ok", len(data))
 
 if __name__ == "__main__":

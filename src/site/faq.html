@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>よくある質問｜3連単 的中重視予想</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* トップページ（template.html）と同じ色・文字。静的なページなので build_site.py がそのまま site/ に写す */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1218);--ink:light-dark(#121419,#e9edf2);--sub:light-dark(#545b66,#a3acb8);--rule:light-dark(#d9dde3,#2a313b);--panel:light-dark(#f4f6f9,#161c24);--blue:light-dark(#0068b7,#2f86d4);--band:light-dark(#0068b7,#0b3a66);--yellow:#ffe100}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif}
+h1,h2{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--band);color:#fff;padding:18px 0 20px}
+.top h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 12px;font-weight:900}
+.back{display:inline-flex;align-items:center;background:#fff;color:#123854;padding:8px 16px;min-height:44px;border-radius:8px;font-weight:700;text-decoration:none}
+a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+main{padding:20px 0 40px}
+h2{font-size:20px;margin:32px 0 8px;padding-left:10px;border-left:6px solid var(--blue)}
+.toc{background:var(--panel);border-radius:8px;padding:10px 14px;font-size:15px}
+.toc a{display:inline-block;margin:4px 14px 4px 0;font-weight:700}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+details p{margin:0 0 8px}
+ul{margin:0 0 8px;padding-inline-start:1.4em}
+li{margin:3px 0}
+.note{background:var(--panel);border-left:4px solid var(--blue);padding:10px 14px;margin:20px 0;font-size:14.5px}
+footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <h1>よくある質問</h1>
+    <a class="back" href="./">予想のページに戻る</a>
+  </div>
+</div>
+<main class="wrap">
+<nav class="toc" aria-label="質問の分類"><a href="#basic">サイトについて</a><a href="#race">予想と見送り</a><a href="#buy">買い方</a><a href="#numbers">数字の見方</a><a href="#update">更新・しくみ</a><a href="#caution">注意</a></nav>
+
+<h2 id="basic">サイトについて</h2>
+<details><summary>どんなサイトですか？</summary><div>
+<p>競艇（ボートレース）の3連単を、的中を重視して予想するサイトです。公式のデータ（boatrace.jp と公式ダウンロード）から、3連単の組み合わせごとに当たる確率を推定し、自信の高いレースだけ「予想あり」として12点の買い目を出します。</p>
+</div></details>
+<details><summary>どうやって使えばいいですか？</summary><div>
+<ul>
+<li>「今日のレース」で、開催中の会場と次のレースの締切を見ます。</li>
+<li>「予想あり」のレースがあれば、ページ上部の黄色い帯から直接開けます。</li>
+<li>レースを開くと、12点の買い目と、予算に合わせた金額が出ます。</li>
+</ul>
+<p>詳しくはトップページの「使い方を見る」にもまとめています。</p>
+</div></details>
+<details><summary>予想はどうやって出していますか？</summary><div>
+<p>展示タイム、モーターの成績、選手のコース別成績などから、各艇が何着に来るかの確率を計算し、3連単の組み合わせごとの確率に直します。確率の高い順に12点を選び、その12点の確率の合計（自信度）と直前情報の条件を確かめて、予想を出すか見送るかを決めます。</p>
+</div></details>
+
+<h2 id="race">予想と見送り</h2>
+<details><summary>「予想あり」と「見送り」の違いは？</summary><div>
+<p>「予想あり」は、自信度が基準を超え、直前情報の条件も満たしたレースです。サイトのおすすめはこちらだけです。</p>
+<p>「見送り」は、次のどれかに当てはまったレースです。見送りの理由はレースごとに表示しています。</p>
+<ul>
+<li>自信度が基準に届かない</li>
+<li>直前情報の条件に合わない（軸の艇が枠なりで入らない、軸の艇に部品交換がある、風速5m以上など）</li>
+<li>予想に必要なデータが取れない（「見送り（データ不足）」と表示）</li>
+</ul>
+<p>的中率を優先しているため、全国のレースのほとんどは見送りになります。予想ありは1日に数レースの日が多いです。</p>
+</div></details>
+<details><summary>見送りのレースに出ている「参考予想」は何ですか？</summary><div>
+<p>見送ったレースでも、あとで結果と照らし合わせて改善に使うために、12点の予想を立てて記録しています。それを見られるようにしたものです。</p>
+<ul>
+<li>おすすめではありません。金額の配分も出しません。</li>
+<li>成績（ライブ実績）には含めず、別の枠で集計しています。</li>
+</ul>
+</div></details>
+<details><summary>「判定待ち」「締切済」とは？</summary><div>
+<p>「判定待ち」は、展示などの直前情報がまだこのページに取り込まれておらず、判定が出ていない状態です。公式ではすでに公開されている場合もあります。次の更新で自動的に判定します。「締切済」は舟券の受付が終わったレースです。</p>
+</div></details>
+<details><summary>「★厳選」とは？</summary><div>
+<p>「予想あり」のうち、過去の検証で成績が特に良かった種類のレースに付く印です。まだ件数が少ないため目安としてご覧ください。買い方は他の予想ありと同じです。</p>
+</div></details>
+
+<h2 id="buy">買い方</h2>
+<details><summary>なぜいつも12点なのですか？</summary><div>
+<p>買い方は「3連単12点」に固定しています。確率の高い順に、1〜3番目を「本命」、4〜8番目を「抑え」、9〜12番目を「穴」と表示しています。点数を変えると、ここに出している成績とは別物になります。</p>
+</div></details>
+<details><summary>金額はどう決まっていますか？</summary><div>
+<p>どの買い目が当たっても払戻がほぼ同じになるよう、オッズの逆数に比例して100円単位で配分しています（オッズが取れないときは確率に比例）。1レースの予算は「設定」で変えられ、最初は2,400円です。予算はお使いの端末のブラウザにだけ保存されます。各レースの金額欄で個別に変えることもできます。</p>
+</div></details>
+<details><summary>オッズは最新ですか？</summary><div>
+<p>表示しているオッズは、取得した時点の値です。締切までに変わります。取得時刻はレースの「データの取得状況」で確認できます。15分以上前のオッズには注意の表示が出ます。</p>
+</div></details>
+
+<h2 id="numbers">数字の見方</h2>
+<details><summary>的中率と回収率は何を表していますか？</summary><div>
+<ul>
+<li><b>的中率</b>：「予想あり」のレースのうち、12点のどれかが当たったレースの割合です。</li>
+<li><b>回収率</b>：払戻の合計を、買った金額の合計で割ったものです。100%を超えればプラスです。</li>
+</ul>
+<p>12点買うので、当たっても払戻が買った金額を下回ること（いわゆるトリガミ）があります。的中率が高くても回収率が100%を下回るのはこのためです。</p>
+</div></details>
+<details><summary>目標の80%と90%は？</summary><div>
+<p>このサイトの目標は、的中率80%以上・回収率90%以上です。いまの値と、目標に届いているかどうかは、トップページの「成績の概要を見る」に表示しています。届いていないものは「未達成」と出ます。</p>
+</div></details>
+<details><summary>「最終テスト」「バックテスト」とは？</summary><div>
+<p>過去のレースに対して、今の予想方法をそのまま当てはめたときの成績です。「最終テスト」は、予想方法の調整には使っていない期間で確かめた値で、いちばん信頼できる数字として表示しています。それでも過去の成績なので、これからも同じになるとは限りません。</p>
+<p>「95%区間」は、偶然のぶれを考えたときに本当の的中率がおよそ入りそうな幅です。</p>
+</div></details>
+<details><summary>「ライブ実績」は何を数えていますか？</summary><div>
+<ul>
+<li>このサイトで実際に公開した「予想あり」のレースだけを数えます。見送りや参考予想は含みません。</li>
+<li>締切前の最後の判定を記録として使います。</li>
+<li>結果は公式の競走成績で照らし合わせます。その日のレースが全部終わってからの照合になるので、数字に入るのは翌日の更新からです。</li>
+<li>回収率は、12点を1点100円ずつ同じ金額で買ったとして計算しています。払戻をそろえる配分で計算しているバックテストとは計算の仕方が違います。</li>
+<li>100レースに届くまでは件数が少ないため、参考値として表示します。</li>
+</ul>
+</div></details>
+
+<h2 id="update">更新・しくみ</h2>
+<details><summary>どのくらいの間隔で更新されますか？</summary><div>
+<p>日本時間の9:00〜24:59の間、およそ10分ごとに自動で更新しています。夜中は止まり、朝にまた動き出します。GitHub 側の都合で数分〜十数分遅れることがあります。最後に予想を計算した時刻は「今日のレース」の上に出ています。</p>
+</div></details>
+<details><summary>データの取得時刻が古いのはなぜ？</summary><div>
+<p>出走表は前もって取得できますが、展示やオッズは別のタイミングで取得します。更新が遅れると前回公開した内容が残ります。ページを再読み込みすると、公開済みの最新版が表示されます。</p>
+</div></details>
+<details><summary>予想のしくみは変わりますか？</summary><div>
+<p>月に1回、新しいデータで学び直したモデルを、今のモデルと同じ条件で比べます。的中率が下がらず回収率が上がった場合だけ切り替えます。良くならなければ今のまま使います。</p>
+</div></details>
+<details><summary>データはどこから取っていますか？</summary><div>
+<p>boatrace.jp と公式ダウンロード（競走成績・番組表）が中心です。一部に公式以外のデータも使っており、レースの「データの取得状況」で「公式」「非公式」を区別して表示しています。</p>
+</div></details>
+
+<h2 id="caution">注意</h2>
+<details open><summary>予想は当たりますか？</summary><div>
+<p>当たることを保証するものではありません。表示している成績は過去のもので、これからの的中や利益を約束するものではありません。舟券の購入はご自身の判断と責任でお願いします。</p>
+<p>20歳未満の方は舟券を購入できません。</p>
+</div></details>
+
+<div class="note">ここにない質問は、トップページの「使い方を見る」や「履歴・しくみ」もご覧ください。</div>
+</main>
+<footer class="wrap">3連単 的中重視予想・よくある質問</footer>
+</body>
+</html>
