@@ -95,5 +95,15 @@
    "下関8R": "20:40（締切20:59）",
    "下関9R": "21:14（締切21:25）"
   }
+ },
+ "2026-12-03": {
+  "runs": 1,
+  "pages": 0,
+  "ok_first": 0,
+  "ok_after_retry": 0,
+  "failed": 0,
+  "by_kind": {},
+  "failed_races": {},
+  "fetchfail_judged": {}
  }
 }

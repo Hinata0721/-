@@ -1,6 +1,28 @@
 {
- "fetched": "23:56",
+ "fetched": "00:03",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "徳山": {
+   "page": "https://boatcast.jp/live/020498.html",
+   "title": "徳山G1 徳山クラウン争奪戦開設73周年記念競走 初日 1〜12R",
+   "start": "09:30",
+   "youtube_id": "B-l42X2SAeM",
+   "page_ok": true
+  },
+  "びわこ": {
+   "page": "https://boatcast.jp/live/020665.html",
+   "title": "びわこG3 オールレディース ビーナスちゃんカップ 2日目 1〜12R",
+   "start": "10:00",
+   "youtube_id": "YX3KcmbAV6I",
+   "page_ok": true
+  },
+  "下関": {
+   "page": "https://boatcast.jp/live/020520.html",
+   "title": "下関一般 MNBR下関8th ニッカン・コム杯準優進出バトル 5日目 1〜12R",
+   "start": "17:00",
+   "youtube_id": "h7ythVCA_1A",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
