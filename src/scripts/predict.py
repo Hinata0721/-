@@ -568,8 +568,9 @@ if __name__ == "__main__":
         for k_ in sorted(fs)[:-7]: fs.pop(k_)
         json.dump(fs, open(FS, "w"), ensure_ascii=False, indent=1)
         nf = sum(1 for e in _SO.FETCH_LOG if not e["ok"])
-        # この回で半分以上のページが取れなかった時は、次の回をすぐ起動する（別の実行環境で取り直すため。refresh.yml が見る）
-        if len(_SO.FETCH_LOG) >= 4 and nf >= len(_SO.FETCH_LOG) / 2:
+        # この回で半分以上のページが取れなかった時、または直前情報が取れないレースがある時は、次の回をすぐ起動する（別の実行環境で取り直すため。refresh.yml が見る）
+        # 直前情報が取れなかったレースが1つでもある時も同じ（締切までに取り直すため。2026-12-02 21:14 の回は1レース分の403で印が付かなかった）
+        if (len(_SO.FETCH_LOG) >= 4 and nf >= len(_SO.FETCH_LOG) / 2) or any(r.get("skip_kind") == "fetchfail" for r in out["races"]):
             open(f"{W}/fetch_blocked", "w").write(out["generated"])
         elif os.path.exists(f"{W}/fetch_blocked"):
             os.remove(f"{W}/fetch_blocked")
