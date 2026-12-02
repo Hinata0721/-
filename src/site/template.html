@@ -163,9 +163,9 @@ section:focus{outline:none}
 .more{font-size:14px;color:var(--sub);margin:4px 0 20px}
 .rl{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0 0 18px}
 .rl>details+details{border-top:1px solid var(--rule)}
-.rl summary{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;min-height:58px;list-style:none}
-.rl summary::-webkit-details-marker{display:none}
-.rl summary:hover{background:var(--panel)}
+.rl>details>summary{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;min-height:58px;list-style:none}
+.rl>details>summary::-webkit-details-marker{display:none}
+.rl>details>summary:hover{background:var(--panel)}
 .rl details[open]>summary{background:var(--panel);border-bottom:1px solid var(--rule)}
 .rl .rno{font:900 22px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
 .rl .tm{font-size:14px;line-height:1.35}
@@ -174,7 +174,7 @@ section:focus{outline:none}
 .rl .rb{padding:12px}
 .rl .pickb{margin-left:4px}
 h2.sec{font-size:21px;margin:26px 0 10px;padding-left:10px;border-left:6px solid var(--blue)}
-@media(max-width:600px){.brand{font-size:17px}.race>header h3{font-size:20px}.rl summary{grid-template-columns:3em minmax(0,1fr) auto;gap:8px}}
+@media(max-width:600px){.brand{font-size:17px}.race>header h3{font-size:20px}.rl>details>summary{grid-template-columns:3em minmax(0,1fr) auto;gap:8px}}
 table.list th,table.list td.r{white-space:nowrap}
 table.list td:first-child{min-width:8.5em}
 /* 区分は群見出し（本命 3点 など）で示すので、各行の区分列は全幅で省く */
