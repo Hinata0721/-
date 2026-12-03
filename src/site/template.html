@@ -385,6 +385,28 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px}
 footer .flinks a{color:var(--blue);font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 footer .fwarn{margin:0 0 6px;color:var(--ink);font-weight:700}
 footer p{margin:0 0 4px}
+/* ===== 2026-12-04 点検の直し（色の濃さと改行だけ。配置・水色の系統は案Rのまま） =====
+   文字と背景の濃さの差を、ふつうの文字 4.5以上・大きい太字 3以上にそろえる（静止画「点検_案R_直し候補_1204」どおり） */
+:root{--red:#c2381f;--grey:#5a7590}
+.appbar{background:linear-gradient(120deg,#0b68ad,#0e78c7 60%,#1478c0)}
+.drawer>header{background:linear-gradient(120deg,#0b68ad,#1478c0)}
+.brand i{color:#fff;background:#ffffff2e;border-radius:6px;padding:0 6px;margin:0 2px}
+.hsub{opacity:1}
+.tabs a{background:#00285a47}
+.rh small,.pv .rh small,.pv .ttl,.drawer .dgrp{color:#0b68ad}
+.cdb,.race>header .cd:not(:empty),.v-data,.pv .res.miss{background:#cc3d29}
+.wy .ck li.n:before,.tk2 .stp .ff b{color:#c2381f}
+.tk2 .cap,.pv .rk{color:#5a7590}
+.pv .res{background:#5a7590}
+.sim,.paybar{background:linear-gradient(120deg,#0b63a8,#0e6fb8)}
+.paybar:before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230b63a8'/></svg>") center/100% 100% no-repeat}
+.paybar span{opacity:1}
+/* 文章は言葉（文節）の途中で折り返さない。入りきらない時だけ途中で折る */
+.wy .wb,.tk2 .wb,.rx,.reason,.nbn,.note,.pv .pvn,#v-today .age,.small,section p{word-break:auto-phrase;text-wrap:pretty;overflow-wrap:anywhere}
+.ven .cd{word-break:keep-all;overflow-wrap:anywhere}
+/* 数字の桁をそろえる */
+.o2,.tc .s .amt,.kv b,.paybar b,.cdb i{font-variant-numeric:tabular-nums}
+
 </style>
 </head>
 <body>
