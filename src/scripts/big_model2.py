@@ -25,6 +25,7 @@ TRAIN_FROM, VALID_FROM, TEST_FROM, TEST_TO = BM.TRAIN_FROM, BM.VALID_FROM, BM.TE
 # 期間をずらした確認（FOLD）：学習の始まりは同じ 2022-01（前へは広げない）で、学習の終わりを早めて、その後の半年を検証・次の半年をテストにする
 FOLDS = {"main": (VALID_FROM, TEST_FROM, TEST_TO), "A": ("2024-07-01", "2025-01-01", "2025-06-30"), "B": ("2025-01-01", "2025-07-01", "2025-12-31")}
 VALID_FROM, TEST_FROM, TEST_TO = FOLDS[os.environ.get("FOLD", "main")]
+SAVE = os.environ.get("SAVE_MODEL") == "1"   # 本番用にモデルを保存する（mix の学習。work/model_big/models）
 RATE = ["rt_s", "rt_f", "rt_m", "rt_n", "rt_s_dev", "rt_s_rank", "rt_s_gap", "rt_f_dev", "rt_m_dev"]
 FLAGS = ["g_sg", "g_g1", "g_g2", "g_g3", "rn_final", "rn_semi", "rn_fixed", "night"]
 
@@ -115,7 +116,7 @@ def load():
     part = np.where(races.date < VALID_FROM, 0, np.where(races.date < TEST_FROM, 1, 2))
     return df, feats, races, y, part
 
-def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64, NL=3):
+def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64, NL=3, save=None):
     import torch, torch.nn as nn
     torch.set_num_threads(os.cpu_count())
     X = Xf[:, :, num_idx].astype(np.float32)
@@ -123,9 +124,11 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
     mu = np.nanmean(X[trm].reshape(-1, X.shape[2]), 0); sd = np.nanstd(X[trm].reshape(-1, X.shape[2]), 0) + 1e-6
     miss = np.isnan(X).astype(np.float32)
     X = np.nan_to_num((X - mu) / sd, nan=0.0).clip(-6, 6)
-    X = np.concatenate([X, miss[:, :, miss[trm].reshape(-1, X.shape[2]).mean(0) > 0.001]], 2).astype(np.float32)
+    mcol = np.where(miss[trm].reshape(-1, X.shape[2]).mean(0) > 0.001)[0]
+    X = np.concatenate([X, miss[:, :, mcol]], 2).astype(np.float32)
     lane = np.tile(np.arange(6), (len(X), 1))
     Xt = torch.tensor(X); Jt = torch.tensor(jcd.astype(np.int64)); Lt = torch.tensor(lane); Yt = torch.tensor(np.maximum(y, 0))
+    keep = np.zeros(0, np.int64)
     if toban is not None:                                            # 学習期間に30走以上ある選手だけ固有の番号（ほかは0）
         tv, tc = np.unique(toban[trm].ravel(), return_counts=True); keep = tv[tc >= 30]
         lut = {t: n + 1 for n, t in enumerate(keep)}
@@ -166,6 +169,10 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
         L3 = torch.log_softmax(e3, 3)
         return torch.exp(L1[:, i] + L2[:, i, j] + L3[:, i, j, k])
 
+    if save:                                                         # 本番用に保存（2026-12-04）：入力の整え方と選手の番号
+        os.makedirs(save["dir"], exist_ok=True)
+        json.dump(dict(fx=save["fx"], num_idx=[int(i) for i in num_idx], mu=mu.tolist(), sd=sd.tolist(), mcol=mcol.tolist(),
+                       keep=[int(t) for t in keep], D=D, NL=NL, nR=int(nR)), open(f"{save['dir']}/nn_meta.json", "w"))
     lab = (y[:, 0] >= 0)
     tri = np.where((part == 0) & lab)[0]; vai = np.where((part == 1) & lab)[0]
     allC, allW = [], []
@@ -190,6 +197,7 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
                 if bad >= 3: break
             for g in opt.param_groups: g["lr"] *= 0.85
         net.load_state_dict(bstate); net.eval()
+        if save: np.savez_compressed(f"{save['dir']}/nn_seed{sd_}.npz", **{k: t.numpy().astype(np.float32) for k, t in bstate.items()})
         Cs, Ws = [], []
         with torch.no_grad():
             for s in range(0, len(X), 4096):
@@ -199,7 +207,7 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
     C = np.exp(np.mean([np.log(np.clip(c, 1e-12, 1)) for c in allC], 0)); C /= C.sum(1, keepdims=True)
     return np.mean(allW, 0), C
 
-def gbm_win(df, feats, part, seed=1, cats=("jcd",)):
+def gbm_win(df, feats, part, seed=1, cats=("jcd",), keep=None):
     import lightgbm as lgb
     params = dict(objective="binary", learning_rate=0.05, num_leaves=63, min_data_in_leaf=200, feature_fraction=0.8,
                   bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, seed=seed, num_threads=os.cpu_count())
@@ -208,6 +216,7 @@ def gbm_win(df, feats, part, seed=1, cats=("jcd",)):
     dtr = lgb.Dataset(tr[feats], tr["win"], categorical_feature=list(cats)); dva = lgb.Dataset(va[feats], va["win"], categorical_feature=list(cats), reference=dtr)
     m = lgb.train(params, dtr, 3000, valid_sets=[dva], callbacks=[lgb.early_stopping(100, verbose=False)])
     log(f"gbm win best_iter {m.best_iteration}")
+    if keep is not None: keep.append(m)
     raw = m.predict(df[feats], num_iteration=m.best_iteration).reshape(-1, 6)
     return raw / raw.sum(1, keepdims=True)
 
@@ -258,7 +267,7 @@ def main():
         jcd = df["jcd"].to_numpy().reshape(-1, 6)[:, 0].astype(int)
         tb = df["toban"].to_numpy().reshape(-1, 6) if v == "nn_emb" else None
         seeds = tuple(int(x) for x in os.environ.get("NN_SEEDS", "1,2,3").split(","))
-        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part, toban=tb, seeds=seeds)
+        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part, toban=tb, seeds=seeds, save=dict(dir=f"{OUT}/models", fx=fx) if SAVE else None)
     else:
         # LightGBM 系：base（勝つ艇のモデル＋Plackett-Luce、今の本番と同じ作り）／gbm・gbm_rate（2着・3着も着順ごとのモデル）
         # 乱数を変えて学び直し、3連単の確率を対数で平均する（ニューラルネットと同じ扱い）
@@ -266,7 +275,9 @@ def main():
         ev = np.where(part >= 1)[0]; vm = part[ev] == 1; logs, Ws, abl = [], [], []
         Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX)); cat = [fx.index(c) for c in ("jcd", "tb") if c in fx]
         for sd_ in seeds:
-            W1 = (rank_win if v.startswith("rank") else gbm_win)(df, fx, part, seed=sd_, cats=[c for c in ("jcd", "tb") if c in fx]); Ws.append(W1); best = None
+            km = []
+            W1 = (rank_win if v.startswith("rank") else gbm_win)(df, fx, part, seed=sd_, cats=[c for c in ("jcd", "tb") if c in fx],
+                                                                 **({} if v.startswith("rank") else dict(keep=km))); Ws.append(W1); best = None
             if v == "base":
                 for a in np.arange(0.3, 1.21, 0.05):
                     for b in np.arange(0.2, 1.01, 0.1):
@@ -282,6 +293,10 @@ def main():
                         l = llc(BM.cond_combo(W1[ev][vm], P2[vm], P3[vm], a, b), races.ci.values[ev][vm])
                         if best is None or l > best[0]: best = (l, a, b)
                 Ce = BM.cond_combo(W1[ev], P2, P3, best[1], best[2])
+            if SAVE and v == "gbm_rate":                             # 本番用に保存（2026-12-04）：1着・2着・3着のモデルと a・b
+                md = f"{OUT}/models"; os.makedirs(md, exist_ok=True)
+                for nm_, mm in (("win", km[0]), ("m2", m2), ("m3", m3)): mm.save_model(f"{md}/gbm_seed{sd_}_{nm_}.txt", num_iteration=mm.best_iteration)
+                json.dump(dict(a=float(best[1]), b=float(best[2]), fx=fx, cat=cat, ctx=CTX), open(f"{md}/gbm_seed{sd_}.json", "w"))
             abl.append([float(best[1]), float(best[2])]); logs.append(np.log(np.clip(Ce, 1e-12, 1))); log(f"seed {sd_} ab {abl[-1]}")
         Cm = np.exp(np.mean(logs, 0)); Cm /= Cm.sum(1, keepdims=True)
         Wn = np.mean(Ws, 0); Cn = np.full((len(races), 120), 1 / 120); Cn[ev] = Cm
