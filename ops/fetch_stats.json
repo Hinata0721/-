@@ -97,20 +97,20 @@
   }
  },
  "2026-12-03": {
-  "runs": 81,
-  "pages": 815,
+  "runs": 82,
+  "pages": 821,
   "ok_first": 761,
   "ok_after_retry": 0,
-  "failed": 54,
+  "failed": 60,
   "by_kind": {
    "beforeinfo": {
-    "pages": 356,
-    "failed": 42,
+    "pages": 361,
+    "failed": 47,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 91,
-    "failed": 10,
+    "pages": 92,
+    "failed": 11,
     "retried_ok": 0
    },
    "pointrank": {
@@ -269,6 +269,24 @@
    ],
    "多摩川9R": [
     "13:46 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "徳山9R": [
+    "14:27 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "浜名湖10R": [
+    "14:27 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "多摩川10R": [
+    "14:27 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "戸田10R": [
+    "14:27 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "宮島11R": [
+    "14:27 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "びわこ10R": [
+    "14:27 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -294,12 +312,17 @@
    "びわこ8R": "13:36（締切13:59）",
    "徳山8R": "13:46（締切14:10）",
    "宮島10R": "13:46（締切14:14）",
-   "浜名湖9R": "13:46（締切14:16）"
+   "浜名湖9R": "13:46（締切14:16）",
+   "徳山9R": "14:27（締切14:41）",
+   "浜名湖10R": "14:27（締切14:46）",
+   "多摩川10R": "14:27（締切14:48）",
+   "戸田10R": "14:27（締切14:52）",
+   "宮島11R": "14:27（締切14:57）"
   },
-  "requests": 788,
+  "requests": 792,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
-  "held": 27,
-  "refused_runs": 7
+  "held": 29,
+  "refused_runs": 8
  }
 }
