@@ -64,6 +64,7 @@ export class AuthStore extends DurableObject {
   // 回数の上限（窓の中で limit 回まで）。超えたら false
   hit(key, limit, windowMs) {
     const now = Date.now();
+    this.sql.exec("DELETE FROM rl WHERE reset<?", now); // 期限の過ぎた数え（IPアドレスを含む）は残さない
     const r = this.sql.exec("SELECT n,reset FROM rl WHERE k=?", key).toArray()[0];
     if (!r || r.reset < now) { this.sql.exec("INSERT INTO rl(k,n,reset) VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET n=1,reset=excluded.reset", key, now + windowMs); return true; }
     if (r.n >= limit) return false;
