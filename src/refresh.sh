@@ -17,6 +17,7 @@ else
 fi
 python3 src/scripts/predict.py || { echo "ERROR predict"; exit 1; }
 python3 src/scripts/live_video.py || echo "WARN live_video failed (続行)"
+python3 src/scripts/orig_tenji.py || echo "WARN orig_tenji failed (続行)"  # オリジナル展示を控えめに集める（分析用、表示・予想には使わない。2026-12-03）
 python3 src/scripts/reconcile.py || echo "WARN reconcile failed (続行)"
 python3 src/scripts/live_select2.py || echo "WARN live_select2 failed (続行)"
 python3 src/scripts/live_market15.py || echo "WARN live_market15 failed (続行)"
