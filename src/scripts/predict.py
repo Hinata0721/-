@@ -53,6 +53,7 @@ def load_state(day):
         v[0] = _lanes(v[0])
     return st
 CFG = json.load(open(f"{W}/engine_config.json"))
+_MIXM = None   # 混ぜた形の重み（必要になった時に1回だけ読む）
 # 展示タイムがまだ出ていない（または公式に出なかった）レース用の「展示なしの予想」（2026-12-02）。
 # work/win_model_noex.txt：本番と同じ学習範囲・作り方で、展示タイム（4項目）と風・波を除いて学習（src/scripts/fallback_study.py）。
 # 過去の検証：基準を超えたレースは最終テスト（2026-01〜11）1,992R・的中81.1%だが、実際に展示が出なかったレースでは16R・75%。
@@ -109,6 +110,8 @@ def swap_rule(c18, p18, odds):
     return res
 
 def run(day=None, now=None):
+    if now is None and os.environ.get("PREDICT_AT"):   # 確認用（predict-test）：過去の時刻として動かす
+        now = dt.datetime.fromisoformat(os.environ["PREDICT_AT"])
     now = now or now_jst()
     day = day or now.date()
     races_b, boats_b = get_b(day)
@@ -225,17 +228,20 @@ def run(day=None, now=None):
                                 toban=b.toban, motor_no=b.motor, boat_no=b.boat, ex_time=info["boats"][b.lane]["ex_time"] if full else np.nan,
                                 course=None, st_race=None))
         w = (info or {}).get("weather", {}) if full else {}
-        live_kr.append(dict(date=pd.Timestamp(day), jcd=jcd, rno=rno, race_name="", weather="", wind_dir="",
+        live_kr.append(dict(date=pd.Timestamp(day), jcd=jcd, rno=rno, race_name=x.b_race_name or "", weather="", wind_dir="",
                             wind=w.get("wind") or 0, wave=w.get("wave") or 0, tri=None, tri_pay=None, tri_pop=None,
                             trio=None, trio_pay=None, exa=None, exa_pay=None))
     results = []
     preds = {}
     contribs = {}
+    old_preds = {}   # 混ぜた形が本番のとき：今までのモデル（LightGBM＋Plackett-Luce）の予想。裏で並べて記録する（2026-12-04）
+    engines = {}     # レースごとに本番の予想に使った形（mix／lgb）
     if live_kb:
         kr, kb, br, bb = features.load()
         _t("過去データ読み込み")
         dts = pd.Timestamp(day)
         kr, kb, br, bb = kr[kr.date < dts], kb[kb.date < dts], br[br.date < dts], bb[bb.date < dts]  # history strictly before the day
+        kb_hist, bb_hist = kb, bb   # 混ぜた形の強さの点数（レーティング）用：その日より前の全レース
         kb = pd.concat([kb, pd.DataFrame(live_kb)], ignore_index=True)
         kr = pd.concat([kr, pd.DataFrame(live_kr)], ignore_index=True)
         br = pd.concat([br, br_today.drop(columns="status")], ignore_index=True)
@@ -260,8 +266,24 @@ def run(day=None, now=None):
                     SH = np.asarray(m.predict(part[fs_], pred_contrib=True)).reshape(-1, 6, len(fs_) + 1)
                 except Exception as e_:
                     print("WARN contrib", e_); SH = None
+                eng_, Pm, Cm = "lgb", P, C
+                if kind_ == "main" and CFG.get("engine") == "mix":
+                    # 本番：混ぜた形（src/scripts/mixmodel.py）。計算できなかった時は今までのモデルとレース選び（select2）で出す
+                    try:
+                        import mixmodel as _MX
+                        global _MIXM
+                        if _MIXM is None: _MIXM = _MX.load()
+                        rst = _MX.rating_state(kb_hist, bb_hist, dts)
+                        Pm, Cm = _MX.predict(_MX.flags(_MX.add_rating_feats(part, rst)), _MIXM)
+                        eng_ = "mix"
+                    except Exception as e_:
+                        import traceback; traceback.print_exc()
+                        print("WARN mix 混ぜた形を計算できないため、今までのモデルで出します", e_, flush=True)
+                        Pm, Cm = P, C
+                    _t(f"混ぜた形 {len(part) // 6}R（{eng_}）")
                 for n, ((jcd, rno), g) in enumerate(part.groupby(["jcd", "rno"], sort=False)):
-                    preds[(jcd, rno)] = (P[n], C[n], g.reset_index(drop=True), kind_)
+                    preds[(jcd, rno)] = (Pm[n], Cm[n], g.reset_index(drop=True), kind_)
+                    old_preds[(jcd, rno)] = (P[n], C[n]); engines[(jcd, rno)] = eng_
                     contribs[(jcd, rno)] = (SH[n] if SH is not None else None, fs_)
 
     _t(f"モデル {len(preds)}R（展示なしの予想 {sum(1 for v in preds.values() if v[3] == 'noex')}R）")
@@ -435,6 +457,7 @@ def run(day=None, now=None):
         pkind = None
         if key in preds:
             P, C, g, pkind = preds[key]
+            P_old, C_old = old_preds.get(key, (P, C)); eng = engines.get(key, "lgb")
             rc_ok = bool((g.rc_n >= 1).all())
             short = [int(r.lane) for _, r in g.iterrows() if r.rc_n < 1]
             dc[IDX_RC] = chk("選手のコース別成績（1着率・連対率・平均ST）", True, f"{hist_to}までの結果", SRC_K, "" if rc_ok else f"{short}号艇はこのコースで走った記録がまだありません（記録なしとして予想に使います。過去の検証でこの種のレースも的中80%以上）")
@@ -493,10 +516,12 @@ def run(day=None, now=None):
         if vrec and vrec["n"] >= CFG.get("cat_min_n", 50) and vrec["roi"] < CFG.get("roi_target", 0.9):
             flags.append(f"この場のライブ回収率 {vrec['roi']*100:.0f}%（{vrec['n']}R）が90%未満のため絞り込み")
         item["flags"] = flags
-        item["model"] = pkind; item["near"] = key in near_set
+        item["model"] = pkind; item["near"] = key in near_set; item["engine"] = eng
+        # 見送りにする条件（検証と同じ）：データ不足・風速・場のライブ成績。軸艇の枠なり・部品交換は表示だけ
+        hard = [f for f in flags if f.startswith("データ不足") or f.startswith("風速") or f.startswith("この場のライブ回収率")]
         # 単勝のおすすめ（別枠・2026-12-03〜）：展示ありのモデルで1着確率が最も高い艇が0.75以上なら単勝1点。3連単の判定とは独立
         # 過去の検証：2025年7〜12月 19.7R/日・的中81.0%・回収94.0%、2026年1〜11月 20.6R/日・81.8%・95.0%（公式の単勝払戻）
-        _tb = int(np.argmax(P)); _tp = float(P[_tb])
+        _tb = int(np.argmax(P_old)); _tp = float(P_old[_tb])   # 単勝は今までのモデルの確率で（基準0.75はそのモデルで決めたため）
         item["tansho"] = dict(boat=_tb + 1, prob=round(_tp, 4), thr=0.75, go=bool(pkind == "main" and _tp >= 0.75))
         # この回の取得の結果（レースごと）：見送りがデータのそろった判定かを後で確かめるための証拠
         fl = {}
@@ -519,11 +544,22 @@ def run(day=None, now=None):
                 item["skip_kind"] = "noex"
                 exnote = f"締切の{NEAR_MIN}分前から展示を取得します" if far else "展示タイムまたは水面気象がまだ出ていません"
                 item["skip_reason"] = [f"展示前の予想（{exnote}）。展示が出たら本番の予想で判定します"]
-        elif CFG.get("select") == "select2" and S2CFG:
+        elif eng == "mix":
+            # 2026-12-04 からの本番：混ぜた形の自信度（上位12点の確率の合計）が、検証期間（2025-07〜12）で的中80%になる線以上なら「おすすめ」
+            thm = float(CFG["thr"])
+            item["info_flags"] = [f for f in flags if f not in hard]
+            go = conf >= thm and not hard
+            item["state"] = "bet" if go else "skip"
+            if not go:
+                reasons = [f for f in hard if f.startswith("データ不足")]
+                if conf < thm: reasons.append(f"自信度 {conf*100:.1f}% が基準 {thm*100:.1f}% 未満")
+                reasons += [f for f in hard if not f.startswith("データ不足")]
+                item["skip_reason"] = reasons
+                item["skip_kind"] = "data" if missing else "conf"
+        elif (CFG.get("select") == "select2" or CFG.get("engine") == "mix") and S2CFG:
             # 2026-12-02 からの本番：レース選びの二段目（work/select2.json）。見送り条件はデータ不足・風速・場のライブ成績だけ
             # （検証と同じ条件。軸艇の枠なり・部品交換は表示だけで見送りにはしない）
             sc2 = float(_S2.score(P, C, S2CFG)[0]); th2 = float(S2CFG["thr"])
-            hard = [f for f in flags if f.startswith("データ不足") or f.startswith("風速") or f.startswith("この場のライブ回収率")]
             item["info_flags"] = [f for f in flags if f not in hard]
             go = sc2 >= th2 and not hard
             item["state"] = "bet" if go else "skip"
@@ -569,7 +605,7 @@ def run(day=None, now=None):
         # ⑤ レース選びの二段目の点数（2026-12-02 からは本番の判定にも使う。上の select2 の分岐を参照）
         if S2CFG:
             try:
-                sc = float(_S2.score(P, C, S2CFG)[0])
+                sc = float(_S2.score(P_old, C_old, S2CFG)[0])   # 今までのモデルの点数（混ぜた形が本番の間は裏の記録）
                 if pkind == "noex":
                     th_ = (NOEX or {}).get("thr")
                     item["select2"] = dict(score=round(sc, 4), thr=round(th_, 4) if th_ is not None else None, model="noex",
@@ -579,6 +615,17 @@ def run(day=None, now=None):
                                            go=bool(sc >= S2CFG["thr"] and not missing and (w.get("wind") or 0) <= S2CFG.get("max_wind", 4)))
             except Exception as e:
                 item["select2"] = dict(error=str(e)[:120])
+        # 今までのモデル（v1.7：LightGBM＋Plackett-Luce＋レース選び select2）を裏で並べて記録する（2026-12-04〜。悪ければ戻せるように）
+        if eng == "mix":
+            try:
+                o12_ = np.argsort(-C_old)[:N]; oc_ = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o12_]
+                so_ = float(_S2.score(P_old, C_old, S2CFG)[0]) if S2CFG else None
+                item["old"] = dict(conf=round(float(C_old[o12_].sum()), 5), combos=oc_,
+                                   s2=round(so_, 4) if so_ is not None else None, thr=round(float(S2CFG["thr"]), 4) if S2CFG else None,
+                                   go=bool(so_ is not None and so_ >= float(S2CFG["thr"]) and not hard), stake=_stk(oc_),
+                                   axis=int(np.argmax(P_old)) + 1)
+            except Exception as e:
+                item["old"] = dict(error=str(e)[:120])
         # ⑥ オッズで選ぶ形の並行記録（表示・購入には使わない。2026-12-03 ユーザーの依頼で開始）
         # 予想時点の3連単オッズを確率に直し（1/オッズを合計1に）、モデルと 0.1:0.9 で掛け合わせた確率の上位12点を買う形。
         # 12点の確率の合計が 0.6973 以上・風速4m以下で「買う」。基準は検証期間（2025-07〜12）で1日約15Rになる値
@@ -655,7 +702,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), market15=r.get("market15"), tansho=r.get("tansho"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),

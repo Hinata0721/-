@@ -2,6 +2,11 @@
 name: predict-test
 on:
   workflow_dispatch:
+    inputs:
+      at:
+        description: "過去の時刻として動かす（例 2026-12-03T15:00:00+09:00）。空なら今"
+        required: false
+        default: ""
 permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   test:
@@ -12,6 +17,7 @@ jobs:
     env:
       YOSO_ROOT: ${{ github.workspace }}
       PREDICT_SNAPSHOT: "0"
+      PREDICT_AT: ${{ inputs.at }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {persist-credentials: false}
@@ -22,7 +28,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python src/scripts/daily_update.py || true
       - run: python src/scripts/parse.py > /dev/null
-      - run: python src/scripts/predict.py
+      - run: time python src/scripts/predict.py
       - run: python src/scripts/reconcile.py && python src/scripts/live_select2.py && python src/scripts/miss_analysis.py && python src/scripts/build_site.py
       - name: summary
         run: |
@@ -30,7 +36,10 @@ jobs:
           import json, collections
           d = json.load(open("work/live_today.json"))
           rs = d["races"]
-          print("states", collections.Counter((r["state"], r.get("skip_kind"), r.get("model")) for r in rs))
+          print("states", collections.Counter((r["state"], r.get("skip_kind"), r.get("model"), r.get("engine")) for r in rs))
+          ol = [r for r in rs if r.get("old")]
+          print("old records", len(ol), "old go", sum(bool(r["old"].get("go")) for r in ol), "mix bet", sum(r["state"] == "bet" and r.get("engine") == "mix" for r in rs))
+          for r in ol[:3]: print(r["venue"], r["rno"], r["state"], r.get("engine"), round(r.get("conf") or 0, 3), [t["combo"] for t in r.get("tickets") or []][:4], json.dumps(r["old"], ensure_ascii=False)[:300])
           for r in rs:
               if r["state"] in ("bet", "skip") and r.get("near"):
                   print(r["venue"], r["rno"], r["deadline"], r["state"], r.get("skip_kind"), r.get("model"), round(r.get("conf") or 0, 3), r.get("select2"), (r.get("skip_reason") or [""])[0][:60], len(r.get("tickets") or []))

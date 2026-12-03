@@ -527,7 +527,7 @@ function dcHTML(r){
 function selTxt(r){
   const s = r.select2;
   if (r.model === 'noex') return `自信度 ${pct(r.conf)}（展示タイムを使わない予想）`;
-  if (C.select === 'select2' && s && s.score != null) return `レース選びの点数 ${s.score.toFixed(2)}（基準 ${s.thr.toFixed(2)}）・自信度 ${pct(r.conf)}`;
+  if ((C.select === 'select2' || (C.engine === 'mix' && r.engine === 'lgb')) && s && s.score != null) return `レース選びの点数 ${s.score.toFixed(2)}（基準 ${s.thr.toFixed(2)}）・自信度 ${pct(r.conf)}`;
   return `自信度 ${pct(r.conf)}（基準 ${pct(C.thr)}）`;
 }
 // 予想・見送りの理由（predict.py の explain。判断に使った数字だけから作っている）
@@ -809,8 +809,8 @@ function renderHistory(){
   ${fs ? `<details><summary>見送り条件の検証結果（検証期間）</summary><div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">予想</th><th class="r">的中率</th><th class="r">回収率</th><th>採用</th></tr></thead><tbody>${fs.rows.map(x => `<tr><td>${esc(x.filter)}</td><td class="r">${x.races}R</td><td class="r">${pct(x.hit)}</td><td class="r">${pct(x.roi)}</td><td>${esc(x.adopted || '')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
   <h3>予想のしくみ</h3>
   <ol><li>公式データ（番組表・競走成績・直前情報・オッズ）だけを使用。取れない項目は「取得できません」と表示し、推測で埋めません。</li>
-  <li>各艇の1着確率を、勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波から計算し、3連単120通りの確率に変換。</li>
-  <li>${C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
+  <li>${C.engine === 'mix' ? '3連単120通りの確率を2つのモデルで出し、半々で混ぜています。ひとつは6艇を同時に見るニューラルネット（選手ごとの特徴も覚える）、もうひとつは1着・2着・3着を順に当てる LightGBM。使う項目は勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波に加えて、過去の着順から毎日更新する選手とモーターの強さの点数、レースの格（SG〜G3・優勝戦・準優・進入固定・ナイター）。どちらも30回・9回学び直した平均です。' : '各艇の1着確率を、勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波から計算し、3連単120通りの確率に変換。'}</li>
+  <li>${C.select === 'mix80' ? `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。基準は検証期間（2025年7〜12月）で的中率80%になる線です。` : C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
   <li>締切を過ぎたレースは予想を閉じます。結果は翌日以降、公式の競走成績と自動照合します。</li></ol>
   <div class="note">バックテストとの違い：過去のオッズは締切時のものしか残っていないため、オッズを使う検証は締切時オッズで行いました。前走成績は過去分の公式ページに記載がないことが多く、モデルには使っていません。風・波は過去分がレース時の値、ライブは直前情報の値です。</div>
   <div class="note red">20歳未満は購入できません。表示している成績は過去のもので、今後の的中や利益を保証しません。</div>`;
@@ -840,10 +840,11 @@ function predHTML(x, det){
   const mx = Math.max(...rows.map(r => r.p || 0), 1e-9);
   const at = (x.at || '').slice(11, 16), dd = x.day.slice(5).replace('-', '/');
   const res = !x.result ? ['結果待ち', '', ''] : ht ? [bet ? `${TSYM[ht[0]]}${ht[0]}で的中` : `${TSYM[ht[0]]}${ht[0]}に入った`, ht[0], `12点の${ht[1]}番目`] : ['外れ', 'miss', '12点に入らず'];
-  const sel = x.select2 && x.select2.score != null ? `${x.select2.score.toFixed(2)}<small>／基準${x.select2.thr != null ? x.select2.thr.toFixed(2) : '—'}</small>` : x.conf != null ? pct(x.conf) : '—';
+  const s2x = x.engine !== 'mix' && x.select2 && x.select2.score != null;
+  const sel = s2x ? `${x.select2.score.toFixed(2)}<small>／基準${x.select2.thr != null ? x.select2.thr.toFixed(2) : '—'}</small>` : x.conf != null ? pct(x.conf) : '—';
   const head = `<div class="rhc"><div class="rh"><div><small>${bet ? 'おすすめ' : '見送り'}・${esc(dd)} ${esc(at)}の予想</small><h3>${esc(x.venue)} ${esc(x.rno)}R</h3><p>${x.deadline ? '締切 ' + esc(x.deadline) + '・' : ''}v${esc(x.version || '')}</p></div>
     <div class="res ${res[1]}"><b>${res[0]}</b><span>${res[2]}</span></div></div>
-    <div class="kv"><div>結果<b>${x.result ? boats(x.result) : '—'}</b></div><div>払戻<b>${x.result ? yen(x.tri_pay) : '—'}</b></div><div>${x.select2 && x.select2.score != null ? 'レース選びの点数' : '自信度'}<b>${sel}</b></div></div></div>`;
+    <div class="kv"><div>結果<b>${x.result ? boats(x.result) : '—'}</b></div><div>払戻<b>${x.result ? yen(x.tri_pay) : '—'}</b></div><div>${s2x ? 'レース選びの点数' : '自信度'}<b>${sel}</b></div></div></div>`;
   const cards = ['本命', '抑え', '穴'].map(tr => { const xs = rows.filter(r => r.tier === tr); if (!xs.length) return '';
     return `<div class="tc ${TCLS[tr]}"><div class="g"><span>${TSYM[tr]} ${esc(tr)}</span><em>${xs.length}点</em></div>${xs.map(r => `<div class="t${x.result === r.c ? ' hit' : ''}">${r.why ? `<button type="button" class="cmbb" aria-expanded="false" aria-label="${esc(r.c)}の理由を見る">${boats(r.c)}</button>` : boats(r.c)}<span>${r.p != null ? `<span class="pb"><i style="width:${Math.round(r.p / mx * 100)}%"></i></span><span class="pc">${pct(r.p)}<span class="rk">${r.i + 1}番目</span>${x.result === r.c ? `<span class="hitb">${bet ? '的中' : '当たり'}</span>` : ''}</span>` : `<span class="pc">${r.i + 1}番目${x.result === r.c ? `<span class="hitb">${bet ? '的中' : '当たり'}</span>` : ''}</span>`}</span><span class="o2">${r.o ? r.o.toFixed(1) + '倍' : '—'}</span>${r.why ? `<p class="why" hidden>理由：${esc(r.why)}</p>` : ''}</div>`).join('')}</div>`; }).join('');
   const r2 = det ? {...x, ...det, state: x.state, skip_kind: x.skip_kind} : null;

@@ -57,7 +57,8 @@ def frame():
 def _s2cfg():
     try:
         cfg = json.load(open(f"{W}/engine_config.json"))
-        return json.load(open(f"{W}/select2.json")) if cfg.get("select") == "select2" else None
+        old_s2 = cfg.get("engine") == "mix" and cfg.get("rollback", {}).get("select") == "select2"   # 本番が混ぜた形のときは、裏で動かす今のモデル（レース選びの二段目）として比べる
+        return json.load(open(f"{W}/select2.json")) if cfg.get("select") == "select2" or old_s2 else None
     except Exception:
         return None
 
@@ -100,6 +101,10 @@ def main():
         from model import choose_thr, race_table, combo_probs
         log("features"); subprocess.run([sys.executable, os.path.join(ROOT, "src/scripts/features.py")], check=True, stdout=subprocess.DEVNULL)
         cfg = json.load(open(f"{W}/engine_config.json"))
+        mix = cfg.get("engine") == "mix"
+        if mix:   # 本番は混ぜた形。ここで学習し直すのは裏で比べている今のモデルだけなので、基準の線もそちらのものを使い、入れ替えはしない（記録だけ）
+            cfg = dict(cfg, thr=float(cfg["rollback"]["thr"]))
+            rec["note_mix"] = "本番は混ぜた形のため、今のモデルの学習し直しは記録だけ（本番の設定は変えない）"
         feats = getattr(F, cfg.get("feats", "FEATS_V3"))
         df = frame()
         dmax = str(df.date.max())[:10]
@@ -133,13 +138,13 @@ def main():
             rec["challenger"] = evaluate(mc, feats, ev, cfg["a"], cfg["b"], tc)
             c, h = rec["challenger"], rec["champion"]
             win = c["ll"] > h["ll"] and (c["hit"] or 0) >= (h["hit"] or 0) and (c["roi_equal"] or 0) >= (h["roi_equal"] or 0) and c["bets"] >= 10
-            rec["verdict"] = "勝ち（入れ替える）" if win else "負け・引き分け（今のモデルのまま）"
+            rec["verdict"] = ("勝ち（本番は混ぜた形なので記録だけ）" if mix else "勝ち（入れ替える）") if win else "負け・引き分け（今のモデルのまま）"
         # 今日までの全データで学習（入れ替える夜は本番に、そうでない夜は記録だけ）
         log(f"train full: base {len(base)//6}R + new {len(new)//6}R")
         mf = train(pd.concat([base, new]), va, feats)
         tf = thr_of(mf) + (float(cfg["thr"]) - th_c)   # 本番の線と手順の線の差（直前情報の見送り条件などの分）をそのまま引き継ぐ
         rec["full"] = dict(train_races=(len(base) + len(new)) // 6, trees=int(mf.best_iteration or mf.num_trees()), thr=float(tf))
-        if win and not a.no_adopt:
+        if win and not a.no_adopt and not mix:
             tag = target.replace("-", "")
             fn = f"win_model_n{tag}.txt"; mf.save_model(f"{W}/{fn}")
             old = cfg["model_file"]; major, minor = cfg["version"].split(".")[:2]

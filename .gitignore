@@ -13,3 +13,4 @@ site/
 worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars
+work/mix/rating_state.npz
