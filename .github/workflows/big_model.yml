@@ -1,0 +1,47 @@
+# 大型更新の検証（src/scripts/big_model.py）。手動でだけ動く。本番の予想・設定は変えない。
+# 結果（work/model_big/）は main ではなく big-model-results という結果専用のブランチに置く（main を重くしないため）。
+name: big-model
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "動かすモデル（base,cond,nn,ens）"
+        default: "base,cond,nn,ens"
+permissions: {}   # 権限は下の仕事ごとに最小限で書く
+jobs:
+  study:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      YOSO_ROOT: ${{ github.workspace }}
+      ONLY: ${{ inputs.only }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python src/scripts/daily_update.py || true
+      - run: python src/scripts/parse.py > /dev/null
+      - run: python src/scripts/big_model.py
+      - name: push results to big-model-results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d work/model_big ] || exit 0
+          mkdir -p /tmp/res && cp -r work/model_big /tmp/res/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git checkout --orphan big-model-results
+          git rm -rf --cached . > /dev/null
+          rm -rf work/model_big && cp -r /tmp/res/model_big work/
+          git add -f work/model_big
+          git commit -m "big model results $(date -u +%FT%H:%MZ)"
+          git push -f origin big-model-results
