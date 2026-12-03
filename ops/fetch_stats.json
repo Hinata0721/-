@@ -97,25 +97,25 @@
   }
  },
  "2026-12-03": {
-  "runs": 27,
-  "pages": 52,
+  "runs": 28,
+  "pages": 58,
   "ok_first": 52,
   "ok_after_retry": 0,
-  "failed": 0,
+  "failed": 6,
   "by_kind": {
    "beforeinfo": {
-    "pages": 22,
-    "failed": 0,
+    "pages": 26,
+    "failed": 4,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 6,
-    "failed": 0,
+    "pages": 7,
+    "failed": 1,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 2,
-    "failed": 0,
+    "pages": 3,
+    "failed": 1,
     "retried_ok": 0
    },
    "odds3t": {
@@ -139,11 +139,28 @@
     "retried_ok": 0
    }
   },
-  "failed_races": {},
-  "fetchfail_judged": {},
-  "requests": 52,
+  "failed_races": {
+   "芦屋4R": [
+    "09:46 beforeinfo 公式サイトがHTTP 403を返した",
+    "09:46 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "宮島1R": [
+    "09:46 beforeinfo 公式サイトがHTTP 403を返した",
+    "09:46 racelist 公式サイトがHTTP 403を返した",
+    "09:46 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "宮島（得点率）": [
+    "09:46 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ]
+  },
+  "fetchfail_judged": {
+   "芦屋4R": "09:46（締切10:05）",
+   "宮島1R": "09:46（締切10:16）"
+  },
+  "requests": 55,
   "peak_per_min": 11,
   "max_requests_in_run": 11,
-  "held": 0
+  "held": 3,
+  "refused_runs": 1
  }
 }
