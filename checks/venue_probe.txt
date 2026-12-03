@@ -1,0 +1,156 @@
+checked_at_utc: 2026-12-03T07:46:11Z
+
+######## 01 https://www.kiryu-kyotei.com
+- 直前(yosou) https://www.kiryu-kyotei.com/modules/yosou/?mode=cyokuzen → 200  長さ642 {}
+   リンク: https://www.kiryu-kyotei.com/modules/yosou/
+- yosou https://www.kiryu-kyotei.com/modules/yosou/ → 200  長さ642 {}
+   リンク: https://www.kiryu-kyotei.com/modules/yosou/
+- スマホ https://www.kiryu-kyotei.com/sp/ → 200  長さ1502 {}
+   リンク: https://www.kiryu-kyotei.com/sp/common/css/original_reset.css | https://www.kiryu-kyotei.com/sp/index.php?page=pdf-yosoupdf | https://www.kiryu-kyotei.com/sp/?page=yosou-cyokuzen
+- 辿ったリンク https://www.kiryu-kyotei.com/sp/common/css/original_reset.css → 200  長さ116 {}
+- 辿ったリンク https://www.kiryu-kyotei.com/sp/?page=yosou-cyokuzen → 200 https://www.kiryu-kyotei.com/sp/index.php?page=yosou-nokaisai 長さ688 {}
+   リンク: https://www.kiryu-kyotei.com/sp/page/yosou/js/yosou.js?ver=2.0.5 | https://www.kiryu-kyotei.com/sp/common/css/original_reset.css | https://www.kiryu-kyotei.com/sp/page/yosou/css/yosou.css?ver=2.2.2
+
+######## 02 https://www.boatrace-toda.jp
+- 直前(yosou) https://www.boatrace-toda.jp/modules/yosou/?mode=cyokuzen → 404  長さ89 {}
+- yosou https://www.boatrace-toda.jp/modules/yosou/ → 404  長さ89 {}
+- スマホ https://www.boatrace-toda.jp/sp/ → 404  長さ78 {}
+
+######## 03 https://www.boatrace-edogawa.com
+- 直前(yosou) https://www.boatrace-edogawa.com/modules/yosou/?mode=cyokuzen → 403  長さ76 {}
+- yosou https://www.boatrace-edogawa.com/modules/yosou/ → 403  長さ76 {}
+- スマホ https://www.boatrace-edogawa.com/sp/ → 200  長さ866 {'進入': 1}
+   リンク: https://www.boatrace-edogawa.com/sp/common/css/original_reset.css | https://www.boatrace-edogawa.com/sp/index.php?page=pdf-yosoushi_pdf
+- 辿ったリンク https://www.boatrace-edogawa.com/sp/common/css/original_reset.css → 200  長さ116 {}
+
+######## 04 https://www.heiwajima.gr.jp
+- 直前(yosou) https://www.heiwajima.gr.jp/modules/yosou/?mode=cyokuzen → 404 https://www.heiwajima.gr.jp:443/modules/yosou?mode=cyokuzen 長さ358 {}
+- yosou https://www.heiwajima.gr.jp/modules/yosou/ → 404 https://www.heiwajima.gr.jp:443/modules/yosou 長さ358 {}
+- スマホ https://www.heiwajima.gr.jp/sp/ → 200  長さ1302 {}
+
+######## 05 https://www.boatrace-tamagawa.com
+- 直前(yosou) https://www.boatrace-tamagawa.com/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.boatrace-tamagawa.com/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.boatrace-tamagawa.com/sp/ → 200  長さ1534 {'進入': 4, '直前': 1}
+   リンク: https://www.boatrace-tamagawa.com/sp/common/css/original_reset.css?ver=1.0.15 | https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/yosou.css?ver=1.0.15 | https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/tokuhayami.css?ver=1.0.15 | https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/waku10.css?ver=1.0.15 | https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/odds_result.css?ver=1.0.15 | https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/syussou.css?ver=1.0.15 | https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/cyokuzen.css?ver=1.0.15 | https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/slide_sys.css | https://www.boatrace-tamagawa.com/sp/page/top/yosou/js/yosou_slider.js | https://www.boatrace-tamagawa.com/sp/page/top/yosou/js/swipe-guide.js | https://www.boatrace-tamagawa.com/cdn/sp/images/top/btn_yosouPDF@2x.png | https://www.boatrace-tamagawa.com/uploads/cdn/banner/pr_banner/sp/data/bnr_chokuzen.jpg | https://www.boatrace-tamagawa.com/sp/page/top/js/getYosou.js?1
+- 辿ったリンク https://www.boatrace-tamagawa.com/sp/common/css/original_reset.css?ver=1.0.15 → 200  長さ148 {}
+- 辿ったリンク https://www.boatrace-tamagawa.com/sp/page/top/yosou/css/cyokuzen.css?ver=1.0.15 → 200  長さ4423 {'直前': 1}
+- 辿ったリンク https://www.boatrace-tamagawa.com/uploads/cdn/banner/pr_banner/sp/data/bnr_chokuzen.jpg → 200  長さ28050 {}
+
+######## 07 https://www.gamagori-kyotei.com
+- 直前(yosou) https://www.gamagori-kyotei.com/modules/yosou/?mode=cyokuzen → 404 https://www.gamagori-kyotei.com:443/modules/yosou?mode=cyokuzen 長さ37 {}
+- yosou https://www.gamagori-kyotei.com/modules/yosou/ → 404 https://www.gamagori-kyotei.com:443/modules/yosou 長さ37 {}
+- スマホ https://www.gamagori-kyotei.com/sp/ → 200  長さ3534 {'1周': 4, 'チルト': 1}
+
+######## 08 https://www.boatrace-tokoname.jp
+- 直前(yosou) https://www.boatrace-tokoname.jp/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.boatrace-tokoname.jp/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.boatrace-tokoname.jp/sp/ → 200  長さ3374 {'1周': 6, '進入': 4}
+   リンク: https://www.boatrace-tokoname.jp/sp/common/css/original_reset.css?ver=1.0.3 | https://www.boatrace-tokoname.jp/sp/page/top/js/getYosou.js?1
+- 辿ったリンク https://www.boatrace-tokoname.jp/sp/common/css/original_reset.css?ver=1.0.3 → 200  長さ176 {}
+
+######## 09 https://www.boatrace-tsu.com
+- 直前(yosou) https://www.boatrace-tsu.com/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.boatrace-tsu.com/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.boatrace-tsu.com/sp/ → 200  長さ4661 {}
+   リンク: https://www.boatrace-tsu.com/sp/index.php?page=racers-original_goods | https://www.boatrace-tsu.com/uploads/cdn/banner/topic_banner/sp/data/daily_yosou_banner_612_360.jpg | https://www.boatrace-tsu.com/uploads/cdn/banner/topic_banner/sp/data/AI_yosou_G1tsucky_banner_334_196_B.jpg | https://www.boatrace-tsu.com/sp/index.php?page=yosou-yosou | https://www.boatrace-tsu.com/uploads/cdn/banner/topic_banner/sp/data/yosou.jpg
+- 辿ったリンク https://www.boatrace-tsu.com/sp/index.php?page=racers-original_goods → 200  長さ776 {}
+   リンク: https://www.boatrace-tsu.com/sp/page/racers/css/original_goods.css?ver=1.0.19 | https://www.boatrace-tsu.com/sp/index.php?page=racers-original_goods
+- 辿ったリンク https://www.boatrace-tsu.com/sp/page/racers/css/original_goods.css?ver=1.0.19 → 200  長さ2261 {}
+
+######## 10 https://www.boatrace-mikuni.jp
+- 直前(yosou) https://www.boatrace-mikuni.jp/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.boatrace-mikuni.jp/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.boatrace-mikuni.jp/sp/ → 200  長さ3925 {'1周': 1, '進入': 7, '直前': 2}
+   リンク: https://www.boatrace-mikuni.jp/sp/common/css/original_reset.css?ver=1.0.20 | https://www.boatrace-mikuni.jp/uploads/cdn/banner/top_slider/sp/data/ai_original_mikuni_SP.jpg?ver=20261003115540 | https://www.boatrace-mikuni.jp/uploads/cdn/banner/top_slider/sp/data/yosoushi_SP.jpg?ver=20261003115540 | https://www.boatrace-mikuni.jp/uploads/cdn/banner/footer_banner/data/ai_original_mikuni.jpg?ver=20261125163805 | https://www.boatrace-mikuni.jp/sp/page/top/js/getYosou.js?1
+- 辿ったリンク https://www.boatrace-mikuni.jp/sp/common/css/original_reset.css?ver=1.0.20 → 200  長さ148 {}
+- 辿ったリンク https://www.boatrace-mikuni.jp/uploads/cdn/banner/top_slider/sp/data/ai_original_mikuni_SP.jpg?ver=20261003115540 → 200  長さ127682 {}
+- 辿ったリンク https://www.boatrace-mikuni.jp/uploads/cdn/banner/footer_banner/data/ai_original_mikuni.jpg?ver=20261125163805 → 200  長さ5093 {}
+
+######## 11 https://www.boatrace-biwako.jp
+- 直前(yosou) https://www.boatrace-biwako.jp/modules/yosou/?mode=cyokuzen → 403  長さ76 {}
+- yosou https://www.boatrace-biwako.jp/modules/yosou/ → 403  長さ76 {}
+- スマホ https://www.boatrace-biwako.jp/sp/ → 200  長さ2157 {'進入': 3}
+   リンク: https://www.boatrace-biwako.jp/sp/common/css/original_reset.css | https://www.boatrace-biwako.jp/sp/page/yosou/css/yosou.css | https://www.boatrace-biwako.jp/sp/index.php?page=yosou-syussou&race=12 | https://www.boatrace-biwako.jp/sp/common/images/2022nikkan_cyokuzen_sp.jpg
+- 辿ったリンク https://www.boatrace-biwako.jp/sp/common/css/original_reset.css → 200  長さ330 {}
+- 辿ったリンク https://www.boatrace-biwako.jp/sp/common/images/2022nikkan_cyokuzen_sp.jpg → 200  長さ14386 {}
+
+######## 12 https://www.boatrace-suminoe.jp
+- 直前(yosou) https://www.boatrace-suminoe.jp/modules/yosou/?mode=cyokuzen → 404 https://www.boatrace-suminoe.jp:443/modules/yosou?mode=cyokuzen 長さ964 {'進入': 1}
+- yosou https://www.boatrace-suminoe.jp/modules/yosou/ → 404 https://www.boatrace-suminoe.jp:443/modules/yosou 長さ964 {'進入': 1}
+- スマホ https://www.boatrace-suminoe.jp/sp/ → 200  長さ3230 {'1周': 1, '進入': 1}
+
+######## 13 https://www.boatrace-amagasaki.jp
+- 直前(yosou) https://www.boatrace-amagasaki.jp/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.boatrace-amagasaki.jp/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.boatrace-amagasaki.jp/sp/ → 200  長さ3679 {'展示タイム': 1, '進入': 5, '直前': 3}
+   リンク: https://www.boatrace-amagasaki.jp/sp/common/css/original_reset.css?ver=1.0.4 | https://www.boatrace-amagasaki.jp/sp/page/top/js/getYosou.js?1
+- 辿ったリンク https://www.boatrace-amagasaki.jp/sp/common/css/original_reset.css?ver=1.0.4 → 200  長さ148 {}
+
+######## 14 https://www.n14.jp
+- 直前(yosou) https://www.n14.jp/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.n14.jp/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.n14.jp/sp/ → 200  長さ1793 {}
+   リンク: https://www.n14.jp/sp/common/css/original_reset.css?ver=1.1.10 | https://www.n14.jp/cdn/sp/images/top/btn_syussou_yosou.png | https://www.n14.jp/uploads/cdn/banner/top_slider/sp/data/naruto-yosou_sp.png | https://www.n14.jp/uploads/cdn/banner/top_banner/sp/data/yosoutekichyu_sp.png | https://www.n14.jp/sp/page/top/js/getYosou.js?1
+- 辿ったリンク https://www.n14.jp/sp/common/css/original_reset.css?ver=1.1.10 → 200  長さ148 {}
+
+######## 15 https://www.marugameboat.jp
+- 直前(yosou) https://www.marugameboat.jp/modules/yosou/?mode=cyokuzen → 404 https://www.marugameboat.jp:443/modules/yosou?mode=cyokuzen 長さ9 {}
+   リンク: https://www.marugameboat.jp/modules/yosou/js/jquery-1.8.3.min.js
+- yosou https://www.marugameboat.jp/modules/yosou/ → 404 https://www.marugameboat.jp:443/modules/yosou 長さ9 {}
+   リンク: https://www.marugameboat.jp/modules/yosou/js/jquery-1.8.3.min.js
+- スマホ https://www.marugameboat.jp/sp/ → 200  長さ5996 {}
+
+######## 16 https://www.kojimaboat.jp
+- 直前(yosou) https://www.kojimaboat.jp/modules/yosou/?mode=cyokuzen → 404 https://www.kojimaboat.jp:443/modules/yosou?mode=cyokuzen 長さ1292 {'進入': 4}
+- yosou https://www.kojimaboat.jp/modules/yosou/ → 404 https://www.kojimaboat.jp:443/modules/yosou 長さ1292 {'進入': 4}
+- スマホ https://www.kojimaboat.jp/sp/ → 403  長さ82 {}
+
+######## 18 https://www.boatrace-tokuyama.jp
+- 直前(yosou) https://www.boatrace-tokuyama.jp/modules/yosou/?mode=cyokuzen → 403  長さ76 {}
+- yosou https://www.boatrace-tokuyama.jp/modules/yosou/ → 403  長さ76 {}
+- スマホ https://www.boatrace-tokuyama.jp/sp/ → 200  長さ1861 {'進入': 7, '直前': 2}
+   リンク: https://www.boatrace-tokuyama.jp/sp/common/css/original_reset.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/yosou.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/tokuhayami.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/waku10.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/odds_result.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/syussou.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/cyokuzen.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/slide_sys.css | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/js/yosou_slider.js | https://www.boatrace-tokuyama.jp/sp/page/top/yosou/js/swipe-guide.js | https://www.boatrace-tokuyama.jp/sp/page/top/js/getYosou.js?1
+- 辿ったリンク https://www.boatrace-tokuyama.jp/sp/common/css/original_reset.css → 200  長さ330 {}
+- 辿ったリンク https://www.boatrace-tokuyama.jp/sp/page/top/yosou/css/cyokuzen.css → 200  長さ4160 {'直前': 1}
+
+######## 19 https://www.boatrace-shimonoseki.jp
+- 直前(yosou) https://www.boatrace-shimonoseki.jp/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.boatrace-shimonoseki.jp/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.boatrace-shimonoseki.jp/sp/ → 200  長さ2564 {'進入': 6, '直前': 1}
+   リンク: https://www.boatrace-shimonoseki.jp/sp/common/css/original_reset.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/yosou.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/slide_sys.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/syussou.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/cyokuzen.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/waku10.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/tokuhayami.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/odds_result.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/resultlist.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/raceindex.css?ver=1.2.14 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/js/yosou_slider.js?ver=1.1.2 | https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/js/swipe-guide.js?ver=1.1.2 | https://www.boatrace-shimonoseki.jp/sp/page/top/js/getYosou.js?1 | https://www.boatrace-shimonoseki.jp/uploads/cdn/banner/footer_banner/data/tb_yosou.jpg
+- 辿ったリンク https://www.boatrace-shimonoseki.jp/sp/common/css/original_reset.css?ver=1.2.14 → 200  長さ148 {}
+- 辿ったリンク https://www.boatrace-shimonoseki.jp/sp/page/top/yosou/css/cyokuzen.css?ver=1.2.14 → 200  長さ14176 {'進入': 1, '直前': 3}
+
+######## 20 https://www.wmb.jp
+- 直前(yosou) https://www.wmb.jp/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.wmb.jp/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.wmb.jp/sp/ → 200  長さ2688 {'進入': 4, '直前': 1}
+   リンク: https://www.wmb.jp/sp/common/css/original_reset.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/yosou.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/slide_sys.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/syussou.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/cyokuzen.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/raceyosou.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/waku10.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/tokuhayami.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/odds_result.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/resultlist.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/css/raceindex.css?ver=1.0.3 | https://www.wmb.jp/sp/page/top/yosou/js/yosou_slider.js | https://www.wmb.jp/sp/page/top/yosou/js/swipe-guide.js | https://www.wmb.jp/sp/page/top/js/getYosou.js?1 | https://www.wmb.jp/uploads/cdn/banner/footer_banner/data/original_commemorative_boat_ticket.jpeg?ver=20261130044546
+- 辿ったリンク https://www.wmb.jp/sp/common/css/original_reset.css?ver=1.0.3 → 200  長さ176 {}
+- 辿ったリンク https://www.wmb.jp/sp/page/top/yosou/css/cyokuzen.css?ver=1.0.3 → 200  長さ18072 {'直前': 2}
+- 辿ったリンク https://www.wmb.jp/uploads/cdn/banner/footer_banner/data/original_commemorative_boat_ticket.jpeg?ver=20261130044546 → 200  長さ4729 {}
+
+######## 21 https://www.boatrace-ashiya.com
+- 直前(yosou) https://www.boatrace-ashiya.com/modules/yosou/?mode=cyokuzen → 403  長さ35 {}
+- yosou https://www.boatrace-ashiya.com/modules/yosou/ → 403  長さ35 {}
+- スマホ https://www.boatrace-ashiya.com/sp/ → 200  長さ1859 {'進入': 4, '直前': 1}
+   リンク: https://www.boatrace-ashiya.com/sp/common/css/original_reset.css?ver=1.0.6 | https://www.boatrace-ashiya.com/sp/index.php?page=yosou-yosou | https://www.boatrace-ashiya.com/sp/index.php?page=yosou_expand-yosou_expand
+- 辿ったリンク https://www.boatrace-ashiya.com/sp/common/css/original_reset.css?ver=1.0.6 → 200  長さ148 {}
+
+######## 22 https://www.boatrace-fukuoka.com
+- 直前(yosou) https://www.boatrace-fukuoka.com/modules/yosou/?mode=cyokuzen → 200  長さ1125 {}
+- yosou https://www.boatrace-fukuoka.com/modules/yosou/ → 200  長さ1125 {}
+- スマホ https://www.boatrace-fukuoka.com/sp/ → 200  長さ1819 {'直前': 2}
+   リンク: https://www.boatrace-fukuoka.com/sp/common/css/original_reset.css | https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-syussou | https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-cyokuzen | https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-odds | https://www.boatrace-fukuoka.com/uploads/banner/topbanner_sp/banners/tenjinstreetpark.jpg | https://www.boatrace-fukuoka.com/uploads/banner/topbanner_sp/banners/2026_AI-yosou.jpg | https://www.boatrace-fukuoka.com/uploads/banner/footerbanner/images/teleboatyosou.jpg
+- 辿ったリンク https://www.boatrace-fukuoka.com/sp/common/css/original_reset.css → 200  長さ116 {}
+- 辿ったリンク https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-cyokuzen → 200 https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-nokaisai 長さ732 {'直前': 2}
+   リンク: https://www.boatrace-fukuoka.com/sp/common/css/original_reset.css | https://www.boatrace-fukuoka.com/sp/page/yosou/css/yosou.css?ver=7 | https://www.boatrace-fukuoka.com/sp/page/yosou/js/yosou.js | https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-syussou | https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-cyokuzen | https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-odds
+- 辿ったリンク https://www.boatrace-fukuoka.com/uploads/banner/topbanner_sp/banners/tenjinstreetpark.jpg → 200  長さ126135 {}
+
+######## 23 https://www.boatrace-karatsu.jp
+- 直前(yosou) https://www.boatrace-karatsu.jp/modules/yosou/?mode=cyokuzen → 403  長さ76 {}
+- yosou https://www.boatrace-karatsu.jp/modules/yosou/ → 403  長さ76 {}
+- スマホ https://www.boatrace-karatsu.jp/sp/ → 200  長さ2117 {'進入': 6}
+   リンク: https://www.boatrace-karatsu.jp/sp/common/css/original_reset.css | https://www.boatrace-karatsu.jp/uploads/banner/topslider_sp/banners/AI_yosou.jpg
+- 辿ったリンク https://www.boatrace-karatsu.jp/sp/common/css/original_reset.css → 200  長さ330 {}
