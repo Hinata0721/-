@@ -97,14 +97,14 @@
   }
  },
  "2026-12-03": {
-  "runs": 94,
-  "pages": 994,
-  "ok_first": 929,
+  "runs": 95,
+  "pages": 1017,
+  "ok_first": 952,
   "ok_after_retry": 0,
   "failed": 65,
   "by_kind": {
    "beforeinfo": {
-    "pages": 433,
+    "pages": 440,
     "failed": 51,
     "retried_ok": 0
    },
@@ -119,22 +119,22 @@
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 164,
+    "pages": 168,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 91,
+    "pages": 95,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 91,
+    "pages": 95,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 91,
+    "pages": 95,
     "failed": 0,
     "retried_ok": 0
    }
@@ -327,7 +327,7 @@
    "宮島11R": "14:27（締切14:57）",
    "びわこ10R": "14:38（締切14:59）"
   },
-  "requests": 963,
+  "requests": 986,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
   "held": 31,
