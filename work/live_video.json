@@ -1,16 +1,8 @@
 {
  "day": "2026-12-03",
- "fetched_epoch": 1796303941.307657,
- "fetched": "22:19",
+ "fetched_epoch": 1796307640.373708,
+ "fetched": "23:20",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {
-  "下関": {
-   "page": "https://boatcast.jp/live/020520.html",
-   "title": "下関一般 MNBR下関8th ニッカン・コム杯準優進出バトル 5日目 1〜12R",
-   "start": "17:00",
-   "youtube_id": "h7ythVCA_1A",
-   "page_ok": true
-  }
- },
+ "venues": {},
  "ok": true
 }
