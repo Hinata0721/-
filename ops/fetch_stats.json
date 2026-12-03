@@ -97,19 +97,19 @@
   }
  },
  "2026-12-03": {
-  "runs": 114,
-  "pages": 1167,
-  "ok_first": 1089,
+  "runs": 115,
+  "pages": 1171,
+  "ok_first": 1093,
   "ok_after_retry": 0,
   "failed": 78,
   "by_kind": {
    "beforeinfo": {
-    "pages": 509,
+    "pages": 512,
     "failed": 63,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 125,
+    "pages": 126,
     "failed": 13,
     "retried_ok": 0
    },
@@ -359,7 +359,7 @@
    "大村4R": "16:31（締切16:51）",
    "若松5R": "16:31（締切17:01）"
   },
-  "requests": 1131,
+  "requests": 1135,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
   "held": 36,
