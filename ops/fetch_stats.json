@@ -97,19 +97,19 @@
   }
  },
  "2026-12-03": {
-  "runs": 146,
-  "pages": 1413,
-  "ok_first": 1306,
+  "runs": 147,
+  "pages": 1421,
+  "ok_first": 1314,
   "ok_after_retry": 0,
   "failed": 107,
   "by_kind": {
    "beforeinfo": {
-    "pages": 622,
+    "pages": 625,
     "failed": 89,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 151,
+    "pages": 152,
     "failed": 16,
     "retried_ok": 0
    },
@@ -119,22 +119,22 @@
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 233,
+    "pages": 234,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 131,
+    "pages": 132,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 131,
+    "pages": 132,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 131,
+    "pages": 132,
     "failed": 0,
     "retried_ok": 0
    }
@@ -427,7 +427,7 @@
    "住之江10R": "19:22（締切19:39）",
    "大村10R": "19:22（締切19:48）"
   },
-  "requests": 1367,
+  "requests": 1375,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
   "held": 46,
