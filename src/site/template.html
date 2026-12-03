@@ -342,6 +342,41 @@ body.has-pay{padding-bottom:84px}
 .drawer a small{font-size:12px;color:#56708a}
 .drawer a::after{color:#a6b8c9}
 @media(max-width:380px){.rh h3{font-size:23px}.tc .t{grid-template-columns:auto minmax(0,1fr) 48px 68px;gap:7px;padding:4px 10px}.tc .b{width:22px;height:22px;font-size:13px}}
+
+/* ===== 2026-12-03 履歴：結果を押すと、その時の予想（12点・本命/抑え/穴・理由）を開く =====
+   予想を出した時点の記録（work/live_log.jsonl と work/pred_detail/日付.json）をそのまま表示する。あとから書き換えない */
+.list a.hp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;color:inherit;text-decoration:none;min-height:40px}
+.list a.hp>span:last-child{font-size:12px;font-weight:700;color:#0b72c4;white-space:nowrap}
+.list a.hp>span:last-child:after{content:" ›"}
+.list a.hp:hover>span:last-child{text-decoration:underline}
+.list .htier{display:block;font-size:12px;font-weight:900;white-space:nowrap;margin-top:2px}
+.htier.本命{color:#0b72c4}.htier.抑え{color:#1a9cc0}.htier.穴{color:#e86a1c}
+.list tr.hon>td{background:#eef7fd}
+.pv{font-size:13px;color:#36506a}
+.pv .rhc{margin-bottom:8px}
+.pv .rh small{color:#27aae2}
+.pv .rh h3{font-size:24px}
+.pv .res{flex:none;text-align:center;border-radius:12px;padding:7px 12px;min-width:92px;color:#fff;background:#8a9aab}
+.pv .res b{display:block;font:900 17px/1.2 "Noto Sans JP",sans-serif;white-space:nowrap}.pv .res span{font-size:11px;font-weight:700}
+.pv .res.本命{background:#0b72c4}.pv .res.抑え{background:#3cc3e6}.pv .res.穴{background:#ff8a3d}.pv .res.miss{background:#ff6550}
+.pv .kv .cmb{justify-content:center}.pv .kv .b{width:20px;height:20px;font-size:12px;border-radius:4px}
+.pv .tc .t{grid-template-columns:auto minmax(0,1fr) 58px}
+.pv .tc .t.hit{background:#fff8d9;box-shadow:inset 4px 0 0 #ffd966}
+.pv .hitb{display:inline-block;margin-left:6px;background:#ffd966;color:#132a44;font-size:11px;font-weight:900;border-radius:99px;padding:1px 8px;vertical-align:middle;line-height:1.6}
+.pv .rk{font-size:11px;color:#8197ad;margin-left:4px}
+.pv .pvn{font-size:12px;color:#56708a;margin:8px 2px 0}
+.pv .nore{background:#fff;border-radius:14px;box-shadow:0 1px 5px #0b72c412;padding:10px 14px;margin:0 0 7px}
+.pv .nore p{margin:2px 0}
+.pv details .nore{box-shadow:none;padding:0 0 6px;margin:0}
+.pv .ttl{font-size:12px;font-weight:900;color:#27aae2;margin:12px 2px 6px}
+
+.list tr.pvrow>td{padding:0 0 12px;border-bottom:1px solid var(--rule);background:#eef7fd}
+.pvrow .pv{position:sticky;left:0;width:min(calc(100vw - 2*max(4vw,16px)),620px);padding:10px 10px 4px}
+.pv .pvc{display:flex;justify-content:flex-end;margin:6px 0 0}
+.pv details.pvw{background:#fff;border-radius:14px;box-shadow:0 1px 5px #0b72c412;padding:0 14px;margin:0 0 7px}
+.pv details.pvw>summary{color:#0b72c4;font-size:13.5px}
+.pv details.pvw[open]{padding-bottom:8px}
+
 /* フッター：利用規約などへのリンクと注意（全ページ共通） */
 footer .flinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px}
 footer .flinks a{color:var(--blue);font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
@@ -721,14 +756,15 @@ function renderHistory(){
   const fs = D.filter_study;
   document.getElementById('v-history').innerHTML = `<h2>履歴・記録</h2>
   <h2 class="sec" id="h-bet">おすすめの履歴（予想と結果）</h2>
-  ${lr.filter(x => x.state === 'bet').length ? `<div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${lr.filter(x => x.state === 'bet').slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.hit ? '<span class="ok">的中</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>` : '<p>まだ予想を出したレースはありません。</p>'}
+  <p class="small">結果（または「予想を見る」）を押すと、その時の12点と、当たったのが本命・抑え・穴のどれだったか、予想の理由が開きます。</p>
+  ${lr.filter(x => x.state === 'bet').length ? `<div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${lr.filter(x => x.state === 'bet').slice(-50).reverse().map(x => `<tr id="hr-${pkey(x)}"><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${resCell(x)}</td><td>${judgeCell(x, true)}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>` : '<p>まだ予想を出したレースはありません。</p>'}
   <h2 class="sec" id="h-skip">見送りレースの参考予想と結果（おすすめとは別枠）</h2>
   ${(() => { const sp = D.live_record?.summary?.skip_pred, xs = lr.filter(x => x.state === 'skip' && (x.combos || []).length);
     if (!xs.length) return '<p>まだ記録はありません。</p>';
     const mi = sp?.misses ? Object.entries(sp.misses).map(([k,v]) => `${esc(k)} ${v}R`).join('・') : '';
     return `<p class="small">見送ったレースにも12点の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。</p>
     <p>結果が出た ${sp?.n ?? 0}R：当たり ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
-    <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${x.result ? boats(x.result) + ' ' + yen(x.tri_pay) : '結果待ち'}</td><td>${x.result ? (x.result && x.combos.includes(x.result) ? '<span class="ok">12点に入った</span>' : '<span class="ng">外れ</span>') : '—'}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>`; })()}
+    <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr id="hr-${pkey(x)}"><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${resCell(x)}</td><td>${judgeCell(x, false)}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>`; })()}
   <h2 class="sec" id="h-miss">外れの分析</h2>
   ${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ') || ''}${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想') || ''}${D.live_record?.miss_trends?.bet?.n || D.live_record?.miss_trends?.skip?.n ? '' : '<p>結果が出たレースがたまると、外れた理由と傾向をここにまとめます。</p>'}
   <h2 class="sec" id="h-how">調整の記録</h2>
@@ -741,6 +777,59 @@ function renderHistory(){
   <li>締切を過ぎたレースは予想を閉じます。結果は翌日以降、公式の競走成績と自動照合します。</li></ol>
   <div class="note">バックテストとの違い：過去のオッズは締切時のものしか残っていないため、オッズを使う検証は締切時オッズで行いました。前走成績は過去分の公式ページに記載がないことが多く、モデルには使っていません。風・波は過去分がレース時の値、ライブは直前情報の値です。</div>
   <div class="note red">20歳未満は購入できません。表示している成績は過去のもので、今後の的中や利益を保証しません。</div>`;
+}
+
+
+// ----- 履歴：その時の予想を開く（2026-12-03） -----
+// 12点・確率・予想した時点のオッズ・見送り理由は履歴の記録（live_record の各行）から。
+// 理由の全文（なぜこの予想？・展開予想・買い目ごとの理由）は detail/日付.json（予想を出した時点のものをそのまま保存）から
+const pkey = x => `${x.day}-${x.jcd}-${x.rno}`;
+const TIERS = C.tiers || [3, 8];
+const tierAt = rank => rank <= TIERS[0] ? '本命' : rank <= TIERS[1] ? '抑え' : '穴';
+function hitTier(x){ const i = x.result ? (x.combos || []).indexOf(x.result) : -1; return i < 0 ? null : [tierAt(i + 1), i + 1]; }
+const DET = {};
+function loadDet(day){ if (!DET[day]) DET[day] = fetch(`detail/${day}.json`, {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})); return DET[day]; }
+function resCell(x){ const k = pkey(x);
+  return `<a class="hp" href="#history/p-${k}">${x.result ? `<span>${boats(x.result)} ${yen(x.tri_pay)}</span>` : '<span>結果待ち</span>'}<span>予想を見る</span></a>`; }
+function judgeCell(x, bet){ if (!x.result) return '—'; const ht = hitTier(x);
+  if (!ht) return '<span class="ng">外れ</span>';
+  return `<span class="ok">${bet ? '的中' : '12点に入った'}</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>`; }
+function predHTML(x, det){
+  const bet = x.state === 'bet', ht = hitTier(x), cs = x.combos || [];
+  const tk = (det && det.tickets) || [];
+  const odds18 = (x.shadow && x.shadow.odds18) || [], oat = (det && det.odds_fetched) || (x.shadow && x.shadow.odds_at);
+  const rows = cs.map((c, i) => { const t = tk[i] && tk[i].combo === c ? tk[i] : {};
+    const p = t.prob ?? (x.probs || [])[i], o = t.odds ?? odds18[i]; return {c, i, p, o, why: t.why, tier: t.tier || tierAt(i + 1)}; });
+  const mx = Math.max(...rows.map(r => r.p || 0), 1e-9);
+  const at = (x.at || '').slice(11, 16), dd = x.day.slice(5).replace('-', '/');
+  const res = !x.result ? ['結果待ち', '', ''] : ht ? [bet ? `${TSYM[ht[0]]}${ht[0]}で的中` : `${TSYM[ht[0]]}${ht[0]}に入った`, ht[0], `12点の${ht[1]}番目`] : ['外れ', 'miss', '12点に入らず'];
+  const sel = x.select2 && x.select2.score != null ? `${x.select2.score.toFixed(2)}<small>／基準${x.select2.thr != null ? x.select2.thr.toFixed(2) : '—'}</small>` : x.conf != null ? pct(x.conf) : '—';
+  const head = `<div class="rhc"><div class="rh"><div><small>${bet ? 'おすすめ' : '見送り'}・${esc(dd)} ${esc(at)}の予想</small><h3>${esc(x.venue)} ${esc(x.rno)}R</h3><p>${x.deadline ? '締切 ' + esc(x.deadline) + '・' : ''}v${esc(x.version || '')}</p></div>
+    <div class="res ${res[1]}"><b>${res[0]}</b><span>${res[2]}</span></div></div>
+    <div class="kv"><div>結果<b>${x.result ? boats(x.result) : '—'}</b></div><div>払戻<b>${x.result ? yen(x.tri_pay) : '—'}</b></div><div>${x.select2 && x.select2.score != null ? 'レース選びの点数' : '自信度'}<b>${sel}</b></div></div></div>`;
+  const cards = ['本命', '抑え', '穴'].map(tr => { const xs = rows.filter(r => r.tier === tr); if (!xs.length) return '';
+    return `<div class="tc ${TCLS[tr]}"><div class="g"><span>${TSYM[tr]} ${esc(tr)}</span><em>${xs.length}点</em></div>${xs.map(r => `<div class="t${x.result === r.c ? ' hit' : ''}">${r.why ? `<button type="button" class="cmbb" aria-expanded="false" aria-label="${esc(r.c)}の理由を見る">${boats(r.c)}</button>` : boats(r.c)}<span>${r.p != null ? `<span class="pb"><i style="width:${Math.round(r.p / mx * 100)}%"></i></span><span class="pc">${pct(r.p)}<span class="rk">${r.i + 1}番目</span>${x.result === r.c ? `<span class="hitb">${bet ? '的中' : '当たり'}</span>` : ''}</span>` : `<span class="pc">${r.i + 1}番目${x.result === r.c ? `<span class="hitb">${bet ? '的中' : '当たり'}</span>` : ''}</span>`}</span><span class="o2">${r.o ? r.o.toFixed(1) + '倍' : '—'}</span>${r.why ? `<p class="why" hidden>理由：${esc(r.why)}</p>` : ''}</div>`).join('')}</div>`; }).join('');
+  const r2 = det ? {...x, ...det, state: x.state, skip_kind: x.skip_kind} : null;
+  const why = r2 && r2.explain ? tenkaiHTML(r2) + whyHTML(r2)
+    : `<div class="nore"><p><b>${bet ? '予想の理由' : '見送りの理由'}</b></p>${!bet && (x.skip_reason || []).length ? `<p>${esc(x.skip_reason.join('／'))}</p>` : ''}<p class="small">${det === undefined ? '読み込み中…' : 'このレースは、理由の全文（なぜこの予想？・展開予想）を保存する前の予想です。12月3日の途中から保存しています。'}</p></div>`;
+  const note = `<p class="pvn">予想を出した時点の記録をそのまま表示しています（あとから書き換えていません）。${rows.some(r => r.o) ? `オッズは予想した時点（${esc(oat || '—')}）の値です。` : ''}${rows.every(r => r.p == null) ? '確率はこの日の記録にありません。' : ''}${!bet ? 'おすすめではない参考予想です。' : ''}</p>`;
+  return {head, cards, why, note};
+}
+function bindPv(el){ el.querySelectorAll('.pv .cmbb').forEach(b => b.onclick = () => { const w = b.parentElement.querySelector('.why'); w.hidden = !w.hidden; b.setAttribute('aria-expanded', String(!w.hidden)); }); }
+function findRow(k){ return (D.live_record?.races || []).find(x => pkey(x) === k); }
+
+let pvOpen = '';
+function pvRoute(sub){
+  document.querySelectorAll('#v-history tr.pvrow').forEach(e => e.remove());
+  document.querySelectorAll('#v-history tr.hon').forEach(e => e.classList.remove('hon'));
+  if (!sub || !sub.startsWith('p-')) { pvOpen = ''; return; }
+  const k = sub.slice(2), x = findRow(k), tr = document.getElementById('hr-' + k); if (!x || !tr) return;
+  const n = tr.children.length, row = document.createElement('tr'); row.className = 'pvrow'; tr.classList.add('hon'); tr.after(row);
+  const draw = det => { const p = predHTML(x, det);
+    row.innerHTML = `<td colspan="${n}"><div class="pv" role="region" aria-label="${esc(x.venue)}${esc(x.rno)}Rの予想">${p.head}${p.cards}<details class="pvw"${det && det.explain ? '' : ' open'}><summary>予想したときの理由を読む</summary>${p.why}</details>${p.note}<div class="pvc"><button type="button" class="pvx">閉じる</button></div></div></td>`;
+    bindPv(row); row.querySelector('.pvx').onclick = () => { history.replaceState(null, '', '#history'); pvRoute(''); tr.scrollIntoView({block: 'nearest'}); }; };
+  draw(x.detail ? undefined : null); if (pvOpen !== k) tr.scrollIntoView({block: 'start'}); pvOpen = k;
+  if (x.detail) loadDet(x.day).then(m => { if (row.isConnected) draw(m[`${x.jcd}-${x.rno}`] || null); });
 }
 
 // 上部の帯：日付・開催場数・最終判定と、タブ（おすすめ／判定待ち／見送り／結果）
@@ -770,7 +859,9 @@ function route(){ const [v0, sub] = location.hash.slice(1).split('/'); return [v
 function show(jump){ const [v, sub] = route(); views.forEach(id => document.getElementById('v-' + id).classList.toggle('on', id === v)); renderTabs(); payBar();
   const cur = location.hash || '#today';
   document.querySelectorAll('#drawer a').forEach(a => { const h = a.getAttribute('href'); if (h === cur || (!sub && h === '#' + v)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if (v === 'history') pvRoute(sub);
   if (!jump) return;
+  if (sub && sub.startsWith('p-')) return;
   const t = sub && document.getElementById(sub);
   if (t) { if (sub === 'h-miss') document.querySelectorAll('#v-history details.trend').forEach(d => d.open = true); t.scrollIntoView({block: 'start'}); }
   else { window.scrollTo(0, 0); (v === 'guide' ? document.getElementById('guide-title') : document.getElementById('v-' + v)).focus({preventScroll: true}); } }
