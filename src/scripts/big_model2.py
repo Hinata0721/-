@@ -199,10 +199,10 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
     C = np.exp(np.mean([np.log(np.clip(c, 1e-12, 1)) for c in allC], 0)); C /= C.sum(1, keepdims=True)
     return np.mean(allW, 0), C
 
-def gbm_win(df, feats, part):
+def gbm_win(df, feats, part, seed=1):
     import lightgbm as lgb
     params = dict(objective="binary", learning_rate=0.05, num_leaves=63, min_data_in_leaf=200, feature_fraction=0.8,
-                  bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, seed=1, num_threads=os.cpu_count())
+                  bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, seed=seed, num_threads=os.cpu_count())
     rp = np.repeat(part, 6)
     tr, va = df[rp == 0], df[rp == 1]
     dtr = lgb.Dataset(tr[feats], tr["win"], categorical_feature=["jcd"]); dva = lgb.Dataset(va[feats], va["win"], categorical_feature=["jcd"], reference=dtr)
@@ -227,7 +227,7 @@ def main():
     log(f"fold {os.environ.get('FOLD', 'main')}: valid {VALID_FROM} test {TEST_FROM}..{TEST_TO}")
     df, feats, races, y, part = load()
     log(f"variant {v}: races train {(part==0).sum()} valid {(part==1).sum()} test {(part==2).sum()}")
-    fx = feats + (RATE + FLAGS if v != "nn" else [])
+    fx = feats + (RATE + FLAGS if v not in ("nn", "base", "gbm") else [])
     rep = dict(made=dt.datetime.now().isoformat(timespec="minutes"), variant=v, feats=fx, models={})
     Xf = df[fx].to_numpy(np.float32).reshape(-1, 6, len(fx))
     if v.startswith("nn"):
@@ -237,20 +237,32 @@ def main():
         seeds = tuple(int(x) for x in os.environ.get("NN_SEEDS", "1,2,3").split(","))
         Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part, toban=tb, seeds=seeds)
     else:
-        Wn = gbm_win(df, fx, part)
-        Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX))
-        cat = [fx.index("jcd")]
-        m2 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 2, cat)
-        m3 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 3, cat)
-        ev = np.where(part >= 1)[0]
-        P2, P3 = BM.cond_predict(m2, m3, Xf, Xc, ev)
-        vm = part[ev] == 1; best = None
-        for a in np.arange(0.6, 1.41, 0.1):
-            for b in np.arange(0.6, 1.41, 0.1):
-                l = llc(BM.cond_combo(Wn[ev][vm], P2[vm], P3[vm], a, b), races.ci.values[ev][vm])
-                if best is None or l > best[0]: best = (l, a, b)
-        Cn = np.full((len(races), 120), 1 / 120); Cn[ev] = BM.cond_combo(Wn[ev], P2, P3, best[1], best[2])
-        rep["ab"] = [float(best[1]), float(best[2])]
+        # LightGBM 系：base（勝つ艇のモデル＋Plackett-Luce、今の本番と同じ作り）／gbm・gbm_rate（2着・3着も着順ごとのモデル）
+        # 乱数を変えて学び直し、3連単の確率を対数で平均する（ニューラルネットと同じ扱い）
+        seeds = tuple(int(x) for x in os.environ.get("NN_SEEDS", "1").split(","))
+        ev = np.where(part >= 1)[0]; vm = part[ev] == 1; logs, Ws, abl = [], [], []
+        Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX)); cat = [fx.index("jcd")]
+        for sd_ in seeds:
+            W1 = gbm_win(df, fx, part, seed=sd_); Ws.append(W1); best = None
+            if v == "base":
+                for a in np.arange(0.3, 1.21, 0.05):
+                    for b in np.arange(0.2, 1.01, 0.1):
+                        l = llc(pl(W1[ev][vm], a, b), races.ci.values[ev][vm])
+                        if best is None or l > best[0]: best = (l, a, b)
+                Ce = pl(W1[ev], best[1], best[2])
+            else:
+                m2 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 2, cat, seed=sd_)
+                m3 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 3, cat, seed=sd_)
+                P2, P3 = BM.cond_predict(m2, m3, Xf, Xc, ev)
+                for a in np.arange(0.6, 1.41, 0.1):
+                    for b in np.arange(0.6, 1.41, 0.1):
+                        l = llc(BM.cond_combo(W1[ev][vm], P2[vm], P3[vm], a, b), races.ci.values[ev][vm])
+                        if best is None or l > best[0]: best = (l, a, b)
+                Ce = BM.cond_combo(W1[ev], P2, P3, best[1], best[2])
+            abl.append([float(best[1]), float(best[2])]); logs.append(np.log(np.clip(Ce, 1e-12, 1))); log(f"seed {sd_} ab {abl[-1]}")
+        Cm = np.exp(np.mean(logs, 0)); Cm /= Cm.sum(1, keepdims=True)
+        Wn = np.mean(Ws, 0); Cn = np.full((len(races), 120), 1 / 120); Cn[ev] = Cm
+        rep["ab"] = abl
     rep["models"][tag] = metrics(Wn, Cn, races, y, part)
     rep["fold"] = [VALID_FROM, TEST_FROM, TEST_TO]
     save(tag, Wn, Cn, races, part); log(tag, rep["models"][tag])
