@@ -97,14 +97,14 @@
   }
  },
  "2026-12-03": {
-  "runs": 161,
-  "pages": 1482,
-  "ok_first": 1369,
+  "runs": 162,
+  "pages": 1485,
+  "ok_first": 1372,
   "ok_after_retry": 0,
   "failed": 113,
   "by_kind": {
    "beforeinfo": {
-    "pages": 653,
+    "pages": 655,
     "failed": 95,
     "retried_ok": 0
    },
@@ -119,7 +119,7 @@
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 245,
+    "pages": 246,
     "failed": 0,
     "retried_ok": 0
    },
@@ -441,7 +441,7 @@
    "大村12R": "20:30（締切20:45）",
    "下関8R": "20:30（締切20:59）"
   },
-  "requests": 1434,
+  "requests": 1437,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
   "held": 48,
