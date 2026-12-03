@@ -35,6 +35,7 @@ def ratings(full):
     th_s = np.zeros(len(tid)); th_f = np.zeros(len(tid)); th_m = np.zeros(len(mid)); cnt = np.zeros(len(tid))
     lane_b = np.log(np.array([.5, .14, .12, .1, .06, .03]))
     out_s = np.zeros(len(f)); out_f = np.zeros(len(f)); out_m = np.zeros(len(f)); out_n = np.zeros(len(f))
+    skipped, days = [0], [0]
     f["rk"] = f.groupby(["date", "jcd", "rno"]).cumcount()
     f["race"] = f.groupby(["date", "jcd", "rno"]).ngroup()
     for d, g in f.groupby("date", sort=True):
@@ -43,7 +44,12 @@ def ratings(full):
         th_m[g.mi.values[new0]] = 0.0                                    # 新モーター（2連率0.00）は点数をはじめから
         out_s[ix] = th_s[g.ti.values]; out_f[ix] = th_f[g.ti.values]; out_m[ix] = th_m[g.mi.values]; out_n[ix] = cnt[g.ti.values]
         r = g.race.values - g.race.values.min(); R = r.max() + 1; k = g.rk.values
-        if k.max() >= 6: continue
+        good = k < 6
+        if not good.all():
+            bad_r = np.unique(r[~good]); keep = ~np.isin(r, bad_r); skipped[0] += len(bad_r)
+            g = g[keep]; r = r[keep]; k = k[keep]
+            if not len(g): continue
+        days[0] += 1
         mask = np.zeros((R, 6), bool); mask[r, k] = True
         lane = np.zeros((R, 6), int); lane[r, k] = g.lane.values.clip(1, 6) - 1
         fin = np.full((R, 6), 99.0); fin[r, k] = pd.to_numeric(g.finish, errors="coerce").fillna(99).values
@@ -61,6 +67,7 @@ def ratings(full):
             np.add.at(th, I[mask], eta * grad[mask])
         np.add.at(cnt, TI[mask], 1)
     f["rt_s"], f["rt_f"], f["rt_m"], f["rt_n"] = out_s, out_f, out_m, np.log1p(out_n)
+    log(f"ratings: days {days[0]} skipped races {skipped[0]} rt_s sd {out_s.std():.3f} rt_f sd {out_f.std():.3f} rt_m sd {out_m.std():.3f}")
     return f[["date", "jcd", "rno", "lane", "rt_s", "rt_f", "rt_m", "rt_n"]]
 
 def flags(df):
@@ -94,6 +101,7 @@ def load():
     df["rt_f_dev"] = df["rt_f"] - g["rt_f"].transform("mean")
     df["rt_m_dev"] = df["rt_m"] - g["rt_m"].transform("mean")
     df = flags(df)
+    df["win"] = (df["finish"] == 1).astype(int)
     races = df.iloc[::6][key + ["tri"]].reset_index(drop=True)
     y = np.full((len(races), 3), -1)
     for n, t in enumerate(races["tri"]):
