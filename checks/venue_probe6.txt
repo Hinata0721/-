@@ -1,0 +1,122 @@
+checked_at_utc: 2026-12-03T08:02:49Z
+
+## 19 https://www.boatrace-shimonoseki.jp/sp/page/top/js/getYosou.js?1 → 200 長さ6892
+    $nowRaceData = $('.yosou_area .js-tab_race_menu .tab_race_list .tab_race_item .selected');
+    var selectTargetDay = $nowRaceData.attr('data-day');
+    var selectTargetRace= $nowRaceData.attr('data-race');
+    var selectTargetReq = $nowRaceData.attr('data-req');
+    var selectTargetRun = $nowRaceData.attr('data-run');
+    $(document).on("click", '.js-tab_race_menu .tab_race:not(.selected)', function(ev){
+    selectTargetRace = _this.attr("data-race");
+    selectTargetDay = _this.attr("data-day");
+    selectTargetRun = _this.attr("data-run");
+    $('.js-tab_category_list .tab_category a').attr('data-race', selectTargetRace);
+    $(".js-tab_race_menu .tab_race_item .tab_race.selected").removeClass("selected");
+    let race_select_el = $(".js-tab_race_menu .tab_race_item .tab_race.selected");
+    selectTargetRace= _this.attr("data-race");
+    selectTargetDay = race_select_el.attr("data-day");
+    selectTargetReq = race_select_el.attr("data-req");
+    selectTargetRun = race_select_el.attr("data-run");
+    $('.js-tab_category_list .tab_category a').attr('data-race', selectTargetRace);
+    $(".js-tab_race_menu .tab_race_item .tab_race.selected").removeClass("selected");
+    const sections = document.querySelectorAll('.js-tab_race_menu .tab_race');
+    linkedVal = section.dataset.race;
+    if (linkedVal === _this.attr("data-race")) {
+    let race_select_el = $(".js-tab_race_menu .tab_race_item .tab_race.selected");
+    selectTargetRace= _this.attr("data-race");
+    selectTargetRun = _this.attr("data-run");
+    selectTargetDay = race_select_el.attr("data-day");
+    $('.js-tab_category_list .tab_category a').attr('data-race', selectTargetRace);
+    $('.js-tab_race_menu .tab_race').attr('data-run', selectTargetRun);
+    $('.js-tab_race_menu .tab_race').attr('data-req', selectTargetReq);
+    $(".js-tab_race_menu .tab_race_item .tab_race.selected").removeClass("selected");
+    const sections = document.querySelectorAll('.js-tab_race_menu .tab_race');
+    linkedVal = section.dataset.race;
+    if (linkedVal === _this.attr("data-race")) {
+    selectTargetDay = _this.find("a").attr("data-day");
+    selectTargetRace = _this.find("a").attr("data-race");
+    selectTargetRun = 0;
+    $('.js-tab_race_menu .tab_race').attr('data-run', selectTargetRun);
+    $('.js-tab_race_menu .tab_race').attr('data-req', selectTargetReq);
+    selectTargetRun = $('.js-tab_race_menu .tab_race.selected').attr("data-run");
+    $("#js-ajaxYosouTable").attr('odds-reload-state', 'disabled');
+    getYosou(selectTargetDay, selectTargetRace, selectTargetReq, selectTargetRun);
+    $("#js-ajaxYosouTable").removeAttr('odds-reload-state');
+    function getYosou( setDay, setRace, setReq, setRun ){
+    var insertTable = $("#js-ajaxYosouTable");
+    $.ajax({
+    url: "./ajax/ajax_yosou.php?targetday="+setDay+"&race="+setRace+"&req="+setReq+"&run="+setRun
+
+## 20 https://www.wmb.jp/sp/page/top/js/getYosou.js?1 → 200 長さ9839
+    $nowRaceData = $('.yosou_area .js-tab_race_menu .tab_race_list .tab_race_item .selected');
+    var selectTargetDay = $nowRaceData.attr('data-day');
+    var selectTargetRace= $nowRaceData.attr('data-race');
+    var selectTargetReq = $nowRaceData.attr('data-req');
+    var selectTargetRun = $nowRaceData.attr('data-run');
+    $(document).on("click", '.js-tab_race_menu .tab_race:not(.selected)', function(ev){
+    selectTargetRace = _this.attr("data-race");
+    selectTargetDay = _this.attr("data-day");
+    selectTargetRun = _this.attr("data-run");
+    $('.js-tab_category_list .tab_category a').attr('data-race', selectTargetRace);
+    $(".js-tab_race_menu .tab_race_item .tab_race.selected").removeClass("selected");
+    const sections = document.querySelectorAll('.sub-race-tabs .tab_race');
+    linkedVal = section.dataset.race;
+    if (linkedVal === _this.attr("data-race")) {
+    let race_select_el = $(".js-tab_race_menu .tab_race_item .tab_race.selected");
+    selectTargetRace= _this.attr("data-race");
+    selectTargetDay = race_select_el.attr("data-day");
+    selectTargetReq = race_select_el.attr("data-req");
+    selectTargetRun = race_select_el.attr("data-run");
+    $('.js-tab_category_list .tab_category a').attr('data-race', selectTargetRace);
+    $(".js-tab_race_menu .tab_race_item .tab_race.selected").removeClass("selected");
+    const sections = document.querySelectorAll('.js-tab_race_menu .tab_race');
+    linkedVal = section.dataset.race;
+    if (linkedVal === _this.attr("data-race")) {
+    let race_select_el = $(".js-tab_race_menu .tab_race_item .tab_race.selected");
+    selectTargetRace= _this.attr("data-race");
+    selectTargetRun = _this.attr("data-run");
+    selectTargetDay = race_select_el.attr("data-day");
+    $('.js-tab_category_list .tab_category a').attr('data-race', selectTargetRace);
+    $('.js-tab_race_menu .tab_race').attr('data-run', selectTargetRun);
+    $('.js-tab_race_menu .tab_race').attr('data-req', selectTargetReq);
+    $(".js-tab_race_menu .tab_race_item .tab_race.selected").removeClass("selected");
+    const sections = document.querySelectorAll('.js-tab_race_menu .tab_race');
+    linkedVal = section.dataset.race;
+    if (linkedVal === _this.attr("data-race")) {
+    selectTargetDay = _this.find("a").attr("data-day");
+    selectTargetRace = _this.find("a").attr("data-race");
+    selectTargetRun = 0;
+    $('.js-tab_race_menu .tab_race').attr('data-run', selectTargetRun);
+    $('.js-tab_race_menu .tab_race').attr('data-req', selectTargetReq);
+    selectTargetRun = $('.js-tab_race_menu .tab_race.selected').attr("data-run");
+    $("#js-ajaxYosouTable").attr('odds-reload-state', 'disabled');
+    getYosou(selectTargetDay, selectTargetRace, selectTargetReq, selectTargetRun);
+    $("#js-ajaxYosouTable").removeAttr('odds-reload-state');
+    function getYosou( setDay, setRace, setReq, setRun ){
+    var params = (new URL(document.location)).searchParams; //←URL情報を取得
+    var race = params.get('race'); //取得したURLの中のGETパラメータを取得
+    if (race) {
+    setRace = race;
+    $('.js-tab_category_list .tab_category a').attr('data-race', selectTargetRace);
+    const url = new URL(window.location.href);
+    // URLからGETパラメータを削除
+    history.replaceState('', '', url.pathname);  //GETパラメータを削除する。
+    var insertTable = $("#js-ajaxYosouTable");
+    $.ajax({
+    url: "./ajax/ajax_yosou.php?targetday="+setDay+"&race="+setRace+"&req="+setReq+"&run="+setRun
+    selectTargetDay = this.dataset.kakoDay;
+    selectTargetRun = $('.js-tab_race_menu .tab_race.selected')[0].dataset.run;
+    selectTargetReq = $('.js-tab_race_menu .tab_race.selected')[0].dataset.req;
+    selectTargetRace = $('.js-tab_race_menu .tab_race.selected')[0].dataset.race;
+    kyougiTab[i].setAttribute('data-day', selectTargetDay);
+    racelist = $('.result_list_link.category_racelist');
+    racelist[0].setAttribute('data-day', selectTargetDay);
+    targetKakoDate =  Number(selectTargetDay.substr(-2,2));
+    dayElement = document.getElementsByClassName('racedays_group')[0]
+    dayElement = dayElement.getElementsByClassName('day')
+    for(i=0; i<dayElement.length;i++){
+    judgeElemnt = dayElement[i].getElementsByClassName('item_day')[0]
+    classList = dayElement[i].classList;
+    nthDay =  document.getElementsByClassName('par-ico_kaisai_nthday')[0];
+    nthDay.innerText = dateText
+    getYosou(selectTargetDay, selectTargetRace, selectTargetReq, selectTargetRun);
