@@ -32,7 +32,7 @@ def show(base, u, lab, follow):
         i = t.find(k)
         if i >= 0: print(f"   〔{k}〕…{t[max(0,i-100):i+200]}…"); break
     return links
-only = [int(x) for x in sys.argv[1:]] or [j for j in SITES if j not in EXCLUDE]
+only = ([int(x) for x in sys.argv[1:]] or [j for j in SITES if j not in EXCLUDE]) if __name__ == "__main__" else []
 for j in only:
     if j in EXCLUDE: continue
     base = SITES[j]; print(f"\n######## {j:02d} {base}", flush=True)
