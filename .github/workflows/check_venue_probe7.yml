@@ -1,0 +1,35 @@
+# （2026-12-03）利用条件で除外していない各場の公式サイトで、レースごとの読み込み先でオリジナル展示が取れるか確かめる（手動か、このファイルを変えた時だけ）。curl の標準の名乗り、間を2秒
+name: check-venue-probe7
+on:
+  workflow_dispatch:
+    inputs:
+      venues: {description: "場コード（空白区切り、空なら全場）", required: false, default: ""}
+  push:
+    branches: [main]
+    paths: [".github/workflows/check_venue_probe7.yml"]
+permissions: {}
+jobs:
+  check:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 確認
+        continue-on-error: true
+        env: {V: "${{ inputs.venues }}"}
+        run: |
+          [[ "$V" =~ ^[0-9\ ]*$ ]] || { echo bad; exit 1; }
+          mkdir -p checks; { echo "checked_at_utc: $(date -u +%FT%TZ)"; (cd src/scripts && python3 check_venue_probe7.py $V); } > checks/venue_probe7.txt 2>&1; cat checks/venue_probe7.txt
+      - name: 結果をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add checks/venue_probe7.txt
+          git commit -m "check venue probe7 $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
