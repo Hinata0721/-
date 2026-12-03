@@ -97,15 +97,15 @@
   }
  },
  "2026-12-03": {
-  "runs": 118,
-  "pages": 1198,
+  "runs": 119,
+  "pages": 1202,
   "ok_first": 1120,
   "ok_after_retry": 0,
-  "failed": 78,
+  "failed": 82,
   "by_kind": {
    "beforeinfo": {
-    "pages": 523,
-    "failed": 63,
+    "pages": 527,
+    "failed": 67,
     "retried_ok": 0
    },
    "racelist": {
@@ -321,6 +321,18 @@
    "若松5R": [
     "16:31 beforeinfo 公式サイトがHTTP 403を返した",
     "16:31 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "下関1R": [
+    "17:38 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "若松7R": [
+    "17:38 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "住之江7R": [
+    "17:38 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関2R": [
+    "17:38 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -357,12 +369,15 @@
    "住之江3R": "15:50（締切16:16）",
    "住之江4R": "16:31（締切16:43）",
    "大村4R": "16:31（締切16:51）",
-   "若松5R": "16:31（締切17:01）"
+   "若松5R": "16:31（締切17:01）",
+   "若松7R": "17:38（締切17:55）",
+   "住之江7R": "17:38（締切18:02）",
+   "下関2R": "17:38（締切18:08）"
   },
-  "requests": 1162,
+  "requests": 1166,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
   "held": 36,
-  "refused_runs": 11
+  "refused_runs": 12
  }
 }
