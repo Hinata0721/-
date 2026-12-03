@@ -211,6 +211,26 @@ def gbm_win(df, feats, part, seed=1, cats=("jcd",)):
     raw = m.predict(df[feats], num_iteration=m.best_iteration).reshape(-1, 6)
     return raw / raw.sum(1, keepdims=True)
 
+def rank_win(df, feats, part, seed=1, cats=("jcd",)):
+    """並べ替えを直接学ぶ LightGBM（lambdarank）。1着3・2着2・3着1・他0。点数は検証期間で温度を合わせて確率にする"""
+    import lightgbm as lgb
+    params = dict(objective="lambdarank", learning_rate=0.05, num_leaves=63, min_data_in_leaf=200, feature_fraction=0.8,
+                  bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, seed=seed, num_threads=os.cpu_count(),
+                  label_gain=[0, 1, 3, 7], eval_at=[1, 3])
+    rel = np.where(df["finish"].values == 1, 3, np.where(df["finish"].values == 2, 2, np.where(df["finish"].values == 3, 1, 0)))
+    rp = np.repeat(part, 6); tr, va = rp == 0, rp == 1
+    dtr = lgb.Dataset(df.loc[tr, feats], rel[tr], group=[6] * (tr.sum() // 6), categorical_feature=list(cats))
+    dva = lgb.Dataset(df.loc[va, feats], rel[va], group=[6] * (va.sum() // 6), categorical_feature=list(cats), reference=dtr)
+    m = lgb.train(params, dtr, 3000, valid_sets=[dva], callbacks=[lgb.early_stopping(100, verbose=False)])
+    sc = m.predict(df[feats], num_iteration=m.best_iteration).reshape(-1, 6)
+    win = df["win"].values.reshape(-1, 6); vm = (part == 1) & (win.sum(1) == 1); best = None
+    for t in np.arange(0.3, 3.01, 0.05):
+        z = sc[vm] * t; z -= z.max(1, keepdims=True); P = np.exp(z); P /= P.sum(1, keepdims=True)
+        l = np.log(np.clip((P * win[vm]).sum(1), 1e-12, 1)).mean()
+        if best is None or l > best[0]: best = (l, t)
+    log(f"rank win best_iter {m.best_iteration} temp {best[1]:.2f} validLL {best[0]:.4f}")
+    z = sc * best[1]; z -= z.max(1, keepdims=True); P = np.exp(z); return P / P.sum(1, keepdims=True)
+
 def save(name, Wp, C, races, part):
     m = part >= 1; Cm = C[m]; ci = races.ci.values[m]
     o = np.argsort(-Cm, 1)[:, :BM.TOPK]
@@ -228,7 +248,7 @@ def main():
     df, feats, races, y, part = load()
     log(f"variant {v}: races train {(part==0).sum()} valid {(part==1).sum()} test {(part==2).sum()}")
     fx = feats + (RATE + FLAGS if v not in ("nn", "base", "gbm") else [])
-    if v == "gbm_emb":                                                # 選手を覚える LightGBM：学習期間に30走以上ある選手に固有の番号（ほかは欠け）を分類の特徴として足す
+    if v in ("gbm_emb", "rank_emb"):                                                # 選手を覚える LightGBM：学習期間に30走以上ある選手に固有の番号（ほかは欠け）を分類の特徴として足す
         trm = np.repeat(part, 6) == 0; tv, tc = np.unique(df["toban"].values[trm], return_counts=True); keep = {t: n for n, t in enumerate(tv[tc >= 30])}
         df["tb"] = df["toban"].map(keep).astype(float); fx = fx + ["tb"]; log(f"gbm_emb: racers kept {len(keep)}")
     rep = dict(made=dt.datetime.now().isoformat(timespec="minutes"), variant=v, feats=fx, models={})
@@ -246,7 +266,7 @@ def main():
         ev = np.where(part >= 1)[0]; vm = part[ev] == 1; logs, Ws, abl = [], [], []
         Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX)); cat = [fx.index(c) for c in ("jcd", "tb") if c in fx]
         for sd_ in seeds:
-            W1 = gbm_win(df, fx, part, seed=sd_, cats=[c for c in ("jcd", "tb") if c in fx]); Ws.append(W1); best = None
+            W1 = (rank_win if v.startswith("rank") else gbm_win)(df, fx, part, seed=sd_, cats=[c for c in ("jcd", "tb") if c in fx]); Ws.append(W1); best = None
             if v == "base":
                 for a in np.arange(0.3, 1.21, 0.05):
                     for b in np.arange(0.2, 1.01, 0.1):
