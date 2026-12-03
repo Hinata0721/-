@@ -49,6 +49,25 @@ def with_csp(html):
     meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="strict-origin-when-cross-origin">' % csp
     return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta, 1)
 
+def pred_details(races):
+    """履歴に出す行（おすすめ・見送りの参考予想それぞれ新しい50件）について、予想を出した時点の全文を work/pred_detail/日付.json から取り出す。
+    履歴の行と同じ判定（同じ時刻 at）のものだけを使い、行に detail=True を付ける（ページはこの印がある行だけ detail/日付.json を読みにいく）。
+    中身は predict.py が保存したまま。ここでは書き換えない"""
+    shown = [x for x in races if x.get("state") == "bet"][-50:] + [x for x in races if x.get("state") == "skip" and x.get("combos")][-50:]
+    out, cache = {}, {}
+    for x in shown:
+        day = x.get("day"); f = f"{W}/pred_detail/{day}.json"
+        if day not in cache:
+            try:
+                cache[day] = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+            except Exception as e:
+                print("WARN pred_detail", day, e); cache[day] = {}
+        d = cache[day].get(f"{x['jcd']}-{x['rno']}")
+        if d and d.get("at") == x.get("at"):
+            out.setdefault(day, {})[f"{x['jcd']}-{x['rno']}"] = d
+            x["detail"] = True
+    return out
+
 def main():
     cfg = json.load(open(f"{W}/engine_config.json"))
     N = cfg["N"]
@@ -87,6 +106,7 @@ def main():
     out["live"] = live
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
     out["live_record"] = rec
+    det_out = pred_details(rec.get("races") or [])
     out["video"] = json.load(open(f"{W}/live_video.json")) if os.path.exists(f"{W}/live_video.json") else None
     out["versions"] = json.load(open(f"{W}/versions.json"))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
@@ -98,7 +118,13 @@ def main():
     tpl = open(ROOT + "/src/site/template.html", encoding="utf-8").read()
     os.makedirs(ROOT + "/site", exist_ok=True)
     open(ROOT + "/site/index.html", "w", encoding="utf-8").write(with_csp(tpl.replace("__DATA__", data)))
-    json.dump({"built": out["built"]}, open(ROOT + "/site/stamp.json", "w"))  # 開いたままのページが新しい版に気づくための目印
+    json.dump({"built": out["built"]}, open(ROOT + "/site/stamp.json", "w"))
+    # 履歴で「予想を見る」を押したときに読む、その時の予想の全文（理由・買い目ごとの理由・オッズ）。日付ごとに1ファイル
+    import shutil as _sh
+    if os.path.isdir(ROOT + "/site/detail"): _sh.rmtree(ROOT + "/site/detail")
+    os.makedirs(ROOT + "/site/detail", exist_ok=True)
+    for day, m in det_out.items():
+        json.dump(m, open(f"{ROOT}/site/detail/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 開いたままのページが新しい版に気づくための目印
     import shutil
     faq = open(ROOT + "/src/site/faq.html", encoding="utf-8").read()  # よくある質問（静的なページ）
     open(ROOT + "/site/faq.html", "w", encoding="utf-8").write(with_csp(faq))

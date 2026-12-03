@@ -107,6 +107,7 @@ jobs:
           git add work/pointrank_absent.json 2>/dev/null || true
           git add work/fetch_state.json 2>/dev/null || true
           git add work/day_schedule.json 2>/dev/null || true
+          git add work/pred_detail 2>/dev/null || true   # 予想を出した時点の全文（理由）。履歴で結果を押したときに見せる（2026-12-03）
           git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "変更なし"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
       # 公開用の荷造り（upload-pages-artifact と同じ中身）。あの部品は中で版を固定していない部品を呼ぶため、

@@ -641,6 +641,22 @@ if __name__ == "__main__":
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
                                         model=r.get("model"), evidence=r.get("evidence"), version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")
+    # 予想を出した時点の全文（理由・展開予想・買い目ごとの理由・その時のオッズ）を日付ごとに保存する（2026-12-03〜）。
+    # 履歴で結果を押したときに、その時の予想をそのまま見せるため。上の live_log と同じレースだけ、同じ時刻（at）で上書きするので、
+    # 締切前の最後の判定（＝履歴の行）と同じものが残る。表示用の取得状況（datacheck）などは入れない
+    try:
+        DD = f"{W}/pred_detail"; os.makedirs(DD, exist_ok=True)
+        fd = f"{DD}/{out['day']}.json"
+        dm = json.load(open(fd, encoding="utf-8")) if os.path.exists(fd) else {}
+        keep = ("state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets", "explain")
+        for r in out["races"]:
+            if r["state"] in ("bet", "skip") and not (r.get("model") == "noex" and not r.get("near")):
+                dm[f"{r['jcd']}-{r['rno']}"] = dict(at=out["generated"], **{k: r.get(k) for k in keep})
+        tmp = fd + ".tmp"
+        json.dump(dm, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), default=float)
+        os.replace(tmp, fd)
+    except Exception as e_:
+        print("WARN pred_detail", e_)
     from collections import Counter
     print(out["generated"], Counter(r["state"] for r in out["races"]))
     # 取得の記録：1日ごとの件数を ops/fetch_stats.json に積み上げる（ops_status.py が ops/status.json に今日の分を写す）
