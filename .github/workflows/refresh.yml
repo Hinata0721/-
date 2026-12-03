@@ -107,6 +107,7 @@ jobs:
           git add work/pointrank_absent.json 2>/dev/null || true
           git add work/fetch_state.json 2>/dev/null || true
           git add work/day_schedule.json 2>/dev/null || true
+          git add work/day_results 2>/dev/null || true  # その日のうちの結果（公式の結果ページから）。翌日の K ファイルが出るまで履歴に使う（2026-12-03）
           git add work/pred_detail 2>/dev/null || true   # 予想を出した時点の全文（理由）。履歴で結果を押したときに見せる（2026-12-03）
           git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "変更なし"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done

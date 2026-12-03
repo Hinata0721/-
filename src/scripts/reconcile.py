@@ -39,6 +39,14 @@ def main():
         d = json.loads(line); last[(d["day"], d["jcd"], d["rno"])] = d
     days = sorted({k[0] for k in last})
     res = {d: k_results(d) for d in days}
+    # K ファイルがまだない日（当日など）は、公式の結果ページから取った結果を使う（2026-12-03。翌日まで結果待ちのままだったため）
+    try:
+        import day_results
+        day_results.update(last, {d for d, r in res.items() if r})
+        for d in days:
+            if not res.get(d): res[d] = day_results.results(d) or None
+    except Exception as e_:
+        print("WARN day_results", e_)
     out = []
     for (day, jcd, rno), d in sorted(last.items()):
         R = res.get(day)
