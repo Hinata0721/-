@@ -97,14 +97,14 @@
   }
  },
  "2026-12-03": {
-  "runs": 59,
-  "pages": 504,
-  "ok_first": 472,
+  "runs": 60,
+  "pages": 518,
+  "ok_first": 486,
   "ok_after_retry": 0,
   "failed": 32,
   "by_kind": {
    "beforeinfo": {
-    "pages": 223,
+    "pages": 231,
     "failed": 25,
     "retried_ok": 0
    },
@@ -119,22 +119,22 @@
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 75,
+    "pages": 78,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 46,
+    "pages": 47,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 46,
+    "pages": 47,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 46,
+    "pages": 47,
     "failed": 0,
     "retried_ok": 0
    }
@@ -228,7 +228,7 @@
    "唐津8R": "11:24（締切11:51）",
    "多摩川4R": "11:24（締切11:54）"
   },
-  "requests": 487,
+  "requests": 501,
   "peak_per_min": 19,
   "max_requests_in_run": 28,
   "held": 17,
