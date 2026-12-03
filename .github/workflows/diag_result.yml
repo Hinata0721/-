@@ -1,0 +1,22 @@
+name: diag-result
+# 調査用（手動実行のみ）：公式の結果ページ（raceresult）の中身をログに出す。本番の更新には関係しない
+on:
+  workflow_dispatch:
+    inputs:
+      hd: {description: "日付 YYYYMMDD", required: true}
+      jcd: {description: "場コード", required: true}
+      rno: {description: "R", required: true}
+permissions: {}
+jobs:
+  diag:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: {HD: "${{ inputs.hd }}", JCD: "${{ inputs.jcd }}", RNO: "${{ inputs.rno }}"}
+        run: |
+          [[ "$HD" =~ ^[0-9]{8}$ && "$JCD" =~ ^[0-9]{1,2}$ && "$RNO" =~ ^[0-9]{1,2}$ ]] || { echo bad input; exit 1; }
+          U="https://www.boatrace.jp/owpc/pc/race/raceresult?rno=$RNO&jcd=$(printf %02d $JCD)&hd=$HD"
+          curl -sS -f -m 30 -o r.html "$U"; wc -c r.html
+          echo "----BEGIN----"; gzip -9c r.html | base64 -w 0; echo; echo "----END----"
