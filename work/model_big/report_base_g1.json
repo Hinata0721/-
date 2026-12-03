@@ -1,0 +1,106 @@
+{
+ "made": "2026-12-03T16:21",
+ "variant": "base",
+ "feats": [
+  "lane",
+  "jcd",
+  "cls_n",
+  "nat_win",
+  "nat_2",
+  "loc_win",
+  "loc_2",
+  "motor_2",
+  "boat_2",
+  "weight",
+  "age",
+  "ex_time",
+  "ex_rank",
+  "ex_diff",
+  "ex_dev",
+  "rc_win",
+  "rc_top2",
+  "rc_top3",
+  "rc_n",
+  "vc_win",
+  "wind",
+  "wave",
+  "nat_win_dev",
+  "nat_win_rank",
+  "nat_win_gap",
+  "loc_win_dev",
+  "motor_2_dev",
+  "motor_2_rank",
+  "boat_2_dev",
+  "cls_n_dev",
+  "rc_win_dev",
+  "rc_win_rank",
+  "rc_win_gap",
+  "nat_2_dev",
+  "nat_2_gap",
+  "rc_st",
+  "avg_st",
+  "f_rate",
+  "ser_n",
+  "ser_avg",
+  "ser_pts",
+  "rc_st_dev",
+  "rc_st_rank",
+  "avg_st_dev",
+  "avg_st_rank",
+  "ser_pts_dev",
+  "ser_pts_rank",
+  "rcst_st_one",
+  "v_c1_90",
+  "v_nige_90",
+  "v_sashi_90",
+  "v_makuri_90",
+  "v_pay_90",
+  "v_man_90",
+  "v_c1_series",
+  "v_wind_month",
+  "v_newmotor",
+  "v_water",
+  "v_tidal"
+ ],
+ "models": {
+  "base_g1": {
+   "valid": {
+    "win_ll": -1.1948333144545698,
+    "tri_ll": -3.886775714959075,
+    "top12_hit": 0.5410089413842587,
+    "top12_conf": 0.5173565898579612,
+    "hit_top5pct": 0.7647058823529411,
+    "hit_top10pct": 0.7371323529411765,
+    "hit_top15pct": 0.7184894556154978
+   },
+   "test": {
+    "win_ll": -1.1786843428132112,
+    "tri_ll": -3.844231101644806,
+    "top12_hit": 0.5520886305848166,
+    "top12_conf": 0.5153513302875283,
+    "hit_top5pct": 0.7917271407837445,
+    "hit_top10pct": 0.7705156136528686,
+    "hit_top15pct": 0.748244977003147
+   }
+  }
+ },
+ "ab": [
+  [
+   0.6499999999999999,
+   0.4000000000000001
+  ],
+  [
+   0.6499999999999999,
+   0.4000000000000001
+  ],
+  [
+   0.6499999999999999,
+   0.4000000000000001
+  ]
+ ],
+ "fold": [
+  "2024-07-01",
+  "2025-01-01",
+  "2025-06-30"
+ ]
+}
