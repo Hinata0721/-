@@ -1,0 +1,17 @@
+checked_at_utc: 2026-12-03T08:03:50Z
+
+######## 19
+   data-req の値: ['raceindex', 'resultlist', 'syussou', 'cyokuzen', 'waku10', 'tokuhayami', 'odds_result']
+   選択中: []
+   タブ: :['raceinde'] | :["resultlist' data-day='"] | 出走表・ 前日予想:["syussou' data-day='"] | 直前情報 ・予想:["cyokuzen' data-day='"] | 枠番別 過去10走:["waku10' data-day='"] | 得点率 早見:["tokuhayami' data-day='"] | オッズ・ 競走成績:["odds_result' data-day='"]
+- cyokuzen run=0 → 200 長さ0 一周:0 まわり:0 直線:0 小数の数:0 例:[]
+- cyokuzen run=1 → 200 長さ0 一周:0 まわり:0 直線:0 小数の数:0 例:[]
+- cyokuzen run=2 → 200 長さ0 一周:0 まわり:0 直線:0 小数の数:0 例:[]
+
+######## 20
+   data-req の値: ['raceindex', 'syussou', 'cyokuzen', 'raceyosou', 'odds_result', 'result', 'resultlist']
+   選択中: []
+   タブ: 本日のレース一覧:['raceinde'] | 出走表:["syussou' data-day='"] | 直前 情報:["cyokuzen' data-day='"] | レース 予想:["raceyosou' data-day='"] | オッズ:["odds_result' data-day='"] | 結果:["result' data-day='"] | 結果 一覧:["resultlist' data-day='"]
+- cyokuzen run=0 → 200 長さ0 一周:0 まわり:0 直線:0 小数の数:0 例:[]
+- cyokuzen run=1 → 200 長さ0 一周:0 まわり:0 直線:0 小数の数:0 例:[]
+- cyokuzen run=2 → 200 長さ0 一周:0 まわり:0 直線:0 小数の数:0 例:[]
