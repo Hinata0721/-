@@ -97,19 +97,19 @@
   }
  },
  "2026-12-03": {
-  "runs": 135,
-  "pages": 1333,
-  "ok_first": 1233,
+  "runs": 136,
+  "pages": 1336,
+  "ok_first": 1236,
   "ok_after_retry": 0,
   "failed": 100,
   "by_kind": {
    "beforeinfo": {
-    "pages": 586,
+    "pages": 588,
     "failed": 83,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 142,
+    "pages": 143,
     "failed": 15,
     "retried_ok": 0
    },
@@ -412,7 +412,7 @@
    "大村9R": "18:56（締切19:16）",
    "若松10R": "18:56（締切19:23）"
   },
-  "requests": 1290,
+  "requests": 1293,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
   "held": 43,
