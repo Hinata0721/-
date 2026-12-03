@@ -7,6 +7,9 @@ on:
       only:
         description: "動かすモデル（base,cond,nn,ens）"
         default: "base,cond,nn,ens"
+      nn:
+        description: "ニューラルネットの大きさ（幅,層,シード,名前の後ろ）"
+        default: "64,3,1-2-3,"
 permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   study:
@@ -28,7 +31,10 @@ jobs:
       - run: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
       - run: python src/scripts/daily_update.py || true
       - run: python src/scripts/parse.py > /dev/null
-      - run: python src/scripts/big_model.py
+      - run: |
+          IFS=, read NN_D NN_LAYERS SEEDS NN_TAG <<< "${{ inputs.nn }}"
+          export NN_D NN_LAYERS NN_TAG NN_SEEDS="${SEEDS//-/,}"
+          python src/scripts/big_model.py
       - name: push results to big-model-results
         if: always()
         env:

@@ -123,7 +123,9 @@ def cond_combo(Wp, P2, P3, a=1.0, b=1.0):
     return C / C.sum(1, keepdims=True)
 
 # ---------------- nn（Transformer） ----------------
-def nn_fit_predict(Xf, num_idx, jcd, y, part, seeds=(1, 2, 3)):
+def nn_fit_predict(Xf, num_idx, jcd, y, part, seeds=None):
+    seeds = seeds or tuple(int(x) for x in os.environ.get("NN_SEEDS", "1,2,3").split(","))
+    D, NL = int(os.environ.get("NN_D", "64")), int(os.environ.get("NN_LAYERS", "3"))
     import torch, torch.nn as nn
     torch.set_num_threads(os.cpu_count())
     X = Xf[:, :, num_idx].astype(np.float32)
@@ -136,11 +138,11 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, seeds=(1, 2, 3)):
     Xt = torch.tensor(X); Jt = torch.tensor(jcd.astype(np.int64)); Lt = torch.tensor(lane); Yt = torch.tensor(np.maximum(y, 0))
 
     class Net(nn.Module):
-        def __init__(s, f, d=64):
+        def __init__(s, f, d=D):
             super().__init__()
             s.inp = nn.Sequential(nn.Linear(f, d), nn.GELU(), nn.Linear(d, d))
             s.lane = nn.Embedding(6, d); s.ven = nn.Embedding(25, d)
-            s.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.1, batch_first=True, activation="gelu"), 3)
+            s.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, 2 * d, 0.1, batch_first=True, activation="gelu"), NL)
             s.head = nn.Sequential(nn.Linear(d, d), nn.GELU(), nn.Linear(d, 3))
         def forward(s, x, l, j):
             h = s.inp(x) + s.lane(l) + s.ven(j)[:, None, :]
@@ -247,8 +249,8 @@ def main():
         num_idx = [n for n, f in enumerate(feats) if f != "jcd"]
         jcd = df["jcd"].to_numpy().reshape(-1, 6)[:, 0].astype(int)
         Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part)
-        rep["models"]["nn"] = dict(desc="ニューラルネット（Transformer・6艇を同時に見て1〜3着の並びを学習・3回平均）", **metrics(Wn, Cn, races, y, part))
-        save("nn", Wn, Cn, races, part); log("nn", rep["models"]["nn"])
+        rep["models"]["nn" + os.environ.get("NN_TAG", "")] = dict(desc="ニューラルネット（Transformer・6艇を同時に見て1〜3着の並びを学習・3回平均）", **metrics(Wn, Cn, races, y, part))
+        save("nn" + os.environ.get("NN_TAG", ""), Wn, Cn, races, part); log("nn", rep["models"]["nn" + os.environ.get("NN_TAG", "")])
         json.dump(rep, open(f"{OUT}/report.json", "w"), ensure_ascii=False, indent=1)
     if "cond" in only:
         cat = [feats.index("jcd")]
