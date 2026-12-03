@@ -1,0 +1,52 @@
+# （2026-12-03）各ボートレース場の公式サイトで、robots.txt・利用規約・オリジナル展示ページの場所を確認して checks/venues.txt に保存する
+# 手動か、このファイルを変えた時だけ動く。1サイトあたり数ページ、間を2秒あける
+name: check-venues
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/check_venues.yml"]
+permissions: {}
+jobs:
+  check:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 確認
+        continue-on-error: true
+        run: |
+          mkdir -p checks
+          {
+            echo "checked_at_utc: $(date -u +%FT%TZ)"
+            curl -sS -m 30 -L https://www.boatrace.jp/owpc/pc/site/place/ -o /tmp/place.html -w "place http_code=%{http_code}\n"
+            echo "===== 場のページの外部リンク"
+            grep -oiE 'href="https?://[^"]+"' /tmp/place.html | sed 's/href="//;s/"$//' | grep -viE 'boatrace\.jp|twitter|x\.com|facebook|youtube|instagram|line\.me|apple|google' | sort -u | tee /tmp/links.txt
+            for u in $(cut -d/ -f1-3 /tmp/links.txt | sort -u); do
+              echo; echo "################ $u"
+              sleep 2
+              curl -sS -m 30 -o /tmp/rb -w "robots http_code=%{http_code} final=%{url_effective}\n" -L "$u/robots.txt" || echo "robots curl_failed"
+              head -c 1500 /tmp/rb | grep -vE '^\s*$' | head -40; echo
+              sleep 2
+              curl -sS -m 30 -o /tmp/top -w "top http_code=%{http_code} size=%{size_download} final=%{url_effective}\n" -L "$u/" || echo "top curl_failed"
+              echo "--- 規約・ポリシー系リンク"
+              grep -oiE 'href="[^"]*"[^>]*>[^<]{0,40}(規約|ポリシー|著作権|免責|ご利用|利用条件|terms|policy)[^<]{0,20}' /tmp/top | head -8 || true
+              echo "--- 展示系リンク"
+              grep -oiE 'href="[^"]*"[^>]*>[^<]{0,30}(展示|tenji|オリジナル)[^<]{0,30}' /tmp/top | head -8 || true
+              grep -oiE 'href="[^"]*(tenji|exhibition|original)[^"]*"' /tmp/top | sort -u | head -8 || true
+            done
+          } > checks/venues.txt 2>&1
+          cat checks/venues.txt
+      - name: 結果をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add checks/venues.txt
+          git commit -m "check venues $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
