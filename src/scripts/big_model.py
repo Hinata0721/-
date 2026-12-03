@@ -243,6 +243,13 @@ def main():
     Xf = df[feats].to_numpy(np.float32).reshape(-1, 6, len(feats))
     Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX))
     Cc = Cn = None
+    if "nn" in only:
+        num_idx = [n for n, f in enumerate(feats) if f != "jcd"]
+        jcd = df["jcd"].to_numpy().reshape(-1, 6)[:, 0].astype(int)
+        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part)
+        rep["models"]["nn"] = dict(desc="ニューラルネット（Transformer・6艇を同時に見て1〜3着の並びを学習・3回平均）", **metrics(Wn, Cn, races, y, part))
+        save("nn", Wn, Cn, races, part); log("nn", rep["models"]["nn"])
+        json.dump(rep, open(f"{OUT}/report.json", "w"), ensure_ascii=False, indent=1)
     if "cond" in only:
         cat = [feats.index("jcd")]
         m2 = cond_train(Xf, Xc, y, part == 0, part == 1, 2, cat)
@@ -262,13 +269,6 @@ def main():
         save("cond", Wb, Cc, races, part); log("cond", rep["models"]["cond"])
         json.dump(rep, open(f"{OUT}/report.json", "w"), ensure_ascii=False, indent=1)
         del P2, P3
-    if "nn" in only:
-        num_idx = [n for n, f in enumerate(feats) if f != "jcd"]
-        jcd = df["jcd"].to_numpy().reshape(-1, 6)[:, 0].astype(int)
-        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part)
-        rep["models"]["nn"] = dict(desc="ニューラルネット（Transformer・6艇を同時に見て1〜3着の並びを学習・3回平均）", **metrics(Wn, Cn, races, y, part))
-        save("nn", Wn, Cn, races, part); log("nn", rep["models"]["nn"])
-        json.dump(rep, open(f"{OUT}/report.json", "w"), ensure_ascii=False, indent=1)
     if "ens" in only and Cc is not None and Cn is not None:
         vm = part == 1; ci = races.ci.values
         Lb, Lc, Ln = (np.log(np.clip(x, 1e-12, 1)) for x in (Cb, Cc, Cn))
