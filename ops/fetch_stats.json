@@ -97,20 +97,20 @@
   }
  },
  "2026-12-03": {
-  "runs": 61,
-  "pages": 534,
+  "runs": 62,
+  "pages": 542,
   "ok_first": 502,
   "ok_after_retry": 0,
-  "failed": 32,
+  "failed": 40,
   "by_kind": {
    "beforeinfo": {
-    "pages": 237,
-    "failed": 25,
+    "pages": 243,
+    "failed": 31,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 59,
-    "failed": 5,
+    "pages": 61,
+    "failed": 7,
     "retried_ok": 0
    },
    "pointrank": {
@@ -211,6 +211,30 @@
    ],
    "唐津8R": [
     "11:24 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋9R": [
+    "12:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "浜名湖6R": [
+    "12:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "宮島7R": [
+    "12:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "びわこ6R": [
+    "12:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "戸田6R": [
+    "12:41 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "徳山6R": [
+    "12:41 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "浜名湖7R": [
+    "12:41 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "多摩川7R": [
+    "12:41 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -226,12 +250,16 @@
    "徳山3R": "11:24（締切11:40）",
    "浜名湖4R": "11:24（締切11:48）",
    "唐津8R": "11:24（締切11:51）",
-   "多摩川4R": "11:24（締切11:54）"
+   "多摩川4R": "11:24（締切11:54）",
+   "宮島7R": "12:41（締切12:55）",
+   "びわこ6R": "12:41（締切12:57）",
+   "戸田6R": "12:41（締切13:00）",
+   "徳山6R": "12:41（締切13:10）"
   },
-  "requests": 517,
+  "requests": 521,
   "peak_per_min": 19,
   "max_requests_in_run": 28,
-  "held": 17,
-  "refused_runs": 4
+  "held": 21,
+  "refused_runs": 5
  }
 }
