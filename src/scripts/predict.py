@@ -494,6 +494,10 @@ def run(day=None, now=None):
             flags.append(f"この場のライブ回収率 {vrec['roi']*100:.0f}%（{vrec['n']}R）が90%未満のため絞り込み")
         item["flags"] = flags
         item["model"] = pkind; item["near"] = key in near_set
+        # 単勝のおすすめ（別枠・2026-12-03〜）：展示ありのモデルで1着確率が最も高い艇が0.75以上なら単勝1点。3連単の判定とは独立
+        # 過去の検証：2025年7〜12月 19.7R/日・的中81.0%・回収94.0%、2026年1〜11月 20.6R/日・81.8%・95.0%（公式の単勝払戻）
+        _tb = int(np.argmax(P)); _tp = float(P[_tb])
+        item["tansho"] = dict(boat=_tb + 1, prob=round(_tp, 4), thr=0.75, go=bool(pkind == "main" and _tp >= 0.75))
         # この回の取得の結果（レースごと）：見送りがデータのそろった判定かを後で確かめるための証拠
         fl = {}
         for e in _SO.FETCH_LOG:
@@ -651,7 +655,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), market15=r.get("market15"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), market15=r.get("market15"), tansho=r.get("tansho"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),

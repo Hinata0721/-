@@ -327,6 +327,9 @@ main.wrap{padding-top:0}
 .rx p{margin:4px 0}.rx .rb{padding:0}.rx .ml b{color:#132a44}.rx .ml .neg{color:#c0392b}
 .nob .rh h3{font-size:24px}
 .nbn{font-size:13px;color:#56708a;margin:10px 2px 0}
+.tsl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.tsl li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 12px;border:1px solid #d8e2ec;border-radius:10px;background:#fff}
+.tsl li b{min-width:7em}
 #v-today .actions{margin:10px 0 18px}
 .paybar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,#0b72c4,#27aae2);color:#fff;padding:9px max(16px,calc((100% - 620px) / 2)) calc(9px + env(safe-area-inset-bottom))}
 .paybar[hidden]{display:none}
@@ -622,6 +625,17 @@ function openRaces(){ const races = L.races || [];
   const nextOf = v => races.filter(r => r.jcd === v.jcd && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline))[0];
   open.sort((a,b) => nextOf(a).deadline.localeCompare(nextOf(b).deadline));
   return {races, open, nextOf, done: (L.venues || []).filter(v => !open.includes(v))}; }
+function tanshoHTML(races){
+  // 単勝のおすすめ（別枠・2026-12-03〜）：3連単のおすすめとは別の判定。展示ありのモデルで1着確率0.75以上の艇を単勝1点
+  const ts = races.filter(r => r.tansho?.go && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline));
+  const t = D.live_record?.tansho75?.tansho75;
+  const rec = t && t.races ? `ライブの記録：${t.races}R・的中 ${pct(t.hit, 1)}・回収 ${pct(t.roi, 1)}` : 'ライブの記録：結果が出たレースがたまるとここに出ます';
+  let h = `<h2 class="sec" id="tansho">単勝のおすすめ（別枠）</h2>
+    <p class="nbn">3連単のおすすめとは別の判定です。展示などの直前情報がそろったレースで、1着の確率が75%以上の艇を単勝1点（100円）で選びます。過去の検証：2025年7〜12月は1日約20R・的中81.0%・回収94.0%、2026年1〜11月は1日約21R・的中81.8%・回収95.0%。選ばれるのはほぼ1号艇で、当たりの約4割は100円の元返しです。${esc(rec)}。</p>`;
+  h += ts.length ? `<ul class="tsl">${ts.map(r => `<li><b>${esc(r.venue)}${esc(r.rno)}R</b><span>締切 ${esc(r.deadline)}</span><span>単勝 <strong>${esc(r.tansho.boat)}号艇</strong></span><span>1着の確率 ${pct(r.tansho.prob, 0)}</span></li>`).join('')}</ul>`
+    : `<p class="nbn">いま単勝のおすすめはありません。直前情報が入ると自動で判定します。</p>`;
+  return h;
+}
 function renderToday(){
   // トップ：今日のおすすめ（締切前の「予想あり」）だけを、締切の早い順に大きく出す
   const el = document.getElementById('v-today');
@@ -637,6 +651,7 @@ function renderToday(){
       <div class="kv"><div>判定待ち<b>${waiting}R</b></div><div>開催中<b>${open.length}場</b></div><div>次の締切<b>${nx ? esc(nx.venue) + ' ' + esc(nx.deadline) : '—'}</b></div></div></div>
       <p class="nbn">見送ったレースの参考予想（おすすめではない12点）は「判定待ち」「見送り」のタブ（開催中のレース）で見られます。</p>
       <div class="actions"><a class="btn solid" href="#races">開催中のレースを見る</a><a class="btn" href="#history">これまでの結果</a></div>`;
+  h += tanshoHTML(races);
   el.innerHTML = h;
   renderTabs();
   bindSim(el);
