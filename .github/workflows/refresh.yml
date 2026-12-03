@@ -1,4 +1,4 @@
-# 日中は5分ごとに（各回の最後に次の回を起動。GitHubの定時起動が動かないため）：予想の更新（過去に残らないデータの保存を含む）→ 結果の照合 → GitHub Pages と Cloudflare（鍵つき）へ公開
+# その日の最初のレースの締切45分前から24:59まで5分ごとに（各回の最後に次の回を起動。GitHubの定時起動が動かないため）：予想の更新（過去に残らないデータの保存を含む）→ 結果の照合 → GitHub Pages と Cloudflare（鍵つき）へ公開
 name: refresh
 on:
   schedule:
@@ -28,6 +28,7 @@ jobs:
       ok: ${{ steps.refresh.outcome == 'success' }}
       start_epoch: ${{ steps.t0.outputs.start_epoch }}
       fetch_blocked: ${{ steps.fb.outputs.blocked }}
+      day_start: ${{ steps.ds.outputs.start_epoch }}
     env:
       YOSO_ROOT: ${{ github.workspace }}
     steps:
@@ -62,6 +63,12 @@ jobs:
       - name: 予想の更新
         id: refresh
         run: bash src/refresh.sh
+      # その日の更新を何時から始めるか（当日の番組表でいちばん早い1Rの締切の45分前。モーニングレースの日は7:47ごろ）。次の回を起動する仕事が使う
+      - name: その日の始まりの時刻
+        id: ds
+        if: always()
+        continue-on-error: true
+        run: python src/scripts/day_schedule.py
       - name: 解析済みデータを次の回へ
         if: steps.refresh.outcome == 'success' && steps.pqcache.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -99,6 +106,7 @@ jobs:
           git add raw work/live_log.jsonl work/live_record.json work/odds_history.jsonl work/live_video.json work/venue_static.json snapshots ops || true
           git add work/pointrank_absent.json 2>/dev/null || true
           git add work/fetch_state.json 2>/dev/null || true
+          git add work/day_schedule.json 2>/dev/null || true
           git commit -m "refresh $(date -u +%Y-%m-%dT%H:%MZ)" || echo "変更なし"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
       # 公開用の荷造り（upload-pages-artifact と同じ中身）。あの部品は中で版を固定していない部品を呼ぶため、
@@ -217,8 +225,9 @@ jobs:
         run: bash worker/ci/integrity.sh
 
   # GitHub の定時起動（schedule）が一度も動かないため、毎回の最後に次の回を自分で起動する。
-  # 日本時間 9:00〜24:59 は開始から5分後に（締切の近いレースを5分以内に計算し直すため。2026-12-02 に10分から変更）、
-  # 夜は朝8:55まで（1回最大4時間ずつ）待ってから起動する。
+  # その日の最初のレースの締切45分前（当日の番組表から。取れない時は7:45）〜24:59 は開始から5分後に
+  # （締切の近いレースを5分以内に計算し直すため。2026-12-02 に10分から変更。2026-12-03 に始まりを9:00から番組表の時刻に変更）。
+  # 夜は、毎晩の学習し直しの回（4:36）と、その日の始まりの時刻まで（1回最大4時間ずつ）待ってから起動する。
   # 待っている回が残っていても concurrency: refresh で待ちは1件だけになるので、流れが増え続けることはない。
   next:
     name: 次の回を起動
@@ -234,17 +243,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           START_EPOCH: ${{ needs.refresh.outputs.start_epoch }}
           FETCH_BLOCKED: ${{ needs.refresh.outputs.fetch_blocked }}
+          DAY_START: ${{ needs.refresh.outputs.day_start }}
           NO_CHAIN: ${{ inputs.no_chain }}
         run: |
           START_EPOCH=${START_EPOCH:-$(date +%s)}
           H=$(TZ=Asia/Tokyo date +%-H)
-          if [ "$H" -ge 9 ] || [ "$H" -lt 1 ]; then
+          NOW=$(date +%s)
+          # その日の始まり（番組表が読めなかった時は、これまででいちばん早い 8:32 締切に間に合う 7:45）
+          DAY_START=${DAY_START:-$(TZ=Asia/Tokyo date -d 'today 07:45' +%s)}
+          RETRAIN_AT=$(TZ=Asia/Tokyo date -d 'today 04:36' +%s)   # nightly_retrain.py は4:35以降に始まった回で動く
+          echo "今日の始まり：$(TZ=Asia/Tokyo date -d "@$DAY_START" '+%m/%d %H:%M')"
+          if [ "$NOW" -ge "$DAY_START" ] || [ "$H" -lt 1 ]; then
             WAIT=$(( 300 - ($(date +%s) - START_EPOCH) ))
             [ "$FETCH_BLOCKED" = "1" ] && [ "$WAIT" -gt 60 ] && { echo "直前情報が取れないレースがあるため、次の回を1分後に起動します（公式に断られた回は早めない）"; WAIT=60; }
           else
             # 夜のうちに1日1回のバックアップを起動する（その日の分が既にあれば backup.yml の中で何もしない）
             [ "$NO_CHAIN" = "true" ] || gh workflow run backup.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "::warning::バックアップを起動できませんでした"
-            WAIT=$(( $(TZ=Asia/Tokyo date -d 'today 08:55' +%s) - $(date +%s) ))
+            # 4:36 より前なら学習し直しの回へ、その後はその日の始まりまで待つ（学習し直しは最大160分なので、朝の始まりより前に終わる）
+            if [ "$NOW" -lt "$RETRAIN_AT" ] && [ "$RETRAIN_AT" -lt "$DAY_START" ]; then T=$RETRAIN_AT; else T=$DAY_START; fi
+            WAIT=$(( T - NOW ))
             [ "$WAIT" -gt 14400 ] && WAIT=14400
           fi
           if [ "$NO_CHAIN" = "true" ]; then echo "動作確認：次の回まで ${WAIT} 秒待つところ（起動はしない）"; exit 0; fi
