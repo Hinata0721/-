@@ -17,7 +17,8 @@ def get(u):
         except UnicodeDecodeError: pass
     return b.decode("utf-8","replace")
 def text(h): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"(?is)<(script|style).*?</\1>"," ",h)))
-only = [int(x) for x in sys.argv[1:]] or list(SITES)
+if __name__ != "__main__": only = []
+else: only = [int(x) for x in sys.argv[1:]] or list(SITES)
 for j in only:
     base = SITES[j]; print(f"\n######## {j:02d} {base}", flush=True)
     top = get(base + "/")
