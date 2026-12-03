@@ -10,7 +10,7 @@ SITES = {1:"https://www.kiryu-kyotei.com",2:"https://www.boatrace-toda.jp",3:"ht
 KEY = re.compile(r"(tenji|original|chokuzen|before|yosou|data|race|展示|直前|規約|ポリシー|著作|免責|ご利用|利用|サイト)", re.I)
 def get(u):
     time.sleep(2)
-    r = subprocess.run(["curl","-sS","-m","25","-L","-A","Mozilla/5.0 (compatible; yoso-site-check; +https://github.com/Hinata0721/-)",u],capture_output=True)
+    r = subprocess.run(["curl","-sS","-m","25","-L",u],capture_output=True)
     b = r.stdout
     for enc in ("utf-8","cp932","euc-jp"):
         try: return b.decode(enc)
