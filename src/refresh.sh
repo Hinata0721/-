@@ -19,6 +19,7 @@ python3 src/scripts/predict.py || { echo "ERROR predict"; exit 1; }
 python3 src/scripts/live_video.py || echo "WARN live_video failed (続行)"
 python3 src/scripts/reconcile.py || echo "WARN reconcile failed (続行)"
 python3 src/scripts/live_select2.py || echo "WARN live_select2 failed (続行)"
+python3 src/scripts/live_market15.py || echo "WARN live_market15 failed (続行)"
 python3 src/scripts/miss_analysis.py || echo "WARN miss_analysis failed (続行)"
 python3 src/scripts/build_site.py || { echo "ERROR build_site"; exit 1; }
 # 毎晩の学習し直し：日本時間4:35以降に始まった夜の回だけ動く（それ以外はすぐ終わる）。入れ替えは直近28日の比較で勝った時だけ

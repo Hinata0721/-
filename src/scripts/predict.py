@@ -575,6 +575,21 @@ def run(day=None, now=None):
                                            go=bool(sc >= S2CFG["thr"] and not missing and (w.get("wind") or 0) <= S2CFG.get("max_wind", 4)))
             except Exception as e:
                 item["select2"] = dict(error=str(e)[:120])
+        # ⑥ オッズで選ぶ形の並行記録（表示・購入には使わない。2026-12-03 ユーザーの依頼で開始）
+        # 予想時点の3連単オッズを確率に直し（1/オッズを合計1に）、モデルと 0.1:0.9 で掛け合わせた確率の上位12点を買う形。
+        # 12点の確率の合計が 0.6973 以上・風速4m以下で「買う」。基準は検証期間（2025-07〜12）で1日約15Rになる値
+        try:
+            if odds and len([v for v in odds.values() if v]) >= 110:
+                cs_ = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[i]) for i in range(len(PERMS))]
+                ov_ = np.array([odds.get(c) or np.nan for c in cs_], float)
+                iq_ = np.where(np.isfinite(ov_) & (ov_ > 0), 1 / np.where(ov_ > 0, ov_, 1), 0.0); q_ = iq_ / iq_.sum()
+                bl_ = np.power(np.clip(C, 1e-12, 1), 0.1) * np.power(np.clip(q_, 1e-12, 1), 0.9); bl_ = bl_ / bl_.sum()
+                o12 = np.argsort(-bl_)[:12]; sc_ = float(bl_[o12].sum()); c12 = [cs_[i] for i in o12]
+                item["market15"] = dict(score=round(sc_, 4), thr=0.6973, combos=c12, odds=[odds.get(c) for c in c12],
+                                        stake=_stk(c12), odds_at=item.get("odds_fetched"),
+                                        go=bool(sc_ >= 0.6973 and not missing and (w.get("wind") or 0) <= 4 and pkind != "noex"))
+        except Exception as e:
+            item["market15"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。今の配分（払戻をそろえる）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
@@ -636,7 +651,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), market15=r.get("market15"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
