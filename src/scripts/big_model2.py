@@ -199,13 +199,13 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
     C = np.exp(np.mean([np.log(np.clip(c, 1e-12, 1)) for c in allC], 0)); C /= C.sum(1, keepdims=True)
     return np.mean(allW, 0), C
 
-def gbm_win(df, feats, part, seed=1):
+def gbm_win(df, feats, part, seed=1, cats=("jcd",)):
     import lightgbm as lgb
     params = dict(objective="binary", learning_rate=0.05, num_leaves=63, min_data_in_leaf=200, feature_fraction=0.8,
                   bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, seed=seed, num_threads=os.cpu_count())
     rp = np.repeat(part, 6)
     tr, va = df[rp == 0], df[rp == 1]
-    dtr = lgb.Dataset(tr[feats], tr["win"], categorical_feature=["jcd"]); dva = lgb.Dataset(va[feats], va["win"], categorical_feature=["jcd"], reference=dtr)
+    dtr = lgb.Dataset(tr[feats], tr["win"], categorical_feature=list(cats)); dva = lgb.Dataset(va[feats], va["win"], categorical_feature=list(cats), reference=dtr)
     m = lgb.train(params, dtr, 3000, valid_sets=[dva], callbacks=[lgb.early_stopping(100, verbose=False)])
     log(f"gbm win best_iter {m.best_iteration}")
     raw = m.predict(df[feats], num_iteration=m.best_iteration).reshape(-1, 6)
@@ -228,6 +228,9 @@ def main():
     df, feats, races, y, part = load()
     log(f"variant {v}: races train {(part==0).sum()} valid {(part==1).sum()} test {(part==2).sum()}")
     fx = feats + (RATE + FLAGS if v not in ("nn", "base", "gbm") else [])
+    if v == "gbm_emb":                                                # 選手を覚える LightGBM：学習期間に30走以上ある選手に固有の番号（ほかは欠け）を分類の特徴として足す
+        trm = np.repeat(part, 6) == 0; tv, tc = np.unique(df["toban"].values[trm], return_counts=True); keep = {t: n for n, t in enumerate(tv[tc >= 30])}
+        df["tb"] = df["toban"].map(keep).astype(float); fx = fx + ["tb"]; log(f"gbm_emb: racers kept {len(keep)}")
     rep = dict(made=dt.datetime.now().isoformat(timespec="minutes"), variant=v, feats=fx, models={})
     Xf = df[fx].to_numpy(np.float32).reshape(-1, 6, len(fx))
     if v.startswith("nn"):
@@ -241,9 +244,9 @@ def main():
         # 乱数を変えて学び直し、3連単の確率を対数で平均する（ニューラルネットと同じ扱い）
         seeds = tuple(int(x) for x in os.environ.get("NN_SEEDS", "1").split(","))
         ev = np.where(part >= 1)[0]; vm = part[ev] == 1; logs, Ws, abl = [], [], []
-        Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX)); cat = [fx.index("jcd")]
+        Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX)); cat = [fx.index(c) for c in ("jcd", "tb") if c in fx]
         for sd_ in seeds:
-            W1 = gbm_win(df, fx, part, seed=sd_); Ws.append(W1); best = None
+            W1 = gbm_win(df, fx, part, seed=sd_, cats=[c for c in ("jcd", "tb") if c in fx]); Ws.append(W1); best = None
             if v == "base":
                 for a in np.arange(0.3, 1.21, 0.05):
                     for b in np.arange(0.2, 1.01, 0.1):
