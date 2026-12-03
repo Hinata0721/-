@@ -1,0 +1,123 @@
+{
+ "made": "2026-12-03T18:07",
+ "variant": "gbm_rate",
+ "feats": [
+  "lane",
+  "jcd",
+  "cls_n",
+  "nat_win",
+  "nat_2",
+  "loc_win",
+  "loc_2",
+  "motor_2",
+  "boat_2",
+  "weight",
+  "age",
+  "ex_time",
+  "ex_rank",
+  "ex_diff",
+  "ex_dev",
+  "rc_win",
+  "rc_top2",
+  "rc_top3",
+  "rc_n",
+  "vc_win",
+  "wind",
+  "wave",
+  "nat_win_dev",
+  "nat_win_rank",
+  "nat_win_gap",
+  "loc_win_dev",
+  "motor_2_dev",
+  "motor_2_rank",
+  "boat_2_dev",
+  "cls_n_dev",
+  "rc_win_dev",
+  "rc_win_rank",
+  "rc_win_gap",
+  "nat_2_dev",
+  "nat_2_gap",
+  "rc_st",
+  "avg_st",
+  "f_rate",
+  "ser_n",
+  "ser_avg",
+  "ser_pts",
+  "rc_st_dev",
+  "rc_st_rank",
+  "avg_st_dev",
+  "avg_st_rank",
+  "ser_pts_dev",
+  "ser_pts_rank",
+  "rcst_st_one",
+  "v_c1_90",
+  "v_nige_90",
+  "v_sashi_90",
+  "v_makuri_90",
+  "v_pay_90",
+  "v_man_90",
+  "v_c1_series",
+  "v_wind_month",
+  "v_newmotor",
+  "v_water",
+  "v_tidal",
+  "rt_s",
+  "rt_f",
+  "rt_m",
+  "rt_n",
+  "rt_s_dev",
+  "rt_s_rank",
+  "rt_s_gap",
+  "rt_f_dev",
+  "rt_m_dev",
+  "g_sg",
+  "g_g1",
+  "g_g2",
+  "g_g3",
+  "rn_final",
+  "rn_semi",
+  "rn_fixed",
+  "night"
+ ],
+ "models": {
+  "gbm_rate_p2": {
+   "valid": {
+    "win_ll": -1.1882386425472522,
+    "tri_ll": -3.781606074005966,
+    "top12_hit": 0.563906707701435,
+    "top12_conf": 0.5616504106953984,
+    "hit_top5pct": 0.8183839881393625,
+    "hit_top10pct": 0.7853965900667161,
+    "hit_top15pct": 0.7525951557093425
+   },
+   "test": {
+    "win_ll": -1.1659934270530172,
+    "tri_ll": -3.7395352830672812,
+    "top12_hit": 0.5776654140515868,
+    "top12_conf": 0.5609916146768353,
+    "hit_top5pct": 0.8259842519685039,
+    "hit_top10pct": 0.7974808108640031,
+    "hit_top15pct": 0.7794542114930464
+   }
+  }
+ },
+ "ab": [
+  [
+   0.9999999999999999,
+   0.9999999999999999
+  ],
+  [
+   0.9999999999999999,
+   0.9999999999999999
+  ],
+  [
+   0.9999999999999999,
+   0.9999999999999999
+  ]
+ ],
+ "fold": [
+  "2025-07-01",
+  "2026-01-01",
+  "2026-11-30"
+ ]
+}
