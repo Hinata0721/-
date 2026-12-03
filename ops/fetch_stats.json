@@ -97,20 +97,20 @@
   }
  },
  "2026-12-03": {
-  "runs": 171,
-  "pages": 1502,
+  "runs": 172,
+  "pages": 1505,
   "ok_first": 1389,
   "ok_after_retry": 0,
-  "failed": 113,
+  "failed": 116,
   "by_kind": {
    "beforeinfo": {
-    "pages": 662,
-    "failed": 95,
+    "pages": 664,
+    "failed": 97,
     "retried_ok": 0
    },
    "racelist": {
-    "pages": 157,
-    "failed": 16,
+    "pages": 158,
+    "failed": 17,
     "retried_ok": 0
    },
    "pointrank": {
@@ -390,6 +390,13 @@
    "下関8R": [
     "20:30 beforeinfo 公式サイトがHTTP 403を返した",
     "20:30 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "下関11R": [
+    "22:13 beforeinfo 公式サイトがHTTP 403を返した",
+    "22:13 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "下関12R": [
+    "22:13 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -441,10 +448,10 @@
    "大村12R": "20:30（締切20:45）",
    "下関8R": "20:30（締切20:59）"
   },
-  "requests": 1454,
+  "requests": 1456,
   "peak_per_min": 19,
   "max_requests_in_run": 31,
-  "held": 48,
-  "refused_runs": 17
+  "held": 49,
+  "refused_runs": 18
  }
 }
