@@ -1,0 +1,123 @@
+{
+ "made": "2026-12-03T16:06",
+ "variant": "gbm_rate",
+ "feats": [
+  "lane",
+  "jcd",
+  "cls_n",
+  "nat_win",
+  "nat_2",
+  "loc_win",
+  "loc_2",
+  "motor_2",
+  "boat_2",
+  "weight",
+  "age",
+  "ex_time",
+  "ex_rank",
+  "ex_diff",
+  "ex_dev",
+  "rc_win",
+  "rc_top2",
+  "rc_top3",
+  "rc_n",
+  "vc_win",
+  "wind",
+  "wave",
+  "nat_win_dev",
+  "nat_win_rank",
+  "nat_win_gap",
+  "loc_win_dev",
+  "motor_2_dev",
+  "motor_2_rank",
+  "boat_2_dev",
+  "cls_n_dev",
+  "rc_win_dev",
+  "rc_win_rank",
+  "rc_win_gap",
+  "nat_2_dev",
+  "nat_2_gap",
+  "rc_st",
+  "avg_st",
+  "f_rate",
+  "ser_n",
+  "ser_avg",
+  "ser_pts",
+  "rc_st_dev",
+  "rc_st_rank",
+  "avg_st_dev",
+  "avg_st_rank",
+  "ser_pts_dev",
+  "ser_pts_rank",
+  "rcst_st_one",
+  "v_c1_90",
+  "v_nige_90",
+  "v_sashi_90",
+  "v_makuri_90",
+  "v_pay_90",
+  "v_man_90",
+  "v_c1_series",
+  "v_wind_month",
+  "v_newmotor",
+  "v_water",
+  "v_tidal",
+  "rt_s",
+  "rt_f",
+  "rt_m",
+  "rt_n",
+  "rt_s_dev",
+  "rt_s_rank",
+  "rt_s_gap",
+  "rt_f_dev",
+  "rt_m_dev",
+  "g_sg",
+  "g_g1",
+  "g_g2",
+  "g_g3",
+  "rn_final",
+  "rn_semi",
+  "rn_fixed",
+  "night"
+ ],
+ "models": {
+  "gbm_rate_g2": {
+   "valid": {
+    "win_ll": -1.1910880032459708,
+    "tri_ll": -3.803012292098158,
+    "top12_hit": 0.5616881922213637,
+    "top12_conf": 0.5592945249201725,
+    "hit_top5pct": 0.7829286239882266,
+    "hit_top10pct": 0.7543214417065097,
+    "hit_top15pct": 0.7368162864851606
+   },
+   "test": {
+    "win_ll": -1.1751958412955708,
+    "tri_ll": -3.7575920780928422,
+    "top12_hit": 0.5713766799854704,
+    "top12_conf": 0.5584462797274488,
+    "hit_top5pct": 0.8329702251270878,
+    "hit_top10pct": 0.8005811841627316,
+    "hit_top15pct": 0.7786924939467312
+   }
+  }
+ },
+ "ab": [
+  [
+   0.9999999999999999,
+   0.9999999999999999
+  ],
+  [
+   0.9999999999999999,
+   0.9999999999999999
+  ],
+  [
+   0.9999999999999999,
+   0.9999999999999999
+  ]
+ ],
+ "fold": [
+  "2024-07-01",
+  "2025-01-01",
+  "2025-06-30"
+ ]
+}
