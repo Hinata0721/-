@@ -22,6 +22,9 @@ from big_model import PERMS, CTX, llc, llw, metrics, log, pl
 
 W = BM.W; OUT = os.path.join(W, "model_big")
 TRAIN_FROM, VALID_FROM, TEST_FROM, TEST_TO = BM.TRAIN_FROM, BM.VALID_FROM, BM.TEST_FROM, BM.TEST_TO
+# 期間をずらした確認（FOLD）：学習の始まりは同じ 2022-01（前へは広げない）で、学習の終わりを早めて、その後の半年を検証・次の半年をテストにする
+FOLDS = {"main": (VALID_FROM, TEST_FROM, TEST_TO), "A": ("2024-07-01", "2025-01-01", "2025-06-30"), "B": ("2025-01-01", "2025-07-01", "2025-12-31")}
+VALID_FROM, TEST_FROM, TEST_TO = FOLDS[os.environ.get("FOLD", "main")]
 RATE = ["rt_s", "rt_f", "rt_m", "rt_n", "rt_s_dev", "rt_s_rank", "rt_s_gap", "rt_f_dev", "rt_m_dev"]
 FLAGS = ["g_sg", "g_g1", "g_g2", "g_g3", "rn_final", "rn_semi", "rn_fixed", "night"]
 
@@ -220,6 +223,8 @@ def save(name, Wp, C, races, part):
 def main():
     os.makedirs(OUT, exist_ok=True)
     v = os.environ.get("VARIANT", "nn")
+    tag = v + os.environ.get("TAG", "")
+    log(f"fold {os.environ.get('FOLD', 'main')}: valid {VALID_FROM} test {TEST_FROM}..{TEST_TO}")
     df, feats, races, y, part = load()
     log(f"variant {v}: races train {(part==0).sum()} valid {(part==1).sum()} test {(part==2).sum()}")
     fx = feats + (RATE + FLAGS if v != "nn" else [])
@@ -229,7 +234,8 @@ def main():
         num_idx = [n for n, f in enumerate(fx) if f != "jcd"]
         jcd = df["jcd"].to_numpy().reshape(-1, 6)[:, 0].astype(int)
         tb = df["toban"].to_numpy().reshape(-1, 6) if v == "nn_emb" else None
-        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part, toban=tb)
+        seeds = tuple(int(x) for x in os.environ.get("NN_SEEDS", "1,2,3").split(","))
+        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part, toban=tb, seeds=seeds)
     else:
         Wn = gbm_win(df, fx, part)
         Xc = df[CTX].to_numpy(np.float32).reshape(-1, 6, len(CTX))
@@ -245,9 +251,10 @@ def main():
                 if best is None or l > best[0]: best = (l, a, b)
         Cn = np.full((len(races), 120), 1 / 120); Cn[ev] = BM.cond_combo(Wn[ev], P2, P3, best[1], best[2])
         rep["ab"] = [float(best[1]), float(best[2])]
-    rep["models"][v] = metrics(Wn, Cn, races, y, part)
-    save(v, Wn, Cn, races, part); log(v, rep["models"][v])
-    json.dump(rep, open(f"{OUT}/report_{v}.json", "w"), ensure_ascii=False, indent=1, default=float)
+    rep["models"][tag] = metrics(Wn, Cn, races, y, part)
+    rep["fold"] = [VALID_FROM, TEST_FROM, TEST_TO]
+    save(tag, Wn, Cn, races, part); log(tag, rep["models"][tag])
+    json.dump(rep, open(f"{OUT}/report_{tag}.json", "w"), ensure_ascii=False, indent=1, default=float)
     log("done")
 
 if __name__ == "__main__":

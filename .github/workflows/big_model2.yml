@@ -4,9 +4,9 @@ name: big-model2
 on:
   workflow_dispatch:
     inputs:
-      variants:
-        description: "作り方（JSON の配列）"
-        default: '["nn","nn_rate","nn_emb","gbm_rate"]'
+      jobs:
+        description: "組み合わせ（JSON：variant・fold・seeds・tag の配列）"
+        default: '[{"variant":"nn_emb","fold":"main","seeds":"1,2,3","tag":""}]'
 permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
   study:
@@ -17,10 +17,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: ${{ fromJSON(inputs.variants) }}
+        job: ${{ fromJSON(inputs.jobs) }}
     env:
       YOSO_ROOT: ${{ github.workspace }}
-      VARIANT: ${{ matrix.variant }}
+      VARIANT: ${{ matrix.job.variant }}
+      FOLD: ${{ matrix.job.fold }}
+      NN_SEEDS: ${{ matrix.job.seeds }}
+      TAG: ${{ matrix.job.tag }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {persist-credentials: false}
@@ -44,9 +47,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git checkout --orphan "big-model2-$VARIANT"
+          B="big-model2-$VARIANT$TAG-$FOLD"
+          git checkout --orphan "$B"
           git rm -rf --cached . > /dev/null
           rm -rf work/model_big && cp -r /tmp/res/model_big work/
           git add -f work/model_big
-          git commit -m "big model2 $VARIANT $(date -u +%FT%H:%MZ)"
-          git push -f origin "big-model2-$VARIANT"
+          git commit -m "$B $(date -u +%FT%H:%MZ)"
+          git push -f origin "$B"
