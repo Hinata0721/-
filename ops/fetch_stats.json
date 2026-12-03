@@ -453,5 +453,19 @@
   "max_requests_in_run": 31,
   "held": 49,
   "refused_runs": 18
+ },
+ "2026-12-04": {
+  "runs": 1,
+  "pages": 0,
+  "ok_first": 0,
+  "ok_after_retry": 0,
+  "failed": 0,
+  "by_kind": {},
+  "failed_races": {},
+  "fetchfail_judged": {},
+  "requests": 0,
+  "peak_per_min": 0,
+  "max_requests_in_run": 0,
+  "held": 0
  }
 }
