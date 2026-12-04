@@ -1,4 +1,4 @@
-// 画面（ログイン・初回の登録・持ち主の準備・予備コードでの復旧・管理ページ）。色は案R「明るい水色」、黒い面は使わない
+// 画面（ログイン・初回の申請・持ち主の準備・予備コードでの復旧・管理ページ・通知の設定）。色は案R「明るい水色」、黒い面は使わない
 import { esc } from "./util.js";
 
 const CSS = `
@@ -62,6 +62,9 @@ th{color:var(--sub);font-weight:700;font-size:12.5px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .state-on{color:#b3261e;font-weight:900}.state-off{color:var(--ok);font-weight:900}
 [hidden]{display:none!important}
+.ck{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border-radius:12px;padding:12px;margin:10px 0 0;font-weight:400;cursor:pointer}
+.ck input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.ck b{display:block;font-size:15.5px}.ck small{display:block;color:var(--sub);font-size:13px;line-height:1.5}
 @media(max-width:520px){.kpis{grid-template-columns:1fr 1fr 1fr}.hide-s{display:none}}
 `;
 
@@ -83,6 +86,22 @@ function say(el,text,kind){el.textContent=text;el.className="msg show "+(kind||"
 function hush(el){el.className="msg"}
 function wnErr(e){const n=e&&e.name;if(n==="NotAllowedError")return "Face ID が取り消されたか、時間切れになりました。もう一度押してください。";if(n==="InvalidStateError")return "この端末はもう登録されています。「Face IDで開く」をお使いください。";if(n==="SecurityError")return "このアドレスでは Face ID を使えません。";return "Face ID を使えませんでした（"+(n||"不明")+"）。";}
 const canWebAuthn=!!(window.PublicKeyCredential&&navigator.credentials);
+// 通知：ホーム画面のアプリとして開いているか（iPhone はこのときだけ通知を受け取れる）
+const isApp=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+const isiOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const canPush=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
+let swReg=null,pushKey=null;
+// ボタンを押す前に準備しておく（iPhone は、ボタンを押したその流れで通知の許可を聞かないと断られるため）
+async function pushPrep(){if(!canPush)return null;try{swReg=await navigator.serviceWorker.register("/sw.js",{scope:"/"});await navigator.serviceWorker.ready}catch(e){swReg=null}
+ const st=await post("/_auth/push/state",{endpoint:await curEndpoint()});if(st.key)pushKey=st.key;return st}
+async function curEndpoint(){try{const r=swReg||await navigator.serviceWorker.getRegistration("/");const s=r&&await r.pushManager.getSubscription();return s?s.endpoint:""}catch(e){return ""}}
+async function pushOn(kinds){if(!swReg||!pushKey)return {error:"準備ができていません。ページを開き直してください。"};
+ let sub;const opt={userVisibleOnly:true,applicationServerKey:new Uint8Array(u2b(pushKey))};
+ try{sub=await swReg.pushManager.subscribe(opt)}
+ catch(e0){try{const old=await swReg.pushManager.getSubscription();if(old&&Notification.permission==="granted"){await old.unsubscribe();sub=await swReg.pushManager.subscribe(opt)}else throw e0}
+ catch(e){return {error:Notification.permission==="denied"?"通知が「許可しない」になっています。iPhone の「設定」→「通知」→「競艇予想」で許可してください。":"通知をオンにできませんでした（"+(e&&e.name||"不明")+"）。"}}
+ return post("/_auth/push/sub",{sub:sub.toJSON(),kinds})}
+const NOAPP_HTML="通知は、ホーム画面に追加したアイコンから開いたときだけ使えます。Safari の共有ボタン（四角から矢印）→「ホーム画面に追加」を押し、「Webアプリとして開く」をオンのまま追加して、ホーム画面の「競艇予想」から開いてください。Safari で開くだけのときは届きません。";
 `;
 
 function shell({ title, sub = "", body, nonce, script = "", wide = false }) {
@@ -108,7 +127,7 @@ function shell({ title, sub = "", body, nonce, script = "", wide = false }) {
 }
 
 export function pageCSP(nonce) {
-  return `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
+  return `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
 }
 
 // ---------- 鍵のかかったページを開いたとき ----------
@@ -116,41 +135,68 @@ export function loginPage(nonce, { ready, lockdown }) {
   const body = `
 <section class="card" id="v-face">
   <h1>Face IDで開く</h1>
-  <p class="lead">この端末を登録済みなら、ボタンを押して Face ID（PCは指紋や Windows Hello）で開きます。</p>
+  <p class="lead">使えるようになった端末なら、ボタンを押して Face ID（PCは指紋や Windows Hello）で開きます。</p>
+  <div class="msg ok" id="m-ok" role="status"></div>
   <button class="btn primary" id="go">${FACE_SVG}Face IDで開く</button>
   <div class="msg" id="m1" role="status"></div>
   <div class="sep">はじめての端末</div>
-  <button class="btn ghost" id="to-first">この端末で初めて開く</button>
+  <button class="btn ghost" id="to-first">この端末で初めて開く（利用の申請）</button>
 </section>
 <section class="card" id="v-first" hidden>
   <div class="steps"><i class="on"></i><i></i></div>
-  <h1>この端末を登録する</h1>
-  <p class="lead">教えてもらったパスワードを入れてください。次の画面でこの端末の Face ID を登録します。登録は1年間有効です。</p>
-  <label for="pw">パスワード</label>
-  <input type="password" id="pw" autocomplete="current-password" enterkeyhint="next">
-  <label for="nm">この端末の名前（なくても大丈夫）</label>
-  <input type="text" id="nm" maxlength="30" placeholder="例：ひなっちのiPhone" autocomplete="off">
-  <button class="btn primary" id="pw-go" style="margin-top:18px">次へ</button>
+  <h1>利用の申請</h1>
+  <p class="lead">このサイトは招待制です。名前かニックネームを入れて申請してください。ひなっちが許可すると使えるようになります。</p>
+  <label for="nm">名前かニックネーム（20文字まで）</label>
+  <input type="text" id="nm" maxlength="20" placeholder="例：たろう" autocomplete="nickname" enterkeyhint="next">
+  <button class="btn primary" id="nm-go" style="margin-top:18px">次へ</button>
+  <p style="font-size:13px;color:var(--sub);margin:12px 0 0">入れた名前は、許可するかどうかを決めるために持ち主（ひなっち）だけが見ます。くわしくは <a href="/terms.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a>。</p>
   <div class="msg" id="m2" role="status"></div>
+  <div class="note" id="tip-app" hidden>許可のお知らせを通知で受け取りたいときは、先に Safari の共有ボタン →「ホーム画面に追加」で追加し、ホーム画面のアイコンから開いて申請すると簡単です。</div>
   <button class="btn ghost" id="back1" style="margin-top:12px">もどる</button>
 </section>
 <section class="card" id="v-reg" hidden>
   <div class="steps"><i class="on"></i><i class="on"></i></div>
-  <h1>Face IDを登録</h1>
-  <p class="lead">ボタンを押すと Face ID の確認が出ます。顔のデータは端末から外に出ません。</p>
-  <button class="btn primary" id="reg-go">${FACE_SVG}Face IDを登録して開く</button>
+  <h1>Face IDを登録して申請</h1>
+  <p class="lead">ボタンを押すと Face ID の確認が出ます。許可されたら、この Face ID で開けるようになります。顔のデータは端末から外に出ません。</p>
+  <button class="btn primary" id="reg-go">${FACE_SVG}Face IDを登録して申請する</button>
   <div class="msg" id="m3" role="status"></div>
+</section>
+<section class="card" id="v-sent" hidden>
+  <h1>申請しました</h1>
+  <p class="lead"><b id="who"></b> さんの申請を送りました。ひなっちが許可するまでお待ちください。許可されたら、このページを開き直して「Face IDで開く」を押すと使えます。</p>
+  <div id="ps">
+    <button class="btn primary" id="ps-go" hidden>許可されたら通知で受け取る</button>
+    <div class="note" id="ps-noapp" hidden></div>
+    <div class="note" id="ps-no" hidden>このブラウザは通知に対応していません。開き直して確かめてください。</div>
+    <div class="msg" id="m4" role="status"></div>
+  </div>
+  <button class="btn ghost" id="sent-back" style="margin-top:12px">「Face IDで開く」にもどる</button>
 </section>
 ${!ready ? `<div class="note">ただいま準備中です。持ち主の準備が終わると開けるようになります。</div>` : ""}
 ${lockdown ? `<div class="note">ただいま一時的に止めています。しばらくしてからお試しください。</div>` : ""}
 <div class="note" id="nowa" hidden>このブラウザは Face ID（パスキー）に対応していません。iPhone は Safari、PC は Chrome か Edge の新しい版でお試しください。</div>`;
   const script = `
 if(!canWebAuthn){$("#nowa").hidden=false;$("#go").disabled=true;$("#to-first").disabled=true}
-const show=id=>{for(const v of ["#v-face","#v-first","#v-reg"])$(v).hidden=(v!==id)};
+const show=id=>{for(const v of ["#v-face","#v-first","#v-reg","#v-sent"])$(v).hidden=(v!==id)};
 let loginOpt=null,regOpt=null;
 async function prep(){const j=await post("/_auth/login/options");if(j.options)loginOpt=j}
 prep();
-$("#to-first").onclick=()=>{show("#v-first");$("#pw").focus()};
+async function sent(name){$("#who").textContent=name||"";show("#v-sent");
+ for(const x of ["#ps-go","#ps-noapp","#ps-no"])$(x).hidden=true;
+ if(!canPush&&!isiOS){$("#ps-no").hidden=false;return}
+ if(!isApp||!canPush){$("#ps-noapp").textContent=NOAPP_HTML+" 追加したアイコンから開いたら「Face IDで開く」を押すと、この画面にもどって通知をオンにできます。";$("#ps-noapp").hidden=false;return}
+ const st=await pushPrep();
+ if(st&&st.on){say($("#m4"),"許可されたら、この端末に通知が届きます。","ok");return}
+ $("#ps-go").hidden=false}
+$("#ps-go").onclick=async()=>{const m=$("#m4");hush(m);$("#ps-go").disabled=true;const j=await pushOn(["approval"]);$("#ps-go").disabled=false;
+ if(j.ok){$("#ps-go").hidden=true;say(m,"オンにしました。許可されたら、この端末に通知が届きます。","ok");return}say(m,j.error||"オンにできませんでした。")};
+$("#sent-back").onclick=()=>show("#v-face");
+(async()=>{const j=await post("/_auth/apply/status");
+ if(j.state==="pending")sent(j.name);
+ else if(j.state==="approved")say($("#m-ok"),"許可されました。「Face IDで開く」を押してください。","ok");
+ else if(j.state==="denied")say($("#m1"),"この端末の申請は通りませんでした。");})();
+if(isiOS&&!isApp)$("#tip-app").hidden=false;
+$("#to-first").onclick=()=>{show("#v-first");$("#nm").focus()};
 $("#back1").onclick=()=>show("#v-face");
 $("#go").onclick=async()=>{const m=$("#m1");hush(m);
  if(!loginOpt)await prep();if(!loginOpt){say(m,"準備ができていません。少し待ってからもう一度押してください。");return}
@@ -158,20 +204,21 @@ $("#go").onclick=async()=>{const m=$("#m1");hush(m);
  try{const c=await navigator.credentials.get({publicKey:toGet(o.options)});
   say(m,"確かめています…","info");const j=await post("/_auth/login",{cid:o.cid,response:credJSON(c)});
   if(j.ok){say(m,"開きます","ok");location.reload();return}
+  if(j.pending){hush(m);sent(j.name);prep();return}
   say(m,j.error||"開けませんでした。");}
  catch(e){say(m,wnErr(e))}
  prep();};
-$("#pw-go").onclick=async()=>{const m=$("#m2");hush(m);const pw=$("#pw").value;if(!pw){say(m,"パスワードを入れてください。");return}
- $("#pw-go").disabled=true;const j=await post("/_auth/password",{pw,name:$("#nm").value});$("#pw-go").disabled=false;
- if(j.options){regOpt=j;$("#pw").value="";show("#v-reg");return}
+$("#nm-go").onclick=async()=>{const m=$("#m2");hush(m);const name=$("#nm").value.trim();if(!name){say(m,"名前かニックネームを入れてください。");return}
+ $("#nm-go").disabled=true;const j=await post("/_auth/apply/options",{name});$("#nm-go").disabled=false;
+ if(j.options){regOpt=j;show("#v-reg");return}
  say(m,j.error||"うまくいきませんでした。")};
-$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pw-go").click()});
+$("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")$("#nm-go").click()});
 $("#reg-go").onclick=async()=>{const m=$("#m3");hush(m);if(!regOpt){show("#v-first");return}
  const o=regOpt;
  try{const c=await navigator.credentials.create({publicKey:toCreate(o.options)});
-  say(m,"登録しています…","info");const j=await post("/_auth/register",{cid:o.cid,response:credJSON(c)});
-  if(j.ok){regOpt=null;say(m,"登録できました。開きます","ok");setTimeout(()=>location.reload(),600);return}
-  say(m,j.error||"登録できませんでした。最初からやり直してください。");regOpt=null;setTimeout(()=>show("#v-first"),1500)}
+  say(m,"申請しています…","info");const j=await post("/_auth/apply",{cid:o.cid,response:credJSON(c)});
+  if(j.ok){regOpt=null;hush(m);sent(j.name);return}
+  say(m,j.error||"申請できませんでした。最初からやり直してください。");regOpt=null;setTimeout(()=>show("#v-first"),1500)}
  catch(e){say(m,wnErr(e))}};
 `;
   return shell({ title: "鍵", sub: "Face IDで開くサイトです", body, nonce, script });
@@ -182,7 +229,7 @@ export function setupPage(nonce, mode) {
   const rec = mode === "recover";
   const body = `
 <section class="card" id="s1">
-  <div class="steps"><i class="on"></i><i></i><i></i><i></i>${rec ? "" : "<i></i>"}</div>
+  <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
   <h1>${rec ? "予備コードで持ち主の鍵を作り直す" : "持ち主の準備"}</h1>
   <p class="lead">${rec
     ? "スマホをなくしたときに使います。紙に控えた予備コードを1つ入れてください。前の持ち主の鍵と認証アプリの設定は使えなくなります。"
@@ -193,14 +240,14 @@ export function setupPage(nonce, mode) {
   <div class="msg" id="m1" role="status"></div>
 </section>
 <section class="card" id="s2" hidden>
-  <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i>${rec ? "" : "<i></i>"}</div>
+  <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
   <h1>持ち主の Face ID を登録</h1>
   <p class="lead">管理ページに入るための、ひなっち専用の鍵です。この端末の Face ID で登録します。</p>
   <button class="btn primary" id="p-go">${FACE_SVG}Face IDを登録</button>
   <div class="msg" id="m2" role="status"></div>
 </section>
 <section class="card" id="s3" hidden>
-  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i>${rec ? "" : "<i></i>"}</div>
+  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
   <h1>認証アプリを登録</h1>
   <p class="lead">管理ページは Face ID に加えて、認証アプリの6桁コードも使います。iPhone ならリンクを押すと「パスワード」アプリに入ります。Google Authenticator などでは QR を読みます。</p>
   <a class="btn ghost" id="t-link" href="#">認証アプリに登録する</a>
@@ -213,32 +260,22 @@ export function setupPage(nonce, mode) {
   <div class="msg" id="m3" role="status"></div>
 </section>
 <section class="card" id="s4" hidden>
-  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>${rec ? "" : "<i></i>"}</div>
+  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <h1>予備コード（いちばん大事）</h1>
   <p class="lead">スマホをなくしたときに、持ち主の鍵を作り直すためのコードです。<b>紙に書いて、家の安全な場所に</b>しまってください。スクショやメモアプリには残さないでください。1つにつき1回だけ使えます。この画面を閉じると二度と表示されません。</p>
   <div class="codes" id="codes"></div>
   <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="wrote" style="width:22px;height:22px"> 紙に書き写した</label>
   <button class="btn primary" id="r-go" style="margin-top:14px" disabled>次へ</button>
-</section>
-<section class="card" id="s5" hidden>
-  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <h1>サイトのパスワードを決める</h1>
-  <p class="lead">ほかの人が初めて端末を登録するときに入れるパスワードです。10文字以上で、ほかで使っていないものにしてください。あとで管理ページから変えられます。</p>
-  <label for="spw">サイトのパスワード</label>
-  <input type="password" id="spw" autocomplete="new-password">
-  <label for="spw2">もう一度</label>
-  <input type="password" id="spw2" autocomplete="new-password">
-  <button class="btn primary" id="w-go" style="margin-top:18px">決める</button>
-  <div class="msg" id="m5" role="status"></div>
+  <div class="msg" id="m4" role="status"></div>
 </section>
 <section class="card" id="s6" hidden>
   <h1>準備できました</h1>
-  <p class="lead">管理ページの場所はここです。ブックマークしておいてください。サイトを Face ID で開いたときも、ひなっちにだけ右上の3本線メニューの一番上に「管理ページ」が出ます。</p>
+  <p class="lead">管理ページの場所はここです。ブックマークしておいてください。サイトを Face ID で開いたときも、ひなっちにだけ右上の3本線メニューの一番上に「管理ページ」が出ます。ほかの人は「この端末で初めて開く」から申請し、管理ページで許可すると使えるようになります。</p>
   <a class="btn primary" id="admin-link" href="#">管理ページを開く</a>
 </section>`;
   const base = rec ? "/_auth/recover" : "/_auth/setup";
   const script = `
-const show=id=>{for(const v of ["#s1","#s2","#s3","#s4","#s5","#s6"])$(v).hidden=(v!==id)};
+const show=id=>{for(const v of ["#s1","#s2","#s3","#s4","#s6"])$(v).hidden=(v!==id)};
 let regOpt=null,sid=null,rec=${rec ? "true" : "false"};
 $("#c-go").onclick=async()=>{const m=$("#m1");hush(m);$("#c-go").disabled=true;
  const j=await post("${base}/code",{code:$("#code").value});$("#c-go").disabled=false;
@@ -255,11 +292,7 @@ $("#t-go").onclick=async()=>{const m=$("#m3");hush(m);
  $("#codes").innerHTML="";for(const c of j.codes){const s=document.createElement("span");s.textContent=c;$("#codes").appendChild(s)}
  show("#s4")};
 $("#wrote").onchange=()=>{$("#r-go").disabled=!$("#wrote").checked};
-$("#r-go").onclick=async()=>{if(rec){const j=await post("/_auth/owner/finish",{sid});if(j.admin){$("#admin-link").href=j.admin;show("#s6")}return}show("#s5")};
-$("#w-go").onclick=async()=>{const m=$("#m5");hush(m);const a=$("#spw").value,b=$("#spw2").value;
- if(a!==b){say(m,"2つが同じではありません。");return}
- const j=await post("/_auth/owner/finish",{sid,pw:a});
- if(j.admin){$("#admin-link").href=j.admin;show("#s6");return}say(m,j.error||"うまくいきませんでした。")};
+$("#r-go").onclick=async()=>{const j=await post("/_auth/owner/finish",{sid});if(j.admin){$("#admin-link").href=j.admin;show("#s6");return}say($("#m4"),j.error||"うまくいきませんでした。")};
 `;
   return shell({ title: rec ? "持ち主の鍵の作り直し" : "持ち主の準備", sub: "持ち主だけが使う画面です", body, nonce, script });
 }
@@ -269,7 +302,7 @@ export function adminPage(nonce, base) {
   const body = `
 <section class="card" id="v-login">
   <h1>管理ページ</h1>
-  <p class="lead">持ち主の Face ID と、認証アプリの6桁コードの両方で入ります。</p>
+  <p class="lead">持ち主の Face ID と、認証アプリの6桁コードの両方で入ります。利用の申請の許可・断るもここでします。</p>
   <label for="totp">認証アプリの6桁コード</label>
   <input type="text" id="totp" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
   <button class="btn primary" id="l-go" style="margin-top:18px">${FACE_SVG}Face IDで入る</button>
@@ -286,6 +319,14 @@ export function adminPage(nonce, base) {
     <div class="kpi"><b id="k-ng">-</b><span>24時間の失敗</span></div>
   </div>
 </section>
+<section class="card" id="reqs-card">
+  <h2>利用の申請 <span class="tag ng" id="rq-n" hidden></span></h2>
+  <p class="lead">「この端末で初めて開く」から申請した人です。知っている人なら「許可」、心当たりがなければ「断る」。許可した日から1年使えます。14日決めないと申請は取り消されます。</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>名前・ニックネーム</th><th>申請した日時</th><th class="hide-s">端末・場所</th><th></th></tr></thead><tbody id="rqs"></tbody></table></div>
+  <p id="rq-none" style="color:var(--sub);font-size:14px;margin:8px 0 0" hidden>いま待っている申請はありません。</p>
+  <div class="msg" id="m-rq" role="status"></div>
+  <p style="font-size:13.5px;color:var(--sub);margin:12px 0 0">申請が来たときにこのスマホへ通知するには <a href="/_auth/notify">通知の設定</a> で「新しい申請」をオンにしてください（ホーム画面のアイコンから開いたときだけ使えます）。</p>
+</section>
 <section class="card">
   <h2>すぐ止める</h2>
   <p class="lead" id="ld-text"></p>
@@ -294,19 +335,11 @@ export function adminPage(nonce, base) {
   <div class="msg" id="m-ld" role="status"></div>
 </section>
 <section class="card">
-  <h2>登録している端末</h2>
-  <p class="lead">知らない端末があれば「外す」を押してください。その端末はすぐ入れなくなります。</p>
+  <h2>使っている人・端末</h2>
+  <p class="lead">使わせたくない人や知らない端末があれば「外す」を押してください。その端末はすぐ入れなくなり、通知も止まります。もう一度使うには申請し直しです。</p>
   <div style="overflow-x:auto"><table><thead><tr><th>名前</th><th>登録日</th><th class="hide-s">最後に開いた</th><th>期限</th><th></th></tr></thead><tbody id="devs"></tbody></table></div>
   <button class="btn ghost" id="add-owner" style="margin-top:14px">この端末を持ち主の鍵として追加</button>
   <div class="msg" id="m-dev" role="status"></div>
-</section>
-<section class="card">
-  <h2>サイトのパスワード</h2>
-  <p class="lead">変えても、もう登録済みの端末はそのまま使えます。新しく登録する人だけ新しいパスワードが要ります。</p>
-  <label for="np">新しいパスワード（10文字以上）</label>
-  <input type="password" id="np" autocomplete="new-password">
-  <button class="btn primary" id="np-go" style="margin-top:14px">変える</button>
-  <div class="msg" id="m-pw" role="status"></div>
 </section>
 <section class="card">
   <h2>予備コード</h2>
@@ -342,11 +375,22 @@ async function load(){const j=await post(B+"/data");if(j._status===401){show(fal
  const tb=$("#devs");tb.innerHTML="";
  for(const d of j.devices){const tr=document.createElement("tr");
   const nm=document.createElement("div");nm.textContent=d.name+(d.me?"（今の端末）":"");
-  nm.prepend(tag(d.role==="o"?"持ち主":"利用者",d.revoked?"x":d.role)," ");
+  nm.prepend(tag(d.role==="o"?"持ち主":"利用者",d.revoked?"x":d.role)," ");if(d.push&&!d.revoked)nm.append(" ",tag("通知あり","ok"));
   tr.append(td(nm),td(fmtD(d.created)),td(fmt(d.lastSeen),"hide-s"),td(d.revoked?"外した":d.role==="o"?"なし":fmtD(d.expires)));
   const c=document.createElement("td");
   if(!d.revoked&&!(d.role==="o"&&j.devices.filter(x=>x.role==="o"&&!x.revoked).length<2)){const b=document.createElement("button");b.className="btn danger small";b.textContent="外す";b.onclick=()=>act("revoke",{id:d.id},$("#m-dev"),"外しました。");c.append(b)}
   tr.append(c);tb.append(tr)}
+ const rb=$("#rqs");rb.innerHTML="";const pend=j.requests.filter(q=>q.status==="pending");
+ $("#rq-n").hidden=!pend.length;$("#rq-n").textContent=pend.length+"件";$("#rq-none").hidden=!!pend.length;
+ const ST={approved:["許可した","ok"],denied:["断った","x"],expired:["取り消し（14日）","x"]};
+ for(const q of j.requests){const tr=document.createElement("tr");const nm=document.createElement("div");nm.textContent=q.name;
+  if(q.status!=="pending")nm.prepend(tag(ST[q.status]?.[0]||q.status,ST[q.status]?.[1]||"x")," ");
+  tr.append(td(nm),td(fmt(q.created)),td((q.dev||"")+(q.where?" / "+q.where:""),"hide-s"));
+  const c=document.createElement("td");
+  if(q.status==="pending"){const a=document.createElement("button");a.className="btn primary small";a.textContent="許可";a.onclick=()=>act("approve",{id:q.id},$("#m-rq"),q.name+" さんを許可しました。"+(q.push?"通知でお知らせしました。":"相手がページを開き直すと使えます。"));
+   const d=document.createElement("button");d.className="btn danger small";d.textContent="断る";d.style.marginLeft="6px";d.onclick=()=>{if(confirm(q.name+" さんの申請を断りますか？"))act("deny",{id:q.id},$("#m-rq"),"断りました。")};
+   c.append(a,d)}
+  tr.append(c);rb.append(tr)}
  const lb=$("#logs");lb.innerHTML="";
  for(const l of j.logs){const tr=document.createElement("tr");const w=document.createElement("div");w.append(tag(l.ok?"成功":"失敗",l.ok?"ok":"ng")," ",l.text);
   tr.append(td(fmt(l.ts)),td(w),td((l.dev||"")+(l.where?" / "+l.where:""),"hide-s"));lb.append(tr)}}
@@ -367,13 +411,82 @@ $("#l-go").onclick=async()=>{const m=$("#m0");hush(m);const code=$("#totp").valu
 $("#out").onclick=async()=>{await post(B+"/logout");show(false)};
 $("#ld-btn").onclick=()=>act("lockdown",{on:$("#ld-btn").dataset.on==="1"},$("#m-ld"),"切り替えました。");
 $("#kick").onclick=()=>act("kick",{},$("#m-ld"),"全員をログアウトしました。");
-$("#np-go").onclick=async()=>{const pw=$("#np").value;const r=await act("sitepw",{pw},$("#m-pw"),"パスワードを変えました。");if(r)$("#np").value=""};
 $("#rc-go").onclick=async()=>{const r=await act("codes",{},$("#m-rc"),"作り直しました。紙に書き写してください（この画面を閉じると二度と出ません）。");
  if(r&&r.codes){const b=$("#rc-codes");b.innerHTML="";for(const c of r.codes){const s=document.createElement("span");s.textContent=c;b.append(s)}b.hidden=false}};
 $("#add-owner").onclick=()=>act("addowner",{},$("#m-dev"),"この端末を持ち主の鍵に追加しました。");
 load();setInterval(()=>{if(!$("#v-main").hidden)load()},60000);
 `;
   return shell({ title: "管理", sub: "持ち主だけの管理ページ", body, nonce, script, wide: true });
+}
+
+// ---------- 利用規約への同意（許可されたあと最初に開いたとき・規約を改定したあと） ----------
+export function agreePage(nonce) {
+  const body = `
+<section class="card">
+  <h1>ようこそ</h1>
+  <p class="lead">使い始める前に、利用規約とプライバシーポリシーを読んで、同意してください。</p>
+  <a class="btn ghost" href="/terms.html" target="_blank" rel="noopener">利用規約・プライバシーポリシーを読む</a>
+  <div class="note">このサイトの予想は過去のデータから計算したもので、的中や利益を保証しません。舟券を買うかどうか、いくら買うかはご自身で決めてください。20歳未満の方は舟券を購入できません。</div>
+  <label class="ck"><input type="checkbox" id="c1"> <span><b>利用規約とプライバシーポリシーを読み、同意します</b></span></label>
+  <label class="ck"><input type="checkbox" id="c2"> <span><b>20歳以上です</b></span></label>
+  <button class="btn primary" id="go" style="margin-top:16px" disabled>同意して使い始める</button>
+  <div class="msg" id="m" role="status"></div>
+</section>`;
+  const script = `
+const upd=()=>{$("#go").disabled=!($("#c1").checked&&$("#c2").checked)};$("#c1").onchange=upd;$("#c2").onchange=upd;
+$("#go").onclick=async()=>{const m=$("#m");hush(m);$("#go").disabled=true;const j=await post("/_auth/agree",{terms:$("#c1").checked,adult:$("#c2").checked});
+ if(j.ok){say(m,"ありがとうございます。開きます","ok");location.reload();return}$("#go").disabled=false;say(m,j.error||"うまくいきませんでした。")};
+`;
+  return shell({ title: "利用規約への同意", sub: "最初の1回だけの確認です", body, nonce, script });
+}
+
+// ---------- 通知の設定（ログイン中の人・申請中の人） ----------
+export function notifyPage(nonce) {
+  const body = `
+<section class="card">
+  <h1>通知の設定</h1>
+  <p class="lead">この端末に、予想のお知らせを通知で届けます。端末ごとの設定です。</p>
+  <div class="note" id="n-noapp" hidden></div>
+  <div class="note" id="n-no" hidden>このブラウザは通知に対応していません。iPhone はホーム画面に追加したアイコンから、PC は Chrome か Edge でお試しください。</div>
+  <div class="note" id="n-login" hidden>Face ID で開いてから、もう一度この画面を開いてください。<br><a href="/">サイトを開く</a></div>
+  <div id="n-form" hidden>
+    <label class="ck"><input type="checkbox" id="k-rec"> <span><b>おすすめが出たとき</b><small>おすすめのレースが出たとき・見送りに変わったとき（1日10〜20通くらい）</small></span></label>
+    <label class="ck"><input type="checkbox" id="k-dl"> <span><b>締切10分前</b><small>おすすめのまま締切が近づいたとき。おすすめの通知のすぐあとなら送りません</small></span></label>
+    <label class="ck" id="row-req" hidden><input type="checkbox" id="k-req"> <span><b>新しい申請</b><small>持ち主だけ。だれかが利用を申請したとき</small></span></label>
+    <button class="btn primary" id="on" style="margin-top:16px">通知をオンにする</button>
+    <button class="btn ghost" id="test" hidden>テストの通知を送る</button>
+    <button class="btn ghost" id="off" hidden>この端末の通知をやめる</button>
+    <div class="msg" id="m" role="status"></div>
+    <p style="font-size:13px;color:var(--sub);margin:14px 0 0">通知の中身（レース名・締切）は暗号化して送り、この端末だけが読めます。届かないときは、iPhone の「設定」→「通知」→「競艇予想」が許可になっているか、集中モードを確かめてください。</p>
+  </div>
+</section>
+<p style="text-align:center"><a href="/" style="color:var(--blue)">サイトにもどる</a></p>`;
+  const script = `
+const K=["rec","dl","req"];
+function kinds(){return K.filter(k=>$("#k-"+k).checked&&!$("#k-"+k).closest("label").hidden)}
+async function init(){
+ if(!canPush&&!isiOS){$("#n-no").hidden=false;return}
+ if(!isApp||!canPush){$("#n-noapp").textContent=NOAPP_HTML;$("#n-noapp").hidden=false;return}
+ const st=await pushPrep();
+ if(!st||st._status===401){$("#n-login").hidden=false;return}
+ if(st.role==="p"){location.href="/";return}
+ $("#row-req").hidden=!(st.kinds||[]).includes("req");
+ const on=st.on||[];
+ $("#k-rec").checked=st.on?on.includes("rec"):true;$("#k-dl").checked=on.includes("dl");$("#k-req").checked=st.on?on.includes("req"):st.role==="o";
+ $("#n-form").hidden=false;$("#on").textContent=st.on?"設定を保存":"通知をオンにする";$("#test").hidden=!st.on;$("#off").hidden=!st.on}
+$("#on").onclick=async()=>{const m=$("#m");hush(m);const k=kinds();if(!k.length){say(m,"知らせる内容を1つ以上選んでください。");return}
+ $("#on").disabled=true;const j=await pushOn(k);$("#on").disabled=false;
+ if(j.ok){say(m,"オンにしました。「テストの通知を送る」で届くか確かめられます。","ok");$("#on").textContent="設定を保存";$("#test").hidden=false;$("#off").hidden=false;return}
+ say(m,j.error||"オンにできませんでした。")};
+$("#test").onclick=async()=>{const m=$("#m");hush(m);const j=await post("/_auth/push/test",{endpoint:await curEndpoint()});
+ if(j.ok){say(m,"送りました。数秒で届きます。","ok");return}say(m,j.error||"送れませんでした。")};
+$("#off").onclick=async()=>{const m=$("#m");hush(m);const ep=await curEndpoint();
+ try{const r=swReg||await navigator.serviceWorker.getRegistration("/");const sb=r&&await r.pushManager.getSubscription();if(sb)await sb.unsubscribe()}catch(e){}
+ if(ep)await post("/_auth/push/unsub",{endpoint:ep});
+ say(m,"この端末の通知をやめました。","ok");$("#on").textContent="通知をオンにする";$("#test").hidden=true;$("#off").hidden=true};
+init();
+`;
+  return shell({ title: "通知の設定", sub: "ホーム画面のアイコンから開いたときに使えます", body, nonce, script });
 }
 
 export function notFoundPage() {

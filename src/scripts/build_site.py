@@ -119,6 +119,15 @@ def main():
     os.makedirs(ROOT + "/site", exist_ok=True)
     open(ROOT + "/site/index.html", "w", encoding="utf-8").write(with_csp(tpl.replace("__DATA__", data)))
     json.dump({"built": out["built"]}, open(ROOT + "/site/stamp.json", "w"))
+    # 通知用の小さな一覧（鍵つきのサイトが「おすすめが出た」「締切10分前」を知らせるのに読む。予想の中身は変えない。2026-12-04）
+    try:
+        pl = dict(built=out["built"], day=(live or {}).get("day"), races=[
+            dict(jcd=int(r["jcd"]), rno=int(r["rno"]), venue=r.get("venue"), deadline=r.get("deadline"), state=r.get("state"),
+                 pick=bool(r.get("pick")), n=len(r.get("tickets") or []))
+            for r in ((live or {}).get("races") or []) if r.get("deadline")])
+        json.dump(pl, open(ROOT + "/site/push.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), default=str)
+    except Exception as e:
+        print("WARN push.json", e)
     # 履歴で「予想を見る」を押したときに読む、その時の予想の全文（理由・買い目ごとの理由・オッズ）。日付ごとに1ファイル
     import shutil as _sh
     if os.path.isdir(ROOT + "/site/detail"): _sh.rmtree(ROOT + "/site/detail")

@@ -4,10 +4,14 @@ import { b64u, unb64u, enc, dec, hmacKey } from "./util.js";
 
 export const SESSION_COOKIE = "__Host-s";
 export const ADMIN_COOKIE = "__Host-a";
+export const APPLY_COOKIE = "__Host-p";   // 利用の申請をした端末のしるし（どの申請か、だけ）。申請の状態を見る・許可の通知を受けるのに使う
 export const IDLE_SEC = 30 * 60;          // 30分離れたら次は Face ID
 export const MAX_SEC = 12 * 60 * 60;      // 開きっぱなしでも12時間で入り直し
 export const REFRESH_SEC = 5 * 60;        // 5分ごとに「まだ有効な端末か」をサーバーで確かめ直す
 export const ADMIN_SEC = 10 * 60;         // 管理ページは10分で入り直し
+export const APPLY_SEC = 30 * 24 * 60 * 60; // 申請のしるしは30日
+// 利用規約の版。規約を改定したらこの日付を変える → 利用者は次に開いたとき、もう一度「同意」を押す画面になる
+export const TERMS_VER = "2026-12-04";
 
 let cachedKey = null;
 let cachedRaw = null;

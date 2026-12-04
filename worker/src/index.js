@@ -3,9 +3,10 @@
 // ・それ以外は、ログイン中のしるし（署名付き Cookie）を確かめてからサイトのファイルを返す
 // ・しるしが無い・切れた・外された端末なら、ファイルの代わりに Face ID の画面を返す
 import { AuthStore } from "./store.js";
-import { loginPage, pageCSP } from "./ui.js";
+import { loginPage, agreePage, pageCSP } from "./ui.js";
 import { randBytes, b64u, json } from "./util.js";
-import { SESSION_COOKIE, REFRESH_SEC, IDLE_SEC, keyFrom, sign, verify, readCookie, setCookie, nowSec, fresh } from "./session.js";
+import { SW_JS } from "./push.js";
+import { SESSION_COOKIE, REFRESH_SEC, IDLE_SEC, TERMS_VER, keyFrom, sign, verify, readCookie, setCookie, nowSec, fresh } from "./session.js";
 
 export { AuthStore };
 
@@ -43,8 +44,19 @@ export default {
 
     if (path === "/_auth/health") {
       // 書き換えの見張り用：今動いている版の番号だけを返す（中身は返さない）
+      // 見張りは公開のたびに開くので、ついでに通知用の一覧（push.json）を鍵の中身に渡して「おすすめが出た」を知らせる
+      ctx.waitUntil((async () => {
+        try {
+          const r = await env.ASSETS.fetch(new Request(new URL("/push.json", url)));
+          if (r.ok) await s.sync(await r.json());
+        } catch (e) { console.log("push sync", e && e.message); }
+      })());
       const v = env.VERSION || {};
       return secure(json({ version: v.id || null, tag: v.tag || null }));
+    }
+    if (path === "/sw.js") {
+      // 通知を表示するだけの小さなプログラム（中身はだれが見ても同じ）
+      return secure(new Response(SW_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" } }));
     }
     if (path === "/robots.txt") return secure(new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } }));
 
@@ -63,15 +75,28 @@ export default {
     const now = nowSec();
     const p = await verify(key, "s", readCookie(req, SESSION_COOKIE));
     const isDoc = req.headers.get("sec-fetch-dest") === "document" || (req.headers.get("accept") || "").includes("text/html");
-    let cookie = null, admin = null;
+    let cookie = null, admin = null, agreed = true;
 
     let ok = fresh(p, now);
-    if (ok && (isDoc || now - p.l >= REFRESH_SEC)) {
+    if (ok && (isDoc || now - p.l >= REFRESH_SEC || (p.r !== "o" && p.g !== TERMS_VER))) {
       // ページを開くたび・5分ごとに、端末が外されていないか・止めていないかをサーバーで確かめる
+      // 利用規約にまだ同意していない（または規約が新しくなった）人は、毎回確かめる
       const r = await s.check(p.c, p.r, p.e);
       ok = r.ok;
       admin = r.admin;
-      if (ok) cookie = setCookie(SESSION_COOKIE, await sign(key, "s", { ...p, l: now }), IDLE_SEC);
+      agreed = r.agreed !== false;
+      if (ok) cookie = setCookie(SESSION_COOKIE, await sign(key, "s", { ...p, l: now, g: agreed ? TERMS_VER : 0 }), IDLE_SEC);
+    }
+
+    if (ok && !agreed) {
+      // 許可されたあと、最初に開いたとき（と規約を改定したあと）は、同意の画面だけを出す
+      const extra = cookie ? { "set-cookie": cookie } : {};
+      if (!isDoc) return secure(json({ error: "agree" }, 401), extra);
+      const nonce = b64u(randBytes(16));
+      return secure(new Response(agreePage(nonce), {
+        status: 200,
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": pageCSP(nonce) },
+      }), extra);
     }
 
     if (!ok) {
@@ -89,19 +114,25 @@ export default {
     if (cookie) extra["set-cookie"] = cookie;
     // 持ち主にだけ「管理」を出す。3本線メニューの一番上に入れる（右下に浮かせると画面下の合計欄の数字に重なるため。2026-12-04）
     // メニューのないページだけ、これまでどおり右下に小さく出す
-    if (admin && isDoc && (res.headers.get("content-type") || "").includes("text/html")) {
-      const href = `/_auth/a/${admin}`;
+    // 全員のメニューの一番下に「通知の設定」を足す（2026-12-04）
+    if (isDoc && (res.headers.get("content-type") || "").includes("text/html")) {
+      const href = admin ? `/_auth/a/${admin}` : null;
       let inMenu = false;
       res = new HTMLRewriter()
         .on("nav#drawer > header", {
           element(el) {
             inMenu = true;
-            el.after(`<div class="dgrp">持ち主だけ</div><a href="${href}"><span>管理ページ<small>端末・パスワード・記録（Face ID で入る）</small></span></a>`, { html: true });
+            if (href) el.after(`<div class="dgrp">持ち主だけ</div><a href="${href}"><span>管理ページ<small>申請・使っている人・記録（Face ID で入る）</small></span></a>`, { html: true });
+          },
+        })
+        .on("nav#drawer", {
+          element(el) {
+            el.append(`<div class="dgrp">通知</div><a href="/_auth/notify"><span>通知の設定<small>おすすめ・締切10分前をスマホに届ける</small></span></a>`, { html: true });
           },
         })
         .onDocument({
           end(end) {
-            if (!inMenu) end.append(`<a href="${href}" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#fff;color:#0b72c4;border:2px solid #9cc7e4;border-radius:999px;padding:8px 16px;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:none;box-shadow:0 2px 8px #0b72c42e">管理</a>`, { html: true });
+            if (href && !inMenu) end.append(`<a href="${href}" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#fff;color:#0b72c4;border:2px solid #9cc7e4;border-radius:999px;padding:8px 16px;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:none;box-shadow:0 2px 8px #0b72c42e">管理</a>`, { html: true });
           },
         })
         .transform(res);
