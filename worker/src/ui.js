@@ -99,7 +99,7 @@ async function pushOn(kinds){if(!swReg||!pushKey)return {error:"準備ができ�
  let sub;const opt={userVisibleOnly:true,applicationServerKey:new Uint8Array(u2b(pushKey))};
  try{sub=await swReg.pushManager.subscribe(opt)}
  catch(e0){try{const old=await swReg.pushManager.getSubscription();if(old&&Notification.permission==="granted"){await old.unsubscribe();sub=await swReg.pushManager.subscribe(opt)}else throw e0}
- catch(e){return {error:Notification.permission==="denied"?"通知が「許可しない」になっています。iPhone の「設定」→「通知」→「競艇予想」で許可してください。":"通知をオンにできませんでした（"+(e&&e.name||"不明")+"）。"}}
+ catch(e){return {error:Notification.permission==="denied"?"通知が「許可しない」になっています。iPhone の「設定」→「通知」→「競艇予想」で許可してください。":"通知をオンにできませんでした（"+(e&&e.name||"不明")+"）。"}}}
  return post("/_auth/push/sub",{sub:sub.toJSON(),kinds})}
 const NOAPP_HTML="通知は、ホーム画面に追加したアイコンから開いたときだけ使えます。Safari の共有ボタン（四角から矢印）→「ホーム画面に追加」を押し、「Webアプリとして開く」をオンのまま追加して、ホーム画面の「競艇予想」から開いてください。Safari で開くだけのときは届きません。";
 `;
