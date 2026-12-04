@@ -25,6 +25,8 @@ TRAIN_FROM, VALID_FROM, TEST_FROM, TEST_TO = BM.TRAIN_FROM, BM.VALID_FROM, BM.TE
 # 期間をずらした確認（FOLD）：学習の始まりは同じ 2022-01（前へは広げない）で、学習の終わりを早めて、その後の半年を検証・次の半年をテストにする
 FOLDS = {"main": (VALID_FROM, TEST_FROM, TEST_TO), "A": ("2024-07-01", "2025-01-01", "2025-06-30"), "B": ("2025-01-01", "2025-07-01", "2025-12-31")}
 VALID_FROM, TEST_FROM, TEST_TO = FOLDS[os.environ.get("FOLD", "main")]
+# 学習データの量を減らした確認（学習曲線）：学習の始まりを遅らせるだけ（前へは広げない。2026-12-04）
+if os.environ.get("TRAIN_START"): TRAIN_FROM = max(TRAIN_FROM, os.environ["TRAIN_START"])
 SAVE = os.environ.get("SAVE_MODEL") == "1"   # 本番用にモデルを保存する（mix の学習。work/model_big/models）
 RATE = ["rt_s", "rt_f", "rt_m", "rt_n", "rt_s_dev", "rt_s_rank", "rt_s_gap", "rt_f_dev", "rt_m_dev"]
 FLAGS = ["g_sg", "g_g1", "g_g2", "g_g3", "rn_final", "rn_semi", "rn_fixed", "night"]
@@ -253,7 +255,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     v = os.environ.get("VARIANT", "nn")
     tag = v + os.environ.get("TAG", "")
-    log(f"fold {os.environ.get('FOLD', 'main')}: valid {VALID_FROM} test {TEST_FROM}..{TEST_TO}")
+    log(f"fold {os.environ.get('FOLD', 'main')}: train from {TRAIN_FROM} valid {VALID_FROM} test {TEST_FROM}..{TEST_TO}")
     df, feats, races, y, part = load()
     log(f"variant {v}: races train {(part==0).sum()} valid {(part==1).sum()} test {(part==2).sum()}")
     fx = feats + (RATE + FLAGS if v not in ("nn", "base", "gbm") else [])
