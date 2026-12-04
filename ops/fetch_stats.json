@@ -455,14 +455,14 @@
   "refused_runs": 18
  },
  "2026-12-04": {
-  "runs": 40,
-  "pages": 225,
-  "ok_first": 203,
+  "runs": 41,
+  "pages": 245,
+  "ok_first": 223,
   "ok_after_retry": 0,
   "failed": 22,
   "by_kind": {
    "racelist": {
-    "pages": 33,
+    "pages": 35,
     "failed": 4,
     "retried_ok": 0
    },
@@ -472,27 +472,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 89,
+    "pages": 95,
     "failed": 18,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 28,
+    "pages": 31,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 22,
+    "pages": 25,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 22,
+    "pages": 25,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 22,
+    "pages": 25,
     "failed": 0,
     "retried_ok": 0
    }
@@ -567,7 +567,7 @@
    "徳山2R": "10:43（締切11:06）",
    "戸田2R": "10:43（締切11:12）"
   },
-  "requests": 214,
+  "requests": 234,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 11,
