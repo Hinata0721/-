@@ -9,8 +9,10 @@ import { SESSION_COOKIE, REFRESH_SEC, IDLE_SEC, keyFrom, sign, verify, readCooki
 
 export { AuthStore };
 
-// 鍵なしで見られるのは利用規約だけ（法律上の表示はだれでも読めるように）
-const PUBLIC = new Set(["/terms.html", "/terms", "/robots.txt", "/_auth/health"]);
+// 鍵なしで見られるのは利用規約（法律上の表示はだれでも読めるように）と、ホーム画面のアイコン・名前の設定
+// （iPhone はアイコンや manifest をログインの Cookie なしで取りにくることがあるため。中身は絵と名前だけ）
+const PUBLIC = new Set(["/terms.html", "/terms", "/robots.txt", "/_auth/health",
+  "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/favicon.png", "/manifest.webmanifest"]);
 
 function store(env) {
   return env.AUTH.get(env.AUTH.idFromName("main"));

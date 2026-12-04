@@ -130,7 +130,8 @@ def main():
     open(ROOT + "/site/faq.html", "w", encoding="utf-8").write(with_csp(faq))
     terms = open(ROOT + "/src/site/terms.html", encoding="utf-8").read()  # 利用規約・ご利用上の注意（静的なページ）
     open(ROOT + "/site/terms.html", "w", encoding="utf-8").write(with_csp(terms))
-    for f in ("guide.mp4", "guide.webm", "guide.jpg"):  # 使い方の説明動画と、その表紙
+    for f in ("guide.mp4", "guide.webm", "guide.jpg",  # 使い方の説明動画と、その表紙
+              "apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon.png", "manifest.webmanifest"):  # ホーム画面のアイコンと名前
         shutil.copy(ROOT + "/src/site/" + f, ROOT + "/site/" + f)
     print("ok", len(data))
 
