@@ -779,7 +779,7 @@ export class AuthStore extends DurableObject {
     const rows = this.subsFor("req").filter((r) => r.role === "o");
     if (!rows.length) return 0;
     const ap = this.get("admin_path");
-    return this.sendMany(rows, { title: "競艇予想：新しい申請", body: `${name} さんから利用の申請が来ました。管理ページで許可か断るを選んでください。`, tag: "req", url: ap ? `/_auth/a/${ap}` : "/" }, { ttl: 3 * 86400, urgency: "normal" });
+    return this.sendMany(rows, { title: "競艇予想：申請がきました", body: `${name} さんから申請がきました。管理ページで許可か断るを選んでください。`, tag: "req", url: ap ? `/_auth/a/${ap}` : "/" }, { ttl: 3 * 86400, urgency: "normal" });
   }
 
   // ---------- 予想のお知らせ（おすすめが出た・見送りに変わった・締切10分前） ----------
