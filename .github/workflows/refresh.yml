@@ -114,8 +114,8 @@ jobs:
           for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 15; done
       # 公開用の荷造り（upload-pages-artifact と同じ中身）。あの部品は中で版を固定していない部品を呼ぶため、
       # 「部品はすべて版の固定が必須」の設定（2026-12-03）で止まる。同じことを固定した部品だけで行う
-      # 鍵つきのサイト（Cloudflare）へ切り替えた後は、リポジトリの変数 PAGES_MODE を moved にすると、
-      # GitHub Pages には「移転しました」のページだけを置く（Cloudflare が止まった緊急時は full に戻せば鍵なしで出せる）
+      # 鍵つきのサイト（Cloudflare）へ切り替え済み（2026-12-04）。GitHub Pages には「移転しました」のページだけを置く。
+      # Cloudflare が止まった緊急時は、リポジトリの変数 PAGES_MODE を full にすれば鍵なしで出せる（SITE_URL で移転先も変えられる）
       - name: 公開用にまとめる
         if: steps.refresh.outcome == 'success'
         env:
@@ -124,8 +124,8 @@ jobs:
         run: |
           chmod -R +rX site
           tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/site.tar" --exclude=.git --exclude=.github .
-          if [ "$PAGES_MODE" = "moved" ]; then
-            python3 worker/ci/moved_page.py "$RUNNER_TEMP/moved" "$SITE_URL"
+          if [ "$PAGES_MODE" != "full" ]; then
+            python3 worker/ci/moved_page.py "$RUNNER_TEMP/moved" "${SITE_URL:-https://boatrace-yoso.hinachi.workers.dev}"
             tar --directory "$RUNNER_TEMP/moved" -cf "$RUNNER_TEMP/artifact.tar" .
           else
             cp "$RUNNER_TEMP/site.tar" "$RUNNER_TEMP/artifact.tar"
