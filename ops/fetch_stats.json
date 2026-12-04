@@ -455,15 +455,15 @@
   "refused_runs": 18
  },
  "2026-12-04": {
-  "runs": 97,
-  "pages": 1146,
+  "runs": 98,
+  "pages": 1153,
   "ok_first": 1058,
   "ok_after_retry": 0,
-  "failed": 88,
+  "failed": 95,
   "by_kind": {
    "racelist": {
-    "pages": 130,
-    "failed": 16,
+    "pages": 131,
+    "failed": 17,
     "retried_ok": 0
    },
    "pointrank": {
@@ -472,8 +472,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 479,
-    "failed": 71,
+    "pages": 485,
+    "failed": 77,
     "retried_ok": 0
    },
    "odds3t": {
@@ -690,23 +690,36 @@
     "15:32 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "福岡11R": [
-    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "15:47 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "戸田12R": [
-    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "15:47 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "常滑12R": [
-    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "15:47 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "びわこ12R": [
     "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
     "15:32 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "多摩川12R": [
-    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "15:47 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "住之江2R": [
     "15:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松3R": [
+    "15:47 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "住之江3R": [
+    "15:47 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "徳山12R": [
+    "15:47 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -758,12 +771,14 @@
    "福岡11R": "15:32（締切15:53）",
    "戸田12R": "15:32（締切15:55）",
    "常滑12R": "15:32（締切15:59）",
-   "びわこ12R": "15:32（締切16:02）"
+   "びわこ12R": "15:32（締切16:02）",
+   "若松3R": "15:47（締切16:11）",
+   "住之江3R": "15:47（締切16:15）"
   },
-  "requests": 1097,
+  "requests": 1101,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 49,
-  "refused_runs": 10
+  "held": 52,
+  "refused_runs": 11
  }
 }
