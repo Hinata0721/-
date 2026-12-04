@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
    ・上部は細いバー＋右上の「メニュー」（3本線）。押すと右から一覧が出る。PCでも同じ
    ・トップは「今すぐ使うもの」だけ。成績・履歴・説明はメニューの奥
    ・レースは番号と締切を大きく、状態は色付きの札。買い目は枠色のチップ
-   ここでは、トップ＝今日のおすすめ（12点を本命・抑え・穴に分けて表示）、それ以外はメニューから開く */
+   ここでは、トップ＝今日のおすすめ（買い目を本命・抑え・穴に分けて表示）、それ以外はメニューから開く */
 main.wrap,.appbar .wrap,footer.wrap{max-width:980px}
 .appbar{position:sticky;top:0;z-index:30;background:var(--band);color:#fff;box-shadow:0 2px 6px #0003}
 .appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
@@ -422,7 +422,7 @@ footer p{margin:0 0 4px}
 <nav class="drawer" id="drawer" aria-label="メニュー" hidden>
   <header><b>メニュー</b><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
   <div class="dgrp">予想</div>
-  <a href="#today"><span>今日のおすすめ<small>12点の買い目（本命・抑え・穴）</small></span></a>
+  <a href="#today"><span>今日のおすすめ<small>13点の買い目（本命・抑え・穴）</small></span></a>
   <a href="#races"><span>開催中のレース<small>会場・締切・見送りレースの参考予想</small></span></a>
   <a href="#video"><span>ライブ映像<small>会場ごとのレースLIVE</small></span></a>
   <div class="dgrp">成績・記録</div>
@@ -443,10 +443,10 @@ footer p{margin:0 0 4px}
   <section id="v-guide" aria-labelledby="guide-title"><h2 id="guide-title" tabindex="-1">使い方</h2>
 <figure class="guide-video"><video controls playsinline preload="none" poster="guide.jpg" width="360" height="640" aria-describedby="guide-video-cap"><source src="guide.mp4" type="video/mp4"><source src="guide.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="guide-video-cap">動画で見る使い方（約50秒・音なし、字幕で説明）。①おすすめを見つける ②12点の買い目を見る ③結果を確かめる。画面は2026年12月2日の実際の表示（14時10分ごろの多摩川9Rのおすすめと、16時54分ごろの見送り）です。</figcaption></figure>
 <h3>文章で読む</h3>
-<ol class="guide-list"><li><b>トップの「今日のおすすめ」を見る。</b> 締切前の「予想あり」のレースが締切の早い順に並び、12点の買い目が本命・抑え・穴に分かれて出ます。最終判定時刻はサイト側で予想を計算した時刻、締切の残り時間は端末の時計で動きます。</li>
+<ol class="guide-list"><li><b>トップの「今日のおすすめ」を見る。</b> 締切前の「予想あり」のレースが締切の早い順に並び、13点の買い目が本命・抑え・穴に分かれて出ます。最終判定時刻はサイト側で予想を計算した時刻、締切の残り時間は端末の時計で動きます。</li>
 <li><b>ほかのページは右上の「メニュー」（3本線）から開く。</b> 開催中のレース（会場ごとの状態・見送りの参考予想）、ライブ映像、成績、履歴、外れの分析、よくある質問、予算の設定があります。予想は自動で計算されます。</li>
-<li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「展示前（参考予想）」は展示タイムがまだ出ていないレースで、展示を使わない予想を参考として出しています（展示が出たら判定し直します）。「見送り」は条件を満たさなかった場合などで、理由がレースに表示されます。見送りでも「参考予想」（おすすめではない12点）を記録用に出しています。「締切済」は受付終了です。</li></ol>
-<h3>どうやって予想する？</h3><p>展示タイム、モーターの成績、選手のコース別成績などから、3連単の組み合わせごとに確率を推定します。上位12点の確率の合計（自信度）と確率の形から「12点が当たる見込み」（レース選びの点数）を出し、基準に届くか、データがそろっているか、風が強すぎないかを確認して判定します。</p>
+<li><b>判定の理由を読む。</b> 「判定待ち」は、このページにまだ判定結果がありません（サイトが展示などを取得できていないだけで、公式では公開済みの場合もあります）。「展示前（参考予想）」は展示タイムがまだ出ていないレースで、展示を使わない予想を参考として出しています（展示が出たら判定し直します）。「見送り」は条件を満たさなかった場合などで、理由がレースに表示されます。見送りでも「参考予想」（おすすめではない13点）を記録用に出しています。「締切済」は受付終了です。</li></ol>
+<h3>どうやって予想する？</h3><p>展示タイム、モーターの成績、選手のコース別成績などから、3連単の組み合わせごとに確率を推定します。上位13点の確率の合計（自信度）が基準に届くか、データがそろっているか、風が強すぎないかを確認して判定します。金額は、確率の高い買い目ほど多くなるように配分します。</p>
 <h3>取得時刻が古いのはなぜ？</h3><p>出走表は事前に取得できます。展示やオッズは別のタイミングで取得します。更新が遅れると前回公開したデータが残ります。画面の再読み込みで確認できるのは、すでに公開された最新版です。</p>
 <p>ほかの疑問は<a href="faq.html">よくある質問</a>にまとめています。</p>
 <a class="guide-back" href="#today">今日のおすすめに戻る</a></section><section id="v-today" tabindex="-1"></section>
@@ -469,7 +469,7 @@ const pct = (v, d=1) => v == null ? '—' : (v*100).toFixed(d) + '%';
 const yen = v => (v < 0 ? '−' : '') + '¥' + Math.round(Math.abs(v)).toLocaleString('ja-JP');
 const boats = s => '<span class="cmb">' + String(s).split('-').map(n => `<span class="b b${esc(n)}">${esc(n)}</span>`).join('') + '</span>';
 const store = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : v; } catch(e) { return d; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }};
-let mode = 'a', budget = Number(store.get('budget3', C.budget || 2400)) || 2400, selV = null;
+let mode = 'a', budget = Number(store.get('budget3', C.budget || 3600)) || C.budget || 3600, selV = null;
 
 function jstNow(){ const n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000); }
 function at(hhmm){ const [h,m] = hhmm.split(':').map(Number); const d = new Date((L.day || '2000-01-01') + 'T00:00:00'); d.setHours(h, m, 0, 0); return d; }
@@ -487,16 +487,17 @@ function renderHead(){
     <div class="k"><span>回収率</span><b>${pct(T.roi)} <em>／目標${pct(TR,0)}</em></b><small class="gap">${gapR >= 0 ? '目標に到達' : '目標まで あと' + (Math.abs(gapR)*100).toFixed(1) + 'ポイント（未達成）'}</small></div>
     <div class="k"><span>サンプル・見送り</span><b>${T.n.toLocaleString()}R</b><small>見送り ${(T.total - T.n).toLocaleString()}R（見送り率 ${pct(T.skip)}）</small></div>
     <div class="k"><span>ライブ実績（このサイト）</span><b>${live && live.n ? live.n + 'R' : '0R'}</b><small>${live && live.n ? '的中率 ' + pct(live.hit) + '・回収率 ' + pct(live.roi) + (live.n < 100 ? '（参考値）' : '') : 'まだ結果なし（100Rまでは参考値）'}</small></div>`;
-  document.getElementById('basis').textContent = `上の3つはバックテストの最終テスト期間（${T.span}、調整に使っていない期間）の値。買い方は12点そのまま（金額は払戻がそろう配分）。回収率は締切時のオッズで計算した値で、締切前に買う実際の回収率はこれより下がることがあります。v${C.version}`;
+  document.getElementById('basis').textContent = `上の3つはバックテストの最終テスト期間（${T.span}、調整に使っていない期間）の値。買い方は${C.N}点そのまま（金額は${C.stake === 'prob2' ? '確率の2乗に比例・1レース' + (C.budget || 3600).toLocaleString() + '円・100円単位・最低100円' : '払戻がそろう配分'}）。回収率は締切時のオッズで計算した値で、締切前に買う実際の回収率はこれより下がることがあります。v${C.version}`;
 }
 
 // ----- today -----
 function stakes(tix, r){
-  // 金額配分は engine_config.json に従う（stake：inv_odds＝払戻をそろえる／prob＝確率比例／equal＝均等）。オッズが欠けたら確率比例
+  // 金額配分は engine_config.json に従う（stake：prob2＝確率の2乗に比例（2026-12-04〜）／inv_odds＝払戻をそろえる／prob＝確率比例／equal＝均等）。
+  // inv_odds でオッズが欠けたら確率比例。predict.py の stake_amounts と同じ計算
   // value_down：割（確率×オッズ）が1未満の買い目の金額の倍率。budget_mult：レースごとの総額の倍率（検証で採用された場合だけ）
   const mode = C.stake || 'inv_odds', allOdds = tix.every(x => x.odds);
   const b = budget * ((r && r.budget_mult) || 1);
-  const w = tix.map(x => mode === 'equal' ? 1 : (mode === 'inv_odds' && allOdds) ? 1 / x.odds : x.prob), tot = w.reduce((a,c) => a + c, 0);
+  const w = tix.map(x => mode === 'equal' ? 1 : mode === 'prob2' ? x.prob * x.prob : (mode === 'inv_odds' && allOdds) ? 1 / x.odds : x.prob), tot = w.reduce((a,c) => a + c, 0);
   return tix.map((x, i) => {
     let amt = Math.max(100, Math.round(b * w[i] / tot / 100) * 100);
     if (C.value_down != null && x.odds && x.prob * x.odds < 1) amt = Math.round(amt * C.value_down / 100) * 100;
@@ -555,7 +556,7 @@ function whyHTML(r){
   const axH = `<h4>${bet ? '' : '参考予想の'}1着の本命${pre ? '（展示を使わない予想）' : ''}</h4><p class="ax">${nm(ax.lane, ax.name)}<b>1着確率 ${pct(ax.p)}</b><span class="p2">2番手は${esc(ax.second)}号艇 ${pct(ax.p2)}</span></p>`
     + (plus.length || minus.length ? `<ul>${plus.map(t => li('up', t)).join('')}${minus.map(t => li('dn', '不安な点：' + t)).join('')}</ul>` : '');
   const pts = x.partners || [];
-  const ptH = pts.length ? `<h4>${bet ? '' : '参考予想の'}2着・3着の相手（12点のうち2・3着に入る回数）</h4><ul>${pts.map(p => `<li class="pt">${nm(p.lane, p.name)}<span>${esc(p.n)}回・1着確率 ${pct(p.p)}${p.top ? '・' + esc(p.top) : ''}</span></li>`).join('')}</ul>` : '';
+  const ptH = pts.length ? `<h4>${bet ? '' : '参考予想の'}2着・3着の相手（${C.N}点のうち2・3着に入る回数）</h4><ul>${pts.map(p => `<li class="pt">${nm(p.lane, p.name)}<span>${esc(p.n)}回・1着確率 ${pct(p.p)}${p.top ? '・' + esc(p.top) : ''}</span></li>`).join('')}</ul>` : '';
   const ckH = (x.checks || []).length ? `<h4>判定の条件</h4><ul class="ck">${x.checks.map(c => `<li class="${c.ok ? 'y' : 'n'}"><span>${esc(c.label)}</span><b>${esc(c.value)}</b><small>${esc(c.rule)}${c.note ? '・' + esc(c.note) : ''}</small></li>`).join('')}</ul>` : '';
   const sc = x.score;
   const scH = sc && (sc.parts || []).length ? `<details class="sp"><summary>点数を動かした数字</summary><ul>${sc.parts.map(p => li(p.eff > 0 ? 'up' : 'dn', `${p.label} ${p.value}（点数 ${p.eff > 0 ? '+' : '−'}${Math.abs(p.eff).toFixed(2)}）`)).join('')}</ul><p class="note2">レース選びの点数は、これらの数字を全レースの平均と比べて足し合わせたものです（▲上げた・▼下げた）。</p></details>` : '';
@@ -671,7 +672,7 @@ function renderToday(){
   h += bets.length ? bets.map(r => betHTML(r)).join('')
     : `<div class="rhc nob"><div class="rh"><div><small>今日のおすすめ</small><h3>いまはありません</h3><p>${open.length ? (waiting ? `判定待ちのレースが${waiting}Rあります。展示などの直前情報が入ると自動で判定し、条件を満たしたレースがここに出ます。` : '開催中のレースは、いまのところすべて見送りか締切済みです。') : '今日のレースはすべて締切済みです。'}</p></div></div>
       <div class="kv"><div>判定待ち<b>${waiting}R</b></div><div>開催中<b>${open.length}場</b></div><div>次の締切<b>${nx ? esc(nx.venue) + ' ' + esc(nx.deadline) : '—'}</b></div></div></div>
-      <p class="nbn">見送ったレースの参考予想（おすすめではない12点）は「判定待ち」「見送り」のタブ（開催中のレース）で見られます。</p>
+      <p class="nbn">見送ったレースの参考予想（おすすめではない買い目）は「判定待ち」「見送り」のタブ（開催中のレース）で見られます。</p>
       <div class="actions"><a class="btn solid" href="#races">開催中のレースを見る</a><a class="btn" href="#history">これまでの結果</a></div>`;
   h += tanshoHTML(races);
   el.innerHTML = h;
@@ -697,7 +698,7 @@ function renderRaces(){
     h += `<h2 class="sec">${esc(v.venue)}のレース（残り${rs.length}）</h2><p class="small">${esc(v.title || '')}・データ更新 ${esc((L.generated || '').slice(11,16))}（出走表は${esc(L.b_fetched || '')}取得）。レースを押すと中身が開きます。</p>
       <div class="rl">${rs.map(r => { const [vt, vc] = verdict(r), bet = r.state === 'bet' && !isClosed(r);
         return `<details${bet ? ' open' : ''}><summary><span class="rno">${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${r.pick && bet ? '<span class="pickb">★厳選</span>' : ''}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${bet
-          ? `<div class="rb"><p class="reason">おすすめのレースです。12点の買い目と金額は「今日のおすすめ」に出ています。</p>${r.explain && r.explain.head ? `<p class="small">${esc(r.explain.head)}</p>` : ''}<a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">12点の買い目を見る</a></div>`
+          ? `<div class="rb"><p class="reason">おすすめのレースです。${C.N}点の買い目と金額は「今日のおすすめ」に出ています。</p>${r.explain && r.explain.head ? `<p class="small">${esc(r.explain.head)}</p>` : ''}<a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">${C.N}点の買い目を見る</a></div>`
           : raceHTML(r, true)}</details>`; }).join('')}</div>`;
   }
   el.innerHTML = h;
@@ -725,11 +726,11 @@ function rowsTable(arr, key, label){
 function renderRecord(){
   const m = M[mode], T = m.test, V = m.valid, live = D.live_record?.summary;
   document.getElementById('v-record').innerHTML = `
-  <h2>成績（買い方：12点そのまま）</h2>
+  <h2>成績（買い方：${C.N}点そのまま）</h2>
   <div class="kpi" id="kpi"></div><p class="basis" id="basis"></p>
   <div class="scroll"><table class="list"><thead><tr><th>期間</th><th class="r">予想</th><th class="r">見送り</th><th class="r">的中率／目標${pct(TH,0)}</th><th class="r">95%区間</th><th class="r">回収率／目標${pct(TR,0)}</th><th class="r">平均点数</th></tr></thead><tbody>
     <tr><td>ライブ（このサイト）</td><td class="r">${live?.n || 0}R${!live?.n || live.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${live?.skipped ?? 0}R</td><td class="r">${pct(live?.hit)}</td><td class="r">—</td><td class="r">${pct(live?.roi)}</td><td class="r">—</td></tr>
-    ${live?.pick?.n ? `<tr><td>ライブ ★厳選だけ</td><td class="r">${live.pick.n}R${live.pick.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">—</td><td class="r">${pct(live.pick.hit)}</td><td class="r">—</td><td class="r">${pct(live.pick.roi)}</td><td class="r">12点</td></tr>` : ''}
+    ${live?.pick?.n ? `<tr><td>ライブ ★厳選だけ</td><td class="r">${live.pick.n}R${live.pick.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">—</td><td class="r">${pct(live.pick.hit)}</td><td class="r">—</td><td class="r">${pct(live.pick.roi)}</td><td class="r">—</td></tr>` : ''}
     <tr><td><strong>最終テスト ${esc(T.span)}</strong></strong></td><td class="r">${T.n}R</td><td class="r">${(T.total-T.n).toLocaleString()}R（${pct(T.skip)}）</td><td class="r"><strong>${pct(T.hit)}</strong></td><td class="r">${pct(T.lo)}〜${pct(T.hi)}</td><td class="r"><strong>${pct(T.roi)}</strong></td><td class="r">${T.pts.toFixed(1)}点</td></tr>
     <tr><td>検証 ${esc(V.span)}</td><td class="r">${V.n}R</td><td class="r">${(V.total-V.n).toLocaleString()}R（${pct(V.skip)}）</td><td class="r">${pct(V.hit)}</td><td class="r">${pct(V.lo)}〜${pct(V.hi)}</td><td class="r">${pct(V.roi)}</td><td class="r">${V.pts.toFixed(1)}点</td></tr>
   </tbody></table></div>
@@ -765,11 +766,11 @@ function renderVideo(){
 // ----- settings -----
 function renderSettings(){
   document.getElementById('v-settings').innerHTML = `<h2>設定</h2>
-  <p>買い方は「12点そのまま」に固定しています。金額は、どの買い目が当たっても払戻がほぼ同じになるよう、オッズの逆数に比例して100円単位で配分します（オッズが取れない時は予測確率に比例）。過去の検証で均等・確率比例・期待値比例などより回収率が高かった方式です。</p>
-  <h3>1レースの予算</h3><p><input id="bud" class="amt" style="width:8em" type="number" inputmode="numeric" min="300" step="100" value="${budget}"> 円　${[1200,2400,5000].map(v => `<button data-b="${v}">${v.toLocaleString()}円</button>`).join(' ')}</p>
+  <p>買い方は「${C.N}点そのまま」に固定しています。${C.stake === 'prob2' ? '金額は、モデルの確率の2乗に比例して100円単位で配分します（最低100円）。自信のある買い目ほど多く、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2025年1月〜2026年10月）で、払戻をそろえる配分より回収率が高かった方式です（13点・1レース3,600円で回収85.9%、払戻をそろえる12点は83.0%）。' : '金額は、どの買い目が当たっても払戻がほぼ同じになるよう、オッズの逆数に比例して100円単位で配分します（オッズが取れない時は予測確率に比例）。'}</p>
+  <h3>1レースの予算</h3><p><input id="bud" class="amt" style="width:8em" type="number" inputmode="numeric" min="1300" step="100" value="${budget}"> 円　${[2400,3600,5000].map(v => `<button data-b="${v}">${v.toLocaleString()}円</button>`).join(' ')}</p>
   <p class="small">各レースの金額欄で個別に変えることもできます。この設定はこの端末のブラウザにだけ保存されます。</p>`;
   const save = () => { store.set('budget3', budget); renderAll(); };
-  document.getElementById('bud').onchange = e => { budget = Math.max(300, Number(e.target.value) || 2400); save(); };
+  document.getElementById('bud').onchange = e => { budget = Math.max(1300, Number(e.target.value) || C.budget || 3600); save(); };
   document.querySelectorAll('#v-settings [data-b]').forEach(x => x.onclick = () => { budget = Number(x.dataset.b); save(); });
 }
 
@@ -793,13 +794,19 @@ function renderHistory(){
   const fs = D.filter_study;
   document.getElementById('v-history').innerHTML = `<h2>履歴・記録</h2>
   <h2 class="sec" id="h-bet">おすすめの履歴（予想と結果）</h2>
-  <p class="small">結果（または「予想を見る」）を押すと、その時の12点と、当たったのが本命・抑え・穴のどれだったか、予想の理由が開きます。</p>
+  <p class="small">結果（または「予想を見る」）を押すと、その時の買い目と、当たったのが本命・抑え・穴のどれだったか、予想の理由が開きます。</p>
   ${lr.filter(x => x.state === 'bet').length ? `<div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${lr.filter(x => x.state === 'bet').slice(-50).reverse().map(x => `<tr id="hr-${pkey(x)}"><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${resCell(x)}</td><td>${judgeCell(x, true)}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>` : '<p>まだ予想を出したレースはありません。</p>'}
+  ${(() => { const pv = D.live_record?.prev12; if (!pv) return '';
+    const row = (nm, x) => `<tr><td>${nm}</td><td class="r">${x?.races || 0}R${!x?.races || x.races < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${x?.per_day != null ? x.per_day.toFixed(1) + 'R' : '—'}</td><td class="r">${pct(x?.hit)}</td><td class="r">${pct(x?.roi)}</td></tr>`;
+    return `<h2 class="sec" id="h-prev12">13点と、12月4日までの12点の比較（ライブ）</h2>
+    <p class="small">同じレースで、今の買い方（13点・確率の2乗に比例・1レース3,600円）と、12月4日の夕方までの買い方（12点・払戻をそろえる配分・2,400円）を並べて記録しています。回収率は実際の金額で計算。1か月ほど比べて、13点のほうが悪ければ12点に戻します。</p>
+    <div class="scroll"><table class="list"><thead><tr><th>買い方</th><th class="r">予想</th><th class="r">1日あたり</th><th class="r">的中率</th><th class="r">回収率</th></tr></thead><tbody>
+    ${row('今：13点', pv.current13)}${row('前：12点', pv.prev12)}</tbody></table></div>${pv.races_pending ? `<p class="small">結果待ち ${pv.races_pending}R</p>` : ''}`; })()}
   <h2 class="sec" id="h-skip">見送りレースの参考予想と結果（おすすめとは別枠）</h2>
   ${(() => { const sp = D.live_record?.summary?.skip_pred, xs = lr.filter(x => x.state === 'skip' && (x.combos || []).length);
     if (!xs.length) return '<p>まだ記録はありません。</p>';
     const mi = sp?.misses ? Object.entries(sp.misses).map(([k,v]) => `${esc(k)} ${v}R`).join('・') : '';
-    return `<p class="small">見送ったレースにも12点の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。</p>
+    return `<p class="small">見送ったレースにも買い目の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。</p>
     <p>結果が出た ${sp?.n ?? 0}R：当たり ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
     <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr id="hr-${pkey(x)}"><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${resCell(x)}</td><td>${judgeCell(x, false)}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>`; })()}
   <h2 class="sec" id="h-miss">外れの分析</h2>
@@ -810,7 +817,7 @@ function renderHistory(){
   <h3>予想のしくみ</h3>
   <ol><li>公式データ（番組表・競走成績・直前情報・オッズ）だけを使用。取れない項目は「取得できません」と表示し、推測で埋めません。</li>
   <li>${C.engine === 'mix' ? '3連単120通りの確率を2つのモデルで出し、半々で混ぜています。ひとつは6艇を同時に見るニューラルネット（選手ごとの特徴も覚える）、もうひとつは1着・2着・3着を順に当てる LightGBM。使う項目は勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波に加えて、過去の着順から毎日更新する選手とモーターの強さの点数、レースの格（SG〜G3・優勝戦・準優・進入固定・ナイター）。どちらも30回・9回学び直した平均です。' : '各艇の1着確率を、勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波から計算し、3連単120通りの確率に変換。'}</li>
-  <li>${C.select === 'mix80' ? `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。基準は検証期間（2025年7〜12月）で的中率80%になる線です。` : C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
+  <li>${C.select === 'mix80' ? `上位${C.N}点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。基準は検証期間（2025年7〜12月）で的中率80%になる線です。` : C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
   <li>締切を過ぎたレースは予想を閉じます。結果は翌日以降、公式の競走成績と自動照合します。</li></ol>
   <div class="note">バックテストとの違い：過去のオッズは締切時のものしか残っていないため、オッズを使う検証は締切時オッズで行いました。前走成績は過去分の公式ページに記載がないことが多く、モデルには使っていません。風・波は過去分がレース時の値、ライブは直前情報の値です。</div>
   <div class="note red">20歳未満は購入できません。表示している成績は過去のもので、今後の的中や利益を保証しません。</div>`;
@@ -830,7 +837,7 @@ function resCell(x){ const k = pkey(x);
   return `<a class="hp" href="#history/p-${k}">${x.result ? `<span>${boats(x.result)} ${yen(x.tri_pay)}</span>` : '<span>結果待ち</span>'}<span>予想を見る</span></a>`; }
 function judgeCell(x, bet){ if (!x.result) return '—'; const ht = hitTier(x);
   if (!ht) return '<span class="ng">外れ</span>';
-  return `<span class="ok">${bet ? '的中' : '12点に入った'}</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>`; }
+  return `<span class="ok">${bet ? '的中' : '買い目に入った'}</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>`; }
 function predHTML(x, det){
   const bet = x.state === 'bet', ht = hitTier(x), cs = x.combos || [];
   const tk = (det && det.tickets) || [];
@@ -839,7 +846,7 @@ function predHTML(x, det){
     const p = t.prob ?? (x.probs || [])[i], o = t.odds ?? odds18[i]; return {c, i, p, o, why: t.why, tier: t.tier || tierAt(i + 1)}; });
   const mx = Math.max(...rows.map(r => r.p || 0), 1e-9);
   const at = (x.at || '').slice(11, 16), dd = x.day.slice(5).replace('-', '/');
-  const res = !x.result ? ['結果待ち', '', ''] : ht ? [bet ? `${TSYM[ht[0]]}${ht[0]}で的中` : `${TSYM[ht[0]]}${ht[0]}に入った`, ht[0], `12点の${ht[1]}番目`] : ['外れ', 'miss', '12点に入らず'];
+  const res = !x.result ? ['結果待ち', '', ''] : ht ? [bet ? `${TSYM[ht[0]]}${ht[0]}で的中` : `${TSYM[ht[0]]}${ht[0]}に入った`, ht[0], `${cs.length}点の${ht[1]}番目`] : ['外れ', 'miss', `${cs.length}点に入らず`];
   const s2x = x.engine !== 'mix' && x.select2 && x.select2.score != null;
   const sel = s2x ? `${x.select2.score.toFixed(2)}<small>／基準${x.select2.thr != null ? x.select2.thr.toFixed(2) : '—'}</small>` : x.conf != null ? pct(x.conf) : '—';
   const head = `<div class="rhc"><div class="rh"><div><small>${bet ? 'おすすめ' : '見送り'}・${esc(dd)} ${esc(at)}の予想</small><h3>${esc(x.venue)} ${esc(x.rno)}R</h3><p>${x.deadline ? '締切 ' + esc(x.deadline) + '・' : ''}v${esc(x.version || '')}</p></div>

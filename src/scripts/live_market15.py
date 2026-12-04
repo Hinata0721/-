@@ -26,7 +26,7 @@ def main():
         if k not in res or res[k][0] is None or res[k][1] != res[k][1]: pending += 1; continue
         tri, pay = res[k]; days.add(k[0])
         m = d["market15"]
-        c_cur = d.get("combos") or []; s_cur = (d.get("shadow") or {}).get("stake_cur") or [100] * len(c_cur)
+        c_cur = d.get("combos") or []; s_cur = d.get("stakes") or (d.get("shadow") or {}).get("stake_cur") or [100] * len(c_cur)   # 2026-12-04〜 本番の金額（13点・確率の2乗）
         c_m = m.get("combos") or []; s_m = m.get("stake") or [100] * len(c_m)
         for n, go, cs, st in (("current", d.get("state") == "bet", c_cur, s_cur), ("market15", m["go"], c_m, s_m)):
             if not go: continue

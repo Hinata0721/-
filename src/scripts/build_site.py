@@ -92,7 +92,7 @@ def main():
     for m in "a":
         bt_te["venue"] = bt_te.jcd.map(VEN); bt_te["month"] = bt_te.date.dt.strftime("%Y-%m")
         bt_te["cbin"] = pd.cut(bt_te.conf, [0, .70, .72, .75, 1.01], labels=["70%未満", "70〜72%", "72〜75%", "75%以上"])
-        modes[m] = dict(test=ag(bt_te, m, tot_te) | dict(span="2026-01-01〜2026-11-30"),
+        modes[m] = dict(test=ag(bt_te, m, tot_te) | dict(span=f"{bt_te.date.min():%Y-%m-%d}〜{bt_te.date.max():%Y-%m-%d}"),
                         valid=ag(bt_va, m, tot_va) | dict(span="2025-07-01〜2025-12-31"),
                         by_venue=sorted([dict(venue=v, **ag(gg, m)) for v, gg in bt_te.groupby("venue")], key=lambda d: -d["n"]),
                         by_conf=[dict(bin=str(b), **ag(gg, m)) for b, gg in bt_te.groupby("cbin", observed=True)],

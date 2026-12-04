@@ -88,16 +88,16 @@ def main():
             c = d.get("conf") or 0
             return "自信度不足（基準まで3ポイント以内）" if c >= CFG_THR - 0.03 else "自信度不足（基準より3ポイント以上低い）"
         return "直前情報の条件（進入・部品交換・風・場の成績）"
-    sk = defaultdict(lambda: dict(n=0, would_hit=0, would_pay=0, big=0))
+    sk = defaultdict(lambda: dict(n=0, would_hit=0, would_pay=0, big=0, inv=0))
     for d in out:
         if d["state"] != "skip" or not d.get("result") or not d.get("combos"): continue
-        a = sk[skip_cat(d)]; a["n"] += 1
+        a = sk[skip_cat(d)]; a["n"] += 1; a["inv"] += 100 * len(d["combos"])
         if d["result"] in d["combos"]:
             a["would_hit"] += 1; a["would_pay"] += d["tri_pay"]
-            if d["tri_pay"] >= 2400: a["big"] += 1   # 12点×100円=1,200円に対して払戻2,400円以上＝大きかった
+            if d["tri_pay"] >= 200 * len(d["combos"]): a["big"] += 1   # 買い目×100円（12点なら1,200円）の2倍以上の払戻＝大きかった
     skip_analysis = {k: dict(races=v["n"], would_hit=v["would_hit"], correct_skip=v["n"] - v["would_hit"],
                              would_hit_rate=v["would_hit"] / v["n"] if v["n"] else None,
-                             would_roi_equal=v["would_pay"] / (v["n"] * 1200) if v["n"] else None, big_missed=v["big"])
+                             would_roi_equal=v["would_pay"] / v["inv"] if v["inv"] else None, big_missed=v["big"])
                      for k, v in sk.items()}
     # 見送りレースの参考予想（おすすめではない別枠の記録）：12点を均等100円で買った場合の成績と外れ方。おすすめの成績（n/k/hit/roi）には混ぜない
     sp = [d for d in out if d["state"] == "skip" and d.get("result") and d.get("combos")]

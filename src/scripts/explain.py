@@ -166,7 +166,7 @@ def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, 
         ax["minus"] = mi
     ex["axis"] = ax
 
-    # 2着・3着の相手：上位12点の2着・3着に何回入っているか
+    # 2着・3着の相手：上位N点の2着・3着に何回入っているか
     cnt = {}
     for cb in combos:
         a, b, c = (int(x) for x in cb.split("-"))
@@ -382,13 +382,13 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
         t.append(f"2着の最有力でも{_pct(M[1][a2 - 1])}で、2着・3着が割れています。")
     steps.append(dict(k="place", title="2着・3着", text="".join(t)))
 
-    # ④ 波乱の芽：12点に入らない確率と、3着内の確率が高いのに買い目に少ない艇
+    # ④ 波乱の芽：買い目（13点）に入らない確率と、3着内の確率が高いのに買い目に少ない艇
     t = []
     conf = item.get("conf")
     if conf is not None:
-        t.append(f"12点に入らない着順で決まる確率は{_pct(1 - conf)}。")
+        t.append(f"{len(combos)}点に入らない着順で決まる確率は{_pct(1 - conf)}。")
         if item.get("state") == "skip" and kind == "main" and P[axis - 1] >= 0.55 and M[1][a2 - 1] < 0.35:
-            t.append(f"1着は{axis}号艇が有力でも、2着・3着が割れていて12点に収まりきりません。")
+            t.append(f"1着は{axis}号艇が有力でも、2着・3着が割れていて{len(combos)}点に収まりきりません。")
     cnt = {l: 0 for l in range(1, 7)}
     for cb in combos:
         for x in cb.split("-"):
@@ -398,7 +398,7 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
     if cand:
         l = max(cand, key=lambda l: top3[l - 1])
         tp = top(l)
-        t.append(f"穴は{l}号艇（3着内の確率{_pct(top3[l - 1])}・12点では{cnt[l]}回）" + (f"：{tp}。" if tp else "。"))
+        t.append(f"穴は{l}号艇（3着内の確率{_pct(top3[l - 1])}・{len(combos)}点では{cnt[l]}回）" + (f"：{tp}。" if tp else "。"))
     steps.append(dict(k="upset", title="波乱の芽", text="".join(t)))
 
     # ひと言の筋書き（下の4段の要約。数字は上と同じもの）
@@ -406,7 +406,7 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None):
         how = "逃げ" if c1 == 1 else f"{c1}コースから1着"
         lead = f"{axis}号艇の{how}が本線。2着は{a2}号艇、3着は{a3}号艇が最有力。"
         if item.get("state") == "skip" and kind == "main" and M[1][a2 - 1] < 0.35:
-            lead = f"{axis}号艇の{how}が本線。ただし2着・3着が割れていて、12点に収まりにくい展開。"
+            lead = f"{axis}号艇の{how}が本線。ただし2着・3着が割れていて、{len(combos)}点に収まりにくい展開。"
     elif not close:
         lead = f"{axis}号艇が1着の最有力。ただし{_pct(P[axis - 1])}で、本命と言い切れない展開。"
     else:

@@ -25,7 +25,7 @@ def main():
     for k, d in last.items():
         if k not in res or res[k][0] is None or res[k][1] != res[k][1]: pending += 1; continue
         tri, pay = res[k]; combos = d.get("combos") or []
-        st = (d.get("shadow") or {}).get("stake_cur") or [100] * len(combos)
+        st = d.get("stakes") or (d.get("shadow") or {}).get("stake_cur") or [100] * len(combos)   # 2026-12-04〜 本番の金額（13点・確率の2乗）
         inv = float(sum(st)); ret = float(sum(s / 100 * pay for c, s in zip(combos, st) if c == tri))
         days.add(k[0])
         od = d.get("old") if isinstance(d.get("old"), dict) and d["old"].get("combos") else None

@@ -7,7 +7,7 @@ Uses only: today's official 番組表 (B file), official 直前情報 (展示タ
 official 3連単オッズ (for the simulator), and history up to yesterday.
 Races past their 締切 are never predicted.
 """
-import datetime as dt, json, os, subprocess, sys
+import datetime as dt, json, math, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd, lightgbm as lgb
 sys.path.insert(0, ROOT + "/src/scripts")
@@ -108,6 +108,17 @@ def swap_rule(c18, p18, odds):
         if pr[i_] >= 0.85 * pr[o_] and ev[i_] >= 1.2 * ev[o_]:
             res[res.index(o_)] = i_; n += 1
     return res
+
+def stake_amounts(tix, mode, budget):
+    """買い目ごとの金額（100円単位・最低100円）。prob2＝確率の2乗に比例（2026-12-04〜）／inv_odds＝払戻をそろえる（オッズが欠けたら確率比例）
+    ／prob＝確率比例／equal＝均等。サイトの stakes()（template.html）と同じ計算"""
+    allodds = all(t.get("odds") for t in tix)
+    if mode == "equal": w = [1.0 for t in tix]
+    elif mode == "prob2": w = [t["prob"] ** 2 for t in tix]
+    elif mode == "inv_odds" and allodds: w = [1 / t["odds"] for t in tix]
+    else: w = [t["prob"] for t in tix]
+    tot = sum(w) or 1.0
+    return [int(max(100, math.floor(budget * x / tot / 100 + 0.5) * 100)) for x in w]   # JS の Math.round と同じ丸め
 
 def run(day=None, now=None):
     if now is None and os.environ.get("PREDICT_AT"):   # 確認用（predict-test）：過去の時刻として動かす
@@ -545,7 +556,7 @@ def run(day=None, now=None):
                 exnote = f"締切の{NEAR_MIN}分前から展示を取得します" if far else "展示タイムまたは水面気象がまだ出ていません"
                 item["skip_reason"] = [f"展示前の予想（{exnote}）。展示が出たら本番の予想で判定します"]
         elif eng == "mix":
-            # 2026-12-04 からの本番：混ぜた形の自信度（上位12点の確率の合計）が、検証期間（2025-07〜12）で的中80%になる線以上なら「おすすめ」
+            # 2026-12-04 からの本番：混ぜた形の自信度（上位N点の確率の合計。N は engine_config、12/4 夕方から13点）が、検証期間（2025-07〜12）で的中80%になる線以上なら「おすすめ」
             thm = float(CFG["thr"])
             item["info_flags"] = [f for f in flags if f not in hard]
             go = conf >= thm and not hard
@@ -592,6 +603,9 @@ def run(day=None, now=None):
             tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(C[ci]), tier=tier, odds=od,
                                 ev=float(C[ci] * od) if od else None, why=why))
         item["tickets"] = tickets
+        # 金額（2026-12-04 から 13点・確率の2乗に比例・100円単位・最低100円。engine_config の stake／budget に従う）。
+        # サイトの表示（template.html の stakes）と同じ計算。記録（live_log）にも残して、ライブの回収率を実際の金額で数える
+        item["stakes"] = stake_amounts(tickets, CFG.get("stake", "inv_odds"), float(CFG.get("budget", 2400)))
         # ④の並行記録（表示・購入には使わない）：予想時点オッズで12点の一部を入れ替えた案。ルールは2026-12-02に固定（docs/DATA_SPEC.md 17）
         o18 = np.argsort(-C)[:18]
         c18 = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o18]; p18 = [float(C[ci]) for ci in o18]
@@ -618,7 +632,7 @@ def run(day=None, now=None):
         # 今までのモデル（v1.7：LightGBM＋Plackett-Luce＋レース選び select2）を裏で並べて記録する（2026-12-04〜。悪ければ戻せるように）
         if eng == "mix":
             try:
-                o12_ = np.argsort(-C_old)[:N]; oc_ = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o12_]
+                o12_ = np.argsort(-C_old)[:12]; oc_ = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o12_]
                 so_ = float(_S2.score(P_old, C_old, S2CFG)[0]) if S2CFG else None
                 item["old"] = dict(conf=round(float(C_old[o12_].sum()), 5), combos=oc_,
                                    s2=round(so_, 4) if so_ is not None else None, thr=round(float(S2CFG["thr"]), 4) if S2CFG else None,
@@ -626,6 +640,16 @@ def run(day=None, now=None):
                                    axis=int(np.argmax(P_old)) + 1)
             except Exception as e:
                 item["old"] = dict(error=str(e)[:120])
+        # 2026-12-04 まで本番だった形（混ぜた形・12点・払戻をそろえる配分・基準 0.726191）を同じレースで裏に記録する。
+        # 13点・確率の2乗の配分と1か月ほど比べて、悪ければ戻せるように（engine_config の prev12）
+        if eng == "mix" and CFG.get("prev12"):
+            try:
+                pv = CFG["prev12"]; o12p = np.argsort(-C)[:int(pv["N"])]
+                c12p = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o12p]; cf12 = float(C[o12p].sum())
+                item["prev12"] = dict(conf=round(cf12, 5), thr=float(pv["thr"]), combos=c12p, stake=_stk(c12p),
+                                      go=bool(cf12 >= float(pv["thr"]) and not hard and pkind != "noex"))
+            except Exception as e:
+                item["prev12"] = dict(error=str(e)[:120])
         # ⑥ オッズで選ぶ形の並行記録（表示・購入には使わない。2026-12-03 ユーザーの依頼で開始）
         # 予想時点の3連単オッズを確率に直し（1/オッズを合計1に）、モデルと 0.1:0.9 で掛け合わせた確率の上位12点を買う形。
         # 12点の確率の合計が 0.6973 以上・風速4m以下で「買う」。基準は検証期間（2025-07〜12）で1日約15Rになる値
@@ -641,10 +665,10 @@ def run(day=None, now=None):
                                         go=bool(sc_ >= 0.6973 and not missing and (w.get("wind") or 0) <= 4 and pkind != "noex"))
         except Exception as e:
             item["market15"] = dict(error=str(e)[:120])
-        # 割（モデルの確率×その時点のオッズ）。今の配分（払戻をそろえる）で買った場合の期待払戻÷投資
+        # 割（モデルの確率×その時点のオッズ）。本番の配分（上の金額）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
-            w_ = 1 / od_; am = np.maximum(100, np.round(2400 * w_ / w_.sum() / 100) * 100)
+            am = np.array(item["stakes"], float)
             item["value"] = float((pr * am * od_).sum() / am.sum())
         else:
             item["value"] = None
@@ -702,7 +726,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
