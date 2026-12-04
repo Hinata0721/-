@@ -455,15 +455,15 @@
   "refused_runs": 18
  },
  "2026-12-04": {
-  "runs": 35,
-  "pages": 135,
+  "runs": 36,
+  "pages": 145,
   "ok_first": 131,
   "ok_after_retry": 0,
-  "failed": 4,
+  "failed": 14,
   "by_kind": {
    "racelist": {
-    "pages": 20,
-    "failed": 0,
+    "pages": 23,
+    "failed": 3,
     "retried_ok": 0
    },
    "pointrank": {
@@ -472,8 +472,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 50,
-    "failed": 4,
+    "pages": 57,
+    "failed": 11,
     "retried_ok": 0
    },
    "odds3t": {
@@ -505,16 +505,51 @@
    "芦屋2R": [
     "08:47 beforeinfo 公式サイトがHTTP 403を返した",
     "08:47 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "徳山1R": [
+    "10:28 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "宮島2R": [
+    "10:28 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "福岡1R": [
+    "10:28 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "戸田1R": [
+    "10:28 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "びわこ2R": [
+    "10:28 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "10:28 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "唐津6R": [
+    "10:28 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "常滑2R": [
+    "10:28 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "多摩川2R": [
+    "10:28 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋6R": [
+    "10:28 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
    "唐津2R": "08:47（締切09:01）",
-   "芦屋2R": "08:47（締切09:13）"
+   "芦屋2R": "08:47（締切09:13）",
+   "徳山1R": "10:28（締切10:37）",
+   "宮島2R": "10:28（締切10:40）",
+   "福岡1R": "10:28（締切10:43）",
+   "戸田1R": "10:28（締切10:45）",
+   "常滑2R": "10:28（締切10:49）",
+   "唐津6R": "10:28（締切10:52）",
+   "びわこ2R": "10:28（締切10:57）"
   },
-  "requests": 134,
+  "requests": 138,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 1,
-  "refused_runs": 1
+  "held": 7,
+  "refused_runs": 2
  }
 }
