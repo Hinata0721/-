@@ -169,6 +169,8 @@ section:focus,section:focus-visible{outline:none;box-shadow:none}
 .rl>details>summary:hover{background:var(--panel)}
 .rl details[open]>summary{background:var(--panel);border-bottom:1px solid var(--rule)}
 .rl .rno{font:900 22px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.rl .rno.v2{font-size:17px;white-space:nowrap}
+.rl.sk>details>summary{grid-template-columns:auto minmax(0,1fr) auto}
 .rl .tm{font-size:14px;line-height:1.35}
 .rl .tm .cd{display:block;font-size:13.5px}
 .rl .verdict{font-size:14px;padding:7px 10px}
@@ -701,6 +703,11 @@ function renderRaces(){
           ? `<div class="rb"><p class="reason">おすすめのレースです。${C.N}点の買い目と金額は「今日のおすすめ」に出ています。</p>${r.explain && r.explain.head ? `<p class="small">${esc(r.explain.head)}</p>` : ''}<a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">${C.N}点の買い目を見る</a></div>`
           : raceHTML(r, true)}</details>`; }).join('')}</div>`;
   }
+  const sk = races.filter(isSkipShown).sort((a,b) => a.deadline.localeCompare(b.deadline));
+  h += `<h2 class="sec" id="skip">見送りのレース（${sk.length}）</h2>` + (sk.length
+    ? `<p class="small">本番の予想で判定して、見送ったレースです（締切前・全会場）。押すと「なぜ見送り？」と展開予想が開きます。</p><div class="rl sk">${sk.map(r => { const [vt, vc] = verdict(r);
+        return `<details><summary><span class="rno v2">${esc(r.venue)} ${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${raceHTML(r, true)}</details>`; }).join('')}</div>`
+    : `<div class="empty"><b>いま見送りのレースはありません</b><p class="small">展示などの直前情報が入って判定されると、見送ったレースがここに出ます。</p></div>`);
   el.innerHTML = h;
   el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { selV = Number(b.dataset.v); renderRaces(); tick(); document.querySelector('#v-races h2.sec')?.scrollIntoView({block: 'start'}); });
 }
@@ -878,13 +885,16 @@ function pvRoute(sub){
 }
 
 // 上部の帯：日付・開催場数・最終判定と、タブ（おすすめ／判定待ち／見送り／結果）
+// 見送りタブに出すレース：締切前で、本番の予想で判定して見送ったもの（展示前・取得失敗の参考予想は判定待ちの方）
+const isSkipShown = r => r.state === 'skip' && r.skip_kind !== 'noex' && r.skip_kind !== 'fetchfail' && !isClosed(r);
 function renderTabs(){
   const {races, open} = openRaces(), [v] = route();
   const waiting = races.filter(r => (r.state === 'waiting' || r.skip_kind === 'noex' || r.skip_kind === 'fetchfail') && !isClosed(r)).length;
   const wd = L.day ? '日月火水木金土'[new Date(L.day + 'T00:00:00').getDay()] : '';
   const [, mo, dd] = (L.day || '').split('-');
   document.getElementById('hsub').textContent = (L.day ? `${Number(mo)}月${Number(dd)}日（${wd}）開催 ${open.length}場・` : '') + `最終判定 ${jstStamp(L.generated).slice(11)}`;
-  const T = [['#today', 'おすすめ', v === 'today'], ['#races', `判定待ち ${waiting}R`, v === 'races'], ['#races', '見送り', false], ['#history', '結果', v === 'history' || v === 'record']];
+  const skips = races.filter(r => isSkipShown(r)).length, sub = route()[1];
+  const T = [['#today', 'おすすめ', v === 'today'], ['#races', `判定待ち ${waiting}R`, v === 'races' && sub !== 'skip'], ['#races/skip', `見送り ${skips}R`, v === 'races' && sub === 'skip'], ['#history', '結果', v === 'history' || v === 'record']];
   document.getElementById('tabs').innerHTML = T.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
 }
 // 画面下の帯：いま見ているおすすめの合計と、的中したときの払戻
@@ -913,6 +923,8 @@ function show(jump){ const [v, sub] = route(); views.forEach(id => document.getE
 function renderAll(){ renderVideo(); renderToday(); renderRecord(); renderHead(); renderSettings(); renderHistory(); }
 renderAll(); show(true);
 window.addEventListener('hashchange', () => show(true));
+// 上のタブ：いま開いている場所のタブをもう一度押しても、その場所へ移動する（ハッシュが変わらないと何も起きないため）
+document.getElementById('tabs').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); show(true); } });
 // 3本線メニュー（右から出る一覧）。Esc・背景・✕・項目で閉じる
 const mBtn = document.getElementById('menu-btn'), drw = document.getElementById('drawer'), dBg = document.getElementById('drawer-bg');
 function menu(open, back){ drw.hidden = dBg.hidden = !open; mBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open);
