@@ -87,13 +87,24 @@ export default {
     let res = await env.ASSETS.fetch(req);
     const extra = { "cache-control": "private, no-store" };
     if (cookie) extra["set-cookie"] = cookie;
-    // 持ち主にだけ、サイトの右下に「管理」ボタンを出す
+    // 持ち主にだけ「管理」を出す。3本線メニューの一番上に入れる（右下に浮かせると画面下の合計欄の数字に重なるため。2026-12-04）
+    // メニューのないページだけ、これまでどおり右下に小さく出す
     if (admin && isDoc && (res.headers.get("content-type") || "").includes("text/html")) {
-      res = new HTMLRewriter().on("body", {
-        element(el) {
-          el.append(`<a href="/_auth/a/${admin}" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#fff;color:#0b72c4;border:2px solid #9cc7e4;border-radius:999px;padding:8px 16px;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:none;box-shadow:0 2px 8px #0b72c42e">管理</a>`, { html: true });
-        },
-      }).transform(res);
+      const href = `/_auth/a/${admin}`;
+      let inMenu = false;
+      res = new HTMLRewriter()
+        .on("nav#drawer > header", {
+          element(el) {
+            inMenu = true;
+            el.after(`<div class="dgrp">持ち主だけ</div><a href="${href}"><span>管理ページ<small>端末・パスワード・記録（Face ID で入る）</small></span></a>`, { html: true });
+          },
+        })
+        .onDocument({
+          end(end) {
+            if (!inMenu) end.append(`<a href="${href}" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#fff;color:#0b72c4;border:2px solid #9cc7e4;border-radius:999px;padding:8px 16px;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:none;box-shadow:0 2px 8px #0b72c42e">管理</a>`, { html: true });
+          },
+        })
+        .transform(res);
     }
     return secure(res, extra);
   },

@@ -233,7 +233,7 @@ export function setupPage(nonce, mode) {
 </section>
 <section class="card" id="s6" hidden>
   <h1>準備できました</h1>
-  <p class="lead">管理ページの場所はここです。ブックマークしておいてください。サイトを Face ID で開いたときも、ひなっちにだけ「管理」のボタンが出ます。</p>
+  <p class="lead">管理ページの場所はここです。ブックマークしておいてください。サイトを Face ID で開いたときも、ひなっちにだけ右上の3本線メニューの一番上に「管理ページ」が出ます。</p>
   <a class="btn primary" id="admin-link" href="#">管理ページを開く</a>
 </section>`;
   const base = rec ? "/_auth/recover" : "/_auth/setup";
