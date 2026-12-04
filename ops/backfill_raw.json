@@ -1,0 +1,312 @@
+{
+ "at": "2026-12-04T23:29:55+09:00",
+ "start": "2022-01-01",
+ "fetched": [
+  {
+   "kind": "B",
+   "date": "2023-04-10",
+   "status": "ok",
+   "http": "200",
+   "bytes": 27810
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-11",
+   "status": "ok",
+   "http": "200",
+   "bytes": 30650
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-11",
+   "status": "ok",
+   "http": "200",
+   "bytes": 37725
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-12",
+   "status": "ok",
+   "http": "200",
+   "bytes": 32449
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-12",
+   "status": "ok",
+   "http": "200",
+   "bytes": 40144
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-13",
+   "status": "ok",
+   "http": "200",
+   "bytes": 33045
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-13",
+   "status": "ok",
+   "http": "200",
+   "bytes": 40023
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-14",
+   "status": "ok",
+   "http": "200",
+   "bytes": 30569
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-14",
+   "status": "ok",
+   "http": "200",
+   "bytes": 37019
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-15",
+   "status": "ok",
+   "http": "200",
+   "bytes": 25643
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-15",
+   "status": "ok",
+   "http": "200",
+   "bytes": 31162
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-16",
+   "status": "ok",
+   "http": "200",
+   "bytes": 23514
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-16",
+   "status": "ok",
+   "http": "200",
+   "bytes": 28694
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-17",
+   "status": "ok",
+   "http": "200",
+   "bytes": 23389
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-17",
+   "status": "ok",
+   "http": "200",
+   "bytes": 28772
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-18",
+   "status": "ok",
+   "http": "200",
+   "bytes": 25761
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-18",
+   "status": "ok",
+   "http": "200",
+   "bytes": 32132
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-19",
+   "status": "ok",
+   "http": "200",
+   "bytes": 26299
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-19",
+   "status": "ok",
+   "http": "200",
+   "bytes": 31887
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-20",
+   "status": "ok",
+   "http": "200",
+   "bytes": 27702
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-20",
+   "status": "ok",
+   "http": "200",
+   "bytes": 34078
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-21",
+   "status": "ok",
+   "http": "200",
+   "bytes": 32162
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-21",
+   "status": "ok",
+   "http": "200",
+   "bytes": 39614
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-22",
+   "status": "ok",
+   "http": "200",
+   "bytes": 27633
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-22",
+   "status": "ok",
+   "http": "200",
+   "bytes": 33790
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-23",
+   "status": "ok",
+   "http": "200",
+   "bytes": 24920
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-23",
+   "status": "ok",
+   "http": "200",
+   "bytes": 31288
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-24",
+   "status": "ok",
+   "http": "200",
+   "bytes": 22916
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-24",
+   "status": "ok",
+   "http": "200",
+   "bytes": 28850
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-25",
+   "status": "ok",
+   "http": "200",
+   "bytes": 23228
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-25",
+   "status": "ok",
+   "http": "200",
+   "bytes": 28752
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-26",
+   "status": "ok",
+   "http": "200",
+   "bytes": 27481
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-26",
+   "status": "ok",
+   "http": "200",
+   "bytes": 33833
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-27",
+   "status": "ok",
+   "http": "200",
+   "bytes": 30125
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-27",
+   "status": "ok",
+   "http": "200",
+   "bytes": 37104
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-28",
+   "status": "ok",
+   "http": "200",
+   "bytes": 32609
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-28",
+   "status": "ok",
+   "http": "200",
+   "bytes": 40206
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-29",
+   "status": "ok",
+   "http": "200",
+   "bytes": 32480
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-29",
+   "status": "ok",
+   "http": "200",
+   "bytes": 39763
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-30",
+   "status": "ok",
+   "http": "200",
+   "bytes": 27880
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-30",
+   "status": "ok",
+   "http": "200",
+   "bytes": 34363
+  },
+  {
+   "kind": "B",
+   "date": "2023-05-31",
+   "status": "ok",
+   "http": "200",
+   "bytes": 30234
+  },
+  {
+   "kind": "K",
+   "date": "2023-05-31",
+   "status": "ok",
+   "http": "200",
+   "bytes": 36770
+  }
+ ],
+ "failed": [],
+ "still_missing": {
+  "K": [],
+  "B": []
+ }
+}
