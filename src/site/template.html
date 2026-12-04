@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--rule);padding:16px 0 40px;font-size:13px;color
 .pick{background:#fff6d6;border:1px solid #e8c547;border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
 .pickb{background:#e8a500;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;white-space:nowrap;vertical-align:middle}
 .guide-button{display:inline-flex;align-items:center;background:#fff;color:#123854;padding:8px 16px;min-height:44px;border-radius:8px;font-weight:700}.past summary,main summary{min-height:44px;padding-block:10px;cursor:pointer}.past{margin-top:8px}.fresh{padding:14px 16px;border:2px solid var(--rule);border-radius:10px;margin-bottom:16px}.fresh p{margin:4px 0}.guide-list{line-height:1.8;padding-inline-start:1.6em}.guide-list li{margin:.7em 0}.alert button{min-height:44px}.guide-back{display:inline-block;padding:12px 0;color:var(--ink)}:focus-visible{outline:3px solid #1683cd;outline-offset:2px;box-shadow:0 0 0 5px white}
-.guide-video{margin:8px 0 6px}.guide-video video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:10px;background:#000}.guide-video figcaption{font-size:13px;color:var(--sub);margin-top:6px;max-width:42em}
+.guide-video{margin:8px 0 6px}.guide-video video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:10px;background:#000}.guide-video figcaption{font-size:13px;color:var(--sub);margin-top:6px;max-width:42em}.guide-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;max-width:760px}.guide-feats .guide-video{margin:0}.guide-feats figcaption{font-size:12.5px;line-height:1.5}
 .dc tr.grp th{background:#eef3f7;text-align:left;font-size:13px;padding:6px 8px}
 /* ===== 2026-12 デザイン改修 =====
    調べた他サイト（公式 boatrace.jp スマホ版・データ系の予想サイト）に共通する作り：
@@ -447,7 +447,17 @@ footer p{margin:0 0 4px}
 </nav>
 <main class="wrap">
   <section id="v-guide" aria-labelledby="guide-title"><h2 id="guide-title" tabindex="-1">使い方</h2>
-<figure class="guide-video"><video controls playsinline preload="none" poster="guide.jpg" width="360" height="640" aria-describedby="guide-video-cap"><source src="guide.mp4" type="video/mp4"><source src="guide.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="guide-video-cap">動画で見る使い方（約50秒・音なし、字幕で説明）。①おすすめを見つける ②12点の買い目を見る ③結果を確かめる。画面は2026年12月2日の実際の表示（14時10分ごろの多摩川9Rのおすすめと、16時54分ごろの見送り）です。</figcaption></figure>
+<h3>動画で見る（声と字幕つき）</h3>
+<figure class="guide-video"><video controls playsinline preload="none" poster="videos/basic.jpg" width="360" height="640" aria-describedby="gv-basic"><source src="videos/basic.mp4" type="video/mp4"><source src="videos/basic.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="gv-basic"><b>基本の使い方</b>（約1分20秒）。①おすすめを見る ②買い目と金額を見る ③結果を確かめる。</figcaption></figure>
+<h3>機能ごとの紹介</h3>
+<div class="guide-feats">
+<figure class="guide-video"><video controls playsinline preload="none" poster="videos/races.jpg" width="360" height="640" aria-describedby="gv-races"><source src="videos/races.mp4" type="video/mp4"><source src="videos/races.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="gv-races"><b>開催中のレースと見送り</b>（約45秒）<br>会場ごとの次のレース、見送った理由と参考予想</figcaption></figure>
+<figure class="guide-video"><video controls playsinline preload="none" poster="videos/record.jpg" width="360" height="640" aria-describedby="gv-record"><source src="videos/record.mp4" type="video/mp4"><source src="videos/record.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="gv-record"><b>成績と履歴</b>（約50秒）<br>的中率・回収率、過去のおすすめと予想の理由</figcaption></figure>
+<figure class="guide-video"><video controls playsinline preload="none" poster="videos/budget.jpg" width="360" height="640" aria-describedby="gv-budget"><source src="videos/budget.mp4" type="video/mp4"><source src="videos/budget.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="gv-budget"><b>1レースの予算を変える</b>（約40秒）<br>設定で予算を変えると金額が変わる</figcaption></figure>
+<figure class="guide-video"><video controls playsinline preload="none" poster="videos/live.jpg" width="360" height="640" aria-describedby="gv-live"><source src="videos/live.mp4" type="video/mp4"><source src="videos/live.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="gv-live"><b>レースのライブ映像</b>（約25秒）<br>会場ごとのレースLIVEを開く</figcaption></figure>
+<figure class="guide-video"><video controls playsinline preload="none" poster="videos/home.jpg" width="360" height="640" aria-describedby="gv-home"><source src="videos/home.mp4" type="video/mp4"><source src="videos/home.webm" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="gv-home"><b>ホーム画面に追加</b>（約30秒）<br>iPhone・Androidでアイコンを置く</figcaption></figure>
+</div>
+<p class="small">動画の画面は2026年12月4日の実際の表示（19時57分ごろ・17時58分ごろ）です。ナレーション：VOICEVOX:九州そら</p>
 <h3>文章で読む</h3>
 <ol class="guide-list"><li><b>トップの「今日のおすすめ」を見る。</b> 締切前の「予想あり」のレースが締切の早い順に並び、13点の買い目が本命・抑え・穴に分かれて出ます。最終判定時刻はサイト側で予想を計算した時刻、締切の残り時間は端末の時計で動きます。</li>
 <li><b>ほかのページは右上の「メニュー」（3本線）から開く。</b> 開催中のレース（会場ごとの状態・見送りの参考予想）、ライブ映像、成績、履歴、外れの分析、よくある質問、予算の設定があります。予想は自動で計算されます。</li>
