@@ -379,6 +379,12 @@ body.has-pay{padding-bottom:84px}
 .pv details .nore{box-shadow:none;padding:0 0 6px;margin:0}
 .pv .ttl{font-size:12px;font-weight:900;color:#27aae2;margin:12px 2px 6px}
 
+.list tr.hm>td{border-bottom:0;padding-bottom:2px}
+.list tr.hw>td{padding-top:0}
+.list p.rw{margin:0;font-size:13px;line-height:1.6;max-width:42em}
+.list p.rw .ok,.list p.rw .ng{margin-right:6px}
+.list p.rw .htier{display:inline;margin:0 6px 0 0}
+.list p.rw .rwt{color:var(--ink,inherit)}
 .list tr.pvrow>td{padding:0 0 12px;border-bottom:1px solid var(--rule);background:#eef7fd}
 .pvrow .pv{position:sticky;left:0;width:min(calc(100vw - 2*max(4vw,16px)),620px);padding:10px 10px 4px}
 .pv .pvc{display:flex;justify-content:flex-end;margin:6px 0 0}
@@ -800,6 +806,38 @@ function missTxt(x){
   const m = x.miss; if (!x.result || !m || m.kind === '的中' || m.error) return '';
   return esc(m.kind) + ((m.tags || []).length ? '：' + m.tags.slice(0, 3).map(esc).join('／') : '');
 }
+// 見送りの参考予想：結果が出たレースごとの「なぜ外れた／なぜ当たった」を1行で（予想時点の13点・確率と、公式の結果・外れの分析のタグだけから作る）
+function resWhy(x){
+  const cs = x.combos || [], res = x.result; if (!res || !cs.length) return '';
+  const [r1, r2, r3] = res.split('-').map(Number), axis = Number(cs[0].split('-')[0]), wp = x.win_probs, m = x.miss || {};
+  const wpr = l => wp && wp.length === 6 ? Math.round(wp[l - 1] * 100) + '%' : null;
+  const wrank = l => wp && wp.length === 6 ? [...wp.keys()].sort((a, b) => wp[b] - wp[a]).indexOf(l - 1) + 1 : null;
+  const uniq = a => [...new Set(a)].sort((p, q) => p - q);
+  const pos = (c, i) => Number(c.split('-')[i]);
+  const ex = (m.tags || []).filter(t => !/^1着の\d号艇をモデルは/.test(t));
+  const tail = ex.length ? `ほかに：${ex.slice(0, 2).map(esc).join('／')}。` : '';
+  const ht = hitTier(x), n = cs.length;
+  if (ht) {
+    const i = cs.indexOf(res), p = (x.probs || [])[i];
+    const w = !wrank(r1) ? (r1 === axis ? `1着は軸の${r1}号艇で読みどおり。` : `1着の${r1}号艇は軸ではありませんでしたが、${r1}号艇1着の買い目も入れていました。`)
+      : wrank(r1) === 1 ? `1着の${r1}号艇はモデルの1着本命どおり（1着の確率${wpr(r1)}）。`
+      : `1着の${r1}号艇はモデルの1着${wrank(r1)}番手（${wpr(r1)}）でしたが、${r1}号艇1着の買い目も入れていました。`;
+    const km = m.kimarite ? `決まり手は${esc(m.kimarite)}${m.tri_pop ? `（3連単${m.tri_pop}番人気）` : ''}。` : '';
+    return `<span class="ok">買い目に入った</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span><span class="rwt">${w}${km}2着${r2}号艇・3着${r3}号艇の並びも${n}点の${i + 1}番目${p != null ? `（確率${pct(p)}）` : ''}で押さえていました。${tail}</span>`;
+  }
+  let t;
+  if (r1 !== axis) {
+    const af = axis === r2 ? `軸の${axis}号艇は2着。` : axis === r3 ? `軸の${axis}号艇は3着。` : `軸の${axis}号艇は3着にも入りませんでした。`;
+    t = `軸の${axis}号艇が1着を逃しました。${wrank(r1) ? `1着の${r1}号艇はモデルの1着${wrank(r1)}番手（1着の確率${wpr(r1)}）。` : `1着は${r1}号艇。`}${af}`;
+  } else if (!cs.some(c => c.startsWith(`${r1}-${r2}-`))) {
+    const s2 = uniq(cs.filter(c => pos(c, 0) === r1).map(c => pos(c, 1)));
+    t = `1着は軸の${r1}号艇で読みどおり。2着に来た${r2}号艇を2着に置いた買い目がありませんでした${s2.length ? `（2着に置いたのは${s2.join('・')}号艇）` : ''}。`;
+  } else {
+    const s3 = uniq(cs.filter(c => c.startsWith(`${r1}-${r2}-`)).map(c => pos(c, 2)));
+    t = `${r1}号艇1着・${r2}号艇2着までは読みどおり。3着に来た${r3}号艇を3着に置いた買い目がありませんでした（3着に置いたのは${s3.join('・')}号艇）。`;
+  }
+  return `<span class="ng">外れ</span><span class="rwt">${t}${tail}</span>`;
+}
 function trendHTML(t, label){
   if (!t || !t.n) return '';
   const tb = (title, o) => { const e = Object.entries(o || {}); return e.length ? `<tr class="grp"><th colspan="3" scope="colgroup">${esc(title)}</th></tr>` + e.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${v.n}R${v.ref ? ' <span class="ref">参考</span>' : ''}</td><td class="r">${pct(v.hit)}</td></tr>`).join('') : ''; };
@@ -827,9 +865,9 @@ function renderHistory(){
   ${(() => { const sp = D.live_record?.summary?.skip_pred, xs = lr.filter(x => x.state === 'skip' && (x.combos || []).length);
     if (!xs.length) return '<p>まだ記録はありません。</p>';
     const mi = sp?.misses ? Object.entries(sp.misses).map(([k,v]) => `${esc(k)} ${v}R`).join('・') : '';
-    return `<p class="small">見送ったレースにも買い目の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。</p>
+    return `<p class="small">見送ったレースにも買い目の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。各レースの下に、外れた理由・当たった理由を出しています。</p>
     <p>結果が出た ${sp?.n ?? 0}R：当たり ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
-    <div class="scroll"><table class="list"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th><th>判定</th><th>外れた理由</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => `<tr id="hr-${pkey(x)}"><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${resCell(x)}</td><td>${judgeCell(x, false)}</td><td class="small">${missTxt(x)}</td></tr>`).join('')}</tbody></table></div>`; })()}
+    <div class="scroll"><table class="list hwl"><thead><tr><th>日付</th><th>レース</th><th>参考予想の1番手</th><th>結果</th></tr></thead><tbody>${xs.slice(-50).reverse().map(x => { const w = resWhy(x); return `<tr id="hr-${pkey(x)}"${w ? ' class="hm"' : ''}><td>${esc(x.day)}</td><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${boats(x.combos[0])}</td><td>${resCell(x)}</td></tr>${w ? `<tr class="hw"><td colspan="4"><p class="rw">${w}</p></td></tr>` : ''}`; }).join('')}</tbody></table></div>`; })()}
   <h2 class="sec" id="h-miss">外れの分析</h2>
   ${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ') || ''}${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想') || ''}${D.live_record?.miss_trends?.bet?.n || D.live_record?.miss_trends?.skip?.n ? '' : '<p>結果が出たレースがたまると、外れた理由と傾向をここにまとめます。</p>'}
   <h2 class="sec" id="h-how">調整の記録</h2>
@@ -890,7 +928,7 @@ function pvRoute(sub){
   document.querySelectorAll('#v-history tr.hon').forEach(e => e.classList.remove('hon'));
   if (!sub || !sub.startsWith('p-')) { pvOpen = ''; return; }
   const k = sub.slice(2), x = findRow(k), tr = document.getElementById('hr-' + k); if (!x || !tr) return;
-  const n = tr.children.length, row = document.createElement('tr'); row.className = 'pvrow'; tr.classList.add('hon'); tr.after(row);
+  const n = tr.children.length, row = document.createElement('tr'); row.className = 'pvrow'; tr.classList.add('hon'); const hw = tr.nextElementSibling && tr.nextElementSibling.classList.contains('hw') ? tr.nextElementSibling : null; if (hw) hw.classList.add('hon'); (hw || tr).after(row);
   const draw = det => { const p = predHTML(x, det);
     row.innerHTML = `<td colspan="${n}"><div class="pv" role="region" aria-label="${esc(x.venue)}${esc(x.rno)}Rの予想">${p.head}${p.cards}<details class="pvw"${det && det.explain ? '' : ' open'}><summary>予想したときの理由を読む</summary>${p.why}</details>${p.note}<div class="pvc"><button type="button" class="pvx">閉じる</button></div></div></td>`;
     bindPv(row); row.querySelector('.pvx').onclick = () => { history.replaceState(null, '', '#history'); pvRoute(''); tr.scrollIntoView({block: 'nearest'}); }; };
