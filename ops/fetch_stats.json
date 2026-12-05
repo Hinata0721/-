@@ -856,11 +856,11 @@
   "refused_runs": 16
  },
  "2026-12-05": {
-  "runs": 185,
-  "pages": 1773,
+  "runs": 186,
+  "pages": 1775,
   "ok_first": 1656,
   "ok_after_retry": 0,
-  "failed": 117,
+  "failed": 119,
   "by_kind": {
    "racelist": {
     "pages": 189,
@@ -873,8 +873,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 777,
-    "failed": 93,
+    "pages": 779,
+    "failed": 95,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1187,6 +1187,10 @@
    "下関9R": [
     "21:11 beforeinfo 公式サイトがHTTP 403を返した",
     "21:11 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関12R": [
+    "22:33 beforeinfo 公式サイトがHTTP 403を返した",
+    "22:33 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -1252,12 +1256,13 @@
    "丸亀8R": "18:17（締切18:40）",
    "大村8R": "18:27（締切18:46）",
    "若松9R": "18:27（締切18:52）",
-   "下関9R": "21:11（締切21:25）"
+   "下関9R": "21:11（締切21:25）",
+   "下関12R": "22:33（締切22:45）"
   },
-  "requests": 1717,
+  "requests": 1719,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
   "held": 56,
-  "refused_runs": 17
+  "refused_runs": 18
  }
 }
