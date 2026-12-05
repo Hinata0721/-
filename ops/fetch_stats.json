@@ -856,9 +856,9 @@
   "refused_runs": 16
  },
  "2026-12-05": {
-  "runs": 183,
-  "pages": 1771,
-  "ok_first": 1654,
+  "runs": 184,
+  "pages": 1772,
+  "ok_first": 1655,
   "ok_after_retry": 0,
   "failed": 117,
   "by_kind": {
@@ -873,7 +873,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 775,
+    "pages": 776,
     "failed": 93,
     "retried_ok": 0
    },
@@ -1254,7 +1254,7 @@
    "若松9R": "18:27（締切18:52）",
    "下関9R": "21:11（締切21:25）"
   },
-  "requests": 1715,
+  "requests": 1716,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
   "held": 56,
