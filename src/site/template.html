@@ -396,7 +396,7 @@ body.has-pay{padding-bottom:84px}
 .hdy .scroll{margin:0 0 8px}
 .hg table.list td:first-child{min-width:0;white-space:nowrap}
 .list p.rw .rk2{font-size:12.5px;font-weight:700;color:#0b72c4;margin-right:6px;white-space:nowrap}
-.list .pk{display:block;font-size:11.5px;color:var(--sub);margin-top:3px;white-space:nowrap}.list .pk.hit{color:var(--ok);font-weight:700}
+.list .pk{display:block;font-size:11.5px;color:var(--sub);margin-top:3px;white-space:nowrap}.list .pk.hit{color:var(--ok);font-weight:700}.list .pk .htier{display:inline;margin:0}
 .list tr.hm>td{border-bottom:0;padding-bottom:2px}
 .list tr.hw>td{padding-top:0}
 .list p.rw{margin:0;font-size:13px;line-height:1.6;max-width:42em}
@@ -841,7 +841,7 @@ function resWhy(x, bet){
       : wrank(r1) === 1 ? `1着は、モデルがいちばん勝つと見ていた${r1}号艇（1着の確率${wpr(r1)}）。`
       : `1着の${r1}号艇はモデルの見立てで${wrank(r1)}番手（1着の確率${wpr(r1)}）でしたが、${r1}号艇1着の買い目も入れていました。`;
     const km = m.kimarite ? `決まり手は${esc(m.kimarite)}${m.tri_pop ? `（3連単${m.tri_pop}番人気）` : ''}。` : '';
-    return `<span class="ok">的中</span>${bet ? `<span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>` : ''}<span class="rk2">${n}点の${i + 1}番目${p != null ? `・確率${pct(p)}` : ''}</span><span class="rwt">${w}${km}2着${r2}号艇・3着${r3}号艇まで${n}点に入れていました。${tail}</span>`;
+    return `<span class="ok">的中</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span><span class="rwt">${w}${km}2着${r2}号艇・3着${r3}号艇まで${n}点に入れていました。${tail}</span>`;
   }
   let t;
   if (r1 !== axis) {
@@ -880,7 +880,8 @@ function histGroups(xs, bet, id){
   const isOpen = (k, def) => HOPEN.has(k) || (!HOPEN.has('touched-' + id) && def);
   const head = `<tr><th>レース</th><th>${bet ? '予想' : '参考予想'}</th><th>結果</th></tr>`, nc = 3;
   const pcell = x => { const cs = x.combos || [], i = x.result ? cs.indexOf(x.result) : -1;
-    return i >= 0 ? `${boats(x.result)}<span class="pk hit">的中した目・${i + 1}番目</span>` : cs.length ? `${boats(cs[0])}<span class="pk">1番目の目</span>` : '—'; };
+    const t = i >= 0 ? tierAt(i + 1) : '';
+    return i >= 0 ? `${boats(x.result)}<span class="pk hit">的中した目・<span class="htier ${t}">${TSYM[t]}${t}</span></span>` : cs.length ? `${boats(cs[0])}<span class="pk">1番目の目</span>` : '—'; };
   return `<div class="hg" data-hg="${id}">` + months.map(m => { const days = Object.keys(byM[m]).sort().reverse(), all = days.flatMap(d => byM[m][d]), mk = `${id}:${m}`;
     return `<details class="hmo" data-k="${mk}"${isOpen(mk, m === newestM) ? ' open' : ''}><summary><b>${Number(m.slice(0, 4))}年${Number(m.slice(5))}月</b><span>${cnt(all)}</span></summary><div class="hds">` +
       days.map(d => { const rs = byM[m][d].slice().reverse(), dk = `${id}:${d}`;
@@ -939,7 +940,7 @@ function resCell(x){ const k = pkey(x);
   return `<a class="hp" href="#history/p-${k}">${x.result ? `<span>${boats(x.result)} ${yen(x.tri_pay)}</span>` : '<span>結果待ち</span>'}<span>予想を見る</span></a>`; }
 function judgeCell(x, bet){ if (!x.result) return '—'; const ht = hitTier(x);
   if (!ht) return '<span class="ng">外れ</span>';
-  return bet ? `<span class="ok">的中</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>` : '<span class="ok">的中</span>'; }
+  return `<span class="ok">的中</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>`; }
 function predHTML(x, det){
   const bet = x.state === 'bet', ht = hitTier(x), cs = x.combos || [];
   const tk = (det && det.tickets) || [];
@@ -948,7 +949,7 @@ function predHTML(x, det){
     const p = t.prob ?? (x.probs || [])[i], o = t.odds ?? odds18[i]; return {c, i, p, o, why: t.why, tier: t.tier || tierAt(i + 1)}; });
   const mx = Math.max(...rows.map(r => r.p || 0), 1e-9);
   const at = (x.at || '').slice(11, 16), dd = x.day.slice(5).replace('-', '/');
-  const res = !x.result ? ['結果待ち', '', ''] : ht ? [bet ? `${TSYM[ht[0]]}${ht[0]}で的中` : '的中', ht[0], `${cs.length}点の${ht[1]}番目`] : ['外れ', 'miss', `${cs.length}点に入らず`];
+  const res = !x.result ? ['結果待ち', '', ''] : ht ? [`${TSYM[ht[0]]}${ht[0]}で的中`, ht[0], `${cs.length}点の${ht[1]}番目`] : ['外れ', 'miss', `${cs.length}点に入らず`];
   const s2x = x.engine !== 'mix' && x.select2 && x.select2.score != null;
   const sel = s2x ? `${x.select2.score.toFixed(2)}<small>／基準${x.select2.thr != null ? x.select2.thr.toFixed(2) : '—'}</small>` : x.conf != null ? pct(x.conf) : '—';
   const head = `<div class="rhc"><div class="rh"><div><small>${bet ? 'おすすめ' : '見送り'}・${esc(dd)} ${esc(at)}の予想</small><h3>${esc(x.venue)} ${esc(x.rno)}R</h3><p>${x.deadline ? '締切 ' + esc(x.deadline) + '・' : ''}v${esc(x.version || '')}</p></div>
