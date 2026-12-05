@@ -482,6 +482,25 @@ body.gp .paybar{background:linear-gradient(120deg,#0a2650,#0f3a74)}
 body.gp .paybar:before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230a2650'/></svg>") center/100% 100% no-repeat}
 body.gp .paybar .hit b{color:#f8e3a0}
 </style>
+<style id="gpeve-css">
+/* グランプリ前夜の動画（12/14に1回だけ全画面で出す） */
+#gpeve{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 30%,#173f7a,#071a36 70%);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans JP",sans-serif}
+#gpeve video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#071a36}
+#gpeve .ev-start{position:relative;text-align:center;padding:24px}
+#gpeve .ev-k{font:900 13px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.3em;color:#f3d77f}
+#gpeve .ev-t{font:900 46px/1.05 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:14px 0 6px;background:linear-gradient(180deg,#fff6d6,#f3d77f 50%,#c99a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gpeve .ev-s{font-size:15px;font-weight:700;color:#e7eefb}
+#gpeve .ev-play{margin:28px auto 10px;display:flex;align-items:center;justify-content:center;gap:10px;min-width:230px;min-height:64px;border:0;border-radius:999px;background:linear-gradient(120deg,#c99a3c,#f3d77f 45%,#fbe7a6 60%,#d9ad4f);color:#132a44;font:900 20px "Noto Sans JP",sans-serif;box-shadow:0 0 0 4px #f3d77f33,0 6px 22px #0007;cursor:pointer}
+#gpeve .ev-play i{font-style:normal;font-size:22px}
+#gpeve .ev-note{font-size:12.5px;color:#b9c8e2}
+#gpeve .ev-later{margin-top:18px;background:transparent;border:0;color:#cfdcf2;font:700 14px "Noto Sans JP",sans-serif;text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
+#gpeve .ev-x{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid #ffffff66;background:#0009;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#gpeve .ev-end{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:10px;justify-content:center}
+#gpeve .ev-end button{min-height:52px;padding:0 20px;border-radius:999px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
+#gpeve .ev-end .again{background:#0009;color:#fff;border:2px solid #ffffff88}
+#gpeve .ev-end .go{background:linear-gradient(120deg,#c99a3c,#f3d77f);color:#132a44;border:0}
+#gpeve [hidden]{display:none!important}
+</style>
 </head>
 <body>
 <header class="appbar">
@@ -1088,7 +1107,7 @@ document.getElementById('foot').textContent = `v${C.version}・ページ作成 $
 const checkNew = () => { if (document.visibilityState !== 'visible') return;
   // 鍵（Face ID）の時間が切れていたら（401）、読み直して Face ID の画面を出す
   fetch('stamp.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (r.status === 401) { location.reload(); return null; } return r.ok ? r.json() : null; }).then(j => {
-    if (j && j.built && j.built !== D.built && drw.hidden) location.reload(); }).catch(() => {}); };
+    if (j && j.built && j.built !== D.built && drw.hidden && !document.getElementById('gpeve')) location.reload(); }).catch(() => {}); };
 setInterval(checkNew, 60000);
 document.addEventListener('visibilitychange', checkNew);
 window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
@@ -1118,6 +1137,55 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
     if (h.closest(`[id^="r-${e.jcd}-"]`) || h.textContent.trim().startsWith(e.venue + ' ')) h.dataset.gp = e.name;
   }) || document.querySelectorAll('.ven .vn b:not([data-gp])').forEach(b => { if (b.textContent.trim() === e.venue) b.dataset.gp = e.name; });
   mark(); new MutationObserver(mark).observe(document.querySelector('main'), {childList: true, subtree: true});
+})();
+</script>
+<script>
+/* グランプリ開幕の前日（日本時間）に、その端末で最初にサイトを開いたとき（ログイン直後を含む）、全画面で煽り動画を出す。
+   音つきで見てもらうため、まず開始画面を出し、タップで音つき再生する（ブラウザが許せば最初から音つきで始まる）。
+   閉じるか再生を始めたら、その端末では二度と自動では出さない。持ち主はメニューの「前夜の動画を試す」からいつでも試せる（2026-12-05） */
+(() => {
+  const EVE = {day: '2026-12-14', key: 'gp-eve-2026', src: 'videos/gp_eve.mp4?v=1', poster: 'videos/gp_eve.jpg?v=1',
+               k: 'GRAND PRIX', t: '開幕前夜', s: '明日 12月15日、大村で開幕'};
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const seen = () => { try { return localStorage.getItem(EVE.key) === '1'; } catch (e) { return false; } };
+  const mark = () => { try { localStorage.setItem(EVE.key, '1'); } catch (e) {} };
+  const open = test => {
+    if (document.getElementById('gpeve')) return;
+    const d = document.createElement('div');
+    d.id = 'gpeve'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'グランプリ開幕前夜の動画');
+    d.innerHTML = `<button class="ev-x" type="button" aria-label="閉じる">✕</button>
+<video playsinline preload="metadata" poster="${EVE.poster}" hidden><source src="${EVE.src}" type="video/mp4"></video>
+<div class="ev-start"><div class="ev-k">${EVE.k}</div><div class="ev-t">${EVE.t}</div><div class="ev-s">${EVE.s}</div>
+<button class="ev-play" type="button"><i>▶</i>タップで再生</button><div class="ev-note">約45秒・音が出ます${test ? '（持ち主のお試し）' : ''}</div>
+<button class="ev-later" type="button">あとで見る</button></div>
+<div class="ev-end" hidden><button class="again" type="button">もう一度見る</button><button class="go" type="button">予想を見る</button></div>`;
+    document.body.appendChild(d);
+    const v = d.querySelector('video'), st = d.querySelector('.ev-start'), en = d.querySelector('.ev-end');
+    const close = () => { if (!test) mark(); v.pause(); d.remove(); document.documentElement.style.overflow = ''; };
+    const play = () => { st.hidden = true; en.hidden = true; v.hidden = false; v.muted = false; if (!test) mark();
+      const p = v.play(); if (p) p.catch(() => { v.hidden = true; st.hidden = false; }); };
+    document.documentElement.style.overflow = 'hidden';
+    d.querySelector('.ev-x').onclick = close;
+    d.querySelector('.ev-later').onclick = close;
+    d.querySelector('.ev-play').onclick = play;
+    d.querySelector('.again').onclick = () => { v.currentTime = 0; play(); };
+    d.querySelector('.go').onclick = close;
+    v.addEventListener('ended', () => { en.hidden = false; });
+    v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    // ブラウザが許すなら、最初から音つきで始める（許さないときは開始画面のまま、タップを待つ）
+    if (!test) { v.muted = false; const p = v.play(); if (p) p.then(() => { st.hidden = true; v.hidden = false; mark(); }).catch(() => {}); }
+    d.querySelector('.ev-play').focus();
+  };
+  // 持ち主だけ（管理ページへのリンクがメニューにある人）に、試すための項目をメニューに足す
+  const adm = document.querySelector('#drawer a[href^="/_auth/a/"]');
+  if (adm && today <= EVE.day) {
+    const a = document.createElement('a'); a.href = '#'; a.id = 'gpeve-try';
+    a.innerHTML = '<span>前夜の動画を試す<small>12月14日に、みんなの画面に1回だけ出る動画</small></span>';
+    a.onclick = e => { e.preventDefault(); const c = document.querySelector('#drawer .close'); if (c) c.click(); open(true); };
+    adm.after(a);
+  }
+  if (today === EVE.day && !seen()) open(false);
 })();
 </script>
 </body>
