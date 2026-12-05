@@ -839,7 +839,7 @@ function resWhy(x, bet){
       : wrank(r1) === 1 ? `1着の${r1}号艇はモデルの1着本命どおり（1着の確率${wpr(r1)}）。`
       : `1着の${r1}号艇はモデルの1着${wrank(r1)}番手（${wpr(r1)}）でしたが、${r1}号艇1着の買い目も入れていました。`;
     const km = m.kimarite ? `決まり手は${esc(m.kimarite)}${m.tri_pop ? `（3連単${m.tri_pop}番人気）` : ''}。` : '';
-    return `<span class="ok">${bet ? '的中' : '買い目に入った'}</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span><span class="rwt">${w}${km}2着${r2}号艇・3着${r3}号艇の並びも${n}点の${i + 1}番目${p != null ? `（確率${pct(p)}）` : ''}で押さえていました。${tail}</span>`;
+    return `<span class="ok">的中</span>${bet ? `<span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>` : ''}<span class="rwt">${w}${km}2着${r2}号艇・3着${r3}号艇の並びも${n}点の${i + 1}番目${p != null ? `（確率${pct(p)}）` : ''}で押さえていました。${tail}</span>`;
   }
   let t;
   if (r1 !== axis) {
@@ -872,7 +872,7 @@ function dayLbl(d){ const [y, m, dd] = d.split('-').map(Number); return `${m}月
 function histGroups(xs, bet, id){
   if (!xs.length) return '';
   const cnt = a => { const done = a.filter(x => x.result), k = done.filter(x => hitTier(x)).length, pend = a.length - done.length;
-    return `${bet ? '予想' : '見送り'} ${a.length}R・${bet ? '的中' : '入った'} ${k}R${done.length ? `（${pct(k / done.length, 0)}）` : ''}${pend ? `・結果待ち ${pend}R` : ''}`; };
+    return `${bet ? '予想' : '見送り'} ${a.length}R・的中 ${k}R${done.length ? `（${pct(k / done.length, 0)}）` : ''}${pend ? `・結果待ち ${pend}R` : ''}`; };
   const byM = {}; xs.forEach(x => { const m = x.day.slice(0, 7); ((byM[m] = byM[m] || {})[x.day] = byM[m][x.day] || []).push(x); });
   const months = Object.keys(byM).sort().reverse(), newestM = months[0], newestD = Object.keys(byM[newestM]).sort().reverse()[0];
   const isOpen = (k, def) => HOPEN.has(k) || (!HOPEN.has('touched-' + id) && def);
@@ -904,7 +904,7 @@ function renderHistory(){
     if (!xs.length) return '<p>まだ記録はありません。</p>';
     const mi = sp?.misses ? Object.entries(sp.misses).map(([k,v]) => `${esc(k)} ${v}R`).join('・') : '';
     return `<p class="small">見送ったレースにも買い目の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。月の欄、日の欄の順に押すと、その日のレースが開きます。各レースの下に、外れた理由・当たった理由を出しています。</p>
-    <p>結果が出た ${sp?.n ?? 0}R：当たり ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
+    <p>結果が出た ${sp?.n ?? 0}R：的中 ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
     ${histGroups(xs, false, 'skip')}`; })()}
   <h2 class="sec" id="h-miss">外れの分析</h2>
   ${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ') || ''}${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想') || ''}${D.live_record?.miss_trends?.bet?.n || D.live_record?.miss_trends?.skip?.n ? '' : '<p>結果が出たレースがたまると、外れた理由と傾向をここにまとめます。</p>'}
@@ -935,7 +935,7 @@ function resCell(x){ const k = pkey(x);
   return `<a class="hp" href="#history/p-${k}">${x.result ? `<span>${boats(x.result)} ${yen(x.tri_pay)}</span>` : '<span>結果待ち</span>'}<span>予想を見る</span></a>`; }
 function judgeCell(x, bet){ if (!x.result) return '—'; const ht = hitTier(x);
   if (!ht) return '<span class="ng">外れ</span>';
-  return `<span class="ok">${bet ? '的中' : '買い目に入った'}</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>`; }
+  return bet ? `<span class="ok">的中</span><span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>` : '<span class="ok">的中</span>'; }
 function predHTML(x, det){
   const bet = x.state === 'bet', ht = hitTier(x), cs = x.combos || [];
   const tk = (det && det.tickets) || [];
@@ -944,14 +944,14 @@ function predHTML(x, det){
     const p = t.prob ?? (x.probs || [])[i], o = t.odds ?? odds18[i]; return {c, i, p, o, why: t.why, tier: t.tier || tierAt(i + 1)}; });
   const mx = Math.max(...rows.map(r => r.p || 0), 1e-9);
   const at = (x.at || '').slice(11, 16), dd = x.day.slice(5).replace('-', '/');
-  const res = !x.result ? ['結果待ち', '', ''] : ht ? [bet ? `${TSYM[ht[0]]}${ht[0]}で的中` : `${TSYM[ht[0]]}${ht[0]}に入った`, ht[0], `${cs.length}点の${ht[1]}番目`] : ['外れ', 'miss', `${cs.length}点に入らず`];
+  const res = !x.result ? ['結果待ち', '', ''] : ht ? [bet ? `${TSYM[ht[0]]}${ht[0]}で的中` : '的中', ht[0], `${cs.length}点の${ht[1]}番目`] : ['外れ', 'miss', `${cs.length}点に入らず`];
   const s2x = x.engine !== 'mix' && x.select2 && x.select2.score != null;
   const sel = s2x ? `${x.select2.score.toFixed(2)}<small>／基準${x.select2.thr != null ? x.select2.thr.toFixed(2) : '—'}</small>` : x.conf != null ? pct(x.conf) : '—';
   const head = `<div class="rhc"><div class="rh"><div><small>${bet ? 'おすすめ' : '見送り'}・${esc(dd)} ${esc(at)}の予想</small><h3>${esc(x.venue)} ${esc(x.rno)}R</h3><p>${x.deadline ? '締切 ' + esc(x.deadline) + '・' : ''}v${esc(x.version || '')}</p></div>
     <div class="res ${res[1]}"><b>${res[0]}</b><span>${res[2]}</span></div></div>
     <div class="kv"><div>結果<b>${x.result ? boats(x.result) : '—'}</b></div><div>払戻<b>${x.result ? yen(x.tri_pay) : '—'}</b></div><div>${s2x ? 'レース選びの点数' : '自信度'}<b>${sel}</b></div></div></div>`;
   const cards = ['本命', '抑え', '穴'].map(tr => { const xs = rows.filter(r => r.tier === tr); if (!xs.length) return '';
-    return `<div class="tc ${TCLS[tr]}"><div class="g"><span>${TSYM[tr]} ${esc(tr)}</span><em>${xs.length}点</em></div>${xs.map(r => `<div class="t${x.result === r.c ? ' hit' : ''}">${r.why ? `<button type="button" class="cmbb" aria-expanded="false" aria-label="${esc(r.c)}の理由を見る">${boats(r.c)}</button>` : boats(r.c)}<span>${r.p != null ? `<span class="pb"><i style="width:${Math.round(r.p / mx * 100)}%"></i></span><span class="pc">${pct(r.p)}<span class="rk">${r.i + 1}番目</span>${x.result === r.c ? `<span class="hitb">${bet ? '的中' : '当たり'}</span>` : ''}</span>` : `<span class="pc">${r.i + 1}番目${x.result === r.c ? `<span class="hitb">${bet ? '的中' : '当たり'}</span>` : ''}</span>`}</span><span class="o2">${r.o ? r.o.toFixed(1) + '倍' : '—'}</span>${r.why ? `<p class="why" hidden>理由：${esc(r.why)}</p>` : ''}</div>`).join('')}</div>`; }).join('');
+    return `<div class="tc ${TCLS[tr]}"><div class="g"><span>${TSYM[tr]} ${esc(tr)}</span><em>${xs.length}点</em></div>${xs.map(r => `<div class="t${x.result === r.c ? ' hit' : ''}">${r.why ? `<button type="button" class="cmbb" aria-expanded="false" aria-label="${esc(r.c)}の理由を見る">${boats(r.c)}</button>` : boats(r.c)}<span>${r.p != null ? `<span class="pb"><i style="width:${Math.round(r.p / mx * 100)}%"></i></span><span class="pc">${pct(r.p)}<span class="rk">${r.i + 1}番目</span>${x.result === r.c ? `<span class="hitb">的中</span>` : ''}</span>` : `<span class="pc">${r.i + 1}番目${x.result === r.c ? `<span class="hitb">的中</span>` : ''}</span>`}</span><span class="o2">${r.o ? r.o.toFixed(1) + '倍' : '—'}</span>${r.why ? `<p class="why" hidden>理由：${esc(r.why)}</p>` : ''}</div>`).join('')}</div>`; }).join('');
   const r2 = det ? {...x, ...det, state: x.state, skip_kind: x.skip_kind} : null;
   const why = r2 && r2.explain ? tenkaiHTML(r2) + whyHTML(r2)
     : `<div class="nore"><p><b>${bet ? '予想の理由' : '見送りの理由'}</b></p>${!bet && (x.skip_reason || []).length ? `<p>${esc(x.skip_reason.join('／'))}</p>` : ''}<p class="small">${det === undefined ? '読み込み中…' : 'このレースは、理由の全文（なぜこの予想？・展開予想）を保存する前の予想です。12月3日の途中から保存しています。'}</p></div>`;
