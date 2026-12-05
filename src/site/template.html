@@ -438,6 +438,49 @@ footer p{margin:0 0 4px}
 .o2,.tc .s .amt,.kv b,.paybar b,.cdb i{font-variant-numeric:tabular-nums}
 
 </style>
+
+<style id="gp-css">
+/* ===== グランプリ期間の特別デザイン（body.gp のときだけ効く。期間外は何も変わらない） ===== */
+.gpb{display:none}
+body.gp-pre .gpb,body.gp .gpb{display:flex}
+.gpb{max-width:620px;margin:2px auto 10px;align-items:center;gap:10px;border-radius:14px;padding:10px 14px;position:relative;overflow:hidden}
+.gpb .gl{flex:1;min-width:0}
+.gpb .gk{display:block;font:900 11px/1.2 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.16em}
+.gpb b.gt{display:block;font:900 18px/1.3 "Noto Sans JP",sans-serif}
+.gpb .gs{display:block;font-size:12px;font-weight:700}
+.gpb .gc{flex:none;text-align:center;border-radius:12px;padding:6px 10px;min-width:86px}
+.gpb .gc span{display:block;font-size:11px;font-weight:700}
+.gpb .gc i{display:block;font:900 22px/1.1 "Noto Sans JP",sans-serif;font-style:normal;white-space:nowrap}
+.gpb .gc i small{font-size:13px}
+/* 開幕前（ふだんの色のまま、帯だけ） */
+body.gp-pre .gpb{background:#fff;border:2px solid #e9c46a;color:#132a44}
+body.gp-pre .gpb .gk{color:#a2700b}
+body.gp-pre .gpb .gc{background:#fff6dc;color:#7a5200}
+/* 会場が大村のレースに印 */
+body.gp .rh h3[data-gp]:after,body.gp .race>header h3[data-gp]:after,body.gp .ven .vn b[data-gp]:after{content:attr(data-gp);display:inline-block;margin-left:8px;vertical-align:4px;font:900 11px/1 "Noto Sans JP",sans-serif;padding:4px 8px;border-radius:99px}
+
+/* 案1 ネイビー×ゴールド（高級感） */
+body.gp .appbar{background:linear-gradient(120deg,#0a2650,#0f3a74 55%,#16518f)}
+body.gp .appbar:before{content:"";position:absolute;inset:0 0 18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><path d='M20 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffe9a6' opacity='.9'/><path d='M78 30l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3z' fill='%23ffffff' opacity='.75'/><path d='M104 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffe9a6' opacity='.8'/><circle cx='52' cy='14' r='1.4' fill='%23fff' opacity='.7'/><circle cx='96' cy='48' r='1.2' fill='%23ffe9a6' opacity='.8'/></svg>") right 10px top 6px/150px 75px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><path d='M20 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffe9a6' opacity='.9'/><path d='M78 30l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3z' fill='%23ffffff' opacity='.75'/><path d='M104 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffe9a6' opacity='.8'/><circle cx='52' cy='14' r='1.4' fill='%23fff' opacity='.7'/><circle cx='96' cy='48' r='1.2' fill='%23ffe9a6' opacity='.8'/></svg>") left 40% top 30px/110px 55px no-repeat;pointer-events:none}
+body.gp .brand i{background:linear-gradient(120deg,#c99a3c,#f3d77f 50%,#d9ad4f);color:#1d2a44}
+body.gp .hsub{color:#f3e3b5}
+body.gp .tabs a{background:#ffffff1f;color:#fff}
+body.gp .tabs a[aria-current]{background:linear-gradient(120deg,#e9c46a,#f8e3a0);color:#0f3a74}
+body.gp .menu-btn{background:#f3d77f33;color:#f8e3a0}
+body.gp .drawer>header{background:linear-gradient(120deg,#0a2650,#16518f)}
+body.gp .drawer .dgrp{color:#a2700b}
+body.gp .gpb{background:linear-gradient(115deg,#b98a2e,#e9c46a 35%,#fbe7a6 55%,#d9ad4f 80%,#b98a2e);color:#1d2a44;box-shadow:0 3px 10px #8a62102e}
+body.gp .gpb:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><path d='M20 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffe9a6' opacity='.9'/><path d='M78 30l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3z' fill='%23ffffff' opacity='.75'/><path d='M104 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffe9a6' opacity='.8'/><circle cx='52' cy='14' r='1.4' fill='%23fff' opacity='.7'/><circle cx='96' cy='48' r='1.2' fill='%23ffe9a6' opacity='.8'/></svg>") right 90px top 0/120px 60px no-repeat;opacity:.9;pointer-events:none}
+body.gp .gpb .gk{color:#5b3d00}
+body.gp .gpb .gc{background:#0f3a74;color:#fff}
+body.gp .gpb .gc i{color:#f8e3a0}
+body.gp .rhc{box-shadow:0 0 0 2px #e9c46a,0 3px 10px #8a621022}
+body.gp .rh small{color:#a2700b}
+body.gp .rh h3[data-gp]:after,body.gp .race>header h3[data-gp]:after,body.gp .ven .vn b[data-gp]:after{background:linear-gradient(120deg,#c99a3c,#f3d77f);color:#1d2a44}
+body.gp .paybar{background:linear-gradient(120deg,#0a2650,#0f3a74)}
+body.gp .paybar:before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230a2650'/></svg>") center/100% 100% no-repeat}
+body.gp .paybar .hit b{color:#f8e3a0}
+</style>
 </head>
 <body>
 <header class="appbar">
@@ -470,6 +513,7 @@ footer p{margin:0 0 4px}
   <a href="terms.html#privacy"><span>プライバシーポリシー<small>個人情報は集めていません</small></span></a>
 </nav>
 <main class="wrap">
+<div class="gpb" id="gpb" role="note"></div>
   <section id="v-guide" aria-labelledby="guide-title"><h2 id="guide-title" tabindex="-1">使い方</h2>
 <h3>動画で見る（声と字幕つき）</h3>
 <figure class="guide-video"><video controls playsinline preload="none" poster="videos/basic.jpg?v=3" width="360" height="640" aria-describedby="gv-basic"><source src="videos/basic.mp4?v=3" type="video/mp4"><source src="videos/basic.webm?v=3" type="video/webm">この端末では動画を再生できません。下の文章をご覧ください。</video><figcaption id="gv-basic"><b>基本の使い方</b>（約1分）。①おすすめを見る ②買い目と金額を見る ③結果を確かめる。</figcaption></figure>
@@ -1044,6 +1088,32 @@ setInterval(checkNew, 60000);
 document.addEventListener('visibilitychange', checkNew);
 window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
 }
+</script>
+<script>
+/* グランプリ期間の特別デザイン。日本時間の日付で自動に切り替え、期間が終わったら元に戻る */
+(() => {
+  const EV = [{name: 'グランプリ', venue: '大村', jcd: 24, start: '2026-12-15', end: '2026-12-20', pre: 7}];
+  const t = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const dd = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const md = s => `${Number(s.slice(5, 7))}月${Number(s.slice(8))}日`;
+  const e = EV.find(x => dd(t, x.start) <= x.pre && t <= x.end);
+  const box = document.getElementById('gpb');
+  if (!e || !box) return;
+  const on = t >= e.start, left = dd(t, e.end), nth = dd(e.start, t) + 1, toOpen = dd(t, e.start);
+  document.body.classList.add(on ? 'gp' : 'gp-pre');
+  const k = on ? 'GRAND PRIX' : 'COMING SOON';
+  const title = on ? (left === 0 ? `今日は${e.name}優勝戦` : `${e.name}開催中`) : `もうすぐ${e.name}`;
+  const sub = on ? `${e.venue}・${nth}日目（全${dd(e.start, e.end) + 1}日）` : `${md(e.start)}開幕・${e.venue}`;
+  const cnt = on ? (left === 0 ? '<span>優勝戦</span><i>今日</i>' : `<span>優勝戦まで</span><i>あと${left}<small>日</small></i>`)
+                 : `<span>開幕まで</span><i>あと${toOpen}<small>日</small></i>`;
+  box.innerHTML = `<div class="gl"><span class="gk">${k}</span><b class="gt">${title}</b><span class="gs">${sub}</span></div><div class="gc">${cnt}</div>`;
+  box.setAttribute('aria-label', title);
+  if (!on) return;
+  const mark = () => document.querySelectorAll(`[id^="r-${e.jcd}-"] h3:not([data-gp]), .rhc h3:not([data-gp])`).forEach(h => {
+    if (h.closest(`[id^="r-${e.jcd}-"]`) || h.textContent.trim().startsWith(e.venue + ' ')) h.dataset.gp = e.name;
+  }) || document.querySelectorAll('.ven .vn b:not([data-gp])').forEach(b => { if (b.textContent.trim() === e.venue) b.dataset.gp = e.name; });
+  mark(); new MutationObserver(mark).observe(document.querySelector('main'), {childList: true, subtree: true});
+})();
 </script>
 </body>
 </html>
