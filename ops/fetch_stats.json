@@ -856,9 +856,9 @@
   "refused_runs": 16
  },
  "2026-12-05": {
-  "runs": 29,
-  "pages": 51,
-  "ok_first": 45,
+  "runs": 30,
+  "pages": 53,
+  "ok_first": 47,
   "ok_after_retry": 0,
   "failed": 6,
   "by_kind": {
@@ -873,7 +873,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 25,
+    "pages": 27,
     "failed": 6,
     "retried_ok": 0
    },
@@ -917,7 +917,7 @@
    "芦屋2R": "09:02（締切09:13）",
    "唐津3R": "09:02（締切09:27）"
   },
-  "requests": 50,
+  "requests": 52,
   "peak_per_min": 7,
   "max_requests_in_run": 7,
   "held": 1,
