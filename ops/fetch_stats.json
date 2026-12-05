@@ -856,15 +856,15 @@
   "refused_runs": 16
  },
  "2026-12-05": {
-  "runs": 100,
-  "pages": 1088,
+  "runs": 101,
+  "pages": 1097,
   "ok_first": 1004,
   "ok_after_retry": 0,
-  "failed": 84,
+  "failed": 93,
   "by_kind": {
    "racelist": {
-    "pages": 120,
-    "failed": 14,
+    "pages": 123,
+    "failed": 17,
     "retried_ok": 0
    },
    "pointrank": {
@@ -873,8 +873,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 476,
-    "failed": 67,
+    "pages": 482,
+    "failed": 73,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1104,7 +1104,9 @@
     "15:07 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "宮島12R": [
-    "15:07 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "15:07 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "15:17 beforeinfo 公式サイトがHTTP 403を返した",
+    "15:17 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "住之江1R": [
     "15:07 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
@@ -1113,7 +1115,22 @@
     "15:07 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "大村2R": [
-    "15:07 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "15:07 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "15:17 beforeinfo 公式サイトがHTTP 403を返した",
+    "15:17 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "徳山11R": [
+    "15:17 beforeinfo 公式サイトがHTTP 403を返した",
+    "15:17 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "丸亀2R": [
+    "15:17 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "住之江2R": [
+    "15:17 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松2R": [
+    "15:17 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -1166,12 +1183,14 @@
    "住之江1R": "15:07（締切15:27）",
    "びわこ11R": "15:07（締切15:28）",
    "江戸川11R": "15:07（締切15:29）",
-   "宮島12R": "15:07（締切15:35）"
+   "宮島12R": "15:17（締切15:35）",
+   "大村2R": "15:17（締切15:41）",
+   "徳山11R": "15:17（締切15:44）"
   },
-  "requests": 1044,
+  "requests": 1048,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
-  "held": 44,
-  "refused_runs": 11
+  "held": 49,
+  "refused_runs": 12
  }
 }
