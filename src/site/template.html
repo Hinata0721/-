@@ -395,6 +395,8 @@ body.has-pay{padding-bottom:84px}
 .hdy[open]>summary b{color:#0b72c4}
 .hdy .scroll{margin:0 0 8px}
 .hg table.list td:first-child{min-width:0;white-space:nowrap}
+.list p.rw .rk2{font-size:12.5px;font-weight:700;color:#0b72c4;margin-right:6px;white-space:nowrap}
+.list .pk{display:block;font-size:11.5px;color:var(--sub);margin-top:3px;white-space:nowrap}.list .pk.hit{color:var(--ok);font-weight:700}
 .list tr.hm>td{border-bottom:0;padding-bottom:2px}
 .list tr.hw>td{padding-top:0}
 .list p.rw{margin:0;font-size:13px;line-height:1.6;max-width:42em}
@@ -836,10 +838,10 @@ function resWhy(x, bet){
   if (ht) {
     const i = cs.indexOf(res), p = (x.probs || [])[i];
     const w = !wrank(r1) ? (r1 === axis ? `1着は軸の${r1}号艇で読みどおり。` : `1着の${r1}号艇は軸ではありませんでしたが、${r1}号艇1着の買い目も入れていました。`)
-      : wrank(r1) === 1 ? `1着の${r1}号艇はモデルの1着本命どおり（1着の確率${wpr(r1)}）。`
-      : `1着の${r1}号艇はモデルの1着${wrank(r1)}番手（${wpr(r1)}）でしたが、${r1}号艇1着の買い目も入れていました。`;
+      : wrank(r1) === 1 ? `1着は、モデルがいちばん勝つと見ていた${r1}号艇（1着の確率${wpr(r1)}）。`
+      : `1着の${r1}号艇はモデルの見立てで${wrank(r1)}番手（1着の確率${wpr(r1)}）でしたが、${r1}号艇1着の買い目も入れていました。`;
     const km = m.kimarite ? `決まり手は${esc(m.kimarite)}${m.tri_pop ? `（3連単${m.tri_pop}番人気）` : ''}。` : '';
-    return `<span class="ok">的中</span>${bet ? `<span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>` : ''}<span class="rwt">${w}${km}2着${r2}号艇・3着${r3}号艇の並びも${n}点の${i + 1}番目${p != null ? `（確率${pct(p)}）` : ''}で押さえていました。${tail}</span>`;
+    return `<span class="ok">的中</span>${bet ? `<span class="htier ${ht[0]}">${TSYM[ht[0]]}${ht[0]}</span>` : ''}<span class="rk2">${n}点の${i + 1}番目${p != null ? `・確率${pct(p)}` : ''}</span><span class="rwt">${w}${km}2着${r2}号艇・3着${r3}号艇まで${n}点に入れていました。${tail}</span>`;
   }
   let t;
   if (r1 !== axis) {
@@ -876,13 +878,15 @@ function histGroups(xs, bet, id){
   const byM = {}; xs.forEach(x => { const m = x.day.slice(0, 7); ((byM[m] = byM[m] || {})[x.day] = byM[m][x.day] || []).push(x); });
   const months = Object.keys(byM).sort().reverse(), newestM = months[0], newestD = Object.keys(byM[newestM]).sort().reverse()[0];
   const isOpen = (k, def) => HOPEN.has(k) || (!HOPEN.has('touched-' + id) && def);
-  const head = `<tr><th>レース</th>${bet ? '' : '<th>参考予想の1番手</th>'}<th>結果</th></tr>`, nc = bet ? 2 : 3;
+  const head = `<tr><th>レース</th><th>${bet ? '予想' : '参考予想'}</th><th>結果</th></tr>`, nc = 3;
+  const pcell = x => { const cs = x.combos || [], i = x.result ? cs.indexOf(x.result) : -1;
+    return i >= 0 ? `${boats(x.result)}<span class="pk hit">的中した目・${i + 1}番目</span>` : cs.length ? `${boats(cs[0])}<span class="pk">1番目の目</span>` : '—'; };
   return `<div class="hg" data-hg="${id}">` + months.map(m => { const days = Object.keys(byM[m]).sort().reverse(), all = days.flatMap(d => byM[m][d]), mk = `${id}:${m}`;
     return `<details class="hmo" data-k="${mk}"${isOpen(mk, m === newestM) ? ' open' : ''}><summary><b>${Number(m.slice(0, 4))}年${Number(m.slice(5))}月</b><span>${cnt(all)}</span></summary><div class="hds">` +
       days.map(d => { const rs = byM[m][d].slice().reverse(), dk = `${id}:${d}`;
         return `<details class="hdy" data-k="${dk}"${isOpen(dk, d === newestD) ? ' open' : ''}><summary><b>${dayLbl(d)}</b><span>${cnt(rs)}</span></summary>
         <div class="scroll"><table class="list hwl"><thead>${head}</thead><tbody>${rs.map(x => { const w = resWhy(x, bet);
-          return `<tr id="hr-${pkey(x)}"${w ? ' class="hm"' : ''}><td>${esc(x.venue)}${esc(x.rno)}R</td>${bet ? '' : `<td>${boats(x.combos[0])}</td>`}<td>${resCell(x)}</td></tr>${w ? `<tr class="hw"><td colspan="${nc}"><p class="rw">${w}</p></td></tr>` : ''}`; }).join('')}</tbody></table></div></details>`; }).join('') + '</div></details>'; }).join('') + '</div>';
+          return `<tr id="hr-${pkey(x)}"${w ? ' class="hm"' : ''}><td>${esc(x.venue)}${esc(x.rno)}R</td><td>${pcell(x)}</td><td>${resCell(x)}</td></tr>${w ? `<tr class="hw"><td colspan="${nc}"><p class="rw">${w}</p></td></tr>` : ''}`; }).join('')}</tbody></table></div></details>`; }).join('') + '</div></details>'; }).join('') + '</div>';
 }
 function bindHg(root){ root.querySelectorAll('.hg details[data-k]').forEach(d => d.addEventListener('toggle', () => {
   const id = d.closest('.hg').dataset.hg; HOPEN.add('touched-' + id); if (d.open) HOPEN.add(d.dataset.k); else HOPEN.delete(d.dataset.k); })); }
