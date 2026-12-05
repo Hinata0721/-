@@ -25,6 +25,7 @@ jobs:
       NN_SEEDS: ${{ matrix.job.seeds }}
       TAG: ${{ matrix.job.tag }}
       SAVE_MODEL: ${{ matrix.job.save }}   # "1" のとき本番用にモデルも保存（mix の学習。2026-12-04）
+      TRAIN_FROM: ${{ matrix.job.train_from }}   # 学習の始まり（空なら 2022-01-01。学習量を変える確認 2026-12-06）
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {persist-credentials: false}
