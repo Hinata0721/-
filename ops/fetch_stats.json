@@ -856,14 +856,14 @@
   "refused_runs": 16
  },
  "2026-12-05": {
-  "runs": 176,
-  "pages": 1757,
-  "ok_first": 1640,
+  "runs": 177,
+  "pages": 1760,
+  "ok_first": 1643,
   "ok_after_retry": 0,
   "failed": 117,
   "by_kind": {
    "racelist": {
-    "pages": 187,
+    "pages": 188,
     "failed": 21,
     "retried_ok": 0
    },
@@ -873,12 +873,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 769,
+    "pages": 770,
     "failed": 93,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 295,
+    "pages": 296,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1254,7 +1254,7 @@
    "若松9R": "18:27（締切18:52）",
    "下関9R": "21:11（締切21:25）"
   },
-  "requests": 1701,
+  "requests": 1704,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
   "held": 56,
