@@ -501,6 +501,99 @@ body.gp .paybar .hit b{color:#f8e3a0}
 #gpeve .ev-end .go{background:linear-gradient(120deg,#c99a3c,#f3d77f);color:#132a44;border:0}
 #gpeve [hidden]{display:none!important}
 </style>
+
+<style id="qc-css">
+/* ===== クイーンズクライマックス期間の特別デザイン（body.qc / body.qc-pre のときだけ効く。期間外は何も変わらない） ===== */
+body.qc-pre .gpb.evb-qc,body.qc .gpb.evb-qc{display:block}
+.gpb.evb-qc{max-width:620px;margin:4px auto 12px;padding:12px 14px 12px;border-radius:20px 20px 20px 4px;position:relative;overflow:hidden}
+.evb-qc .qh{display:flex;align-items:center;gap:8px}
+.evb-qc .tia{width:30px;height:16px;flex:none}
+.evb-qc .qk{font:900 11px/1 "Zen Kaku Gothic New","Noto Sans JP",serif;letter-spacing:.24em}
+.evb-qc .qn{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.evb-qc .qmain{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.evb-qc .qtt{flex:1;min-width:0}
+.evb-qc b.qt{display:block;font:900 19px/1.3 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.02em}
+.evb-qc .qs{display:block;font-size:12px;font-weight:700;margin-top:1px}
+.evb-qc .qcnt{flex:none;font-size:11px;font-weight:700;text-align:center;line-height:1.2;padding:5px 12px 6px;border-radius:99px;white-space:nowrap}
+.evb-qc .qcnt b{font:900 22px/1 "Noto Sans JP",sans-serif;margin:0 2px;vertical-align:-2px}
+.evb-qc .qp{margin-top:10px;padding-top:9px}
+.evb-qc .ql{display:block;font-size:11px;font-weight:700;margin-bottom:5px}
+.evb-qc .qp ol{list-style:none;margin:0;padding:0 0 2px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.evb-qc .qp ol::-webkit-scrollbar{display:none}
+.evb-qc .qp li{flex:none;font-size:12.5px;font-weight:700;padding:5px 10px 5px 5px;border-radius:99px;white-space:nowrap}
+.evb-qc .qp li i{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;text-align:center;font:900 10.5px/18px "Noto Sans JP",sans-serif;font-style:normal;margin-right:5px}
+.evb-qc .qr{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:14px;text-decoration:none;min-height:44px}
+.evb-qc .qr span{font-size:12px;font-weight:700}
+.evb-qc .qr b{font:900 22px/1 "Noto Sans JP",sans-serif}.evb-qc .qr b small{font-size:12px;margin-left:1px}
+.evb-qc .qr em{flex:1;font-style:normal;font-size:12px;font-weight:700;text-align:right}
+.evb-qc .qr i{font:900 22px/1 sans-serif;font-style:normal}
+.evb-qc .qr.none em{text-align:left}
+.evb-qc .qm{margin-top:8px;font-size:12px;font-weight:700;line-height:1.5}
+.evb-qc .qm span{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:99px;margin-right:6px}
+.evb-qc .qm b{font-size:14px}
+.evb-qc .qm small{display:block;font-size:10px;font-weight:500;opacity:.75}
+body.qc .rh h3[data-qc]:after,body.qc .race>header h3[data-qc]:after,body.qc .ven .vn b[data-qc]:after{content:attr(data-qc);display:inline-block;margin-left:8px;vertical-align:4px;font:900 11px/1 "Noto Sans JP",sans-serif;padding:4px 8px 4px 22px;border-radius:99px;background-repeat:no-repeat;background-position:6px 50%;background-size:13px 7px}
+/* 前夜の動画の開始画面 */
+#qceve{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans JP",sans-serif}
+#qceve video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#qceve .ev-start{position:relative;text-align:center;padding:24px}
+#qceve .tia{width:96px;height:52px;display:block;margin:0 auto 14px}
+#qceve .ev-k{font:900 13px/1 "Zen Kaku Gothic New","Noto Sans JP",serif;letter-spacing:.34em}
+#qceve .ev-t{font:900 44px/1.1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:14px 0 8px;letter-spacing:.06em}
+#qceve .ev-s{font-size:15px;font-weight:700}
+#qceve .ev-play{margin:28px auto 10px;display:flex;align-items:center;justify-content:center;gap:10px;min-width:230px;min-height:64px;border:0;border-radius:999px;font:900 20px "Noto Sans JP",sans-serif;cursor:pointer}
+#qceve .ev-play i{font-style:normal;font-size:22px}
+#qceve .ev-note{font-size:12.5px}
+#qceve .ev-later{margin-top:18px;background:transparent;border:0;font:700 14px "Noto Sans JP",sans-serif;text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
+#qceve .ev-x{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2;width:48px;height:48px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+#qceve .ev-end{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:10px;justify-content:center}
+#qceve .ev-end button{min-height:52px;padding:0 20px;border-radius:999px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
+#qceve [hidden]{display:none!important}
+
+/* 案A「夜の女王」ワインレッド×ローズゴールド×パール（住之江のナイターに合わせて夜の色） */
+body.qc .appbar{background:linear-gradient(125deg,#2c0619,#5a0f33 45%,#7f1d4b 80%,#93315c)}
+body.qc .appbar:before{content:"";position:absolute;inset:0 0 20px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 70'><path d='M24 10l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z' fill='%23ffe6dc' opacity='.85'/><path d='M120 36l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffffff' opacity='.7'/><circle cx='70' cy='18' r='1.3' fill='%23fff' opacity='.6'/><circle cx='146' cy='10' r='1' fill='%23ffe6dc' opacity='.8'/><circle cx='96' cy='56' r='1.1' fill='%23fff' opacity='.5'/></svg>") right 6px top 4px/180px 79px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 70'><path d='M24 10l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z' fill='%23ffe6dc' opacity='.85'/><path d='M120 36l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffffff' opacity='.7'/><circle cx='70' cy='18' r='1.3' fill='%23fff' opacity='.6'/><circle cx='146' cy='10' r='1' fill='%23ffe6dc' opacity='.8'/><circle cx='96' cy='56' r='1.1' fill='%23fff' opacity='.5'/></svg>") left 34% top 26px/130px 57px no-repeat;pointer-events:none}
+body.qc .appbar .wrap:after{content:"";position:absolute;left:-4px;right:-4px;bottom:-6px;height:9px;background:radial-gradient(circle at 50% 45%,#fff 0 1.2px,#fbefe9 1.8px,#e9cfc6 3px,transparent 3.6px) 0 0/11px 9px repeat-x;opacity:.9;pointer-events:none}
+body.qc .brand i{background:linear-gradient(120deg,#c98a78,#f6d2c4 50%,#e0a796);color:#4a0c2a}
+body.qc .hsub{color:#f7d9cf}
+body.qc .tabs a{background:#ffffff1c;color:#fff}
+body.qc .tabs a[aria-current]{background:linear-gradient(120deg,#e7b3a1,#fbe3d9);color:#5a0f33}
+body.qc .menu-btn{background:#f6d2c42e;color:#fbe3d9}
+body.qc .drawer>header{background:linear-gradient(125deg,#2c0619,#7f1d4b)}
+body.qc .drawer .dgrp{color:#9c3d63}
+body.qc-pre .gpb.evb-qc,body.qc .gpb.evb-qc{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'><path d='M5 28 9 11l10 9 13-17 13 17 10-9 4 17z' fill='%23ffffff' opacity='.10'/></svg>") right -14px bottom -18px/150px 80px no-repeat,radial-gradient(120% 140% at 0 0,#7f1d4b,#4a0c2a 55%,#2c0619);color:#fff;box-shadow:0 0 0 1.5px #e7b3a1,0 6px 18px #4a0c2a33}
+.evb-qc .tia{fill:#f0c4b4}.evb-qc .tia .g{fill:#fff}
+.evb-qc .qk{color:#f0c4b4}
+.evb-qc .qn{background:#ffffff1f;color:#fbe3d9}
+.evb-qc .qs{color:#f3cfc3}
+.evb-qc .qcnt{background:linear-gradient(120deg,#e7b3a1,#fbe3d9 55%,#e0a796);color:#4a0c2a}
+.evb-qc .qp{border-top:1px dashed #f0c4b455}
+.evb-qc .ql{color:#f0c4b4}
+.evb-qc .qp li{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 1px #f0c4b440}
+.evb-qc .qp li i{background:linear-gradient(135deg,#fff,#f3dcd4 60%,#d9b3a6);color:#5a0f33}
+.evb-qc .qp li:first-child i{background:linear-gradient(135deg,#fff3cf,#f3c96b);color:#4a0c2a}
+.evb-qc .qr{background:#fff;color:#4a0c2a}
+.evb-qc .qr b{color:#a12a5c}
+.evb-qc .qr.none{background:#ffffff14;color:#fff}
+.evb-qc .qm{color:#fbe3d9}.evb-qc .qm span{background:#e7b3a1;color:#4a0c2a}.evb-qc .qm b{color:#fff}
+body.qc .rhc{box-shadow:0 0 0 2px #e7b3a1,0 4px 12px #5a0f3324}
+body.qc .rh small{color:#a12a5c}
+body.qc .rh h3[data-qc]:after,body.qc .race>header h3[data-qc]:after,body.qc .ven .vn b[data-qc]:after{background-color:#5a0f33;color:#fbe3d9;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 34'><path d='M5 28 9 11l10 9 13-17 13 17 10-9 4 17z' fill='%23f0c4b4'/><rect x='5' y='28' width='54' height='5' fill='%23f0c4b4'/></svg>")}
+body.qc .paybar{background:linear-gradient(120deg,#3a0820,#6b1640)}
+body.qc .paybar:before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%233a0820'/></svg>") center/100% 100% no-repeat}
+body.qc .paybar .hit b{color:#fbd9cc}
+#qceve{background:radial-gradient(120% 80% at 50% 28%,#8a2453,#4a0c2a 55%,#1c0310);color:#fff}
+#qceve video{background:#1c0310}
+#qceve .tia{fill:#f0c4b4;filter:drop-shadow(0 0 14px #f0c4b4aa)}#qceve .tia .g{fill:#fff}
+#qceve .ev-k{color:#f0c4b4}
+#qceve .ev-t{background:linear-gradient(180deg,#fff,#fbe3d9 45%,#e0a796);-webkit-background-clip:text;background-clip:text;color:transparent}
+#qceve .ev-s{color:#f7e3dc}
+#qceve .ev-play{background:linear-gradient(120deg,#e0a796,#fbe3d9 50%,#e7b3a1);color:#4a0c2a;box-shadow:0 0 0 4px #f0c4b433,0 6px 22px #0007}
+#qceve .ev-note{color:#e9c9c0}#qceve .ev-later{color:#f7e3dc}
+#qceve .ev-x{border:2px solid #ffffff66;background:#0009;color:#fff}
+#qceve .ev-end .again{background:#0009;color:#fff;border:2px solid #ffffff88}
+#qceve .ev-end .go{background:linear-gradient(120deg,#e0a796,#fbe3d9);color:#4a0c2a;border:0}
+</style>
 </head>
 <body>
 <header class="appbar">
@@ -1107,85 +1200,134 @@ document.getElementById('foot').textContent = `v${C.version}・ページ作成 $
 const checkNew = () => { if (document.visibilityState !== 'visible') return;
   // 鍵（Face ID）の時間が切れていたら（401）、読み直して Face ID の画面を出す
   fetch('stamp.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (r.status === 401) { location.reload(); return null; } return r.ok ? r.json() : null; }).then(j => {
-    if (j && j.built && j.built !== D.built && drw.hidden && !document.getElementById('gpeve')) location.reload(); }).catch(() => {}); };
+    if (j && j.built && j.built !== D.built && drw.hidden && !document.querySelector('.ev-ov')) location.reload(); }).catch(() => {}); };
 setInterval(checkNew, 60000);
 document.addEventListener('visibilitychange', checkNew);
 window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
 }
 </script>
 <script>
-/* グランプリ期間の特別デザイン。日本時間の日付で自動に切り替え、期間が終わったら元に戻る */
+/* 大きいレースの特別デザイン（型）。BIG に大会を1つ足すだけで、日本時間の日付で自動に切り替わり、終わったら元に戻る。
+   共通にするのは仕組みだけ（日付の判定・帯・会場のレースの印・前夜の動画の出し方）。
+   見た目（色・帯の形・印・前夜の動画）は大会ごとに別に作る：CSS は body.<id> / body.<id>-pre、帯の中身は BAND[<band>]、前夜の画面は #<eve.el>（2026-12-05） */
 (() => {
-  const EV = [{name: 'グランプリ', venue: '大村', jcd: 24, start: '2026-12-15', end: '2026-12-20', pre: 7}];
+  const BIG = [
+    {id: 'gp', name: 'グランプリ', venue: '大村', jcd: 24, start: '2026-12-15', end: '2026-12-20', pre: 7, band: 'gp', mark: 'グランプリ',
+     eve: {day: '2026-12-14', key: 'gp-eve-2026', el: 'gpeve', src: 'videos/gp_eve.mp4?v=1', poster: 'videos/gp_eve.jpg?v=1',
+           k: 'GRAND PRIX', t: '開幕前夜', s: '明日 12月15日、大村で開幕', len: '約45秒', label: 'グランプリ開幕前夜の動画',
+           menu: '前夜の動画を試す', menuSub: '12月14日に、みんなの画面に1回だけ出る動画'}},
+    {id: 'qc', name: 'クイーンズクライマックス', venue: '住之江', jcd: 12, start: '2026-12-26', end: '2026-12-31', pre: 5, band: 'qc', mark: 'QC', th: '第15回',
+     night: true, players: ['遠藤エミ', '川野芽唯', '守屋美穂', '田口節子', '鎌倉涼', '西橋奈未', '三浦永理', '平山智加', '小野生奈', '高憧四季', '小芦るり華', '渡邉優美'], memo: {in1: 57.9, all: 55.0, span: '2025年12月〜2026年11月・当サイト集計'},
+     eve: {day: '2026-12-25', key: 'qc-eve-2026', el: 'qceve', src: 'videos/qc_eve.mp4?v=1', poster: 'videos/qc_eve.jpg?v=1',
+           deco: '<svg class="tia" viewBox="0 0 64 34" aria-hidden="true"><path d="M5 28 9 11l10 9 13-17 13 17 10-9 4 17z"/><circle cx="9" cy="10" r="2.6"/><circle cx="32" cy="3.4" r="3.2"/><circle cx="55" cy="10" r="2.6"/><path class="g" d="M32 13l2.4 4.6-2.4 4.6-2.4-4.6z"/><rect x="5" y="28" width="54" height="4" rx="2"/></svg>', k: 'QUEENS CLIMAX', t: '女王決定戦', s: 'あす 12月26日、住之江で開幕', len: '約40秒', label: 'クイーンズクライマックス開幕前夜の動画',
+           menu: 'QCの前夜の動画を試す', menuSub: '12月25日に、みんなの画面に1回だけ出る動画'}},
+  ];
   const t = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const dd = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
   const md = s => `${Number(s.slice(5, 7))}月${Number(s.slice(8))}日`;
-  const e = EV.find(x => dd(t, x.start) <= x.pre && t <= x.end);
+  // その日のレース（ページに入っている予想データ）。帯で「今日のおすすめ」を出す大会だけが使う
+  let RACES = null;
+  const races = () => RACES || (RACES = (() => { try { return JSON.parse(document.getElementById('data').textContent).live.races || []; } catch (x) { return []; } })());
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  // 帯の中身（大会ごとに形を変える）。s は日付から出した状態
+  const BAND = {
+    gp: (e, s) => {
+      const k = s.on ? 'GRAND PRIX' : 'COMING SOON';
+      const title = s.on ? (s.left === 0 ? `今日は${e.name}優勝戦` : `${e.name}開催中`) : `もうすぐ${e.name}`;
+      const sub = s.on ? `${e.venue}・${s.nth}日目（全${s.days}日）` : `${md(e.start)}開幕・${e.venue}`;
+      const cnt = s.on ? (s.left === 0 ? '<span>優勝戦</span><i>今日</i>' : `<span>優勝戦まで</span><i>あと${s.left}<small>日</small></i>`)
+                       : `<span>開幕まで</span><i>あと${s.toOpen}<small>日</small></i>`;
+      return {title, html: `<div class="gl"><span class="gk">${k}</span><b class="gt">${title}</b><span class="gs">${sub}</span></div><div class="gc">${cnt}</div>`};
+    },
+    qc: (e, s) => {
+      // 女王決定戦の帯：ティアラ＋タイトル、日程、（開幕前）出場12人 /（期間中）今日の住之江のおすすめと住之江メモ
+      const title = s.on ? (s.left === 0 ? '今日は女王の優勝戦' : '女王決定戦、開催中') : 'もうすぐ女王決定戦';
+      const sub = s.on ? `${e.venue}・${s.nth}日目／全${s.days}日${e.night ? '・ナイター' : ''}` : `${md(e.start)}開幕・${e.venue}${e.night ? '（ナイター）' : ''}`;
+      const cnt = s.on ? (s.left === 0 ? '<b>今日</b>優勝戦' : `優勝戦まで<b>${s.left}</b>日`) : `開幕まで<b>${s.toOpen}</b>日`;
+      let body = '';
+      if (!s.on) {
+        body = `<div class="qp"><span class="ql">出場する12人</span><ol>${e.players.map((n, i) => `<li><i>${i + 1}</i>${esc(n)}</li>`).join('')}</ol></div>`;
+      } else {
+        const now = new Date(Date.now() + 9 * 3600e3).toISOString().slice(11, 16);
+        const rs = races().filter(r => Number(r.jcd) === e.jcd);
+        const rec = rs.filter(r => r.state === 'bet'), next = rec.filter(r => r.deadline > now);
+        const n = next[0];
+        body = rs.length ? (rec.length
+          ? `<a class="qr" href="#r-${e.jcd}-${n ? n.rno : rec[rec.length - 1].rno}"><span>今日の${e.venue}のおすすめ</span><b>${rec.length}<small>R</small></b><em>${n ? `次は ${esc(n.rno)}R・締切 ${esc(n.deadline)}` : '今日の分は締切済み'}</em><i aria-hidden="true">›</i></a>`
+          : `<div class="qr none"><span>今日の${e.venue}のおすすめ</span><em>${rs.every(r => r.state !== 'waiting') ? 'なし（自信度が足りず見送り）' : 'これから出ます'}</em></div>`) : '';
+        body += `<div class="qm"><span>${e.venue}メモ</span>1号艇の1着率 <b>${e.memo.in1}%</b>（全国 ${e.memo.all}%）<small>${e.memo.span}</small></div>`;
+      }
+      return {title, html: `<div class="qh"><svg class="tia" viewBox="0 0 64 34" aria-hidden="true"><path d="M5 28 9 11l10 9 13-17 13 17 10-9 4 17z"/><circle cx="9" cy="10" r="2.6"/><circle cx="32" cy="3.4" r="3.2"/><circle cx="55" cy="10" r="2.6"/><path class="g" d="M32 13l2.4 4.6-2.4 4.6-2.4-4.6z"/><rect x="5" y="28" width="54" height="4" rx="2"/></svg><span class="qk">QUEENS CLIMAX</span><span class="qn">${e.th}</span></div>
+<div class="qmain"><div class="qtt"><b class="qt">${title}</b><span class="qs">${sub}</span></div><div class="qcnt">${cnt}</div></div>${body}`};
+    },
+  };
+  const pick = () => {
+    const on = BIG.find(x => x.start <= t && t <= x.end);
+    if (on) return on;
+    return BIG.filter(x => t < x.start && dd(t, x.start) <= x.pre).sort((a, b) => a.start < b.start ? -1 : 1)[0];
+  };
+  const e = pick();
   const box = document.getElementById('gpb');
-  if (!e || !box) return;
-  const on = t >= e.start, left = dd(t, e.end), nth = dd(e.start, t) + 1, toOpen = dd(t, e.start);
-  document.body.classList.add(on ? 'gp' : 'gp-pre');
-  const k = on ? 'GRAND PRIX' : 'COMING SOON';
-  const title = on ? (left === 0 ? `今日は${e.name}優勝戦` : `${e.name}開催中`) : `もうすぐ${e.name}`;
-  const sub = on ? `${e.venue}・${nth}日目（全${dd(e.start, e.end) + 1}日）` : `${md(e.start)}開幕・${e.venue}`;
-  const cnt = on ? (left === 0 ? '<span>優勝戦</span><i>今日</i>' : `<span>優勝戦まで</span><i>あと${left}<small>日</small></i>`)
-                 : `<span>開幕まで</span><i>あと${toOpen}<small>日</small></i>`;
-  box.innerHTML = `<div class="gl"><span class="gk">${k}</span><b class="gt">${title}</b><span class="gs">${sub}</span></div><div class="gc">${cnt}</div>`;
-  box.setAttribute('aria-label', title);
-  if (!on) return;
-  const mark = () => document.querySelectorAll(`[id^="r-${e.jcd}-"] h3:not([data-gp]), .rhc h3:not([data-gp])`).forEach(h => {
-    if (h.closest(`[id^="r-${e.jcd}-"]`) || h.textContent.trim().startsWith(e.venue + ' ')) h.dataset.gp = e.name;
-  }) || document.querySelectorAll('.ven .vn b:not([data-gp])').forEach(b => { if (b.textContent.trim() === e.venue) b.dataset.gp = e.name; });
-  mark(); new MutationObserver(mark).observe(document.querySelector('main'), {childList: true, subtree: true});
-})();
-</script>
-<script>
-/* グランプリ開幕の前日（日本時間）に、その端末で最初にサイトを開いたとき（ログイン直後を含む）、全画面で煽り動画を出す。
-   音つきで見てもらうため、まず開始画面を出し、タップで音つき再生する（ブラウザが許せば最初から音つきで始まる）。
-   閉じるか再生を始めたら、その端末では二度と自動では出さない。持ち主はメニューの「前夜の動画を試す」からいつでも試せる（2026-12-05） */
-(() => {
-  const EVE = {day: '2026-12-14', key: 'gp-eve-2026', src: 'videos/gp_eve.mp4?v=1', poster: 'videos/gp_eve.jpg?v=1',
-               k: 'GRAND PRIX', t: '開幕前夜', s: '明日 12月15日、大村で開幕'};
-  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const seen = () => { try { return localStorage.getItem(EVE.key) === '1'; } catch (e) { return false; } };
-  const mark = () => { try { localStorage.setItem(EVE.key, '1'); } catch (e) {} };
-  const open = test => {
-    if (document.getElementById('gpeve')) return;
+  if (e && box) {
+    const on = t >= e.start;
+    const s = {on, left: dd(t, e.end), nth: dd(e.start, t) + 1, toOpen: dd(t, e.start), days: dd(e.start, e.end) + 1};
+    document.body.classList.add(on ? e.id : e.id + '-pre');
+    if (e.band !== 'gp') box.classList.add('evb-' + e.band);
+    const draw = () => { const b = BAND[e.band](e, s); box.innerHTML = b.html; box.setAttribute('aria-label', b.title); };
+    draw();
+    if (on) {
+      if (e.band !== 'gp') setInterval(draw, 60000);
+      const mark = () => document.querySelectorAll(`[id^="r-${e.jcd}-"] h3:not([data-${e.id}]), .rhc h3:not([data-${e.id}])`).forEach(h => {
+        if (h.closest(`[id^="r-${e.jcd}-"]`) || h.textContent.trim().startsWith(e.venue + ' ')) h.dataset[e.id] = e.mark;
+      }) || document.querySelectorAll(`.ven .vn b:not([data-${e.id}])`).forEach(b => { if (b.textContent.trim() === e.venue) b.dataset[e.id] = e.mark; });
+      mark(); new MutationObserver(mark).observe(document.querySelector('main'), {childList: true, subtree: true});
+    }
+  }
+  /* 開幕の前日（日本時間）に、その端末で最初にサイトを開いたとき（ログイン直後を含む）、全画面で煽り動画を出す。
+     音つきで見てもらうため、まず開始画面を出し、タップで音つき再生する（ブラウザが許せば最初から音つきで始まる）。
+     閉じるか再生を始めたら、その端末では二度と自動では出さない。持ち主はメニューの「…前夜の動画を試す」からいつでも試せる */
+  const seen = v => { try { return localStorage.getItem(v.key) === '1'; } catch (x) { return false; } };
+  const markSeen = v => { try { localStorage.setItem(v.key, '1'); } catch (x) {} };
+  const open = (v, test) => {
+    if (document.querySelector('.ev-ov')) return;
     const d = document.createElement('div');
-    d.id = 'gpeve'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'グランプリ開幕前夜の動画');
+    d.id = v.el; d.className = 'ev-ov'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', v.label);
     d.innerHTML = `<button class="ev-x" type="button" aria-label="閉じる">✕</button>
-<video playsinline preload="metadata" poster="${EVE.poster}" hidden><source src="${EVE.src}" type="video/mp4"></video>
-<div class="ev-start"><div class="ev-k">${EVE.k}</div><div class="ev-t">${EVE.t}</div><div class="ev-s">${EVE.s}</div>
-<button class="ev-play" type="button"><i>▶</i>タップで再生</button><div class="ev-note">約45秒・音が出ます${test ? '（持ち主のお試し）' : ''}</div>
+<video playsinline preload="metadata" poster="${v.poster}" hidden><source src="${v.src}" type="video/mp4"></video>
+<div class="ev-start">${v.deco || ''}<div class="ev-k">${v.k}</div><div class="ev-t">${v.t}</div><div class="ev-s">${v.s}</div>
+<button class="ev-play" type="button"><i>▶</i>タップで再生</button><div class="ev-note">${v.len}・音が出ます${test ? '（持ち主のお試し）' : ''}</div>
 <button class="ev-later" type="button">あとで見る</button></div>
 <div class="ev-end" hidden><button class="again" type="button">もう一度見る</button><button class="go" type="button">予想を見る</button></div>`;
     document.body.appendChild(d);
-    const v = d.querySelector('video'), st = d.querySelector('.ev-start'), en = d.querySelector('.ev-end');
-    const close = () => { if (!test) mark(); v.pause(); d.remove(); document.documentElement.style.overflow = ''; };
-    const play = () => { st.hidden = true; en.hidden = true; v.hidden = false; v.muted = false; if (!test) mark();
-      const p = v.play(); if (p) p.catch(() => { v.hidden = true; st.hidden = false; }); };
+    const vd = d.querySelector('video'), st = d.querySelector('.ev-start'), en = d.querySelector('.ev-end');
+    const close = () => { if (!test) markSeen(v); vd.pause(); d.remove(); document.documentElement.style.overflow = ''; };
+    const play = () => { st.hidden = true; en.hidden = true; vd.hidden = false; vd.muted = false; if (!test) markSeen(v);
+      const p = vd.play(); if (p) p.catch(() => { vd.hidden = true; st.hidden = false; }); };
     document.documentElement.style.overflow = 'hidden';
     d.querySelector('.ev-x').onclick = close;
     d.querySelector('.ev-later').onclick = close;
     d.querySelector('.ev-play').onclick = play;
-    d.querySelector('.again').onclick = () => { v.currentTime = 0; play(); };
+    d.querySelector('.again').onclick = () => { vd.currentTime = 0; play(); };
     d.querySelector('.go').onclick = close;
-    v.addEventListener('ended', () => { en.hidden = false; });
-    v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
-    d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    vd.addEventListener('ended', () => { en.hidden = false; });
+    vd.addEventListener('click', () => { if (vd.paused) vd.play().catch(() => {}); else vd.pause(); });
+    d.addEventListener('keydown', x => { if (x.key === 'Escape') close(); });
     // ブラウザが許すなら、最初から音つきで始める（許さないときは開始画面のまま、タップを待つ）
-    if (!test) { v.muted = false; const p = v.play(); if (p) p.then(() => { st.hidden = true; v.hidden = false; mark(); }).catch(() => {}); }
+    if (!test) { vd.muted = false; const p = vd.play(); if (p) p.then(() => { st.hidden = true; vd.hidden = false; markSeen(v); }).catch(() => {}); }
     d.querySelector('.ev-play').focus();
   };
-  // 持ち主だけ（管理ページへのリンクがメニューにある人）に、試すための項目をメニューに足す
+  // 持ち主だけ（管理ページへのリンクがメニューにある人）に、試すための項目をメニューに足す（前夜の日まで）
   const adm = document.querySelector('#drawer a[href^="/_auth/a/"]');
-  if (adm && today <= EVE.day) {
-    const a = document.createElement('a'); a.href = '#'; a.id = 'gpeve-try';
-    a.innerHTML = '<span>前夜の動画を試す<small>12月14日に、みんなの画面に1回だけ出る動画</small></span>';
-    a.onclick = e => { e.preventDefault(); const c = document.querySelector('#drawer .close'); if (c) c.click(); open(true); };
-    adm.after(a);
-  }
-  if (today === EVE.day && !seen()) open(false);
+  let after = adm;
+  BIG.filter(x => x.eve && t <= x.eve.day).forEach(x => {
+    if (!after) return;
+    const a = document.createElement('a'); a.href = '#'; a.id = x.eve.el + '-try';
+    a.innerHTML = `<span>${x.eve.menu}<small>${x.eve.menuSub}</small></span>`;
+    a.onclick = ev => { ev.preventDefault(); const c = document.querySelector('#drawer .close'); if (c) c.click(); open(x.eve, true); };
+    after.after(a); after = a;
+  });
+  const ve = BIG.find(x => x.eve && x.eve.day === t);
+  if (ve && !seen(ve.eve)) open(ve.eve, false);
 })();
 </script>
 </body>
