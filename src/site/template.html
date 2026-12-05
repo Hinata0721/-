@@ -881,7 +881,7 @@ function histGroups(xs, bet, id){
   const head = `<tr><th>レース</th><th>${bet ? '予想' : '参考予想'}</th><th>結果</th></tr>`, nc = 3;
   const pcell = x => { const cs = x.combos || [], i = x.result ? cs.indexOf(x.result) : -1;
     const t = i >= 0 ? tierAt(i + 1) : '';
-    return i >= 0 ? `${boats(x.result)}<span class="pk hit">的中した目・<span class="htier ${t}">${TSYM[t]}${t}</span></span>` : cs.length ? `${boats(cs[0])}<span class="pk">1番目の目</span>` : '—'; };
+    return i >= 0 ? `${boats(x.result)}<span class="pk hit">的中した目・<span class="htier ${t}">${TSYM[t]}${t}</span></span>` : cs.length ? `${boats(cs[0])}<span class="pk">◎本命の目</span>` : '—'; };
   return `<div class="hg" data-hg="${id}">` + months.map(m => { const days = Object.keys(byM[m]).sort().reverse(), all = days.flatMap(d => byM[m][d]), mk = `${id}:${m}`;
     return `<details class="hmo" data-k="${mk}"${isOpen(mk, m === newestM) ? ' open' : ''}><summary><b>${Number(m.slice(0, 4))}年${Number(m.slice(5))}月</b><span>${cnt(all)}</span></summary><div class="hds">` +
       days.map(d => { const rs = byM[m][d].slice().reverse(), dk = `${id}:${d}`;
