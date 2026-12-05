@@ -550,7 +550,7 @@ body.qc .rh h3[data-qc]:after,body.qc .race>header h3[data-qc]:after,body.qc .ve
 #qceve .ev-end button{min-height:52px;padding:0 20px;border-radius:999px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
 #qceve [hidden]{display:none!important}
 
-/* 案A「夜の女王」ワインレッド×ローズゴールド×パール（住之江のナイターに合わせて夜の色） */
+/* 案A「夜の女王」ワインレッド×ローズゴールド×パール（住之江の薄暮〜夜に合わせた色） */
 body.qc .appbar{background:linear-gradient(125deg,#2c0619,#5a0f33 45%,#7f1d4b 80%,#93315c)}
 body.qc .appbar:before{content:"";position:absolute;inset:0 0 20px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 70'><path d='M24 10l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z' fill='%23ffe6dc' opacity='.85'/><path d='M120 36l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffffff' opacity='.7'/><circle cx='70' cy='18' r='1.3' fill='%23fff' opacity='.6'/><circle cx='146' cy='10' r='1' fill='%23ffe6dc' opacity='.8'/><circle cx='96' cy='56' r='1.1' fill='%23fff' opacity='.5'/></svg>") right 6px top 4px/180px 79px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 70'><path d='M24 10l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z' fill='%23ffe6dc' opacity='.85'/><path d='M120 36l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffffff' opacity='.7'/><circle cx='70' cy='18' r='1.3' fill='%23fff' opacity='.6'/><circle cx='146' cy='10' r='1' fill='%23ffe6dc' opacity='.8'/><circle cx='96' cy='56' r='1.1' fill='%23fff' opacity='.5'/></svg>") left 34% top 26px/130px 57px no-repeat;pointer-events:none}
 body.qc .appbar .wrap:after{content:"";position:absolute;left:-4px;right:-4px;bottom:-6px;height:9px;background:radial-gradient(circle at 50% 45%,#fff 0 1.2px,#fbefe9 1.8px,#e9cfc6 3px,transparent 3.6px) 0 0/11px 9px repeat-x;opacity:.9;pointer-events:none}
@@ -1217,10 +1217,22 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
            k: 'GRAND PRIX', t: '開幕前夜', s: '明日 12月15日、大村で開幕', len: '約45秒', label: 'グランプリ開幕前夜の動画',
            menu: '前夜の動画を試す', menuSub: '12月14日に、みんなの画面に1回だけ出る動画'}},
     {id: 'qc', name: 'クイーンズクライマックス', venue: '住之江', jcd: 12, start: '2026-12-26', end: '2026-12-31', pre: 5, band: 'qc', mark: 'QC', th: '第15回',
-     night: true, players: ['遠藤エミ', '川野芽唯', '守屋美穂', '田口節子', '鎌倉涼', '西橋奈未', '三浦永理', '平山智加', '小野生奈', '高憧四季', '小芦るり華', '渡邉優美'], memo: {in1: 57.9, all: 55.0, span: '2025年12月〜2026年11月・当サイト集計'},
-     eve: {day: '2026-12-25', key: 'qc-eve-2026', el: 'qceve', src: 'videos/qc_eve.mp4?v=1', poster: 'videos/qc_eve.jpg?v=1',
+     time: '薄暮', players: ['遠藤エミ', '川野芽唯', '守屋美穂', '田口節子', '鎌倉涼', '西橋奈未', '三浦永理', '平山智加', '小野生奈', '高憧四季', '小芦るり華', '渡邉優美'], memo: {in1: 57.9, all: 55.0, span: '2025年12月〜2026年11月・当サイト集計'},
+     eve: {day: '2026-12-25', key: 'qc-eve-2026', el: 'qceve', src: 'videos/qc_eve.mp4?v=2', poster: 'videos/qc_eve.jpg?v=1',
            deco: '<svg class="tia" viewBox="0 0 64 34" aria-hidden="true"><path d="M5 28 9 11l10 9 13-17 13 17 10-9 4 17z"/><circle cx="9" cy="10" r="2.6"/><circle cx="32" cy="3.4" r="3.2"/><circle cx="55" cy="10" r="2.6"/><path class="g" d="M32 13l2.4 4.6-2.4 4.6-2.4-4.6z"/><rect x="5" y="28" width="54" height="4" rx="2"/></svg>', k: 'QUEENS CLIMAX', t: '女王決定戦', s: 'あす 12月26日、住之江で開幕', len: '約40秒', label: 'クイーンズクライマックス開幕前夜の動画',
            menu: 'QCの前夜の動画を試す', menuSub: '12月25日に、みんなの画面に1回だけ出る動画'}},
+    // 2027年の予定（公式「令和8年度・令和9年度 SG競走及びプレミアムG1競走等の開催地決定」で確認、2026-12-05）。
+    // band: null の大会は専用デザインがまだ無いので、本番では何も出さない（使い回しで出さない）。
+    // 開幕の約1か月前に専用デザインの見本を作って見せ、OKが出たら band・eve などを足して出す
+    {id: 'cl27', name: 'ボートレースクラシック', grade: 'SG', venue: '唐津', jcd: 23, start: '2027-03-23', end: '2027-03-28', band: null},
+    {id: 'as27', name: 'ボートレースオールスター', grade: 'SG', venue: '大村', jcd: 24, start: '2027-05-25', end: '2027-05-30', time: 'ナイター', band: null},
+    {id: 'gc27', name: 'グランドチャンピオン', grade: 'SG', venue: '津', jcd: 9, start: '2027-06-22', end: '2027-06-27', band: null},
+    {id: 'oc27', name: 'オーシャンカップ', grade: 'SG', venue: '下関', jcd: 19, start: '2027-07-27', end: '2027-08-01', time: 'ナイター', band: null},
+    {id: 'mm27', name: 'ボートレースメモリアル', grade: 'SG', venue: '若松', jcd: 20, start: '2027-08-24', end: '2027-08-29', time: 'ナイター', band: null},
+    {id: 'db27', name: 'ボートレースダービー', grade: 'SG', venue: '多摩川', jcd: 5, start: '2027-10-26', end: '2027-10-31', band: null},
+    {id: 'cc27', name: 'チャレンジカップ', grade: 'SG', venue: '芦屋', jcd: 21, start: '2027-11-23', end: '2027-11-28', band: null},
+    {id: 'gp27', name: 'グランプリ', grade: 'SG', venue: '住之江', jcd: 12, start: '2027-12-14', end: '2027-12-19', time: 'ナイター', band: null},
+    {id: 'qc27', name: 'クイーンズクライマックス', grade: 'PG1', venue: '戸田', jcd: 2, start: '2027-12-26', end: '2027-12-31', band: null}, // 女王決定戦は12/28〜31、シリーズ戦を含めて12/26〜31
   ];
   const t = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const dd = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -1242,7 +1254,7 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
     qc: (e, s) => {
       // 女王決定戦の帯：ティアラ＋タイトル、日程、（開幕前）出場12人 /（期間中）今日の住之江のおすすめと住之江メモ
       const title = s.on ? (s.left === 0 ? '今日は女王の優勝戦' : '女王決定戦、開催中') : 'もうすぐ女王決定戦';
-      const sub = s.on ? `${e.venue}・${s.nth}日目／全${s.days}日${e.night ? '・ナイター' : ''}` : `${md(e.start)}開幕・${e.venue}${e.night ? '（ナイター）' : ''}`;
+      const sub = s.on ? `${e.venue}・${s.nth}日目／全${s.days}日${e.time ? '・' + e.time : ''}` : `${md(e.start)}開幕・${e.venue}${e.time ? `（${e.time}）` : ''}`;
       const cnt = s.on ? (s.left === 0 ? '<b>今日</b>優勝戦' : `優勝戦まで<b>${s.left}</b>日`) : `開幕まで<b>${s.toOpen}</b>日`;
       let body = '';
       if (!s.on) {
@@ -1262,9 +1274,10 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
     },
   };
   const pick = () => {
-    const on = BIG.find(x => x.start <= t && t <= x.end);
+    const ready = BIG.filter(x => x.band && BAND[x.band]); // 専用デザインのある大会だけ出す
+    const on = ready.find(x => x.start <= t && t <= x.end);
     if (on) return on;
-    return BIG.filter(x => t < x.start && dd(t, x.start) <= x.pre).sort((a, b) => a.start < b.start ? -1 : 1)[0];
+    return ready.filter(x => t < x.start && dd(t, x.start) <= x.pre).sort((a, b) => a.start < b.start ? -1 : 1)[0];
   };
   const e = pick();
   const box = document.getElementById('gpb');
