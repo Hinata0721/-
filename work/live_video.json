@@ -1,23 +1,9 @@
 {
  "day": "2026-12-05",
- "fetched_epoch": 1796454323.343177,
- "fetched": "16:05",
+ "fetched_epoch": 1796457984.573392,
+ "fetched": "17:06",
  "source": "https://boatcast.jp/assets/data/live.json",
  "venues": {
-  "びわこ": {
-   "page": "https://boatcast.jp/live/020531.html",
-   "title": "びわこG3 オールレディース ビーナスちゃんカップ 4日目 1〜12R",
-   "start": "10:00",
-   "youtube_id": "ws_pEpW86w0",
-   "page_ok": true
-  },
-  "徳山": {
-   "page": "https://boatcast.jp/live/020500.html",
-   "title": "徳山G1 徳山クラウン争奪戦開設73周年記念競走 3日目 1〜12R",
-   "start": "10:10",
-   "youtube_id": "LyCUc3DZdlQ",
-   "page_ok": true
-  },
   "下関": {
    "page": "https://boatcast.jp/live/020571.html",
    "title": "下関一般 MNBR下関8th ニッカン・コム杯準優進出バトル 最終日 1〜12R",
