@@ -145,6 +145,7 @@ export function loginPage(nonce, { ready, lockdown }) {
 <section class="card" id="v-first" hidden>
   <div class="steps"><i class="on"></i><i></i></div>
   <h1>利用の申請</h1>
+  <p class="note" id="invite-note" hidden>使い切りの招待リンクから開いています。Face IDで申請を完了し、持ち主の許可をお待ちください。</p>
   <p class="lead">このサイトは招待制です。名前かニックネームを入れて申請してください。ひなっちが許可すると使えるようになります。</p>
   <label for="nm">名前かニックネーム（20文字まで）</label>
   <input type="text" id="nm" maxlength="20" placeholder="例：たろう" autocomplete="nickname" enterkeyhint="next">
@@ -179,6 +180,8 @@ ${lockdown ? `<div class="note">ただいま一時的に止めています。し
 if(!canWebAuthn){$("#nowa").hidden=false;$("#go").disabled=true;$("#to-first").disabled=true}
 const show=id=>{for(const v of ["#v-face","#v-first","#v-reg","#v-sent"])$(v).hidden=(v!==id)};
 let loginOpt=null,regOpt=null;
+const invitation=new URLSearchParams(location.hash.slice(1)).get("invite");
+if(invitation!==null&&canWebAuthn){$("#invite-note").hidden=false;show("#v-first")}
 async function prep(){const j=await post("/_auth/login/options");if(j.options)loginOpt=j}
 prep();
 async function sent(name){$("#who").textContent=name||"";show("#v-sent");
@@ -209,7 +212,7 @@ $("#go").onclick=async()=>{const m=$("#m1");hush(m);
  catch(e){say(m,wnErr(e))}
  prep();};
 $("#nm-go").onclick=async()=>{const m=$("#m2");hush(m);const name=$("#nm").value.trim();if(!name){say(m,"名前かニックネームを入れてください。");return}
- $("#nm-go").disabled=true;const j=await post("/_auth/apply/options",{name});$("#nm-go").disabled=false;
+ $("#nm-go").disabled=true;const j=await post("/_auth/apply/options",invitation===null?{name}:{name,invite:invitation});$("#nm-go").disabled=false;
  if(j.options){regOpt=j;show("#v-reg");return}
  say(m,j.error||"うまくいきませんでした。")};
 $("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")$("#nm-go").click()});
@@ -217,7 +220,7 @@ $("#reg-go").onclick=async()=>{const m=$("#m3");hush(m);if(!regOpt){show("#v-fir
  const o=regOpt;
  try{const c=await navigator.credentials.create({publicKey:toCreate(o.options)});
   say(m,"申請しています…","info");const j=await post("/_auth/apply",{cid:o.cid,response:credJSON(c)});
-  if(j.ok){regOpt=null;hush(m);sent(j.name);return}
+  if(j.ok){regOpt=null;hush(m);if(invitation!==null)history.replaceState(null,"",location.pathname+location.search);sent(j.name);return}
   say(m,j.error||"申請できませんでした。最初からやり直してください。");regOpt=null;setTimeout(()=>show("#v-first"),1500)}
  catch(e){say(m,wnErr(e))}};
 `;
@@ -325,6 +328,15 @@ export function adminPage(nonce, base) {
   <div style="overflow-x:auto"><table><thead><tr><th>名前・ニックネーム</th><th>申請した日時</th><th class="hide-s">端末・場所</th><th></th></tr></thead><tbody id="rqs"></tbody></table></div>
   <p id="rq-none" style="color:var(--sub);font-size:14px;margin:8px 0 0" hidden>いま待っている申請はありません。</p>
   <div class="msg" id="m-rq" role="status"></div>
+  <div class="sep">使い切りの招待</div>
+  <p class="lead">有効期限は30分。相手が申請を完了すると無効になります。申請の許可は通常どおり必要です。</p>
+  <button class="btn ghost" id="invite-go">招待リンクを発行</button>
+  <div id="invite-result" hidden>
+    <label for="invite-url">招待リンク（送る相手にだけ共有）</label>
+    <input type="text" id="invite-url" readonly autocomplete="off" inputmode="none">
+    <button class="btn ghost small" id="invite-copy" type="button">コピー</button>
+  </div>
+  <div class="msg" id="m-invite" role="status"></div>
   <p style="font-size:13.5px;color:var(--sub);margin:12px 0 0">申請が来たときにこのスマホへ通知するには <a href="/_auth/notify">通知の設定</a> で「新しい申請」をオンにしてください（ホーム画面のアイコンから開いたときだけ使えます）。</p>
 </section>
 <section class="card">
@@ -366,7 +378,7 @@ const fmtD=t=>t?new Date(t).toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo",ye
 const show=main=>{$("#v-login").hidden=main;$("#v-main").hidden=!main};
 const td=(t,cls)=>{const e=document.createElement("td");if(cls)e.className=cls;if(t instanceof Node)e.appendChild(t);else e.textContent=t;return e};
 const tag=(t,c)=>{const s=document.createElement("span");s.className="tag "+c;s.textContent=t;return s};
-async function load(){const j=await post(B+"/data");if(j._status===401){show(false);return}show(true);
+async function load(){const j=await post(B+"/data");if(j._status===401){hideInvite();show(false);return}show(true);
  $("#k-dev").textContent=j.devices.filter(d=>!d.revoked).length;$("#k-ok").textContent=j.stats.ok24;$("#k-ng").textContent=j.stats.ng24;
  $("#ld-text").innerHTML=j.state.lockdown?'<span class="state-on">止めています。</span>持ち主以外はだれも開けません。':'<span class="state-off">ふだん通り</span>開いています。押すと、持ち主以外の全員がすぐ開けなくなります。';
  $("#ld-btn").textContent=j.state.lockdown?"止めるのをやめて、ふだん通りに戻す":"すぐ止める（持ち主以外を締め出す）";
@@ -408,7 +420,22 @@ $("#l-go").onclick=async()=>{const m=$("#m0");hush(m);const code=$("#totp").valu
   const j=await post(B+"/login",{cid:o.cid,response:credJSON(c),totp:code});
   if(j.ok){$("#totp").value="";load();return}say(m,j.error||"入れませんでした。")}
  catch(e){say(m,wnErr(e))}};
-$("#out").onclick=async()=>{await post(B+"/logout");show(false)};
+function hideInvite(){
+  $("#invite-url").value="";$("#invite-result").hidden=true;hush($("#m-invite"));
+}
+$("#invite-go").onclick=async()=>{
+  const b=$("#invite-go");b.disabled=true;hideInvite();
+  try{
+    const r=await act("invite",{},$("#m-invite"),"発行しました。30分以内に申請してもらってください。");
+    if(r&&r.inviteUrl){$("#invite-url").value=r.inviteUrl;$("#invite-result").hidden=false}
+  }finally{b.disabled=false}
+};
+$("#invite-copy").onclick=async()=>{
+  const f=$("#invite-url");if(!f.value)return;
+  try{await navigator.clipboard.writeText(f.value);say($("#m-invite"),"コピーしました。","ok")}
+  catch(e){f.focus();f.select();say($("#m-invite"),"選択したリンクをコピーしてください。","info")}
+};
+$("#out").onclick=async()=>{await post(B+"/logout");hideInvite();show(false)};
 $("#ld-btn").onclick=()=>act("lockdown",{on:$("#ld-btn").dataset.on==="1"},$("#m-ld"),"切り替えました。");
 $("#kick").onclick=()=>act("kick",{},$("#m-ld"),"全員をログアウトしました。");
 $("#rc-go").onclick=async()=>{const r=await act("codes",{},$("#m-rc"),"作り直しました。紙に書き写してください（この画面を閉じると二度と出ません）。");
