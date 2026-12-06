@@ -1,5 +1,5 @@
 """オリジナル展示（一周・まわり足・直線）を、場のサイトから控えめに集める（2026-12-03 ユーザーの依頼で開始。分析用で、予想・表示・購入には使わない）。
-- 対象は、利用条件と robots.txt を確かめ、ページにそのまま載っていると分かった場だけ（SOURCES）。浜名湖・宮島（転載・送信の禁止）と大村（選手コメントの利用禁止）は対象外。
+- 対象は、利用条件と robots.txt を確かめた場（SOURCES）。桐生・福岡は 2026-12-06 から試し（TRIAL、形が違えば1日3ページで止まる）。浜名湖・宮島（転載・送信の禁止）と大村（選手コメントの利用禁止）は対象外。
 - 取り方：締切の14分前〜2分後のレースだけ、1レース最大3回、1回の更新で最大6ページ、間を2秒あけ、curl の標準の名乗りで取る。
 - 残すのは、レース内の順位と、いちばん速い艇との差（秒）だけ。元のページやタイムそのもの・選手名は残さない（公開リポジトリのため）。
   出力: work/orig_tenji.jsonl（1行1レース）、work/orig_tenji_state.json（その日の取得回数）"""
@@ -8,7 +8,12 @@ ROOT = os.environ.get("YOSO_ROOT") or os.path.abspath(os.path.join(os.path.dirna
 W = ROOT + "/work"
 JST = dt.timezone(dt.timedelta(hours=9))
 # 場コード → そのレースのページ（race にレース番号）。調べた結果は docs/DATA_SPEC.md
-SOURCES = {11: "https://www.boatrace-biwako.jp/sp/index.php?page=yosou-cyokuzen&race={rno}"}
+SOURCES = {11: "https://www.boatrace-biwako.jp/sp/index.php?page=yosou-cyokuzen&race={rno}",
+           # 2026-12-06 追加（びわこと同じ作りのスマホ版。robots.txt は /sp/ を止めていない）。形が違う日は TRIAL_MISS 回で止める
+           1: "https://www.kiryu-kyotei.com/sp/index.php?page=yosou-cyokuzen&race={rno}",
+           22: "https://www.boatrace-fukuoka.com/sp/index.php?page=yosou-cyokuzen&race={rno}"}
+TRIAL = {1, 22}      # 読み取れることをまだ本物で確かめていない場
+TRIAL_MISS = 3       # その日、1つも読み取れないまま「見出しなし・形違い」がこの回数になったら、その日はその場を取りに行かない
 EXCLUDED = {6: "利用条件で転載・送信を禁止", 17: "利用条件で転載・送信を禁止", 24: "利用条件で選手コメントの利用を禁止"}
 MAX_PAGES, MAX_TRIES, BEFORE, AFTER = 6, 3, 14, 2
 ROW = re.compile(r"(?<![\d.])([1-6]) (\d{2,3}\.\d) (-?\d\.\d) (\d\.\d{2}|-) (\d{2}\.\d{2}|-) (\d\.\d{2}|-) (\d\.\d{2}|-)(?: \d\.\d)?(?![\d.])")
@@ -65,10 +70,12 @@ def main():
     try: st = json.load(open(sf))
     except Exception: st = {}
     if st.get("day") != day: st = dict(day=day, tries={}, done=[])
+    st.setdefault("miss", {})
     pages = 0; got = 0
     for r in sorted(live.get("races", []), key=lambda x: (x.get("deadline") or "", x["jcd"], x["rno"])):
         j, n, d = int(r["jcd"]), int(r["rno"]), r.get("deadline")
         if j not in SOURCES or not d: continue
+        if j in TRIAL and st["miss"].get(str(j), 0) >= TRIAL_MISS and not any(k.startswith(f"{j}-") for k in st["done"]): continue
         key = f"{j}-{n}"
         if key in st["done"] or st["tries"].get(key, 0) >= MAX_TRIES: continue
         hh, mm = map(int, d.split(":"))
@@ -82,6 +89,7 @@ def main():
             print(f"orig_tenji: {j}場{n}R 応答{code}"); continue
         rows, why = parse(h)
         if rows is None:
+            st["miss"][str(j)] = st["miss"].get(str(j), 0) + 1
             print(f"orig_tenji: {j}場{n}R まだ・形違い（{why}）"); continue
         if all(rows[w][k] is None for w in rows for k in ("lap", "turn", "straight")):
             print(f"orig_tenji: {j}場{n}R 未計測"); continue
