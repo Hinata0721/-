@@ -7,6 +7,7 @@ import datetime as dt, json, os, sys
 import pandas as pd
 ROOT = os.environ.get("YOSO_ROOT", os.getcwd())
 W = os.path.join(ROOT, "work")
+import livelog  # 記録は日ごとのファイルに分けてある（2026-12-06）。古い日→今日の順に読む
 THR = 0.75
 
 def k_tan():
@@ -17,7 +18,7 @@ def k_tan():
 
 def main():
     res = k_tan(); last = {}
-    for line in open(f"{W}/live_log.jsonl", encoding="utf-8"):
+    for line in livelog.lines("live_log"):
         d = json.loads(line)
         wp = d.get("win_probs")
         if not wp or len(wp) != 6 or d.get("model") == "noex": continue

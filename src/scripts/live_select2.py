@@ -7,12 +7,13 @@ import datetime as dt, json, os, sys
 ROOT = os.environ.get("YOSO_ROOT", os.getcwd())
 sys.path.insert(0, os.path.join(ROOT, "src", "scripts"))
 W = os.path.join(ROOT, "work")
+import livelog  # 記録は日ごとのファイルに分けてある（2026-12-06）。古い日→今日の順に読む
 JUDGE_DATES = ["2027-03-31", "2027-06-30"]; MIN_N = 300
 
 def main():
     from live_compare import k_results
     res = k_results(); last = {}; logged = 0
-    for line in open(f"{W}/live_log.jsonl", encoding="utf-8"):
+    for line in livelog.lines("live_log"):
         d = json.loads(line)
         if not isinstance(d.get("select2"), dict) or "go" not in d["select2"]: continue
         logged += 1

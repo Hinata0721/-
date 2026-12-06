@@ -8,11 +8,12 @@ import datetime as dt, json, os, sys
 ROOT = os.environ.get("YOSO_ROOT", os.getcwd())
 sys.path.insert(0, os.path.join(ROOT, "src", "scripts"))
 W = os.path.join(ROOT, "work")
+import livelog  # 記録は日ごとのファイルに分けてある（2026-12-06）。古い日→今日の順に読む
 
 def main():
     from live_compare import k_results
     res = k_results(); last = {}; logged = 0
-    for line in open(f"{W}/live_log.jsonl", encoding="utf-8"):
+    for line in livelog.lines("live_log"):
         d = json.loads(line)
         m = d.get("market15")
         if not isinstance(m, dict) or "go" not in m: continue

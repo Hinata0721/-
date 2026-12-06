@@ -12,6 +12,7 @@ sys.path.insert(0, ROOT + "/src/scripts")
 import parse
 
 W = ROOT + "/work"
+import livelog  # 記録は日ごとのファイルに分けてある（2026-12-06）。古い日→今日の順に読む
 LOG = f"{W}/live_log.jsonl"
 try:
     CFG_THR = json.load(open(f"{W}/engine_config.json"))["thr"]
@@ -32,10 +33,10 @@ def k_results(day):
     return {(r["jcd"], r["rno"]): r for r in races}
 
 def main():
-    if not os.path.exists(LOG):
+    if not os.path.exists(LOG) and not livelog.day_files("live_log"):
         json.dump(dict(races=[], summary=None), open(f"{W}/live_record.json", "w")); return
     last = {}
-    for line in open(LOG, encoding="utf-8"):
+    for line in livelog.lines("live_log"):
         d = json.loads(line); last[(d["day"], d["jcd"], d["rno"])] = d
     days = sorted({k[0] for k in last})
     res = {d: k_results(d) for d in days}

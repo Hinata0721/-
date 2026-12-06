@@ -20,6 +20,7 @@ ROOT = os.environ.get("YOSO_ROOT", os.getcwd())
 sys.path.insert(0, os.path.join(ROOT, "src", "scripts"))
 import reconcile
 W = f"{ROOT}/work"; MIN_RACES = 100; BUDGET = 2400
+import livelog  # 記録は日ごとのファイルに分けてある（2026-12-06）。古い日→今日の順に読む
 
 def mins(hhmm): h, m = map(int, hhmm.split(":")); return h * 60 + m
 
@@ -73,7 +74,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true"); a = ap.parse_args()
     cfg = json.load(open(f"{W}/engine_config.json"))
     last = {}
-    for line in open(f"{W}/live_log.jsonl", encoding="utf-8"):
+    for line in livelog.lines("live_log"):
         d = json.loads(line); last[(d["day"], d["jcd"], d["rno"])] = d
     res_cache, rows = {}, []
     for d in sorted(last.values(), key=lambda x: (x["day"], x.get("deadline") or "")):

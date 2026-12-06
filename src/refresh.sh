@@ -6,6 +6,8 @@ export YOSO_ROOT="$(pwd)"
 mkdir -p work
 exec > >(tee work/refresh.log) 2>&1
 echo "refresh start $(TZ=Asia/Tokyo date '+%F %T')"
+# 記録（live_log・odds_history）の今日と昨日より前の日を、日ごとのファイル（snapshots/）へ移す（2026-12-06。1つのファイルが大きくなりすぎないように）
+python3 src/scripts/livelog.py || echo "WARN livelog failed (続行。元のファイルのまま読める)"
 python3 src/scripts/daily_update.py || echo "WARN daily_update failed (続行。前回までのデータで予想)"
 # 番組表・成績のファイル（名前と大きさ）と parse.py が前回と同じで、解析済みのファイルが残っていれば解析を省く（更新を速くするため。2026-12-02）
 STAMP="$( { find raw/B raw/K -name '*.lzh' -printf '%f %s\n' | sort; md5sum src/scripts/parse.py; } | md5sum | cut -c1-32)"

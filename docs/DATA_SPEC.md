@@ -109,11 +109,11 @@
 
 | ファイル | 形式 | 書く人 | 中身 |
 |---|---|---|---|
-| `work/live_log.jsonl` | JSON Lines（1行＝1回の判定）、追記のみ | `predict.py`（10分ごと） | `{"day","jcd","rno","venue","state":"bet"/"skip","conf","combos":[12点],"version","at"}`。同じレースは最後の判定（締切前の最新）を採用 |
+| `work/live_log.jsonl` | JSON Lines（1行＝1回の判定）、追記のみ | `predict.py`（10分ごと） | `{"day","jcd","rno","venue","state":"bet"/"skip","conf","combos":[12点],"version","at"}`。同じレースは最後の判定（締切前の最新）を採用。今日と昨日の分だけここに残り、それより前の日は `snapshots/live_log/YYYY-MM-DD.jsonl` に日ごとに移る（2026-12-06〜、`livelog.py`。読むときは `livelog.lines("live_log")` で古い日→今日の順に1本として読む） |
 | `work/pred_detail/YYYY-MM-DD.json` | JSON（1日1ファイル、レースごとに上書き） | `predict.py`（各回） | `{"jcd-rno": {"at", "state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets":[{"combo","prob","tier","odds","ev","why"}], "explain":{...}}}`。予想を出した時点の全文（理由・展開予想・買い目ごとの理由・その時のオッズ）をそのまま残す（2026-12-03〜）。`live_log.jsonl` と同じレースを同じ時刻 `at` で書くので、締切前の最後の判定が残る。履歴で結果を押したときの表示に使う（`build_site.py` が履歴に出す行の分だけ `site/detail/日付.json` に写す） |
 | `work/day_results/YYYY-MM-DD.json` | JSON（1日1ファイル） | `day_results.py`（`reconcile.py` から各回） | `{"jcd-rno": {"tri", "tri_pay", "tri_pop", "at"}}`、まだ結果が出ていないレースは `{"tries", "last", "fetched"}`。予想を記録したレースだけ、締切8分後から公式の結果ページ（raceresult）を見て3連単の着順と払戻を残す（2026-12-03〜）。K ファイル（翌日）が出るまで `reconcile.py` が履歴の結果に使い、K ファイルが出たらそちらを優先 |
 | `work/live_record.json` | JSON | `reconcile.py`（10分ごと、前日以前の結果だけ照合） | `summary`（予想数・的中・的中率・回収率・見送り数、場別・自信度別、外れた理由）と直近300件の明細 |
-| `work/odds_history.jsonl` | JSON Lines | `predict.py` | 展示公開後のレースの3連単オッズ（全120通り）とその他オッズを、取得時刻つきで追記 |
+| `work/odds_history.jsonl` | JSON Lines | `predict.py` | 展示公開後のレースの3連単オッズ（全120通り）とその他オッズを、取得時刻つきで追記。今日と昨日より前の日は `snapshots/odds_history/YYYY-MM-DD.jsonl` に移る（2026-12-06〜） |
 
 - refresh.yml がこれらをリポジトリにコミットするので、履歴は Git に残る
 - 照合は公式の競走成績（K ファイル）で行う。当日分は日が終わってから（途中のファイルは使わない）
