@@ -1,0 +1,40 @@
+# 過去の直前情報（展示進入・展示ST・チルト・部品など）を、夜だけ少しずつ公式サイトから集める（2026-12-06〜、分析用。予想・表示は変えない）
+# 1回 1,600件（本番の1日分くらい）か85分まで。間は3秒以上・1件ずつ。断られたら止める（src/scripts/backfill_beforeinfo.py）
+name: backfill-beforeinfo
+on:
+  schedule:
+    - cron: "40 16 * * *"     # 日本時間 1:40（予想の更新が止まっている時間。4:36 からの学習し直しより前に終わる）
+  workflow_dispatch:
+    inputs:
+      max_pages: {description: "この回の最大件数", required: false, default: "1600"}
+permissions: {}
+concurrency:
+  group: backfill-beforeinfo
+  cancel-in-progress: false
+jobs:
+  collect:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      YOSO_ROOT: ${{ github.workspace }}
+      MAX_PAGES: ${{ inputs.max_pages || '1600' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 集める
+        run: |
+          [[ "$MAX_PAGES" =~ ^[0-9]{1,4}$ ]] && (( MAX_PAGES <= 1600 )) || { echo "max_pages は1600以下"; exit 1; }
+          pip install -q beautifulsoup4 lxml pandas
+          python3 src/scripts/backfill_beforeinfo.py
+      - name: コミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add data/beforeinfo_hist
+          git commit -m "過去の直前情報を集めた $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && break; sleep 15; done
