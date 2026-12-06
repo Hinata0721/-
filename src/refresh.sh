@@ -27,4 +27,14 @@ python3 src/scripts/miss_analysis.py || echo "WARN miss_analysis failed (続行)
 python3 src/scripts/build_site.py || { echo "ERROR build_site"; exit 1; }
 # 毎晩の学習し直し：日本時間4:35以降に始まった夜の回だけ動く（それ以外はすぐ終わる）。入れ替えは直近28日の比較で勝った時だけ
 timeout 160m python3 src/scripts/nightly_retrain.py || echo "WARN nightly_retrain failed (続行)"
+# 公開前の重さチェック（2026-12-06。履歴が重くなりすぎて iPhone の Safari が落ちたため）。スマホ幅で全ページを開いて測り、
+# 上限（部品の数・ページの高さ・いちばん大きい枠・メモリ・ページの大きさ・JSのエラー）を超えたらこの回は公開しない（今出ている版が残る）。
+# Chrome が無いなど測れないときは警告だけで通す。結果は ops/page_weight.json
+if command -v node >/dev/null 2>&1; then
+  PW=0; timeout 5m node src/scripts/check_page_weight.mjs site || PW=$?
+  if [ "$PW" = 3 ]; then echo "ERROR page_weight（重すぎるので公開しません。ops/page_weight.json を見てください）"; exit 1; fi
+  [ "$PW" = 0 ] || echo "WARN page_weight: チェックが最後まで動かなかったので通します（終了コード $PW）"
+else
+  echo "WARN page_weight: node が無いので重さチェックを飛ばします"
+fi
 echo "refresh done $(TZ=Asia/Tokyo date '+%F %T')"

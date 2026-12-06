@@ -49,6 +49,8 @@ def with_csp(html):
     meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="strict-origin-when-cross-origin">' % csp
     return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta, 1)
 
+HIST_INLINE_DAYS = 2  # 履歴の行をページに埋め込む日数（新しい日から）。それより前は site/hist/日付.json
+
 def pred_details(races):
     """履歴に出す行（おすすめ・見送りの参考予想それぞれ新しい50件）について、予想を出した時点の全文を work/pred_detail/日付.json から取り出す。
     履歴の行と同じ判定（同じ時刻 at）のものだけを使い、行に detail=True を付ける（ページはこの印がある行だけ detail/日付.json を読みにいく）。
@@ -105,8 +107,27 @@ def main():
     live = json.load(open(f"{W}/live_today.json")) if os.path.exists(f"{W}/live_today.json") else None
     out["live"] = live
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
-    out["live_record"] = rec
     det_out = pred_details(rec.get("races") or [])
+    # 履歴の全レースはページに埋め込まない（2026-12-06。日ごとに増え続け、1年で百数十MBになって iPhone の Safari が落ちる・公開の上限も超えるため）。
+    # ページには「日ごとの件数（index）」と新しい HIST_INLINE_DAYS 日分の行だけを入れ、それより前の日の行は hist/日付.json に分けて、日の欄を開いたときに読む。
+    # 行の中身・件数の数え方は変えない（ページ側の数え方と同じ：結果あり＝result が空でない、的中＝result が combos に入っている）
+    races_all = rec.get("races") or []
+    by_day = {}
+    for x in races_all:
+        by_day.setdefault(x.get("day"), []).append(x)
+    def _cnt(xs):
+        done = [x for x in xs if x.get("result")]
+        return [len(xs), len(done), sum(1 for x in done if x["result"] in (x.get("combos") or []))]
+    hist_days = {}
+    for day, xs in by_day.items():
+        if not day: continue
+        hist_days[day] = dict(b=_cnt([x for x in xs if x.get("state") == "bet"]),
+                              s=_cnt([x for x in xs if x.get("state") == "skip" and x.get("combos")]))
+    inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:])
+    rec_page = {k: v for k, v in rec.items() if k != "races"}
+    rec_page["races"] = [x for x in races_all if x.get("day") in inline]
+    rec_page["days"] = hist_days
+    out["live_record"] = rec_page
     out["video"] = json.load(open(f"{W}/live_video.json")) if os.path.exists(f"{W}/live_video.json") else None
     out["versions"] = json.load(open(f"{W}/versions.json"))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
@@ -134,6 +155,13 @@ def main():
     os.makedirs(ROOT + "/site/detail", exist_ok=True)
     for day, m in det_out.items():
         json.dump(m, open(f"{ROOT}/site/detail/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 開いたままのページが新しい版に気づくための目印
+    # 履歴の日ごとの行（ページに埋め込まない古い日の分も含めて全日）。履歴で日の欄を開いたとき・「予想を見る」のリンクから来たときに読む（2026-12-06）
+    if os.path.isdir(ROOT + "/site/hist"): _sh.rmtree(ROOT + "/site/hist")
+    os.makedirs(ROOT + "/site/hist", exist_ok=True)
+    for day, xs in by_day.items():
+        if not day: continue
+        json.dump(xs, open(f"{ROOT}/site/hist/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"),
+                  default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
     import shutil
     faq = open(ROOT + "/src/site/faq.html", encoding="utf-8").read()  # よくある質問（静的なページ）
     open(ROOT + "/site/faq.html", "w", encoding="utf-8").write(with_csp(faq))
