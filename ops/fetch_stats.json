@@ -1268,14 +1268,14 @@
   "refused_runs": 19
  },
  "2026-12-06": {
-  "runs": 74,
-  "pages": 821,
-  "ok_first": 772,
+  "runs": 75,
+  "pages": 831,
+  "ok_first": 782,
   "ok_after_retry": 0,
   "failed": 49,
   "by_kind": {
    "racelist": {
-    "pages": 99,
+    "pages": 101,
     "failed": 8,
     "retried_ok": 0
    },
@@ -1285,12 +1285,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 364,
+    "pages": 370,
     "failed": 40,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 113,
+    "pages": 115,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1485,7 +1485,7 @@
    "びわこ8R": "13:32（締切13:57）",
    "江戸川8R": "13:32（締切14:02）"
   },
-  "requests": 792,
+  "requests": 802,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 29,
