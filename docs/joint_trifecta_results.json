@@ -1,0 +1,1180 @@
+{
+  "folds": {
+    "A": {
+      "test_start": "2025-01-01",
+      "test_end": "2025-06-30",
+      "test_candidates": 22231,
+      "validation_misses": {
+        "n": 3312,
+        "hit": 2580,
+        "first_missing": 320,
+        "first_only": 208,
+        "first_second_only": 204,
+        "rank_14_20": 292,
+        "rank_21_30": 177,
+        "rank_31_plus": 263
+      },
+      "test_misses": {
+        "n": 3258,
+        "hit": 2628,
+        "first_missing": 265,
+        "first_only": 167,
+        "first_second_only": 198,
+        "rank_14_20": 260,
+        "rank_21_30": 158,
+        "rank_31_plus": 212
+      },
+      "training": {
+        "epoch": 4,
+        "validation_nll": 3.8279287945545635,
+        "temperature": 1.0,
+        "weight": 0.0,
+        "validation_blend_grid": [
+          {
+            "weight": 0.0,
+            "n": 3312,
+            "hits": 2580,
+            "spent": 13014000,
+            "payout": 11034750,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7789855072463768,
+            "roi": 0.847913785154449
+          },
+          {
+            "weight": 0.15,
+            "n": 3312,
+            "hits": 2578,
+            "spent": 13090700,
+            "payout": 11053630,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7783816425120773,
+            "roi": 0.844388000641677
+          },
+          {
+            "weight": 0.3,
+            "n": 3312,
+            "hits": 2580,
+            "spent": 13160900,
+            "payout": 11091420,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7789855072463768,
+            "roi": 0.8427554346587239
+          },
+          {
+            "weight": 0.5,
+            "n": 3312,
+            "hits": 2570,
+            "spent": 13265300,
+            "payout": 11129720,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7759661835748792,
+            "roi": 0.8390100487738686
+          },
+          {
+            "weight": 0.7,
+            "n": 3312,
+            "hits": 2565,
+            "spent": 13363100,
+            "payout": 11249330,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7744565217391305,
+            "roi": 0.8418203859882811
+          },
+          {
+            "weight": 1.0,
+            "n": 3312,
+            "hits": 2540,
+            "spent": 13508800,
+            "payout": 11275630,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7669082125603864,
+            "roi": 0.8346877590903707
+          }
+        ],
+        "keep_first_weight": 0.0,
+        "keep_first_validation_grid": [
+          {
+            "weight": 0.0,
+            "n": 3312,
+            "hits": 2580,
+            "spent": 13014000,
+            "payout": 11034750,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7789855072463768,
+            "roi": 0.847913785154449
+          },
+          {
+            "weight": 0.15,
+            "n": 3312,
+            "hits": 2580,
+            "spent": 13084000,
+            "payout": 11084200,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7789855072463768,
+            "roi": 0.8471568327728524
+          },
+          {
+            "weight": 0.3,
+            "n": 3312,
+            "hits": 2576,
+            "spent": 13149100,
+            "payout": 11072550,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7777777777777778,
+            "roi": 0.842076644028869
+          },
+          {
+            "weight": 0.5,
+            "n": 3312,
+            "hits": 2570,
+            "spent": 13234600,
+            "payout": 11098140,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7759661835748792,
+            "roi": 0.8385701116769679
+          },
+          {
+            "weight": 0.7,
+            "n": 3312,
+            "hits": 2559,
+            "spent": 13323000,
+            "payout": 11163980,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7726449275362319,
+            "roi": 0.8379479096299632
+          },
+          {
+            "weight": 1.0,
+            "n": 3312,
+            "hits": 2566,
+            "spent": 13456200,
+            "payout": 11305680,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7747584541062802,
+            "roi": 0.8401837071387167
+          }
+        ]
+      },
+      "models": {
+        "current_mix": {
+          "target18_day_rank_retrospective": {
+            "n": 3258,
+            "hits": 2628,
+            "spent": 12812800,
+            "payout": 10908790,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8066298342541437,
+            "roi": 0.8513978209290709
+          },
+          "validation_cutoff": {
+            "n": 3370,
+            "hits": 2713,
+            "spent": 13280500,
+            "payout": 11292800,
+            "days": 181,
+            "per_day": 18.61878453038674,
+            "hit_rate": 0.8050445103857566,
+            "roi": 0.8503294303678325
+          },
+          "validation_threshold": 0.7307564876973629,
+          "test_nll": 3.719785213470459,
+          "current_model_selected_races": {
+            "n": 3258,
+            "hits": 2628,
+            "spent": 12812800,
+            "payout": 10908790,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8066298342541437,
+            "roi": 0.8513978209290709
+          }
+        },
+        "joint_nn": {
+          "target18_day_rank_retrospective": {
+            "n": 3258,
+            "hits": 2519,
+            "spent": 13288800,
+            "payout": 11088280,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.7731737262124002,
+            "roi": 0.8344079224610198
+          },
+          "validation_cutoff": {
+            "n": 3484,
+            "hits": 2746,
+            "spent": 14228800,
+            "payout": 11985660,
+            "days": 181,
+            "per_day": 19.248618784530386,
+            "hit_rate": 0.788174512055109,
+            "roi": 0.8423521308894636
+          },
+          "validation_threshold": 0.7209653537720442,
+          "test_nll": 3.754366874694824,
+          "current_model_selected_races": {
+            "n": 3258,
+            "hits": 2598,
+            "spent": 13217700,
+            "payout": 11151620,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.7974217311233885,
+            "roi": 0.8436883875409489
+          }
+        },
+        "validation_blend": {
+          "target18_day_rank_retrospective": {
+            "n": 3258,
+            "hits": 2628,
+            "spent": 12812800,
+            "payout": 10908790,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8066298342541437,
+            "roi": 0.8513978209290709
+          },
+          "validation_cutoff": {
+            "n": 3370,
+            "hits": 2713,
+            "spent": 13280500,
+            "payout": 11292800,
+            "days": 181,
+            "per_day": 18.61878453038674,
+            "hit_rate": 0.8050445103857566,
+            "roi": 0.8503294303678325
+          },
+          "validation_threshold": 0.7307564876973629,
+          "test_nll": 3.719785213470459,
+          "current_model_selected_races": {
+            "n": 3258,
+            "hits": 2628,
+            "spent": 12812800,
+            "payout": 10908790,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8066298342541437,
+            "roi": 0.8513978209290709
+          }
+        },
+        "keep_first_blend": {
+          "target18_day_rank_retrospective": {
+            "n": 3258,
+            "hits": 2628,
+            "spent": 12812800,
+            "payout": 10908790,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8066298342541437,
+            "roi": 0.8513978209290709
+          },
+          "validation_cutoff": {
+            "n": 3370,
+            "hits": 2713,
+            "spent": 13280500,
+            "payout": 11292800,
+            "days": 181,
+            "per_day": 18.61878453038674,
+            "hit_rate": 0.8050445103857566,
+            "roi": 0.8503294303678325
+          },
+          "validation_threshold": 0.7307564876973629,
+          "test_nll": 3.719785213470459,
+          "current_model_selected_races": {
+            "n": 3258,
+            "hits": 2628,
+            "spent": 12812800,
+            "payout": 10908790,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8066298342541437,
+            "roi": 0.8513978209290709
+          }
+        }
+      },
+      "switched_oracle": {
+        "n": 3258,
+        "current_only": 72,
+        "joint_only": 42,
+        "both_hit": 2556,
+        "neither": 588
+      }
+    },
+    "B": {
+      "test_start": "2025-07-01",
+      "test_end": "2025-12-31",
+      "test_candidates": 23166,
+      "validation_misses": {
+        "n": 3258,
+        "hit": 2625,
+        "first_missing": 245,
+        "first_only": 174,
+        "first_second_only": 214,
+        "rank_14_20": 267,
+        "rank_21_30": 162,
+        "rank_31_plus": 204
+      },
+      "test_misses": {
+        "n": 3312,
+        "hit": 2622,
+        "first_missing": 265,
+        "first_only": 198,
+        "first_second_only": 227,
+        "rank_14_20": 251,
+        "rank_21_30": 180,
+        "rank_31_plus": 259
+      },
+      "training": {
+        "epoch": 5,
+        "validation_nll": 3.771983076345691,
+        "temperature": 0.9,
+        "weight": 0.15,
+        "validation_blend_grid": [
+          {
+            "weight": 0.0,
+            "n": 3258,
+            "hits": 2625,
+            "spent": 12865500,
+            "payout": 11018200,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8057090239410681,
+            "roi": 0.8564144417239905
+          },
+          {
+            "weight": 0.15,
+            "n": 3258,
+            "hits": 2636,
+            "spent": 12938900,
+            "payout": 11133450,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.809085328422345,
+            "roi": 0.8604634087905464
+          },
+          {
+            "weight": 0.3,
+            "n": 3258,
+            "hits": 2637,
+            "spent": 13018800,
+            "payout": 11123720,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8093922651933702,
+            "roi": 0.8544351245890558
+          },
+          {
+            "weight": 0.5,
+            "n": 3258,
+            "hits": 2623,
+            "spent": 13116800,
+            "payout": 11165680,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8050951503990178,
+            "roi": 0.8512503049524274
+          },
+          {
+            "weight": 0.7,
+            "n": 3258,
+            "hits": 2623,
+            "spent": 13212800,
+            "payout": 11236300,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8050951503990178,
+            "roi": 0.8504102082828772
+          },
+          {
+            "weight": 1.0,
+            "n": 3258,
+            "hits": 2593,
+            "spent": 13338300,
+            "payout": 11249360,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.7958870472682628,
+            "roi": 0.8433878380303337
+          }
+        ],
+        "keep_first_weight": 0.3,
+        "keep_first_validation_grid": [
+          {
+            "weight": 0.0,
+            "n": 3258,
+            "hits": 2625,
+            "spent": 12865500,
+            "payout": 11018200,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8057090239410681,
+            "roi": 0.8564144417239905
+          },
+          {
+            "weight": 0.15,
+            "n": 3258,
+            "hits": 2627,
+            "spent": 12917400,
+            "payout": 11064630,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8063228974831185,
+            "roi": 0.8565678851781319
+          },
+          {
+            "weight": 0.3,
+            "n": 3258,
+            "hits": 2632,
+            "spent": 12983300,
+            "payout": 11143470,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8078575813382444,
+            "roi": 0.8582925758474348
+          },
+          {
+            "weight": 0.5,
+            "n": 3258,
+            "hits": 2630,
+            "spent": 13061000,
+            "payout": 11195240,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.807243707796194,
+            "roi": 0.8571502947706914
+          },
+          {
+            "weight": 0.7,
+            "n": 3258,
+            "hits": 2624,
+            "spent": 13134200,
+            "payout": 11184230,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.805402087170043,
+            "roi": 0.8515349240913036
+          },
+          {
+            "weight": 1.0,
+            "n": 3258,
+            "hits": 2610,
+            "spent": 13253000,
+            "payout": 11260490,
+            "days": 181,
+            "per_day": 18.0,
+            "hit_rate": 0.8011049723756906,
+            "roi": 0.8496559269599336
+          }
+        ]
+      },
+      "models": {
+        "current_mix": {
+          "target18_day_rank_retrospective": {
+            "n": 3312,
+            "hits": 2622,
+            "spent": 13109800,
+            "payout": 11109490,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7916666666666666,
+            "roi": 0.8474187249233398
+          },
+          "validation_cutoff": {
+            "n": 3143,
+            "hits": 2541,
+            "spent": 12483700,
+            "payout": 10749360,
+            "days": 184,
+            "per_day": 17.081521739130434,
+            "hit_rate": 0.8084632516703786,
+            "roi": 0.8610716374151894
+          },
+          "validation_threshold": 0.7395854592323303,
+          "test_nll": 3.7501699924468994,
+          "current_model_selected_races": {
+            "n": 3312,
+            "hits": 2622,
+            "spent": 13109800,
+            "payout": 11109490,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7916666666666666,
+            "roi": 0.8474187249233398
+          }
+        },
+        "joint_nn": {
+          "target18_day_rank_retrospective": {
+            "n": 3312,
+            "hits": 2578,
+            "spent": 13534900,
+            "payout": 11227630,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7783816425120773,
+            "roi": 0.8295318029686218
+          },
+          "validation_cutoff": {
+            "n": 2779,
+            "hits": 2203,
+            "spent": 11401100,
+            "payout": 9507930,
+            "days": 184,
+            "per_day": 15.103260869565217,
+            "hit_rate": 0.79273119827276,
+            "roi": 0.8339484786555683
+          },
+          "validation_threshold": 0.7652498856186867,
+          "test_nll": 3.781888723373413,
+          "current_model_selected_races": {
+            "n": 3312,
+            "hits": 2614,
+            "spent": 13488200,
+            "payout": 11261360,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7892512077294686,
+            "roi": 0.8349045832653726
+          }
+        },
+        "validation_blend": {
+          "target18_day_rank_retrospective": {
+            "n": 3312,
+            "hits": 2618,
+            "spent": 13174000,
+            "payout": 11134370,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7904589371980676,
+            "roi": 0.8451776225899499
+          },
+          "validation_cutoff": {
+            "n": 3064,
+            "hits": 2484,
+            "spent": 12232400,
+            "payout": 10502480,
+            "days": 184,
+            "per_day": 16.652173913043477,
+            "hit_rate": 0.8107049608355091,
+            "roi": 0.858578856152513
+          },
+          "validation_threshold": 0.7431206814944744,
+          "test_nll": 3.748460531234741,
+          "current_model_selected_races": {
+            "n": 3312,
+            "hits": 2627,
+            "spent": 13171200,
+            "payout": 11164590,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7931763285024155,
+            "roi": 0.847651694606414
+          }
+        },
+        "keep_first_blend": {
+          "target18_day_rank_retrospective": {
+            "n": 3312,
+            "hits": 2618,
+            "spent": 13195200,
+            "payout": 11127100,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7904589371980676,
+            "roi": 0.8432687643991754
+          },
+          "validation_cutoff": {
+            "n": 3068,
+            "hits": 2485,
+            "spent": 12267400,
+            "payout": 10540620,
+            "days": 184,
+            "per_day": 16.67391304347826,
+            "hit_rate": 0.809973924380704,
+            "roi": 0.8592383064055953
+          },
+          "validation_threshold": 0.7416349966078997,
+          "test_nll": 3.7485899925231934,
+          "current_model_selected_races": {
+            "n": 3312,
+            "hits": 2624,
+            "spent": 13197000,
+            "payout": 11156030,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7922705314009661,
+            "roi": 0.8453459119496856
+          }
+        }
+      },
+      "switched_oracle": {
+        "n": 3312,
+        "current_only": 60,
+        "joint_only": 52,
+        "both_hit": 2562,
+        "neither": 638
+      }
+    },
+    "main": {
+      "test_start": "2026-01-01",
+      "test_end": "2026-10-18",
+      "test_candidates": 37870,
+      "validation_misses": {
+        "n": 3312,
+        "hit": 2617,
+        "first_missing": 276,
+        "first_only": 208,
+        "first_second_only": 211,
+        "rank_14_20": 242,
+        "rank_21_30": 192,
+        "rank_31_plus": 261
+      },
+      "test_misses": {
+        "n": 5238,
+        "hit": 4223,
+        "first_missing": 402,
+        "first_only": 293,
+        "first_second_only": 320,
+        "rank_14_20": 401,
+        "rank_21_30": 259,
+        "rank_31_plus": 355
+      },
+      "training": {
+        "epoch": 3,
+        "validation_nll": 3.7969634171264923,
+        "temperature": 1.0,
+        "weight": 0.0,
+        "validation_blend_grid": [
+          {
+            "weight": 0.0,
+            "n": 3312,
+            "hits": 2617,
+            "spent": 13069600,
+            "payout": 11111800,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7901570048309179,
+            "roi": 0.8502019954704046
+          },
+          {
+            "weight": 0.15,
+            "n": 3312,
+            "hits": 2621,
+            "spent": 13111500,
+            "payout": 11115180,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7913647342995169,
+            "roi": 0.8477428211875071
+          },
+          {
+            "weight": 0.3,
+            "n": 3312,
+            "hits": 2613,
+            "spent": 13141000,
+            "payout": 11101870,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7889492753623188,
+            "roi": 0.8448268777109809
+          },
+          {
+            "weight": 0.5,
+            "n": 3312,
+            "hits": 2607,
+            "spent": 13194200,
+            "payout": 11107800,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7871376811594203,
+            "roi": 0.841869912537327
+          },
+          {
+            "weight": 0.7,
+            "n": 3312,
+            "hits": 2596,
+            "spent": 13251000,
+            "payout": 11125560,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.783816425120773,
+            "roi": 0.8396015395064523
+          },
+          {
+            "weight": 1.0,
+            "n": 3312,
+            "hits": 2586,
+            "spent": 13335700,
+            "payout": 11103400,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7807971014492754,
+            "roi": 0.832607212219831
+          }
+        ],
+        "keep_first_weight": 0.7,
+        "keep_first_validation_grid": [
+          {
+            "weight": 0.0,
+            "n": 3312,
+            "hits": 2617,
+            "spent": 13069600,
+            "payout": 11111800,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7901570048309179,
+            "roi": 0.8502019954704046
+          },
+          {
+            "weight": 0.15,
+            "n": 3312,
+            "hits": 2614,
+            "spent": 13098500,
+            "payout": 11103900,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7892512077294686,
+            "roi": 0.8477230217200443
+          },
+          {
+            "weight": 0.3,
+            "n": 3312,
+            "hits": 2614,
+            "spent": 13117700,
+            "payout": 11103340,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7892512077294686,
+            "roi": 0.8464395435175374
+          },
+          {
+            "weight": 0.5,
+            "n": 3312,
+            "hits": 2627,
+            "spent": 13156000,
+            "payout": 11189220,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7931763285024155,
+            "roi": 0.8505031924597142
+          },
+          {
+            "weight": 0.7,
+            "n": 3312,
+            "hits": 2627,
+            "spent": 13194200,
+            "payout": 11240100,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7931763285024155,
+            "roi": 0.851897045671583
+          },
+          {
+            "weight": 1.0,
+            "n": 3312,
+            "hits": 2599,
+            "spent": 13252100,
+            "payout": 11119580,
+            "days": 184,
+            "per_day": 18.0,
+            "hit_rate": 0.7847222222222222,
+            "roi": 0.8390805985466454
+          }
+        ]
+      },
+      "models": {
+        "current_mix": {
+          "target18_day_rank_retrospective": {
+            "n": 5238,
+            "hits": 4223,
+            "spent": 20647600,
+            "payout": 17661920,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.8062237495227186,
+            "roi": 0.855398206086906
+          },
+          "validation_cutoff": {
+            "n": 5412,
+            "hits": 4391,
+            "spent": 21369200,
+            "payout": 18232920,
+            "days": 291,
+            "per_day": 18.5979381443299,
+            "hit_rate": 0.8113451589061346,
+            "roi": 0.8532336259663441
+          },
+          "validation_threshold": 0.7335500922054052,
+          "test_nll": 3.70539927482605,
+          "current_model_selected_races": {
+            "n": 5238,
+            "hits": 4223,
+            "spent": 20647600,
+            "payout": 17661920,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.8062237495227186,
+            "roi": 0.855398206086906
+          }
+        },
+        "joint_nn": {
+          "target18_day_rank_retrospective": {
+            "n": 5238,
+            "hits": 4174,
+            "spent": 21073800,
+            "payout": 17974850,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.796869033982436,
+            "roi": 0.8529477360514003
+          },
+          "validation_cutoff": {
+            "n": 5595,
+            "hits": 4461,
+            "spent": 22528200,
+            "payout": 19108010,
+            "days": 291,
+            "per_day": 19.22680412371134,
+            "hit_rate": 0.797319034852547,
+            "roi": 0.8481818343232038
+          },
+          "validation_threshold": 0.7152087967842817,
+          "test_nll": 3.733402967453003,
+          "current_model_selected_races": {
+            "n": 5238,
+            "hits": 4197,
+            "spent": 21005700,
+            "payout": 17878790,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.8012600229095075,
+            "roi": 0.8511399286860233
+          }
+        },
+        "validation_blend": {
+          "target18_day_rank_retrospective": {
+            "n": 5238,
+            "hits": 4223,
+            "spent": 20647600,
+            "payout": 17661920,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.8062237495227186,
+            "roi": 0.855398206086906
+          },
+          "validation_cutoff": {
+            "n": 5412,
+            "hits": 4391,
+            "spent": 21369200,
+            "payout": 18232920,
+            "days": 291,
+            "per_day": 18.5979381443299,
+            "hit_rate": 0.8113451589061346,
+            "roi": 0.8532336259663441
+          },
+          "validation_threshold": 0.7335500922054052,
+          "test_nll": 3.70539927482605,
+          "current_model_selected_races": {
+            "n": 5238,
+            "hits": 4223,
+            "spent": 20647600,
+            "payout": 17661920,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.8062237495227186,
+            "roi": 0.855398206086906
+          }
+        },
+        "keep_first_blend": {
+          "target18_day_rank_retrospective": {
+            "n": 5238,
+            "hits": 4219,
+            "spent": 20834400,
+            "payout": 17759220,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.8054600992745322,
+            "roi": 0.8523989171754406
+          },
+          "validation_cutoff": {
+            "n": 5533,
+            "hits": 4468,
+            "spent": 22036800,
+            "payout": 18691480,
+            "days": 291,
+            "per_day": 19.013745704467354,
+            "hit_rate": 0.8075185252123622,
+            "roi": 0.8481939301531983
+          },
+          "validation_threshold": 0.7260604910552502,
+          "test_nll": 3.711024522781372,
+          "current_model_selected_races": {
+            "n": 5238,
+            "hits": 4212,
+            "spent": 20857800,
+            "payout": 17764030,
+            "days": 291,
+            "per_day": 18.0,
+            "hit_rate": 0.8041237113402062,
+            "roi": 0.8516732349528714
+          }
+        }
+      },
+      "switched_oracle": {
+        "n": 5238,
+        "current_only": 88,
+        "joint_only": 62,
+        "both_hit": 4135,
+        "neither": 953
+      }
+    }
+  },
+  "features": [
+    "lane",
+    "jcd",
+    "cls_n",
+    "nat_win",
+    "nat_2",
+    "loc_win",
+    "loc_2",
+    "motor_2",
+    "boat_2",
+    "weight",
+    "age",
+    "ex_time",
+    "ex_rank",
+    "ex_diff",
+    "ex_dev",
+    "rc_win",
+    "rc_top2",
+    "rc_top3",
+    "rc_n",
+    "vc_win",
+    "wind",
+    "wave",
+    "nat_win_dev",
+    "nat_win_rank",
+    "nat_win_gap",
+    "loc_win_dev",
+    "motor_2_dev",
+    "motor_2_rank",
+    "boat_2_dev",
+    "cls_n_dev",
+    "rc_win_dev",
+    "rc_win_rank",
+    "rc_win_gap",
+    "nat_2_dev",
+    "nat_2_gap",
+    "rc_st",
+    "avg_st",
+    "f_rate",
+    "ser_n",
+    "ser_avg",
+    "ser_pts",
+    "rc_st_dev",
+    "rc_st_rank",
+    "avg_st_dev",
+    "avg_st_rank",
+    "ser_pts_dev",
+    "ser_pts_rank",
+    "rcst_st_one",
+    "v_c1_90",
+    "v_nige_90",
+    "v_sashi_90",
+    "v_makuri_90",
+    "v_pay_90",
+    "v_man_90",
+    "v_c1_series",
+    "v_wind_month",
+    "v_newmotor",
+    "v_water",
+    "v_tidal",
+    "rt_s",
+    "rt_f",
+    "rt_m",
+    "rt_n",
+    "rt_s_dev",
+    "rt_s_rank",
+    "rt_s_gap",
+    "rt_f_dev",
+    "rt_m_dev",
+    "g_sg",
+    "g_g1",
+    "g_g2",
+    "g_g3",
+    "rn_final",
+    "rn_semi",
+    "rn_fixed",
+    "night"
+  ],
+  "epochs": 10,
+  "seed": 20261206,
+  "validation_misses": {
+    "n": 9882,
+    "hit": 7822,
+    "first_missing": 841,
+    "first_only": 590,
+    "first_second_only": 629,
+    "rank_14_20": 801,
+    "rank_21_30": 531,
+    "rank_31_plus": 728
+  },
+  "test_misses": {
+    "n": 11808,
+    "hit": 9473,
+    "first_missing": 932,
+    "first_only": 658,
+    "first_second_only": 745,
+    "rank_14_20": 912,
+    "rank_21_30": 597,
+    "rank_31_plus": 826
+  },
+  "switched_oracle": {
+    "n": 11808,
+    "current_only": 220,
+    "joint_only": 156,
+    "both_hit": 9253,
+    "neither": 2179
+  },
+  "pooled": {
+    "current_mix": {
+      "target18_day_rank_retrospective": {
+        "n": 11808,
+        "hits": 9473,
+        "spent": 46570200,
+        "payout": 39680200,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.8022527100271003,
+        "roi": 0.8520513117830716
+      },
+      "validation_cutoff": {
+        "n": 11925,
+        "hits": 9645,
+        "spent": 47133400,
+        "payout": 40275080,
+        "days": 656,
+        "per_day": 18.178353658536587,
+        "hit_rate": 0.8088050314465409,
+        "roi": 0.8544912949203749
+      },
+      "current_model_selected_races": {
+        "n": 11808,
+        "hits": 9473,
+        "spent": 46570200,
+        "payout": 39680200,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.8022527100271003,
+        "roi": 0.8520513117830716
+      }
+    },
+    "joint_nn": {
+      "target18_day_rank_retrospective": {
+        "n": 11808,
+        "hits": 9271,
+        "spent": 47897500,
+        "payout": 40290760,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.7851456639566395,
+        "roi": 0.8411871183255911
+      },
+      "validation_cutoff": {
+        "n": 11858,
+        "hits": 9410,
+        "spent": 48158100,
+        "payout": 40601600,
+        "days": 656,
+        "per_day": 18.076219512195124,
+        "hit_rate": 0.793557092258391,
+        "roi": 0.8430897398360816
+      },
+      "current_model_selected_races": {
+        "n": 11808,
+        "hits": 9409,
+        "spent": 47711600,
+        "payout": 40291770,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.7968326558265583,
+        "roi": 0.8444858273459703
+      }
+    },
+    "validation_blend": {
+      "target18_day_rank_retrospective": {
+        "n": 11808,
+        "hits": 9469,
+        "spent": 46634400,
+        "payout": 39705080,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.8019139566395664,
+        "roi": 0.851411833324756
+      },
+      "validation_cutoff": {
+        "n": 11846,
+        "hits": 9588,
+        "spent": 46882100,
+        "payout": 40028200,
+        "days": 656,
+        "per_day": 18.057926829268293,
+        "hit_rate": 0.8093871348978559,
+        "roi": 0.8538056102435685
+      },
+      "current_model_selected_races": {
+        "n": 11808,
+        "hits": 9478,
+        "spent": 46631600,
+        "payout": 39735300,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.8026761517615176,
+        "roi": 0.8521110148483003
+      }
+    },
+    "keep_first_blend": {
+      "target18_day_rank_retrospective": {
+        "n": 11808,
+        "hits": 9465,
+        "spent": 46842400,
+        "payout": 39795110,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.8015752032520326,
+        "roi": 0.8495531825867163
+      },
+      "validation_cutoff": {
+        "n": 11971,
+        "hits": 9666,
+        "spent": 47584700,
+        "payout": 40524900,
+        "days": 656,
+        "per_day": 18.2484756097561,
+        "hit_rate": 0.8074513407401219,
+        "roi": 0.8516371859021913
+      },
+      "current_model_selected_races": {
+        "n": 11808,
+        "hits": 9464,
+        "spent": 46867600,
+        "payout": 39828850,
+        "days": 656,
+        "per_day": 18.0,
+        "hit_rate": 0.801490514905149,
+        "roi": 0.8498162909984723
+      }
+    }
+  }
+}
