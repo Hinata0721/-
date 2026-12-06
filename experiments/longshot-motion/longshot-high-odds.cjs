@@ -5,7 +5,7 @@ const clock=s=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s||'')?+s.slice(0,2)*60+ +s.sl
 const key=r=>[r.day,Number(r.jcd),Number(r.rno)].join('/');
 const methods=['market','model','geometric','winnerFirst'];
 const sum=a=>a.reduce((x,y)=>x+y,0);
-function evaluate(records,logs,odds,minutes=5,floor=600,state='skip',ceiling=Infinity){
+function evaluate(records,logs,odds,minutes=5,floor=600,state='skip',ceiling=Infinity,excludeFirst=0){
   if(!['skip','bet'].includes(state)||!Number.isInteger(minutes)||minutes<1||minutes>20||!Number.isFinite(floor)||floor<1||!(ceiling>=floor))throw Error('bad cutoff or floor');
   const actual=new Map(records.filter(r=>typeof r.result==='string'&&Number.isFinite(r.tri_pay)&&r.tri_pay>0).map(r=>[key(r),r]));
   const last=new Map(),book=new Map();
@@ -39,20 +39,24 @@ function evaluate(records,logs,odds,minutes=5,floor=600,state='skip',ceiling=Inf
     for(const [c,q] of Object.entries(m.prob))firstMarket[Number(c[0])]+=q;
     const firstModel=r.win_probs.map(x=>Math.max(.001,x));
     const z=sum(firstModel);
-    const pool=Object.entries(m.odds).filter(([,o])=>o>=floor&&o<=ceiling).map(([c,o])=>{
+    const pool=Object.entries(m.odds).filter(([c,o])=>o>=floor&&o<=ceiling&&!(r.combos??[]).slice(0,excludeFirst).includes(c)).map(([c,o])=>{
       const a=Number(c[0]),market=m.prob[c],model=p[c],ma=firstMarket[a],pa=firstModel[a-1]/z;
       return {c,o,market,model,geometric:Math.sqrt(market*model),winnerFirst:Math.sqrt(ma*pa)*market/ma};
     });
     if(!pool.length)continue;
     date.candidateRaces++;outcomes.candidateRaces++;
-    const oldRank=r.combos?.indexOf(y.result)+1;const trace={key:k,actualInBand:before,actualHigh:after,actualOdds,actualPay:y.tri_pay,alreadyIn13:oldRank>0,originalHole:oldRank>=9&&oldRank<=13,originalInBandHoles:(r.combos??[]).slice(8,13).filter(c=>m.odds[c]>=floor&&m.odds[c]<=ceiling).length,picks:{}};
+    const oldRank=r.combos?.indexOf(y.result)+1;const signal={marketMass:sum(pool.map(c=>c.market)),modelMass:sum(pool.map(c=>c.model)),
+      marketFav:Math.max(...firstMarket),modelFav:Math.max(...firstModel)/z,
+      wind:Number.isFinite(r.wx?.wind)?r.wx.wind:0,
+      bestMarket:Math.max(...pool.map(c=>c.market)),bestWinnerFirst:Math.max(...pool.map(c=>c.winnerFirst))};
+    const trace={key:k,signal,actualInBand:before,actualHigh:after,actualOdds,actualPay:y.tri_pay,alreadyIn13:oldRank>0,originalHole:oldRank>=9&&oldRank<=13,baseRank:oldRank,eligibleCount:pool.length,originalInBandHoles:(r.combos??[]).slice(8,13).filter(c=>m.odds[c]>=floor&&m.odds[c]<=ceiling).length,picks:{}};
     for(const method of methods){
       const s=ranking[method],dd=s.dates[r.day]??={n:0,hit:0,high:0};
       const sorted=[...pool].sort((a,b)=>b[method]-a[method]||b.market-a.market||a.c.localeCompare(b.c));
       const rank=sorted.findIndex(x=>x.c===y.result)+1;
       s.n++;dd.n++;
       if(rank>=1&&rank<=3)s.top3++;
-      trace.picks[method]={rank,combo:sorted[0].c,odds:sorted[0].o};
+      trace.picks[method]={rank,combo:sorted[0].c,odds:sorted[0].o,top5:sorted.slice(0,5).map(({c,o})=>({combo:c,odds:o}))};
       if(rank===1){
         s.hit++;dd.hit++;
         if(after){s.high++;dd.high++;}
