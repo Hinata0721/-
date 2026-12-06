@@ -1643,11 +1643,11 @@
   "refused_runs": 15
  },
  "2026-12-07": {
-  "runs": 17,
-  "pages": 3,
+  "runs": 18,
+  "pages": 5,
   "ok_first": 3,
   "ok_after_retry": 0,
-  "failed": 0,
+  "failed": 2,
   "by_kind": {
    "racelist": {
     "pages": 1,
@@ -1660,16 +1660,24 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 1,
-    "failed": 0,
+    "pages": 3,
+    "failed": 2,
     "retried_ok": 0
    }
   },
-  "failed_races": {},
-  "fetchfail_judged": {},
-  "requests": 3,
+  "failed_races": {
+   "鳴門1R": [
+    "08:11 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:11 beforeinfo 公式サイトがHTTP 403を返した"
+   ]
+  },
+  "fetchfail_judged": {
+   "鳴門1R": "08:11（締切08:35）"
+  },
+  "requests": 5,
   "peak_per_min": 2,
   "max_requests_in_run": 2,
-  "held": 0
+  "held": 0,
+  "refused_runs": 1
  }
 }
