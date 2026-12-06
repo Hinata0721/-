@@ -34,3 +34,19 @@ test('recommended and skip populations are independent',()=>{
   assert.equal(evaluate([win],[bet],[make('11:54')]).outcomes.eligible,0);
   assert.equal(evaluate([win],[bet],[make('11:54')],5,600,'bet').outcomes.eligible,1);
 });
+
+test('70 and 300 are inclusive; outside values cannot be picked',()=>{
+  for(const odds of [70,300]){
+    const o=make('11:54',odds);
+    for(const x of Object.values(evaluate([win],[log],[o],5,70,'skip',300).ranking))assert.equal(x.hit,1);
+  }
+  for(const odds of [69.9,300.1]){
+    const o=make('11:54',odds);
+    assert.equal(evaluate([win],[log],[o],5,70,'skip',300).outcomes.candidateRaces,0);
+  }
+});
+test('a larger realized payout does not disqualify a candidate in the prespecified band',()=>{
+  const o=make('11:54',150);
+  assert.equal(evaluate([{...win,tri_pay:35000}],[log],[o],5,70,'skip',300).ranking.model.high,1);
+  assert.equal(evaluate([{...win,tri_pay:6500}],[log],[o],5,70,'skip',300).ranking.model.high,0);
+});
