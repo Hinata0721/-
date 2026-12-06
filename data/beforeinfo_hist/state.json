@@ -1,0 +1,16 @@
+{
+"fail": {},
+"runs": [
+{
+"at": "2026-12-06T06:25Z",
+"pages": 10,
+"ok": 10,
+"minutes": 1.6,
+"left": 28223,
+"requests": 10,
+"peak_per_min": 7,
+"refused": null,
+"stopped": false
+}
+]
+}
