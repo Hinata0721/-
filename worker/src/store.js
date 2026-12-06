@@ -24,6 +24,10 @@ const LOG_DAYS = 90;                   // 記録は90日
 const DAY = 86400000;
 const MIN = 60000;
 const REQ_DAYS = 14;                   // 申請は14日たっても決めなければ取り消し
+const INVITE_MINUTES = 30;
+const MAX_ACTIVE_INVITES = 5;
+const INVITE_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+const INVITE_INVALID = "招待リンクの期限が切れたか、すでに使われています。持ち主に新しいリンクを頼んでください。";
 const MAX_PENDING = 30;                // 同時に待てる申請の数
 const SUBS_PER_DEVICE = 5;             // 1端末あたりの通知の宛先の数
 const KINDS = { o: ["rec", "dl", "req"], u: ["rec", "dl"], p: ["approval"] };
@@ -31,6 +35,7 @@ const KINDS = { o: ["rec", "dl", "req"], u: ["rec", "dl"], p: ["approval"] };
 export class AuthStore extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
+    this.storage = ctx.storage;
     this.sql = ctx.storage.sql;
     ctx.blockConcurrencyWhile(async () => this.migrate());
   }
@@ -44,6 +49,7 @@ export class AuthStore extends DurableObject {
       CREATE TABLE IF NOT EXISTS chal (id TEXT PRIMARY KEY, kind TEXT NOT NULL, challenge TEXT NOT NULL, data TEXT, exp INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS codes (h TEXT PRIMARY KEY, used INTEGER);
+      CREATE TABLE IF NOT EXISTS invites (h TEXT PRIMARY KEY, exp INTEGER NOT NULL, epoch INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS logs (ts INTEGER NOT NULL, kind TEXT NOT NULL, ok INTEGER NOT NULL, text TEXT, dev TEXT, where_ TEXT);
       CREATE INDEX IF NOT EXISTS logs_ts ON logs(ts);
       CREATE TABLE IF NOT EXISTS reqs (cred TEXT PRIMARY KEY, name TEXT NOT NULL, created INTEGER NOT NULL, status TEXT NOT NULL,
@@ -341,8 +347,17 @@ export class AuthStore extends DurableObject {
     this.expireReqs();
     const waiting = this.sql.exec("SELECT COUNT(*) AS n FROM reqs WHERE status='pending'").one().n;
     if (waiting >= MAX_PENDING) return json({ error: "申請が混み合っています。しばらくしてからお試しください。" }, 429);
-    // 同じ場所から1時間に3回、全体で1時間に20回まで
-    if (!this.hit("ap:" + ip, 3, 60 * MIN) || !this.hit("apall", 20, 60 * MIN)) {
+    let invite = null;
+    if (Object.hasOwn(ctx.body, "invite")) {
+      const token = ctx.body.invite;
+      if (typeof token !== "string" || !INVITE_TOKEN.test(token)) return json({ error: INVITE_INVALID }, 410);
+      invite = await sha256hex("invite|" + token);
+      if (!this.sql.exec("SELECT 1 FROM invites WHERE h=? AND exp>? AND epoch=?", invite, Date.now(), this.epoch()).toArray().length)
+        return json({ error: INVITE_INVALID }, 410);
+      // 招待リンクを持つ人だけの別枠。通常の申請制限は変えない。
+      if (!this.hit("invite:" + invite, 10, INVITE_MINUTES * MIN))
+        return json({ error: "この招待リンクの試行回数が上限に達しました。新しいリンクを頼んでください。" }, 429);
+    } else if (!this.hit("ap:" + ip, 3, 60 * MIN) || !this.hit("apall", 20, 60 * MIN)) {
       this.log("apply", false, "申請の回数が多いため止めた", meta);
       return json({ error: "申請が続いたので、しばらく待ってからお試しください。" }, 429);
     }
@@ -351,7 +366,7 @@ export class AuthStore extends DurableObject {
       authenticatorSelection: { residentKey: "required", userVerification: "required" },
       supportedAlgorithmIDs: [-7, -257],
     });
-    const cid = this.newChal("apply", options.challenge, { name }, 10 * MIN);
+    const cid = this.newChal("apply", options.challenge, { name, invite }, 10 * MIN);
     return json({ cid, options });
   }
 
@@ -362,13 +377,24 @@ export class AuthStore extends DurableObject {
     if (this.lockdown()) return json({ error: "ただいま一時的に止めています。" }, 403);
     const cr = await this.verifyRegistration(ctx, chal);
     if (!cr) { this.log("apply", false, "申請：Face ID の登録に失敗", meta); return json({ error: "登録できませんでした。" }, 400); }
-    const name = chal.data.name;
-    const c = this.saveCred(cr, "u", name, 1);
-    this.sql.exec("INSERT INTO reqs(cred,name,created,status,dev,where_) VALUES(?,?,?,?,?,?)", c.id, name, Date.now(), "pending", meta.dev, meta.where || null);
-    this.log("apply", true, `利用の申請（${name}）`, meta);
+    const { name, invite } = chal.data;
+    // 検証後に再確認。リンクの消費と承認待ちの作成は同じトランザクション。
+    const result = this.storage.transactionSync(() => {
+      if (this.lockdown()) return { status: 403, error: "ただいま一時的に止めています。" };
+      if (this.sql.exec("SELECT COUNT(*) AS n FROM reqs WHERE status='pending'").one().n >= MAX_PENDING)
+        return { status: 429, error: "申請が混み合っています。しばらくしてからお試しください。" };
+      if (this.cred(cr.id)) return { status: 400, error: "この端末はすでに登録されています。" };
+      if (invite && this.sql.exec("DELETE FROM invites WHERE h=? AND exp>? AND epoch=?", invite, Date.now(), this.epoch()).rowsWritten !== 1)
+        return { status: 410, error: INVITE_INVALID };
+      const c = this.saveCred(cr, "u", name, 1);
+      this.sql.exec("INSERT INTO reqs(cred,name,created,status,dev,where_) VALUES(?,?,?,?,?,?)", c.id, name, Date.now(), "pending", meta.dev, meta.where || null);
+      this.log("apply", true, invite ? `招待リンクからの利用申請（${name}）` : `利用の申請（${name}）`, meta);
+      return { id: c.id };
+    });
+    if (result.error) return json({ error: result.error }, result.status);
     // 持ち主へ「新しい申請」の通知
     await this.notifyOwnerOfRequest(name).catch((e) => console.log("push req", e && e.message));
-    return json({ ok: true, name }, 200, { "set-cookie": await this.applyCookie(c.id) });
+    return json({ ok: true, name }, 200, { "set-cookie": await this.applyCookie(result.id) });
   }
 
   async applyStatus(ctx) {
@@ -572,7 +598,7 @@ export class AuthStore extends DurableObject {
     const s = await this.adminSession(ctx);
     if (!s) return json({ error: "入り直してください。" }, 401);
     const action = String(ctx.body.action || "");
-    if (!["revoke", "approve", "deny", "lockdown", "kick", "codes", "addowner"].includes(action)) return json({ error: "bad" }, 400);
+    if (!["revoke", "approve", "deny", "lockdown", "kick", "codes", "addowner", "invite"].includes(action)) return json({ error: "bad" }, 400);
     const bind = await sha256hex(action + "|" + JSON.stringify(ctx.body.params || {}));
     const options = await this.ownerOptions(ctx.rpID);
     const out = { cid: this.newChal("act", options.challenge, { bind, action }), options };
@@ -643,6 +669,21 @@ export class AuthStore extends DurableObject {
       this.set("epoch", this.epoch() + 1);
       this.log("act", true, "全員をログアウトさせた", meta);
       return json({ ok: true, relogin: true }, 200, { "set-cookie": clearCookie(ADMIN_COOKIE, "/", "Strict") });
+    }
+    if (action === "invite") {
+      const token = b64u(randBytes(32));
+      const hash = await sha256hex("invite|" + token);
+      const result = this.storage.transactionSync(() => {
+        if (this.lockdown()) return { status: 403, error: "サイトを停止中は招待リンクを発行できません。" };
+        const now = Date.now(), epoch = this.epoch();
+        this.sql.exec("DELETE FROM invites WHERE exp<=? OR epoch<>?", now, epoch);
+        if (this.sql.exec("SELECT COUNT(*) AS n FROM invites").one().n >= MAX_ACTIVE_INVITES)
+          return { status: 429, error: "未使用の招待リンクが5件あります。使用または期限切れを待ってください。" };
+        this.sql.exec("INSERT INTO invites(h,exp,epoch) VALUES(?,?,?)", hash, now + INVITE_MINUTES * MIN, epoch);
+        this.log("act", true, "使い切りの招待リンクを発行（30分）", meta);
+        return { ok: true, inviteUrl: ctx.origin + "/#invite=" + token };
+      });
+      return json(result, result.status || 200);
     }
     if (action === "codes") {
       const f = {};
