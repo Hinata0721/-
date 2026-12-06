@@ -1,5 +1,8 @@
 {
-"fail": {},
+"fail": {
+"2026-11-30:1:11": 1,
+"2026-11-30:1:12": 1
+},
 "runs": [
 {
 "at": "2026-12-06T06:25Z",
@@ -11,6 +14,17 @@
 "peak_per_min": 7,
 "refused": null,
 "stopped": false
+},
+{
+"at": "2026-12-06T22:56Z",
+"pages": 2,
+"ok": 0,
+"minutes": 1.0,
+"left": 28223,
+"requests": 2,
+"peak_per_min": 1,
+"refused": "403",
+"stopped": true
 }
 ]
 }
