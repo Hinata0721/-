@@ -1268,9 +1268,9 @@
   "refused_runs": 19
  },
  "2026-12-06": {
-  "runs": 122,
-  "pages": 1376,
-  "ok_first": 1294,
+  "runs": 123,
+  "pages": 1378,
+  "ok_first": 1296,
   "ok_after_retry": 0,
   "failed": 82,
   "by_kind": {
@@ -1285,7 +1285,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 603,
+    "pages": 605,
     "failed": 68,
     "retried_ok": 0
    },
@@ -1588,7 +1588,7 @@
    "大村7R": "17:43（締切18:04）",
    "蒲郡7R": "17:43（締切18:13）"
   },
-  "requests": 1334,
+  "requests": 1336,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 42,
