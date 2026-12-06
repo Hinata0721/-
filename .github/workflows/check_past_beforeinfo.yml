@@ -1,0 +1,34 @@
+# （2026-12-06）過去の直前情報ページに展示進入・展示ST・チルト・部品交換が残っているかを数件だけ確かめる（手動のみ）。間は3秒以上、1件ずつ
+name: check-past-beforeinfo
+on:
+  workflow_dispatch:
+    inputs:
+      races: {description: "日付:場:R（例 20241201:12:1 20250601:4:5）、10件まで", required: true}
+permissions: {}
+jobs:
+  check:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 確認
+        continue-on-error: true
+        env: {R: "${{ inputs.races }}"}
+        run: |
+          [[ "$R" =~ ^[0-9:\ ]+$ ]] || { echo bad; exit 1; }
+          n=$(echo $R | wc -w); (( n <= 10 )) || { echo too many; exit 1; }
+          pip install -q beautifulsoup4 lxml
+          mkdir -p checks; { echo "checked_at_utc: $(date -u +%FT%TZ)"; (cd src/scripts && python3 check_past_beforeinfo.py $R); } > checks/past_beforeinfo.txt 2>&1; cat checks/past_beforeinfo.txt
+      - name: 結果をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add checks/past_beforeinfo.txt
+          git commit -m "check past beforeinfo $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
