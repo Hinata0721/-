@@ -386,8 +386,9 @@ body.has-pay{padding-bottom:84px}
 .hg details>summary:before{content:"›";display:inline-block;width:1em;font-weight:900;color:#0b72c4;transition:transform .15s}
 .hg details[open]>summary:before{transform:rotate(90deg)}
 .hg details>summary span{font-size:13px;font-weight:500;color:var(--sub)}
-.hmo{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:0 0 10px;overflow:hidden}
-.hmo>summary{padding:12px 14px;min-height:48px;font-size:17px;background:#f3f9fe}
+.hmo{border:1px solid var(--rule);border-radius:10px;background:#fff;margin:0 0 10px}
+.hmo>summary{padding:12px 14px;min-height:48px;font-size:17px;background:#f3f9fe;border-radius:9px}.hmo[open]>summary{border-radius:9px 9px 0 0}
+.hmore{display:block;width:100%;min-height:44px;margin:0 0 10px;border:1px solid #9cc7e4;border-radius:999px;background:#fff;color:#0b72c4;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .hmo[open]>summary{border-bottom:1px solid var(--rule)}
 .hds{padding:4px 10px 8px}
 .hdy{border-bottom:1px solid var(--rule)}.hdy:last-child{border-bottom:0}
@@ -1060,12 +1061,24 @@ function trendHTML(t, label){
 // 履歴の一覧を「月の欄 → 日の欄 → その日のレース」にまとめる（2026-12-05。日が増えても長くならないように）
 // いちばん新しい月と日だけ開いた状態で出す。開け閉めはこの端末の表示中だけ覚える
 const HOPEN = new Set();
+// iPhone の Safari が落ちないように（2026-12-06）：日の欄の表は、開いたときに初めて作る。
+// 開いた日も最初は新しい順に HSTEP 件だけ出し、残りは「もっと見る」で足す（月の箱が何万pxにもなって Safari が落ちていたため）
+const HSTEP = 20, HLIM = {}, HDATA = {};
 const WD = '日月火水木金土';
 function dayLbl(d){ const [y, m, dd] = d.split('-').map(Number); return `${m}月${dd}日（${WD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}）`; }
 // その日のレースは新しい順（締切がおそい順。朝のレースが下）。締切の記録がない古い行は予想した時刻で並べる（2026-12-05）
 const htime = x => x.deadline || (x.at || '').slice(11, 16);
 const hsort = (a, b) => htime(b).localeCompare(htime(a)) || b.jcd - a.jcd || b.rno - a.rno;
 const htm = x => x.deadline ? `<span class="htm">締切 ${esc(x.deadline)}</span>` : x.at ? `<span class="htm">予想 ${esc(x.at.slice(11, 16))}</span>` : '';
+function hRow(x, bet){ const cs = x.combos || [], i = x.result ? cs.indexOf(x.result) : -1, t = i >= 0 ? tierAt(i + 1) : '';
+  const pc = i >= 0 ? `${boats(x.result)}<span class="pk hit">的中した目・<span class="htier ${t}">${TSYM[t]}${t}</span></span>` : cs.length ? `${boats(cs[0])}<span class="pk">◎本命の目</span>` : '—';
+  const w = resWhy(x, bet);
+  return `<tr id="hr-${pkey(x)}"${w ? ' class="hm"' : ''}><td>${esc(x.venue)}${esc(x.rno)}R${htm(x)}</td><td>${pc}</td><td>${resCell(x)}</td></tr>${w ? `<tr class="hw"><td colspan="3"><p class="rw">${w}</p></td></tr>` : ''}`; }
+const hMore = (dk, left) => left > 0 ? `<button type="button" class="hmore" data-k="${dk}">もっと見る（残り${left}R）</button>` : '';
+// 日の欄の中身（表）を作る。lim 件まで
+function hdBody(id, d){ const g = HDATA[id], rs = g.days[d], dk = `${id}:${d}`, lim = Math.min(rs.length, HLIM[dk] || HSTEP);
+  return `<div class="scroll"><table class="list hwl"><thead><tr><th>レース</th><th>${g.bet ? '予想' : '参考予想'}</th><th>結果</th></tr></thead><tbody>${rs.slice(0, lim).map(x => hRow(x, g.bet)).join('')}</tbody></table></div>${hMore(dk, rs.length - lim)}`; }
+function hdFill(det){ const b = det.querySelector(':scope > .hdb'); if (!b || b.dataset.done) return; const [id, d] = det.dataset.k.split(':'); b.innerHTML = hdBody(id, d); b.dataset.done = '1'; }
 function histGroups(xs, bet, id){
   if (!xs.length) return '';
   const cnt = a => { const done = a.filter(x => x.result), k = done.filter(x => hitTier(x)).length, pend = a.length - done.length;
@@ -1073,19 +1086,28 @@ function histGroups(xs, bet, id){
   const byM = {}; xs.forEach(x => { const m = x.day.slice(0, 7); ((byM[m] = byM[m] || {})[x.day] = byM[m][x.day] || []).push(x); });
   const months = Object.keys(byM).sort().reverse(), newestM = months[0], newestD = Object.keys(byM[newestM]).sort().reverse()[0];
   const isOpen = (k, def) => HOPEN.has(k) || (!HOPEN.has('touched-' + id) && def);
-  const head = `<tr><th>レース</th><th>${bet ? '予想' : '参考予想'}</th><th>結果</th></tr>`, nc = 3;
-  const pcell = x => { const cs = x.combos || [], i = x.result ? cs.indexOf(x.result) : -1;
-    const t = i >= 0 ? tierAt(i + 1) : '';
-    return i >= 0 ? `${boats(x.result)}<span class="pk hit">的中した目・<span class="htier ${t}">${TSYM[t]}${t}</span></span>` : cs.length ? `${boats(cs[0])}<span class="pk">◎本命の目</span>` : '—'; };
+  HDATA[id] = {bet, days: {}};
   return `<div class="hg" data-hg="${id}">` + months.map(m => { const days = Object.keys(byM[m]).sort().reverse(), all = days.flatMap(d => byM[m][d]), mk = `${id}:${m}`;
     return `<details class="hmo" data-k="${mk}"${isOpen(mk, m === newestM) ? ' open' : ''}><summary><b>${Number(m.slice(0, 4))}年${Number(m.slice(5))}月</b><span>${cnt(all)}</span></summary><div class="hds">` +
-      days.map(d => { const rs = byM[m][d].slice().sort(hsort), dk = `${id}:${d}`;
-        return `<details class="hdy" data-k="${dk}"${isOpen(dk, d === newestD) ? ' open' : ''}><summary><b>${dayLbl(d)}</b><span>${cnt(rs)}</span></summary>
-        <div class="scroll"><table class="list hwl"><thead>${head}</thead><tbody>${rs.map(x => { const w = resWhy(x, bet);
-          return `<tr id="hr-${pkey(x)}"${w ? ' class="hm"' : ''}><td>${esc(x.venue)}${esc(x.rno)}R${htm(x)}</td><td>${pcell(x)}</td><td>${resCell(x)}</td></tr>${w ? `<tr class="hw"><td colspan="${nc}"><p class="rw">${w}</p></td></tr>` : ''}`; }).join('')}</tbody></table></div></details>`; }).join('') + '</div></details>'; }).join('') + '</div>';
+      days.map(d => { const rs = byM[m][d].slice().sort(hsort), dk = `${id}:${d}`, op = isOpen(dk, d === newestD); HDATA[id].days[d] = rs;
+        return `<details class="hdy" data-k="${dk}"${op ? ' open' : ''}><summary><b>${dayLbl(d)}</b><span>${cnt(rs)}</span></summary><div class="hdb"${op ? ' data-done="1"' : ''}>${op ? hdBody(id, d) : ''}</div></details>`; }).join('') + '</div></details>'; }).join('') + '</div>';
 }
-function bindHg(root){ root.querySelectorAll('.hg details[data-k]').forEach(d => d.addEventListener('toggle', () => {
-  const id = d.closest('.hg').dataset.hg; HOPEN.add('touched-' + id); if (d.open) HOPEN.add(d.dataset.k); else HOPEN.delete(d.dataset.k); })); }
+// 履歴の行を出しておく（「予想を見る」のリンクから来たとき、その行がまだ作られていなければ作る）
+function hEnsure(x){ const id = x.state === 'bet' ? 'bet' : 'skip', g = HDATA[id], rs = g && g.days[x.day]; if (!rs) return null;
+  const i = rs.findIndex(y => pkey(y) === pkey(x)); if (i < 0) return null;
+  const dk = `${id}:${x.day}`, det = document.querySelector(`#v-history .hdy[data-k="${dk}"]`); if (!det) return null;
+  if ((HLIM[dk] || HSTEP) <= i) { HLIM[dk] = Math.ceil((i + 1) / HSTEP) * HSTEP; delete det.querySelector(':scope > .hdb').dataset.done; }
+  hdFill(det); return document.getElementById('hr-' + pkey(x)); }
+function bindHg(root){
+  root.querySelectorAll('.hg details[data-k]').forEach(d => d.addEventListener('toggle', () => {
+    const id = d.closest('.hg').dataset.hg; HOPEN.add('touched-' + id); if (d.open) HOPEN.add(d.dataset.k); else HOPEN.delete(d.dataset.k);
+    if (d.open && d.classList.contains('hdy')) hdFill(d); }));
+  if (root.dataset.hmb) return; root.dataset.hmb = '1';
+  root.addEventListener('click', e => { const bt = e.target.closest('.hmore'); if (!bt) return;
+    const dk = bt.dataset.k, [id, d] = dk.split(':'), rs = HDATA[id].days[d], from = Math.min(rs.length, HLIM[dk] || HSTEP), to = Math.min(rs.length, from + HSTEP);
+    HLIM[dk] = to; bt.closest('.hdb').querySelector('tbody').insertAdjacentHTML('beforeend', rs.slice(from, to).map(x => hRow(x, HDATA[id].bet)).join(''));
+    if (to < rs.length) bt.textContent = `もっと見る（残り${rs.length - to}R）`; else bt.remove(); });
+}
 function renderHistory(){
   const lr = D.live_record?.races || [];
   const fs = D.filter_study;
@@ -1166,7 +1188,7 @@ function pvRoute(sub){
   document.querySelectorAll('#v-history tr.pvrow').forEach(e => e.remove());
   document.querySelectorAll('#v-history tr.hon').forEach(e => e.classList.remove('hon'));
   if (!sub || !sub.startsWith('p-')) { pvOpen = ''; return; }
-  const k = sub.slice(2), x = findRow(k), tr = document.getElementById('hr-' + k); if (!x || !tr) return;
+  const k = sub.slice(2), x = findRow(k), tr = x && (document.getElementById('hr-' + k) || hEnsure(x)); if (!x || !tr) return;
   for (let d = tr.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
   const n = tr.children.length, row = document.createElement('tr'); row.className = 'pvrow'; tr.classList.add('hon'); const hw = tr.nextElementSibling && tr.nextElementSibling.classList.contains('hw') ? tr.nextElementSibling : null; if (hw) hw.classList.add('hon'); (hw || tr).after(row);
   const draw = det => { const p = predHTML(x, det);
