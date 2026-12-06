@@ -1268,14 +1268,14 @@
   "refused_runs": 19
  },
  "2026-12-06": {
-  "runs": 135,
-  "pages": 1451,
-  "ok_first": 1359,
+  "runs": 136,
+  "pages": 1453,
+  "ok_first": 1361,
   "ok_after_retry": 0,
   "failed": 92,
   "by_kind": {
    "racelist": {
-    "pages": 163,
+    "pages": 164,
     "failed": 15,
     "retried_ok": 0
    },
@@ -1285,7 +1285,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 637,
+    "pages": 638,
     "failed": 76,
     "retried_ok": 0
    },
@@ -1613,7 +1613,7 @@
    "蒲郡8R": "18:20（締切18:43）",
    "大村9R": "18:41（締切19:04）"
   },
-  "requests": 1405,
+  "requests": 1407,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 46,
