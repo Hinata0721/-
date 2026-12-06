@@ -1,6 +1,12 @@
 {
  "day": "2026-12-07",
- "source": "番組表なし（いちばん早い8:32に間に合う7:45から）",
- "start": "07:45",
- "start_epoch": 1796597100
+ "source": "公式ダウンロード（番組表）",
+ "first_deadline": "08:35",
+ "first_race": "鳴門1R",
+ "last_deadline": "20:45",
+ "last_race": "蒲郡12R",
+ "venues": 11,
+ "lead_min": 45,
+ "start": "07:50",
+ "start_epoch": 1796597400
 }

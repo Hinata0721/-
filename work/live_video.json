@@ -1,8 +1,30 @@
 {
- "day": "2026-12-06",
- "fetched_epoch": 1796566707.557347,
- "fetched": "23:18",
+ "day": "2026-12-07",
+ "fetched_epoch": 1796569577.048412,
+ "fetched": "00:06",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "びわこ": {
+   "page": "https://boatcast.jp/live/020533.html",
+   "title": "びわこG3 オールレディース ビーナスちゃんカップ 最終日 1〜12R",
+   "start": "10:00",
+   "youtube_id": "Kp4zfP9YKas",
+   "page_ok": true
+  },
+  "徳山": {
+   "page": "https://boatcast.jp/live/020502.html",
+   "title": "徳山G1 徳山クラウン争奪戦開設73周年記念競走 5日目 1〜12R",
+   "start": "10:10",
+   "youtube_id": "CYFvfeCFSV0",
+   "page_ok": true
+  },
+  "蒲郡": {
+   "page": "https://boatcast.jp/live/020505.html",
+   "title": "蒲郡G1 オールジャパン竹島特別 開設71周年記念競走 2日目 1〜12R",
+   "start": "14:00",
+   "youtube_id": "cZ3Rf5H47II",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
