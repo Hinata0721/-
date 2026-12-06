@@ -1,0 +1,8 @@
+checked_at_utc: 2026-12-06T06:00:46Z
+20241201:12:1 {"boats": 6, "ex_time": 6, "tilt": 6, "parts_any": 0, "st_entries": 6, "st_values": 6, "course_differs": 3, "weather": ["temp", "water", "wave", "wind", "wind_dir_class"]}
+20250315:4:5 {"boats": 6, "ex_time": 6, "tilt": 6, "parts_any": 1, "st_entries": 6, "st_values": 6, "course_differs": 0, "weather": ["temp", "water", "wave", "wind", "wind_dir_class"]}
+20250901:24:8 {"boats": 6, "ex_time": 6, "tilt": 6, "parts_any": 1, "st_entries": 6, "st_values": 6, "course_differs": 0, "weather": ["temp", "water", "wave", "wind", "wind_dir_class"]}
+20260601:1:3 {"boats": 6, "ex_time": 6, "tilt": 6, "parts_any": 0, "st_entries": 6, "st_values": 6, "course_differs": 0, "weather": ["temp", "water", "wave", "wind", "wind_dir_class"]}
+20231201:12:1 {"boats": 6, "ex_time": 6, "tilt": 6, "parts_any": 0, "st_entries": 6, "st_values": 6, "course_differs": 0, "weather": ["temp", "water", "wave", "wind", "wind_dir_class"]}
+[fetch-fail] beforeinfo jcd=2 R2 レースのページではない（1回試して失敗）
+20220601:2:2 取得できず
