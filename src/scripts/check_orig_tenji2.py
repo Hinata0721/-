@@ -20,6 +20,9 @@ for arg in sys.argv[1:]:
         print(f"  応答{c} 長さ{len(t)} オリジナル展示:{t.count('オリジナル展示')} 一周:{t.count('一周')} まわり足:{t.count('まわり足')} 直線:{t.count('直線')} 未開催:{'nokaisai' in h or '開催がありません' in t}")
         scripts = re.findall(r"(?:src|url)\s*[:=]\s*['\"]([^'\"]+)", h)
         print("  読み込み先:", [s for s in scripts if re.search(r"ajax|json|php", s)][:6])
+        heads = [o.text(x).strip()[:20] for x in re.findall(r"(?is)<(?:h\d|th|dt|li class=[^>]*tab[^>]*)[^>]*>(.*?)</", h)]
+        print("  見出し・列名:", [x for x in dict.fromkeys(heads) if x and not re.search(r"[一-龥]{2,}\s[一-龥]{1,}", x)][:40])
+        print("  展示:", t.count("展示"), "直前:", t.count("直前"), "準備中:", t.count("準備中"), "小数:", len(re.findall(r"\d\.\d{2}", t)))
         rows, why = o.parse(h)
         print("  読み取り:", why or "OK")
         if rows:
