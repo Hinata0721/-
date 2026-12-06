@@ -5,8 +5,8 @@ const clock=s=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s||'')?+s.slice(0,2)*60+ +s.sl
 const key=r=>[r.day,Number(r.jcd),Number(r.rno)].join('/');
 const methods=['market','model','geometric','winnerFirst'];
 const sum=a=>a.reduce((x,y)=>x+y,0);
-function evaluate(records,logs,odds,minutes=5,floor=600,state='skip'){
-  if(!['skip','bet'].includes(state)||!Number.isInteger(minutes)||minutes<1||minutes>20||!Number.isFinite(floor)||floor<100)throw Error('bad cutoff or floor');
+function evaluate(records,logs,odds,minutes=5,floor=600,state='skip',ceiling=Infinity){
+  if(!['skip','bet'].includes(state)||!Number.isInteger(minutes)||minutes<1||minutes>20||!Number.isFinite(floor)||floor<1||!(ceiling>=floor))throw Error('bad cutoff or floor');
   const actual=new Map(records.filter(r=>typeof r.result==='string'&&Number.isFinite(r.tri_pay)&&r.tri_pay>0).map(r=>[key(r),r]));
   const last=new Map(),book=new Map();
   for(const r of logs) {
@@ -31,7 +31,7 @@ function evaluate(records,logs,odds,minutes=5,floor=600,state='skip'){
     if(!Number.isFinite(actualOdds))continue;
     const date=byDay[r.day]??={eligible:0,candidateRaces:0,correctInBand:0,correctInBandAndFinalHigh:0,finalHigh:0};
     date.eligible++;outcomes.eligible++;
-    const before=actualOdds>=floor,after=y.tri_pay>=floor*100;
+    const before=actualOdds>=floor&&actualOdds<=ceiling,after=y.tri_pay>=floor*100;
     if(before){date.correctInBand++;outcomes.correctInBand++;}
     if(after){date.finalHigh++;outcomes.finalHigh++;}
     if(before&&after){date.correctInBandAndFinalHigh++;outcomes.correctInBandAndFinalHigh++;}
@@ -39,13 +39,13 @@ function evaluate(records,logs,odds,minutes=5,floor=600,state='skip'){
     for(const [c,q] of Object.entries(m.prob))firstMarket[Number(c[0])]+=q;
     const firstModel=r.win_probs.map(x=>Math.max(.001,x));
     const z=sum(firstModel);
-    const pool=Object.entries(m.odds).filter(([,o])=>o>=floor).map(([c,o])=>{
+    const pool=Object.entries(m.odds).filter(([,o])=>o>=floor&&o<=ceiling).map(([c,o])=>{
       const a=Number(c[0]),market=m.prob[c],model=p[c],ma=firstMarket[a],pa=firstModel[a-1]/z;
       return {c,o,market,model,geometric:Math.sqrt(market*model),winnerFirst:Math.sqrt(ma*pa)*market/ma};
     });
     if(!pool.length)continue;
     date.candidateRaces++;outcomes.candidateRaces++;
-    const trace={key:k,actualInBand:before,actualHigh:after,picks:{}};
+    const oldRank=r.combos?.indexOf(y.result)+1;const trace={key:k,actualInBand:before,actualHigh:after,actualOdds,actualPay:y.tri_pay,alreadyIn13:oldRank>0,originalHole:oldRank>=9&&oldRank<=13,originalInBandHoles:(r.combos??[]).slice(8,13).filter(c=>m.odds[c]>=floor&&m.odds[c]<=ceiling).length,picks:{}};
     for(const method of methods){
       const s=ranking[method],dd=s.dates[r.day]??={n:0,hit:0,high:0};
       const sorted=[...pool].sort((a,b)=>b[method]-a[method]||b.market-a.market||a.c.localeCompare(b.c));
@@ -67,7 +67,7 @@ function evaluate(records,logs,odds,minutes=5,floor=600,state='skip'){
     const n=s.n-(s.max>0?1:0);
     s.withoutBiggest=n?(s.paid-s.max)/n:null;
   }
-  return {state,floor,minutes,outcomes,byDay,ranking,detail};
+  return {state,floor,ceiling:Number.isFinite(ceiling)?ceiling:null,minutes,outcomes,byDay,ranking,detail};
 }
 module.exports={evaluate};
 if(typeof process!=='undefined'&&require.main===module){
@@ -77,5 +77,5 @@ if(typeof process!=='undefined'&&require.main===module){
   const jsonl=f=>fs.readFileSync(f,'utf8').split(/\r?\n/).filter(x=>x.trim()).map(JSON.parse);
   const rec=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).races;
   const logs=process.argv.slice(3,sep).flatMap(jsonl),odds=process.argv.slice(sep+1).flatMap(jsonl);
-  console.log(JSON.stringify(['skip','bet'].flatMap(state=>[10,5,1].flatMap(t=>[100,600].map(floor=>evaluate(rec,logs,odds,t,floor,state)))),null,2));
+  console.log(JSON.stringify(['skip','bet'].flatMap(state=>[10,5,1].flatMap(t=>[[70,300],[70,99.9],[100,149.9],[150,199.9],[200,300],[100,Infinity],[600,Infinity]].map(([floor,ceiling])=>evaluate(rec,logs,odds,t,floor,state,ceiling)))),null,2));
 }
