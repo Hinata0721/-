@@ -12,9 +12,11 @@ import os from 'node:os';
 
 const SITE = path.resolve(process.argv[2] || 'site');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-// 上限（超えたら公開を止める）と目安（超えたら警告だけ）。2026-12-06 の実測：ページ 1.2MB、部品 約2,100、高さ 最大 約13,000px、いちばん大きい枠 約6,100px、メモリ 約4MB
-const LIMIT = { htmlMB: 4, dayFileMB: 3, elements: 8000, heightPx: 40000, boxPx: 9000, heapMB: 80 };
-const WARN = { htmlMB: 2.5, dayFileMB: 1.5, elements: 5000, heightPx: 25000, boxPx: 7000, heapMB: 40 };
+// 上限（超えたら公開を止める）と目安（超えたら警告だけ）。2026-12-06 16:3x の本番の実測：ページ 1.36MB、部品 約7,600（その日のレースのカード込み。
+// 1日の開催が最大の日でも約13,000の見込み）、高さ 最大 約10,700px、いちばん大きい枠 約6,100px、メモリ 約3MB。
+// 落ちたときの版は 部品 約17,500・いちばん大きい枠 約17,600〜27,000px。1年分たまった旧方式は ページ 166MB・メモリ 242MB
+const LIMIT = { htmlMB: 4, dayFileMB: 3, elements: 15000, heightPx: 40000, boxPx: 9000, heapMB: 80 };
+const WARN = { htmlMB: 2.5, dayFileMB: 1.5, elements: 11000, heightPx: 25000, boxPx: 7000, heapMB: 40 };
 const VIEWS = ['today', 'races', 'races/skip', 'record', 'video', 'settings', 'history', 'guide'];
 const PAGES = ['faq.html', 'terms.html'];
 
