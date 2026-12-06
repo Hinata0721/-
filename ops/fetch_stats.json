@@ -1268,11 +1268,11 @@
   "refused_runs": 19
  },
  "2026-12-06": {
-  "runs": 155,
-  "pages": 1545,
+  "runs": 156,
+  "pages": 1547,
   "ok_first": 1444,
   "ok_after_retry": 0,
-  "failed": 101,
+  "failed": 103,
   "by_kind": {
    "racelist": {
     "pages": 172,
@@ -1285,8 +1285,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 682,
-    "failed": 84,
+    "pages": 684,
+    "failed": 86,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1574,7 +1574,9 @@
    ],
    "蒲郡12R": [
     "20:29 beforeinfo 公式サイトがHTTP 403を返した",
-    "20:29 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "20:29 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "20:44 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:44 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -1634,10 +1636,10 @@
    "蒲郡11R": "19:58（締切20:14）",
    "蒲郡12R": "20:29（締切20:45）"
   },
-  "requests": 1496,
+  "requests": 1498,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 49,
-  "refused_runs": 14
+  "refused_runs": 15
  }
 }
