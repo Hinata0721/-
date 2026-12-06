@@ -1,0 +1,32 @@
+# （2026-12-06）利用条件で除外していない各場の公式サイトで、オリジナル展示の読み取りを桐生・福岡の開催日に本物のページで確かめる（手動か、このファイルを変えた時だけ）。curl の標準の名乗り、間を2秒
+name: check-orig-tenji2
+on:
+  workflow_dispatch:
+    inputs:
+      venues: {description: "場:レース番号（例 22:1,2 1:1）", required: false, default: ""}
+permissions: {}
+jobs:
+  check:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 確認
+        continue-on-error: true
+        env: {V: "${{ inputs.venues }}"}
+        run: |
+          [[ "$V" =~ ^[0-9:,\ ]+$ ]] || { echo bad; exit 1; }
+          mkdir -p checks; { echo "checked_at_utc: $(date -u +%FT%TZ)"; (cd src/scripts && python3 check_orig_tenji2.py $V); } > checks/orig_tenji_check2.txt 2>&1; cat checks/orig_tenji_check2.txt
+      - name: 結果をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add checks/orig_tenji_check2.txt
+          git commit -m "check orig tenji $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
