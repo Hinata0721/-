@@ -1268,9 +1268,9 @@
   "refused_runs": 19
  },
  "2026-12-06": {
-  "runs": 145,
-  "pages": 1497,
-  "ok_first": 1405,
+  "runs": 146,
+  "pages": 1499,
+  "ok_first": 1407,
   "ok_after_retry": 0,
   "failed": 92,
   "by_kind": {
@@ -1285,7 +1285,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 658,
+    "pages": 660,
     "failed": 76,
     "retried_ok": 0
    },
@@ -1613,7 +1613,7 @@
    "蒲郡8R": "18:20（締切18:43）",
    "大村9R": "18:41（締切19:04）"
   },
-  "requests": 1451,
+  "requests": 1453,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 46,
