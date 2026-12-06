@@ -1,0 +1,145 @@
+{
+  "start": "2026-12-04",
+  "end": "2026-12-05",
+  "minimum_seconds": {
+    "0": {
+      "candidates": 198,
+      "predeadline_eligible": 191,
+      "eligible_bet": 24,
+      "unsettled_bet": 0,
+      "invalid_stakes": 0,
+      "stages": {
+        "hit": 20,
+        "rank_14_to_18": 1,
+        "winner_absent": 1,
+        "first_two_absent": 1,
+        "other_third_or_unknown": 1
+      },
+      "stats_by_day": {
+        "2026-12-04": {
+          "n": 10,
+          "hits": 10,
+          "spent": 38800.0,
+          "payout": 31630.0,
+          "days": 1,
+          "per_day": 10.0,
+          "hit_rate": 1.0,
+          "roi": 0.8152061855670103
+        },
+        "2026-12-05": {
+          "n": 14,
+          "hits": 10,
+          "spent": 54700.0,
+          "payout": 45620.0,
+          "days": 1,
+          "per_day": 14.0,
+          "hit_rate": 0.7142857142857143,
+          "roi": 0.8340036563071298
+        }
+      },
+      "stats": {
+        "n": 24,
+        "hits": 20,
+        "spent": 93500.0,
+        "payout": 77250.0,
+        "days": 2,
+        "per_day": 12.0,
+        "hit_rate": 0.8333333333333334,
+        "roi": 0.8262032085561497
+      }
+    },
+    "60": {
+      "candidates": 197,
+      "predeadline_eligible": 190,
+      "eligible_bet": 24,
+      "unsettled_bet": 0,
+      "invalid_stakes": 0,
+      "stages": {
+        "hit": 20,
+        "rank_14_to_18": 1,
+        "winner_absent": 1,
+        "first_two_absent": 1,
+        "other_third_or_unknown": 1
+      },
+      "stats_by_day": {
+        "2026-12-04": {
+          "n": 10,
+          "hits": 10,
+          "spent": 38800.0,
+          "payout": 31630.0,
+          "days": 1,
+          "per_day": 10.0,
+          "hit_rate": 1.0,
+          "roi": 0.8152061855670103
+        },
+        "2026-12-05": {
+          "n": 14,
+          "hits": 10,
+          "spent": 54700.0,
+          "payout": 45620.0,
+          "days": 1,
+          "per_day": 14.0,
+          "hit_rate": 0.7142857142857143,
+          "roi": 0.8340036563071298
+        }
+      },
+      "stats": {
+        "n": 24,
+        "hits": 20,
+        "spent": 93500.0,
+        "payout": 77250.0,
+        "days": 2,
+        "per_day": 12.0,
+        "hit_rate": 0.8333333333333334,
+        "roi": 0.8262032085561497
+      }
+    },
+    "300": {
+      "candidates": 192,
+      "predeadline_eligible": 185,
+      "eligible_bet": 24,
+      "unsettled_bet": 0,
+      "invalid_stakes": 0,
+      "stages": {
+        "hit": 20,
+        "rank_14_to_18": 1,
+        "winner_absent": 1,
+        "first_two_absent": 1,
+        "other_third_or_unknown": 1
+      },
+      "stats_by_day": {
+        "2026-12-04": {
+          "n": 10,
+          "hits": 10,
+          "spent": 38800.0,
+          "payout": 31630.0,
+          "days": 1,
+          "per_day": 10.0,
+          "hit_rate": 1.0,
+          "roi": 0.8152061855670103
+        },
+        "2026-12-05": {
+          "n": 14,
+          "hits": 10,
+          "spent": 54700.0,
+          "payout": 45620.0,
+          "days": 1,
+          "per_day": 14.0,
+          "hit_rate": 0.7142857142857143,
+          "roi": 0.8340036563071298
+        }
+      },
+      "stats": {
+        "n": 24,
+        "hits": 20,
+        "spent": 93500.0,
+        "payout": 77250.0,
+        "days": 2,
+        "per_day": 12.0,
+        "hit_rate": 0.8333333333333334,
+        "roi": 0.8262032085561497
+      }
+    }
+  },
+  "version": "2.1"
+}
