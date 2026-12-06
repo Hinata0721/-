@@ -78,7 +78,9 @@ export default {
     let cookie = null, admin = null, agreed = true;
 
     let ok = fresh(p, now);
-    if (ok && (isDoc || now - p.l >= REFRESH_SEC || (p.r !== "o" && p.g !== TERMS_VER))) {
+    // /owner/ の下（持ち主だけが見る記録。2026-12-06）は、毎回サーバーで持ち主かどうかを確かめる
+    const ownerOnly = path.startsWith("/owner/");
+    if (ok && (isDoc || ownerOnly || now - p.l >= REFRESH_SEC || (p.r !== "o" && p.g !== TERMS_VER))) {
       // ページを開くたび・5分ごとに、端末が外されていないか・止めていないかをサーバーで確かめる
       // 利用規約にまだ同意していない（または規約が新しくなった）人は、毎回確かめる
       const r = await s.check(p.c, p.r, p.e);
@@ -109,9 +111,11 @@ export default {
       }));
     }
 
-    let res = await env.ASSETS.fetch(req);
     const extra = { "cache-control": "private, no-store" };
     if (cookie) extra["set-cookie"] = cookie;
+    // 持ち主だけの記録（回収重視の試し記録など）。持ち主でなければ、無いことにする
+    if (ownerOnly && !admin) return secure(new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } }), extra);
+    let res = await env.ASSETS.fetch(req);
     // 持ち主にだけ「管理」を出す。3本線メニューの一番上に入れる（右下に浮かせると画面下の合計欄の数字に重なるため。2026-12-04）
     // メニューのないページだけ、これまでどおり右下に小さく出す
     // 全員のメニューの一番下に「通知の設定」を足す（2026-12-04）

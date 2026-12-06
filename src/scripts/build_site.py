@@ -124,7 +124,9 @@ def main():
         hist_days[day] = dict(b=_cnt([x for x in xs if x.get("state") == "bet"]),
                               s=_cnt([x for x in xs if x.get("state") == "skip" and x.get("combos")]))
     inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:])
-    rec_page = {k: v for k, v in rec.items() if k != "races"}
+    # 回収重視の試し記録（trial）は持ち主だけが見る（2026-12-06 ユーザーの選択）。ページには入れず site/owner/trial.json に分ける。
+    # site/owner/ の下は鍵つきのサイト（worker）が持ち主にしか返さない
+    rec_page = {k: v for k, v in rec.items() if k not in ("races", "trial")}
     rec_page["races"] = [x for x in races_all if x.get("day") in inline]
     rec_page["days"] = hist_days
     out["live_record"] = rec_page
@@ -161,6 +163,11 @@ def main():
     for day, xs in by_day.items():
         if not day: continue
         json.dump(xs, open(f"{ROOT}/site/hist/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"),
+                  default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
+    if os.path.isdir(ROOT + "/site/owner"): _sh.rmtree(ROOT + "/site/owner")
+    if rec.get("trial"):
+        os.makedirs(ROOT + "/site/owner", exist_ok=True)
+        json.dump(rec["trial"], open(f"{ROOT}/site/owner/trial.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"),
                   default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
     import shutil
     faq = open(ROOT + "/src/site/faq.html", encoding="utf-8").read()  # よくある質問（静的なページ）
