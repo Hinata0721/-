@@ -105,6 +105,11 @@ def main():
                         ana=float(((t > cfg["tiers"][1]) & (t <= N)).mean()), miss=float((t > N).mean()))
     # live
     live = json.load(open(f"{W}/live_today.json")) if os.path.exists(f"{W}/live_today.json") else None
+    # 穴の参考の目は持ち主だけ（2026-12-06 ユーザーの選択）。ページの全員分のデータから外し、site/owner/ana.json に分ける
+    ana_owner = {}
+    for r in ((live or {}).get("races") or []):
+        a_ = r.pop("ana", None)
+        if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
     out["live"] = live
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
     det_out = pred_details(rec.get("races") or [])
@@ -165,6 +170,9 @@ def main():
         json.dump(xs, open(f"{ROOT}/site/hist/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"),
                   default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
     if os.path.isdir(ROOT + "/site/owner"): _sh.rmtree(ROOT + "/site/owner")
+    if ana_owner:
+        os.makedirs(ROOT + "/site/owner", exist_ok=True)
+        json.dump(ana_owner, open(f"{ROOT}/site/owner/ana.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), default=float)
     if rec.get("trial"):
         os.makedirs(ROOT + "/site/owner", exist_ok=True)
         json.dump(rec["trial"], open(f"{ROOT}/site/owner/trial.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"),

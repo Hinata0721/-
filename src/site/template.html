@@ -805,9 +805,10 @@ function areHTML(r){
   return `<div class="arex ${a.c}"><p class="hd"><b>荒れ度 ${a.lv}</b>　予想の上位${C.N}点から外れる確率 ${pct(a.v, 0)}</p>${li.length ? `<ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
     <p class="note2">過去の検証（2025年1月〜2026年11月）では、荒れ度「${a.lv}」のレースの3連単は5千円以上が${pct(a.five, 0)}、万舟（1万円以上）が${pct(a.man, 0)}でした。</p>${anaHTML(r, a)}</div>`;
 }
+let ANA = null;  // 持ち主だけ：site/owner/ana.json（穴の参考の目。2026-12-06 ユーザーの選択で、ほかの人には出さない）
 function anaHTML(r, a){
-  const t = r.ana || []; if (!t.length) return '';
-  return `<details class="refp"><summary>穴の参考の目 ${t.length}点（1号艇以外が1着・参考・おすすめではありません）</summary>
+  const t = (ANA || {})[`${r.jcd}-${r.rno}`] || []; if (!t.length) return '';
+  return `<details class="refp"><summary>穴の参考の目 ${t.length}点（持ち主だけ・1号艇以外が1着・おすすめではありません）</summary>
     <p class="small">1号艇以外が1着になる目を${t.length}点並べたものです。並べ方は、いつもの予想に「1号艇が負けたレースだけで学んだ補正」（どの艇が抜け出すかを、選手の勝率・モーター・展示タイム・平均ST・コース・風から見直すもの）を足しています。過去の検証（2025年1月〜2026年11月の見送りのレース）で、荒れ度「${a.lv}」のレースでこの${t.length}点を100円ずつ買うと、的中率${pct(a.hit, 0)}・回収率${pct(a.roi, 0)}でした。1年を通して買うと負け越す成績です。買うかどうかはご自身で決めてください。金額の配分は出しません。</p>
     <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${t.map((x, i) => `<tr><td>${i + 1}</td><td>${boats(x.combo)}</td><td class="r">${pct(x.prob)}</td><td class="r">${x.odds ? Number(x.odds).toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
     <p class="small">オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。</p></details>`;
@@ -1550,6 +1551,10 @@ ${isAndroid && !test ? HOME_AND : isIOS && !test ? HOME_IOS : HOME_IOS + HOME_AN
     fetch('owner/trial.json', {cache: 'no-store', credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(j => {
       if (!j) return; TRIAL = j; const b = document.getElementById('h-trial-box'); if (b) b.innerHTML = trialHistHTML();
       if (location.hash === '#history/h-trial') document.getElementById('h-trial')?.scrollIntoView({block: 'start'});
+    }).catch(() => {});
+    // 穴の参考の目（持ち主だけ。2026-12-06）：見送りのレースの荒れ度の下に出す
+    fetch('owner/ana.json', {cache: 'no-store', credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(j => {
+      if (!j) return; ANA = j; try { renderRaces(); } catch (e) {}
     }).catch(() => {});
   }
   BIG.filter(x => x.eve && t <= x.eve.day).forEach(x => {
