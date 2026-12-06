@@ -435,7 +435,7 @@ export function agreePage(nonce) {
   const script = `
 const upd=()=>{$("#go").disabled=!($("#c1").checked&&$("#c2").checked)};$("#c1").onchange=upd;$("#c2").onchange=upd;
 $("#go").onclick=async()=>{const m=$("#m");hush(m);$("#go").disabled=true;const j=await post("/_auth/agree",{terms:$("#c1").checked,adult:$("#c2").checked});
- if(j.ok){say(m,"ありがとうございます。開きます","ok");location.reload();return}$("#go").disabled=false;say(m,j.error||"うまくいきませんでした。")};
+ if(j.ok){say(m,"ありがとうございます。開きます","ok");if(j.first)location.replace("/?welcome=1");else location.reload();return}$("#go").disabled=false;say(m,j.error||"うまくいきませんでした。")};
 `;
   return shell({ title: "利用規約への同意", sub: "最初の1回だけの確認です", body, nonce, script });
 }

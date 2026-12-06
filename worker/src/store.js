@@ -142,9 +142,11 @@ export class AuthStore extends DurableObject {
     if (!r.ok) return json({ error: "時間がたったので、ページを開き直して Face ID で開いてください。" }, 401);
     if (ctx.body.terms !== true || ctx.body.adult !== true) return json({ error: "2つとも確かめてから押してください。" }, 400);
     const c = this.cred(p.c);
+    // 初めての同意か（規約の改定で同意し直す人は false）。初めての人には、開いたあと使い方の案内を出す（2026-12-06）
+    const first = this.sql.exec("SELECT 1 FROM agree WHERE cred=?", c.id).toArray().length === 0;
     this.sql.exec("INSERT INTO agree(cred,ver,ts,adult) VALUES(?,?,?,1) ON CONFLICT(cred) DO UPDATE SET ver=excluded.ver, ts=excluded.ts, adult=1", c.id, TERMS_VER, Date.now());
     this.log("agree", true, `利用規約に同意（${c.name}・${TERMS_VER}版）`, ctx.meta);
-    return json({ ok: true }, 200, { "set-cookie": await this.sessionCookie(c) });
+    return json({ ok: true, first }, 200, { "set-cookie": await this.sessionCookie(c) });
   }
 
   async status() {

@@ -482,6 +482,40 @@ body.gp .paybar{background:linear-gradient(120deg,#0a2650,#0f3a74)}
 body.gp .paybar:before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230a2650'/></svg>") center/100% 100% no-repeat}
 body.gp .paybar .hit b{color:#f8e3a0}
 </style>
+<style id="welcome-css">
+/* 初めての人への案内（許可されて利用規約に同意した直後に1回だけ）：①基本の使い方の動画 ②ホーム画面に追加（2026-12-06） */
+#welcome{position:fixed;inset:0;z-index:100;background:linear-gradient(165deg,#0b68ad,#0e78c7 55%,#3aa6e8);color:#fff;font-family:"Noto Sans JP",sans-serif;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+#welcome [hidden]{display:none!important}
+#welcome .wl-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 8px 16px;min-height:60px}
+#welcome .wl-bar b{font:900 15px "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.02em}
+#welcome .wl-skip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffffaa;background:#00285a55;color:#fff;font:900 15px "Noto Sans JP",sans-serif;cursor:pointer}
+#welcome .wl-vid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 max(10px,env(safe-area-inset-bottom))}
+#welcome video{width:100%;max-width:480px;height:calc(100vh - 140px);height:calc(100dvh - 140px);object-fit:contain;background:#06325a;border-radius:0}
+#welcome .wl-after{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 16px 0}
+#welcome .wl-after button{min-height:52px;padding:0 20px;border-radius:999px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
+#welcome .wl-after .again{background:#00285a55;color:#fff;border:2px solid #ffffffaa}
+#welcome .wl-after .next{background:#fff;color:#0b5c9e;border:0}
+#welcome .wl-step{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 20px max(24px,env(safe-area-inset-bottom))}
+#welcome .wl-in{width:100%;max-width:440px}
+#welcome .wl-k{font:900 13px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.3em;color:#ffe08a}
+#welcome .wl-t{font:900 38px/1.15 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:12px 0 8px}
+#welcome .wl-s{font-size:15.5px;font-weight:700;line-height:1.7;color:#eaf5ff}
+#welcome .wl-play{margin:26px auto 10px;display:flex;align-items:center;justify-content:center;gap:10px;min-width:240px;min-height:64px;border:0;border-radius:999px;background:#fff;color:#0b5c9e;font:900 20px "Noto Sans JP",sans-serif;box-shadow:0 0 0 4px #ffffff33,0 6px 22px #00285a66;cursor:pointer}
+#welcome .wl-play i{font-style:normal;font-size:22px}
+#welcome .wl-note{font-size:13px;color:#d6ebfb}
+#welcome .wl-later{margin-top:14px;background:transparent;border:0;color:#eaf5ff;font:700 14px "Noto Sans JP",sans-serif;text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
+#welcome .wl-ic{width:76px;height:76px;border-radius:18px;display:block;margin:0 auto 12px;box-shadow:0 6px 18px #00285a55}
+#welcome .wl-card{background:#fff;color:var(--ink);border-radius:16px;text-align:left;padding:14px 16px;margin:18px 0 0;box-shadow:0 8px 24px #00285a40}
+#welcome .wl-card h3{margin:0 0 6px;font-size:15px;color:#0b5c9e}
+#welcome .wl-card ol{list-style:none;margin:0;padding:0}
+#welcome .wl-card li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.55}
+#welcome .wl-card li:first-child{border-top:0}
+#welcome .wl-card li>i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:#0b72c4;color:#fff;font:900 14px/26px "Noto Sans JP",sans-serif;text-align:center}
+#welcome .wl-card .wl-b{display:inline-block;padding:0 7px;border:1.5px solid #9cc3e3;border-radius:6px;background:#f3f9fe;font-weight:900;white-space:nowrap}
+#welcome .wl-card+.wl-card{margin-top:12px}
+#welcome .wl-go{margin:22px auto 0;display:block;min-width:240px;min-height:58px;border:0;border-radius:999px;background:#fff;color:#0b5c9e;font:900 18px "Noto Sans JP",sans-serif;box-shadow:0 6px 22px #00285a66;cursor:pointer}
+#welcome .wl-test{margin-top:10px;font-size:12.5px;color:#d6ebfb}
+</style>
 <style id="gpeve-css">
 /* グランプリ前夜の動画（12/14に1回だけ全画面で出す） */
 #gpeve{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 30%,#173f7a,#071a36 70%);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans JP",sans-serif}
@@ -1329,9 +1363,78 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
     if (!test) { vd.muted = false; const p = vd.play(); if (p) p.then(() => { st.hidden = true; vd.hidden = false; markSeen(v); }).catch(() => {}); }
     d.querySelector('.ev-play').focus();
   };
+  /* 初めての人への案内（2026-12-06）。許可されて利用規約に初めて同意した直後だけ、サーバーが /?welcome=1 で開かせる。
+     ①「基本の使い方」の動画（スキップできる）→ ②スマホでブラウザから開いているときだけ「ホーム画面に追加」の手順。
+     もう使っている人（規約の改定で同意し直した人を含む）には出ない。この回は前夜の動画を出さず、次に開いたときに回す */
+  const WKEY = 'welcome-done';
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  const HOME_IOS = `<div class="wl-card"><h3>iPhone（Safari）</h3><ol>
+<li><i>1</i><span>画面の下の <span class="wl-b">共有</span> を押す（見当たらないときは <span class="wl-b">…</span> の中）</span></li>
+<li><i>2</i><span><span class="wl-b">ホーム画面に追加</span> を選ぶ</span></li>
+<li><i>3</i><span>右上の <span class="wl-b">追加</span> を押す</span></li>
+<li><i>4</i><span>ホーム画面の「競艇予想」のアイコンから開いて、メニューの <span class="wl-b">通知の設定</span> をオンにする</span></li></ol></div>`;
+  const HOME_AND = `<div class="wl-card"><h3>Android（Chrome）</h3><ol>
+<li><i>1</i><span>右上の <span class="wl-b">︙</span> を押す</span></li>
+<li><i>2</i><span><span class="wl-b">ホーム画面に追加</span> を選ぶ</span></li>
+<li><i>3</i><span>画面の案内にそって <span class="wl-b">追加</span> を押す</span></li>
+<li><i>4</i><span>ホーム画面の「競艇予想」のアイコンから開いて、メニューの <span class="wl-b">通知の設定</span> をオンにする</span></li></ol></div>`;
+  const welcome = test => {
+    if (document.querySelector('.ev-ov')) return;
+    const done = () => { if (!test) { try { localStorage.setItem(WKEY, '1'); } catch (x) {} } };
+    done(); // 一度出したら、その端末ではもう自動では出さない（閉じ方に関係なく）
+    const showHome = test || ((isIOS || isAndroid) && !standalone);
+    const d = document.createElement('div');
+    d.id = 'welcome'; d.className = 'ev-ov'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'はじめての方へ');
+    d.innerHTML = `<div class="wl-step" data-s="start"><div class="wl-in"><div class="wl-k">WELCOME</div><div class="wl-t">ようこそ</div>
+<div class="wl-s">はじめに「基本の使い方」の動画を<br>見てください（約1分）</div>
+<button class="wl-play" type="button"><i>▶</i>動画を見る</button><div class="wl-note">音が出ます${test ? '（持ち主のお試し）' : ''}</div>
+<button class="wl-later" type="button">スキップする</button></div></div>
+<div data-s="video" hidden style="flex:1;display:flex;flex-direction:column"><div class="wl-bar"><b>基本の使い方</b><button class="wl-skip" type="button">スキップ ›</button></div>
+<div class="wl-vid"><video controls playsinline preload="metadata" poster="videos/basic.jpg?v=3"><source src="videos/basic.mp4?v=3" type="video/mp4"><source src="videos/basic.webm?v=3" type="video/webm"></video>
+<div class="wl-after" hidden><button class="again" type="button">もう一度見る</button><button class="next" type="button">${showHome ? '次へ' : '予想を見る'}</button></div></div></div>
+<div class="wl-step" data-s="home" hidden><div class="wl-in"><img class="wl-ic" src="icon-192.png" alt="" width="76" height="76"><div class="wl-t" style="font-size:30px">ホーム画面に追加</div>
+<div class="wl-s">アプリのようにすぐ開けます。<br>ホーム画面のアイコンから開くと、おすすめや<br>締切10分前の通知も受け取れます。</div>
+${isAndroid && !test ? HOME_AND : isIOS && !test ? HOME_IOS : HOME_IOS + HOME_AND}
+<button class="wl-go" type="button">予想を見る</button>
+<div class="wl-note" style="margin-top:12px">あとからでも、メニューの「使い方」で見られます</div>${test ? '<div class="wl-test">お試しなので、いつも表示しています（本番はホーム画面のアイコンから開いている人には出ません）</div>' : ''}</div></div>`;
+    document.body.appendChild(d);
+    const vd = d.querySelector('video'), after = d.querySelector('.wl-after');
+    const step = n => { d.querySelectorAll('[data-s]').forEach(x => { x.hidden = x.dataset.s !== n; }); d.scrollTop = 0; };
+    const close = () => { vd.pause(); d.remove(); document.documentElement.style.overflow = ''; };
+    const next = () => { vd.pause(); if (showHome) { step('home'); const g = d.querySelector('.wl-go'); if (g) g.focus(); } else close(); };
+    const play = () => { step('video'); after.hidden = true; vd.muted = false; const p = vd.play(); if (p) p.catch(() => {}); };
+    document.documentElement.style.overflow = 'hidden';
+    d.querySelector('.wl-play').onclick = play;
+    d.querySelector('.wl-later').onclick = next;
+    d.querySelector('.wl-skip').onclick = next;
+    d.querySelector('.again').onclick = () => { vd.currentTime = 0; play(); };
+    d.querySelector('.next').onclick = next;
+    d.querySelector('.wl-go').onclick = close;
+    vd.addEventListener('ended', () => { after.hidden = false; });
+    d.addEventListener('keydown', x => { if (x.key === 'Escape') close(); });
+    d.querySelector('.wl-play').focus();
+  };
+  let wl = false;
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.get('welcome') === '1') {
+      u.searchParams.delete('welcome'); history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      let seenW = false; try { seenW = localStorage.getItem(WKEY) === '1'; } catch (x) {}
+      if (!seenW) { welcome(false); wl = true; }
+    }
+  } catch (x) {}
   // 持ち主だけ（管理ページへのリンクがメニューにある人）に、試すための項目をメニューに足す（前夜の日まで）
   const adm = document.querySelector('#drawer a[href^="/_auth/a/"]');
   let after = adm;
+  if (adm) {
+    const a = document.createElement('a'); a.href = '#'; a.id = 'welcome-try';
+    a.innerHTML = '<span>初めての人の案内を試す<small>同意の直後に1回だけ出る「使い方の動画→ホーム画面に追加」</small></span>';
+    a.onclick = ev => { ev.preventDefault(); const c = document.querySelector('#drawer .close'); if (c) c.click(); welcome(true); };
+    adm.after(a); after = a;
+  }
   BIG.filter(x => x.eve && t <= x.eve.day).forEach(x => {
     if (!after) return;
     const a = document.createElement('a'); a.href = '#'; a.id = x.eve.el + '-try';
@@ -1340,7 +1443,7 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
     after.after(a); after = a;
   });
   const ve = BIG.find(x => x.eve && x.eve.day === t);
-  if (ve && !seen(ve.eve)) open(ve.eve, false);
+  if (ve && !seen(ve.eve) && !wl) open(ve.eve, false); // 初めての人の案内を出した回は、前夜の動画は次に開いたときに
 })();
 </script>
 </body>
