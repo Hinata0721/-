@@ -120,6 +120,32 @@ def stake_amounts(tix, mode, budget):
     tot = sum(w) or 1.0
     return [int(max(100, math.floor(budget * x / tot / 100 + 0.5) * 100)) for x in w]   # JS の Math.round と同じ丸め
 
+_ANA = None
+def ana_scores(C, rows, wind):
+    """穴の参考の目の並べ方（表示だけ）。120通りの点数を返す。補正が使えない時は log C"""
+    global _ANA
+    lc = np.log(np.clip(C, 1e-9, 1))
+    try:
+        if _ANA is None:
+            _ANA = json.load(open(f"{W}/ana_model.json", encoding="utf-8"))
+        a = _ANA
+        if not a.get("first"): return lc
+        nf = len(a["feats"])
+        X = np.zeros((6, k))
+        for l in range(1, 7):
+            r = rows.get(l)
+            for j, (c, sd) in enumerate(zip(a["feats"], a["sd"])):
+                v = r.get(c) if r is not None else None
+                X[l - 1, j] = 0.0 if v is None or pd.isna(v) else float(v) / sd
+            if l >= 2:
+                X[l - 1, nf + l - 2] = 1.0
+                X[l - 1, nf + 5 + l - 2] = float(wind or 0) / 4.0
+        u1, u2, u3 = X @ np.array(a["first"]), X @ np.array(a["second"]), X @ np.array(a["third"])
+        return a["alpha"] * lc + u1[PERMS[:, 0]] + u2[PERMS[:, 1]] + u3[PERMS[:, 2]]
+    except Exception as e_:
+        print("WARN ana_model", e_); _ANA = {"first": None}
+        return lc
+
 def run(day=None, now=None):
     if now is None and os.environ.get("PREDICT_AT"):   # 確認用（predict-test）：過去の時刻として動かす
         now = dt.datetime.fromisoformat(os.environ["PREDICT_AT"])
@@ -603,6 +629,14 @@ def run(day=None, now=None):
             tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(C[ci]), tier=tier, odds=od,
                                 ev=float(C[ci] * od) if od else None, why=why))
         item["tickets"] = tickets
+        # 穴の参考の目（2026-12-06 ユーザーの選択）：見送りのレースに荒れ度と一緒に出すだけ。おすすめ・13点・金額・判定には使わない。
+        # 1号艇以外が1着の目を確率の高い順に CFG["ana_n"] 点（既定8点）。過去の検証（見送りのレース約9万R・100円ずつ）で的中19%・回収78%
+        # 並べ方は「穴専用の補正」（work/ana_model.json：1号艇以外が勝ったレースだけで学んだ、選手の強さ・コース・風の補正）を今の確率に足したもの。
+        # ファイルが無い・読めない時は今の確率の順
+        ana_s = ana_scores(C, rows, (w or {}).get("wind"))
+        ana_o = [ci for ci in np.argsort(-ana_s) if int(PERMS[ci][0]) != 0][:int(CFG.get("ana_n", 8))]
+        item["ana"] = [dict(combo="%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]), prob=float(C[ci]),
+                            odds=odds.get("%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]))) for ci in ana_o]
         # 金額（2026-12-04 から 13点・確率の2乗に比例・100円単位・最低100円。engine_config の stake／budget に従う）。
         # サイトの表示（template.html の stakes）と同じ計算。記録（live_log）にも残して、ライブの回収率を実際の金額で数える
         item["stakes"] = stake_amounts(tickets, CFG.get("stake", "inv_odds"), float(CFG.get("budget", 2400)))
@@ -727,7 +761,7 @@ if __name__ == "__main__":
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
                                         skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"),
-                                        win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None,
+                                        win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
                                         model=r.get("model"), evidence=r.get("evidence"), version=CFG["version"], at=out["generated"]), ensure_ascii=False) + "\n")

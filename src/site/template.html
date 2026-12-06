@@ -304,6 +304,13 @@ main.wrap{padding-top:0}
 .wy .ck b{color:#132a44}.wy .ck small{color:#56708a;font-size:12px}
 .wy .sp summary{min-height:36px;padding:8px 0 2px;font-size:12.5px;color:#0b72c4;font-weight:700;cursor:pointer}
 .wy .b{width:22px;height:22px;font-size:13px;border-radius:4px}
+.areb{border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap;margin-left:6px;vertical-align:middle;background:#eef3f8;color:#36506a}
+.areb.a2{background:#fff2d6;color:#8a5a00}.areb.a3{background:#ffe3dc;color:#b3341a}
+.rl .tm .areb{margin-left:0;margin-top:2px;display:inline-block}
+.arex{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#f4f7fa;border-left:5px solid #8a9aab;font-size:13px;color:#36506a}
+.arex.a2{background:#fff8e8;border-left-color:#e8a500}.arex.a3{background:#fff1ed;border-left-color:#ff6550}
+.arex .hd{margin:0 0 4px;color:#132a44;font-size:15px}.arex .hd b{font-weight:900}.arex ul{margin:4px 0 0;padding-left:18px}.arex li{margin:2px 0}
+.arex .note2{font-size:12px;color:#56708a;margin:6px 0 0}
 .tc.s .g{background:#eef3f8}.tc.s .g>span:before{background:#8a9aab}
 .wy .note2{font-size:12px;color:#56708a;margin:8px 0 0}
 .tk2 .g>span:before{background:linear-gradient(135deg,#0b72c4,#3cc3e6)}.tk2 .g{background:linear-gradient(90deg,#e1f0fc,#e4f8fc)}
@@ -779,6 +786,32 @@ function tenkaiHTML(r){
   const ln = (k.line || []).length ? `<p class="ln"><b>${bet ? '本線' : '参考の本線'}</b>${k.line.map(c => boats(c)).join('<span>／</span>')}</p>` : '';
   return `<div class="tc tk2" role="group" aria-label="${ttl}"><div class="g"><span>${ttl}</span></div><div class="wb">${k.lead ? `<p class="ld">${esc(k.lead)}</p>` : ''}${steps}${tbl}${ln}</div></div>`;
 }
+// 荒れ度（2026-12-06 ユーザーの選択：見送りのレースに表示だけ。買い目・おすすめ・金額は変えない）。
+// 荒れ度＝モデルの上位13点から外れる確率（100%−自信度）。過去の検証（2025年1月〜2026年11月・約8.3万R）で見積もりと実際が合っている（例：見積もり62%→実際62%）。
+// 数字は t8/x8.py の集計：低＝見送りの範囲で40%未満、中＝40〜55%、高＝55%以上
+// 穴の参考の目（1号艇以外が1着の目8点・穴専用の補正つきの順）の過去の成績：見送りのレースで100円ずつ買った場合。補正は別の期間で学んで試した数字（t8/x10.py）
+const ARE = [{lv: '低', c: 'a1', five: 0.25, man: 0.15, hit: 0.176, roi: 0.78}, {lv: '中', c: 'a2', five: 0.34, man: 0.18, hit: 0.209, roi: 0.80}, {lv: '高', c: 'a3', five: 0.48, man: 0.23, hit: 0.201, roi: 0.80}];
+function areOf(r){
+  if (r.state !== 'skip' || r.model !== 'main' || r.conf == null) return null;
+  const v = 1 - r.conf; return {v, ...ARE[v >= 0.55 ? 2 : v >= 0.40 ? 1 : 0]};
+}
+function areBadge(r){ const a = areOf(r); return a ? `<span class="areb ${a.c}">荒れ度 ${a.lv}</span>` : ''; }
+function areHTML(r){
+  const a = areOf(r); if (!a) return '';
+  const wp = (r.win_probs || []).map(Number), oth = wp.map((p, i) => [i + 1, p]).slice(1).sort((x, y) => y[1] - x[1]).slice(0, 2);
+  const li = [];
+  if (wp.length === 6) li.push(`1号艇が1着を逃す確率 <b>${pct(1 - wp[0], 0)}</b>`);
+  if (oth.length) li.push(`1号艇以外で1着確率が高い艇：${oth.map(([l, p]) => `<span class="b b${l}">${l}</span>${pct(p, 0)}`).join('・')}`);
+  return `<div class="arex ${a.c}"><p class="hd"><b>荒れ度 ${a.lv}</b>　予想の上位${C.N}点から外れる確率 ${pct(a.v, 0)}</p>${li.length ? `<ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    <p class="note2">過去の検証（2025年1月〜2026年11月）では、荒れ度「${a.lv}」のレースの3連単は5千円以上が${pct(a.five, 0)}、万舟（1万円以上）が${pct(a.man, 0)}でした。</p>${anaHTML(r, a)}</div>`;
+}
+function anaHTML(r, a){
+  const t = r.ana || []; if (!t.length) return '';
+  return `<details class="refp"><summary>穴の参考の目 ${t.length}点（1号艇以外が1着・参考・おすすめではありません）</summary>
+    <p class="small">1号艇以外が1着になる目を${t.length}点並べたものです。並べ方は、いつもの予想に「1号艇が負けたレースだけで学んだ補正」（どの艇が抜け出すかを、選手の勝率・モーター・展示タイム・平均ST・コース・風から見直すもの）を足しています。過去の検証（2025年1月〜2026年11月の見送りのレース）で、荒れ度「${a.lv}」のレースでこの${t.length}点を100円ずつ買うと、的中率${pct(a.hit, 0)}・回収率${pct(a.roi, 0)}でした。1年を通して買うと負け越す成績です。買うかどうかはご自身で決めてください。金額の配分は出しません。</p>
+    <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${t.map((x, i) => `<tr><td>${i + 1}</td><td>${boats(x.combo)}</td><td class="r">${pct(x.prob)}</td><td class="r">${x.odds ? Number(x.odds).toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。</p></details>`;
+}
 function whyHTML(r){
   const x = r.explain; if (!x || !x.axis) return '';
   const bet = r.state === 'bet', pre = r.skip_kind === 'noex' || r.skip_kind === 'fetchfail';
@@ -815,7 +848,7 @@ function raceHTML(r, bare){
       <p class="small"><strong>注意：予想払戻・予想利益はモデルの計算値です。過去の実績では、実際の回収率は約${pct(M[mode].test.roi,0)}でした（モデルは高配当の確率を高めに見積もりがち）。</strong>期待値は「予測確率×オッズ」。オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。</p>`;
   } else if (r.state === 'skip' && !isClosed(r)) {
     const rt = r.tickets || [];
-    body = (whyHTML(r) || `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>`) + tenkaiHTML(r) + (rt.length ? `
+    body = areHTML(r) + (whyHTML(r) || `<p class="reason">見送り理由：${esc((r.skip_reason || []).join('／'))}</p>`) + tenkaiHTML(r) + (rt.length ? `
       <details class="refp"><summary>参考予想 ${rt.length}点（${r.skip_kind === 'noex' ? '展示前' : r.skip_kind === 'fetchfail' ? '取得失敗' : '見送り'}・おすすめではありません）</summary>
       <p class="small">${r.skip_kind === 'fetchfail' ? '公式ページを読み込めなかったため、展示を使わない予想で出しています。締切まで次の更新で取り直し、取れたら本番の予想で判定します。' : r.skip_kind === 'noex' ? '展示タイムがまだ出ていないため、展示を使わない予想で出しています。展示が出たら本番の予想で判定し直し、条件を満たせばおすすめになります。' : '見送ったレースでも、あとで結果と照らして次に活かすために予想を立てて記録しています。'}おすすめの成績には含めません。金額の配分は出しません。</p>
       <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${rt.map((t,i) => `<tr><td>${i+1}</td><td>${boats(t.combo)}</td><td class="r">${pct(t.prob)}</td><td class="r">${t.odds ? t.odds.toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
@@ -930,14 +963,14 @@ function renderRaces(){
     const rs = races.filter(r => r.jcd === selV && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline));
     h += `<h2 class="sec">${esc(v.venue)}のレース（残り${rs.length}）</h2><p class="small">${esc(v.title || '')}・データ更新 ${esc((L.generated || '').slice(11,16))}（出走表は${esc(L.b_fetched || '')}取得）。レースを押すと中身が開きます。</p>
       <div class="rl">${rs.map(r => { const [vt, vc] = verdict(r), bet = r.state === 'bet' && !isClosed(r);
-        return `<details${bet ? ' open' : ''}><summary><span class="rno">${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${r.pick && bet ? '<span class="pickb">★厳選</span>' : ''}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${bet
+        return `<details${bet ? ' open' : ''}><summary><span class="rno">${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${r.pick && bet ? '<span class="pickb">★厳選</span>' : ''}${bet ? '' : areBadge(r)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${bet
           ? `<div class="rb"><p class="reason">おすすめのレースです。${C.N}点の買い目と金額は「今日のおすすめ」に出ています。</p>${r.explain && r.explain.head ? `<p class="small">${esc(r.explain.head)}</p>` : ''}<a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">${C.N}点の買い目を見る</a></div>`
           : raceHTML(r, true)}</details>`; }).join('')}</div>`;
   }
   const sk = races.filter(isSkipShown).sort((a,b) => a.deadline.localeCompare(b.deadline));
   h += `<h2 class="sec" id="skip">見送りのレース（${sk.length}）</h2>` + (sk.length
     ? `<p class="small">本番の予想で判定して、見送ったレースです（締切前・全会場）。押すと「なぜ見送り？」と展開予想が開きます。</p><div class="rl sk">${sk.map(r => { const [vt, vc] = verdict(r);
-        return `<details><summary><span class="rno v2">${esc(r.venue)} ${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${raceHTML(r, true)}</details>`; }).join('')}</div>`
+        return `<details><summary><span class="rno v2">${esc(r.venue)} ${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${areBadge(r)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${raceHTML(r, true)}</details>`; }).join('')}</div>`
     : `<div class="empty"><b>いま見送りのレースはありません</b><p class="small">展示などの直前情報が入って判定されると、見送ったレースがここに出ます。</p></div>`);
   el.innerHTML = h;
   el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { selV = Number(b.dataset.v); renderRaces(); tick(); document.querySelector('#v-races h2.sec')?.scrollIntoView({block: 'start'}); });
