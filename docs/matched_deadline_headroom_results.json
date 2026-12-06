@@ -1,0 +1,290 @@
+{
+  "pooled": {
+    "deadline": {
+      "n": 11371,
+      "hits": 9006,
+      "spent": 44644600.0,
+      "payout": 37883330.0,
+      "days": 656,
+      "per_day": 17.333841463414632,
+      "hit_rate": 0.7920147744261719,
+      "roi": 0.8485534644727469
+    },
+    "matched_lookahead": {
+      "n": 11371,
+      "hits": 9173,
+      "spent": 44907200.0,
+      "payout": 38314420.0,
+      "days": 656,
+      "per_day": 17.333841463414632,
+      "hit_rate": 0.8067012575850848,
+      "roi": 0.8531910250472085
+    },
+    "exchanges": {
+      "swaps": 2745,
+      "out_hit": 2052,
+      "in_hit": 2219,
+      "net_hit": 167,
+      "return_delta": 431090,
+      "stake_delta": 262600
+    },
+    "paired": {
+      "delta": [
+        0.014686483158912966,
+        0.004637560574461519
+      ],
+      "ci95": [
+        [
+          0.009375029964907747,
+          0.020018208274564922
+        ],
+        [
+          -0.0035378963729063126,
+          0.012943060489317345
+        ]
+      ],
+      "fields": [
+        "hit_rate",
+        "roi"
+      ],
+      "resampled_days": 656
+    },
+    "filling_ceiling": {
+      "vacant": 437,
+      "hit_rate_if_all_extra_hit": 0.7997120596205962,
+      "extra_hits_still_needed": 830
+    }
+  },
+  "folds": {
+    "A": {
+      "primary": {
+        "deadline": {
+          "n": 3175,
+          "hits": 2487,
+          "spent": 12386700.0,
+          "payout": 10512100.0,
+          "days": 181,
+          "per_day": 17.5414364640884,
+          "hit_rate": 0.7833070866141733,
+          "roi": 0.8486602565655098
+        },
+        "matched_lookahead": {
+          "n": 3175,
+          "hits": 2580,
+          "spent": 12503300.0,
+          "payout": 10689270.0,
+          "days": 181,
+          "per_day": 17.5414364640884,
+          "hit_rate": 0.8125984251968504,
+          "roi": 0.8549159022018187
+        },
+        "exchanges": {
+          "swaps": 1060,
+          "out_hit": 771,
+          "in_hit": 864,
+          "net_hit": 93,
+          "return_delta": 177170,
+          "stake_delta": 116600
+        },
+        "paired": {
+          "delta": [
+            0.029291338582677184,
+            0.006255645636308871
+          ],
+          "ci95": [
+            [
+              0.01815564149259236,
+              0.040913457462150846
+            ],
+            [
+              -0.012015450901482733,
+              0.025171539738179018
+            ]
+          ],
+          "fields": [
+            "hit_rate",
+            "roi"
+          ],
+          "resampled_days": 181
+        },
+        "filling_ceiling": {
+          "vacant": 83,
+          "hit_rate_if_all_extra_hit": 0.7888275015346838,
+          "extra_hits_still_needed": 265
+        }
+      }
+    },
+    "B": {
+      "primary": {
+        "deadline": {
+          "n": 3085,
+          "hits": 2455,
+          "spent": 12220200.0,
+          "payout": 10395800.0,
+          "days": 184,
+          "per_day": 16.766304347826086,
+          "hit_rate": 0.7957860615883307,
+          "roi": 0.8507062077543739
+        },
+        "matched_lookahead": {
+          "n": 3085,
+          "hits": 2467,
+          "spent": 12239900.0,
+          "payout": 10409790.0,
+          "days": 184,
+          "per_day": 16.766304347826086,
+          "hit_rate": 0.79967585089141,
+          "roi": 0.8504799875815979
+        },
+        "exchanges": {
+          "swaps": 439,
+          "out_hit": 329,
+          "in_hit": 341,
+          "net_hit": 12,
+          "return_delta": 13990,
+          "stake_delta": 19700
+        },
+        "paired": {
+          "delta": [
+            0.0038897893030793718,
+            -0.0002262201727759594
+          ],
+          "ci95": [
+            [
+              -0.0038670240986245718,
+              0.011929195087896917
+            ],
+            [
+              -0.013097846062691538,
+              0.01203316056329702
+            ]
+          ],
+          "fields": [
+            "hit_rate",
+            "roi"
+          ],
+          "resampled_days": 184
+        },
+        "filling_ceiling": {
+          "vacant": 227,
+          "hit_rate_if_all_extra_hit": 0.8097826086956522,
+          "extra_hits_still_needed": 200
+        }
+      }
+    },
+    "main": {
+      "primary": {
+        "deadline": {
+          "n": 5111,
+          "hits": 4064,
+          "spent": 20037700.0,
+          "payout": 16975430.0,
+          "days": 291,
+          "per_day": 17.563573883161514,
+          "hit_rate": 0.7951477206026218,
+          "roi": 0.8471745759243825
+        },
+        "matched_lookahead": {
+          "n": 5111,
+          "hits": 4126,
+          "spent": 20164000.0,
+          "payout": 17215360.0,
+          "days": 291,
+          "per_day": 17.563573883161514,
+          "hit_rate": 0.8072784190960673,
+          "roi": 0.8537671097004562
+        },
+        "exchanges": {
+          "swaps": 1246,
+          "out_hit": 952,
+          "in_hit": 1014,
+          "net_hit": 62,
+          "return_delta": 239930,
+          "stake_delta": 126300
+        },
+        "paired": {
+          "delta": [
+            0.012130698493445502,
+            0.006592533776073717
+          ],
+          "ci95": [
+            [
+              0.00459932076169525,
+              0.019936193969416226
+            ],
+            [
+              -0.006160908773557236,
+              0.019079672329855187
+            ]
+          ],
+          "fields": [
+            "hit_rate",
+            "roi"
+          ],
+          "resampled_days": 291
+        },
+        "filling_ceiling": {
+          "vacant": 127,
+          "hit_rate_if_all_extra_hit": 0.800114547537228,
+          "extra_hits_still_needed": 367
+        }
+      },
+      "later": {
+        "deadline": {
+          "n": 736,
+          "hits": 602,
+          "spent": 2885000.0,
+          "payout": 2533010.0,
+          "days": 43,
+          "per_day": 17.11627906976744,
+          "hit_rate": 0.8179347826086957,
+          "roi": 0.8779930675909878
+        },
+        "matched_lookahead": {
+          "n": 736,
+          "hits": 618,
+          "spent": 2902100.0,
+          "payout": 2569710.0,
+          "days": 43,
+          "per_day": 17.11627906976744,
+          "hit_rate": 0.8396739130434783,
+          "roi": 0.8854656972537128
+        },
+        "exchanges": {
+          "swaps": 159,
+          "out_hit": 120,
+          "in_hit": 136,
+          "net_hit": 16,
+          "return_delta": 36700,
+          "stake_delta": 17100
+        },
+        "paired": {
+          "delta": [
+            0.021739130434782594,
+            0.007472629662724994
+          ],
+          "ci95": [
+            [
+              0.002750847637211282,
+              0.04138414437640999
+            ],
+            [
+              -0.015167104451667768,
+              0.03109081595876745
+            ]
+          ],
+          "fields": [
+            "hit_rate",
+            "roi"
+          ],
+          "resampled_days": 43
+        },
+        "filling_ceiling": {
+          "vacant": 38,
+          "hit_rate_if_all_extra_hit": 0.8268733850129198,
+          "extra_hits_still_needed": 34
+        }
+      }
+    }
+  }
+}
