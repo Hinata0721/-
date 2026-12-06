@@ -651,6 +651,7 @@ body.qc .paybar .hit b{color:#fbd9cc}
   <a href="#record"><span>成績<small>ライブ実績と過去の検証</small></span></a>
   <a href="#history"><span>おすすめの履歴<small>予想と結果</small></span></a>
   <a href="#history/h-skip"><span>見送りレースの記録<small>参考予想と別枠の成績</small></span></a>
+  <a href="#history/h-trial"><span>回収重視の試し記録<small>大きいレースの1点・毎日の2点（おすすめではありません）</small></span></a>
   <a href="#history/h-miss"><span>外れの分析<small>外れた理由と傾向</small></span></a>
   <a href="#history/h-how"><span>しくみ・調整の記録</span></a>
   <div class="dgrp">ヘルプ・設定</div>
@@ -892,6 +893,15 @@ function tanshoHTML(races){
     : `<p class="nbn">いま単勝のおすすめはありません。直前情報が入ると自動で判定します。</p>`;
   return h;
 }
+function trialToday(){
+  // 回収重視の試し記録（別枠・2026-12-07〜）：今日まだ締切前の買い目だけを小さく出す。おすすめではない。live_trial.py が作る
+  const T = D.live_record?.trial?.tracks || [];
+  const rs = T.flatMap(t => (t.rows || []).map(r => ({...r, tname: t.name}))).filter(r => r.day === todayStr() && !r.result && r.deadline && L.day === r.day && jstNow() < at(r.deadline)).sort((a,b) => a.deadline.localeCompare(b.deadline));
+  if (!rs.length) return '';
+  return `<h2 class="sec" id="trial">回収重視の試し記録（今日の分）</h2>
+    <p class="nbn">おすすめではありません。回収率を重視した別の買い方を、お金をかけずに記録しているものです。3連単13点のおすすめとは関係ありません。くわしくは<a href="#history/h-trial">記録のページ</a>へ。</p>
+    <ul class="tsl">${rs.map(r => `<li><b>${esc(r.venue)}${esc(r.rno)}R</b><span>${esc(r.tname)}</span><span>締切 ${esc(r.deadline)}</span><span>3連単 ${r.combos.map(boats).join(' ')}</span></li>`).join('')}</ul>`;
+}
 function renderToday(){
   // トップ：今日のおすすめ（締切前の「予想あり」）だけを、締切の早い順に大きく出す
   const el = document.getElementById('v-today');
@@ -908,6 +918,7 @@ function renderToday(){
       <p class="nbn">見送ったレースの参考予想（おすすめではない買い目）は「判定待ち」「見送り」のタブ（開催中のレース）で見られます。</p>
       <div class="actions"><a class="btn solid" href="#races">開催中のレースを見る</a><a class="btn" href="#history">これまでの結果</a></div>`;
   h += tanshoHTML(races);
+  h += trialToday();
   el.innerHTML = h;
   renderTabs();
   bindSim(el);
@@ -1141,6 +1152,23 @@ function bindHg(root){
     HLIM[dk] = to; bt.closest('.hdb').querySelector('tbody').insertAdjacentHTML('beforeend', rs.slice(from, to).map(x => hRow(x, id === 'bet')).join(''));
     if (to < rs.length) bt.textContent = `もっと見る（残り${rs.length - to}R）`; else bt.remove(); });
 }
+function trialHistHTML(){
+  // 回収重視の試し記録（別枠）。おすすめではない・お金はかけない。live_trial.py が作る
+  const T = D.live_record?.trial?.tracks; if (!T || !T.length) return '';
+  const md = s => String(s || '').slice(5).replace('-', '/');
+  const one = B => {
+    const t = B.total || {};
+    const bt = (B.backtest || []).map(x => `${esc(x.span)} ${x.races != null ? x.races + 'R' : '1日' + x.per_day + 'R'}・的中${pct(x.hit)}・回収${pct(x.roi)}`).join('／');
+    const rows = (B.rows || []).slice(0, 60).map(r => `<tr><td>${md(r.day)} ${esc(r.venue)}${esc(r.rno)}R</td><td>${r.combos.map(boats).join(' ')}</td><td>${r.result ? boats(r.result) : '結果待ち'}</td><td class="r">${r.hit == null ? '—' : r.hit ? `<b>的中</b> ${yen(r.ret)}` : '外れ'}</td></tr>`).join('');
+    return `<h3>${esc(B.name)}</h3>
+    <p class="small">${esc(B.rule)}で買ったことにして数えます。${esc(md(B.start))}から記録しています。過去のデータでの検証：${bt}。${esc(B.caution)}</p>
+    ${t.races ? `<div class="scroll"><table class="list"><thead><tr><th>記録</th><th class="r">レース数</th><th class="r">的中率</th><th class="r">回収率</th></tr></thead><tbody><tr><td>合計</td><td class="r">${t.races}R${t.races < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${pct(t.hit)}</td><td class="r">${pct(t.roi)}</td></tr></tbody></table></div>`
+      : `<p class="small">${esc(md(B.start))}から記録を始めます。対象のレースが出ると、ここに買い目と結果が並びます。</p>`}
+    ${rows ? `<div class="scroll"><table class="list"><thead><tr><th>レース</th><th>買い目</th><th>結果</th><th class="r">払戻</th></tr></thead><tbody>${rows}</tbody></table></div>${B.pending ? `<p class="small">結果待ち ${B.pending}R</p>` : ''}` : ''}`; };
+  return `<h2 class="sec" id="h-trial">回収重視の試し記録（おすすめではありません）</h2>
+  <p class="small"><b>おすすめではありません。</b>回収率を重視した別の買い方を、お金をかけずに記録して、実際のレースで確かめているものです。3連単13点のおすすめと、その成績には含めません。オッズは使わず、予想の確率だけで選びます。各レースの締切前の最後の予想で数えます。</p>
+  ${T.map(one).join('')}`;
+}
 function renderHistory(){
   const fs = D.filter_study;
   document.getElementById('v-history').innerHTML = `<h2>履歴・記録</h2>
@@ -1153,6 +1181,7 @@ function renderHistory(){
     <p class="small">同じレースで、今の買い方（13点・確率の2乗に比例・1レース3,600円）と、12月4日の夕方までの買い方（12点・払戻をそろえる配分・2,400円）を並べて記録しています。回収率は実際の金額で計算。1か月ほど比べて、13点のほうが悪ければ12点に戻します。</p>
     <div class="scroll"><table class="list"><thead><tr><th>買い方</th><th class="r">予想</th><th class="r">1日あたり</th><th class="r">的中率</th><th class="r">回収率</th></tr></thead><tbody>
     ${row('今：13点', pv.current13)}${row('前：12点', pv.prev12)}</tbody></table></div>${pv.races_pending ? `<p class="small">結果待ち ${pv.races_pending}R</p>` : ''}`; })()}
+  ${trialHistHTML()}
   <h2 class="sec" id="h-skip">見送りレースの参考予想と結果（おすすめとは別枠）</h2>
   ${(() => { const sp = D.live_record?.summary?.skip_pred, hg = histGroups('skip');
     if (!hg) return '<p>まだ記録はありません。</p>';

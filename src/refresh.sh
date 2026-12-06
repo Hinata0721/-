@@ -25,6 +25,7 @@ python3 src/scripts/live_select2.py || echo "WARN live_select2 failed (続行)"
 python3 src/scripts/live_market15.py || echo "WARN live_market15 failed (続行)"
 python3 src/scripts/live_tansho.py || echo "WARN live_tansho failed (続行)"  # 単勝1点の並行記録（表示・購入には使わない。2026-12-03）
 python3 src/scripts/live_prev12.py || echo "WARN live_prev12 failed (続行)"  # 13点と12/4夕方までの12点の同じレースでの比較（2026-12-04）
+python3 src/scripts/live_trial.py || echo "WARN live_trial failed (続行)"  # 回収重視の試し記録（大きいレースの1点・毎日の2点。おすすめではない。2026-12-06〜）
 python3 src/scripts/miss_analysis.py || echo "WARN miss_analysis failed (続行)"
 python3 src/scripts/build_site.py || { echo "ERROR build_site"; exit 1; }
 # 毎晩の学習し直し：日本時間4:35以降に始まった夜の回だけ動く（それ以外はすぐ終わる）。入れ替えは直近28日の比較で勝った時だけ
