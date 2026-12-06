@@ -1,0 +1,162 @@
+{
+  "eligible": 507,
+  "days": [
+    {
+      "date": "2026-12-03",
+      "train": 72,
+      "candidates": 133,
+      "entry_changed_selected": 4,
+      "incumbent": {
+        "n": 18,
+        "hits": 16,
+        "spent": 69800,
+        "payout": 82550,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 0.8888888888888888,
+        "roi": 1.1826647564469914
+      },
+      "simple": {
+        "n": 18,
+        "hits": 16,
+        "spent": 69600,
+        "payout": 82840,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 0.8888888888888888,
+        "roi": 1.1902298850574713,
+        "new_hit": 0,
+        "lost_hit": 0
+      },
+      "neighbors": {
+        "n": 18,
+        "hits": 15,
+        "spent": 72000,
+        "payout": 66400,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 0.8333333333333334,
+        "roi": 0.9222222222222223,
+        "new_hit": 0,
+        "lost_hit": 1
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "train": 205,
+      "candidates": 147,
+      "entry_changed_selected": 1,
+      "incumbent": {
+        "n": 18,
+        "hits": 18,
+        "spent": 71300,
+        "payout": 77260,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 1.0,
+        "roi": 1.0835904628330997
+      },
+      "simple": {
+        "n": 18,
+        "hits": 18,
+        "spent": 70600,
+        "payout": 78610,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 1.0,
+        "roi": 1.113456090651558,
+        "new_hit": 0,
+        "lost_hit": 0
+      },
+      "neighbors": {
+        "n": 18,
+        "hits": 17,
+        "spent": 71600,
+        "payout": 75740,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 0.9444444444444444,
+        "roi": 1.0578212290502793,
+        "new_hit": 0,
+        "lost_hit": 1
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "train": 352,
+      "candidates": 155,
+      "entry_changed_selected": 0,
+      "incumbent": {
+        "n": 18,
+        "hits": 13,
+        "spent": 69500,
+        "payout": 56050,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 0.7222222222222222,
+        "roi": 0.8064748201438849
+      },
+      "simple": {
+        "n": 18,
+        "hits": 13,
+        "spent": 69800,
+        "payout": 53810,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 0.7222222222222222,
+        "roi": 0.770916905444126,
+        "new_hit": 0,
+        "lost_hit": 0
+      },
+      "neighbors": {
+        "n": 18,
+        "hits": 13,
+        "spent": 70900,
+        "payout": 54270,
+        "days": 1,
+        "per_day": 18.0,
+        "hit_rate": 0.7222222222222222,
+        "roi": 0.765444287729196,
+        "new_hit": 0,
+        "lost_hit": 0
+      }
+    }
+  ],
+  "pooled": {
+    "incumbent": {
+      "n": 54,
+      "hits": 47,
+      "spent": 210600,
+      "payout": 215860,
+      "days": 3,
+      "per_day": 18.0,
+      "hit_rate": 0.8703703703703703,
+      "roi": 1.0249762583095916
+    },
+    "simple": {
+      "n": 54,
+      "hits": 47,
+      "spent": 210000,
+      "payout": 215260,
+      "days": 3,
+      "per_day": 18.0,
+      "hit_rate": 0.8703703703703703,
+      "roi": 1.025047619047619
+    },
+    "neighbors": {
+      "n": 54,
+      "hits": 45,
+      "spent": 214500,
+      "payout": 196410,
+      "days": 3,
+      "per_day": 18.0,
+      "hit_rate": 0.8333333333333334,
+      "roi": 0.9156643356643357
+    }
+  },
+  "start": "2026-12-02",
+  "end": "2026-12-05",
+  "min_lead": 5,
+  "snapshots": 524,
+  "reconstructed": 524
+}
