@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07T11:07:26.501Z",
+ "checked": "2026-12-07T11:12:44.322Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,62 +23,62 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3970,
-   "heightPx": 971,
+   "elements": 4552,
+   "heightPx": 1006,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.93,
+   "heapMB": 2.95,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3970,
-   "heightPx": 1386,
-   "boxPx": 2132,
-   "drawn": true,
-   "heapMB": 3.4,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 3970,
-   "heightPx": 1386,
-   "boxPx": 2132,
-   "drawn": true,
-   "heapMB": 2.92,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 3970,
-   "heightPx": 10748,
-   "boxPx": 6086,
+   "elements": 4552,
+   "heightPx": 1445,
+   "boxPx": 2111,
    "drawn": true,
    "heapMB": 2.89,
    "errs": []
   },
   {
-   "page": "index.html#video",
-   "elements": 3970,
-   "heightPx": 1340,
-   "boxPx": 0,
+   "page": "index.html#races/skip",
+   "elements": 4552,
+   "heightPx": 1445,
+   "boxPx": 2111,
    "drawn": true,
    "heapMB": 2.91,
    "errs": []
   },
   {
+   "page": "index.html#record",
+   "elements": 4552,
+   "heightPx": 10748,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 2.93,
+   "errs": []
+  },
+  {
+   "page": "index.html#video",
+   "elements": 4552,
+   "heightPx": 1340,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 2.92,
+   "errs": []
+  },
+  {
    "page": "index.html#settings",
-   "elements": 3970,
+   "elements": 4552,
    "heightPx": 934,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.87,
+   "heapMB": 2.92,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3970,
-   "heightPx": 11734,
+   "elements": 4552,
+   "heightPx": 11628,
    "boxPx": 3391,
    "drawn": true,
    "heapMB": 2.9,
@@ -86,7 +86,7 @@
   },
   {
    "page": "index.html#guide",
-   "elements": 3970,
+   "elements": 4552,
    "heightPx": 3783,
    "boxPx": 0,
    "drawn": true,
