@@ -54,6 +54,7 @@ def load_state(day):
     return st
 CFG = json.load(open(f"{W}/engine_config.json"))
 _MIXM = None   # 混ぜた形の重み（必要になった時に1回だけ読む）
+_LABM = None   # PCで作った2つの形のモデル（lab/models。並行記録だけに使う）
 # 展示タイムがまだ出ていない（または公式に出なかった）レース用の「展示なしの予想」（2026-12-02）。
 # work/win_model_noex.txt：本番と同じ学習範囲・作り方で、展示タイム（4項目）と風・波を除いて学習（src/scripts/fallback_study.py）。
 # 過去の検証：基準を超えたレースは最終テスト（2026-01〜11）1,992R・的中81.1%だが、実際に展示が出なかったレースでは16R・75%。
@@ -274,6 +275,7 @@ def run(day=None, now=None):
     old_preds = {}   # 混ぜた形が本番のとき：今までのモデル（LightGBM＋Plackett-Luce）の予想。裏で並べて記録する（2026-12-04）
     engines = {}     # レースごとに本番の予想に使った形（mix／lgb）
     rec_tr = None    # 3連単の改良形の並行記録（rec_v3）用の、今節の機力・進入の傾向
+    lab_out = {}     # PCで作った2つの形の並行記録（lab/labmodel.py）
     if live_kb:
         kr, kb, br, bb = features.load()
         _t("過去データ読み込み")
@@ -319,8 +321,20 @@ def run(day=None, now=None):
                         global _MIXM
                         if _MIXM is None: _MIXM = _MX.load()
                         rst = _MX.rating_state(kb_hist, bb_hist, dts)
-                        Pm, Cm = _MX.predict(_MX.flags(_MX.add_rating_feats(part, rst)), _MIXM)
+                        dfm_ = _MX.flags(_MX.add_rating_feats(part, rst))
+                        Pm, Cm = _MX.predict(dfm_, _MIXM)
                         eng_ = "mix"
+                        # ⑧ PCで作った2つの形の並行記録（表示・購入・本番の判定には使わない。2026-12-07 ユーザーの依頼「両方記録して」。lab/README.md）
+                        # ① 3連単・買い目の数をレースごとに変える形 ② 単勝1点＋2連複2点以内。モデルは12/6までで学習し2週間固定。オッズは使わない
+                        try:
+                            global _LABM
+                            sys.path.insert(0, ROOT + "/lab"); import labmodel as _LM
+                            if _LABM is None: _LABM = _LM.load()
+                            for _, lr_ in _LM.predict(dfm_, kb_hist, _LABM).iterrows():
+                                lab_out[(int(lr_.jcd), int(lr_.rno))] = lr_.to_dict()
+                            _t(f"PCの形 {len(lab_out)}R")
+                        except Exception as e_:
+                            print("WARN lab PCの形を計算できません", e_, flush=True)
                     except Exception as e_:
                         import traceback; traceback.print_exc()
                         print("WARN mix 混ぜた形を計算できないため、今までのモデルで出します", e_, flush=True)
@@ -714,6 +728,17 @@ def run(day=None, now=None):
                 item["rec_v3"] = _R3.record(C, rows, w.get("wind"), rec_tr, key[0], key[1], PERMS, hard, pkind)
             except Exception as e:
                 item["rec_v3"] = dict(error=str(e)[:120])
+        if key in lab_out and pkind == "main":
+            try:
+                lo_ = lab_out[key]
+                def _tk(v): return v.split() if isinstance(v, str) and v else None
+                item["lab"] = dict(skip=lo_.get("skip_reason") or None,
+                                   f1=dict(buy=bool(lo_.get("f1_buy")), K=int(lo_["f1_K"]) if pd.notna(lo_.get("f1_K")) else None, tickets=_tk(lo_.get("f1_tickets"))),
+                                   f2=dict(buy=bool(lo_.get("f2_buy")), win_p=float(lo_["f2_win_p"]) if pd.notna(lo_.get("f2_win_p")) else None,
+                                           K2=int(lo_["f2_K2"]) if pd.notna(lo_.get("f2_K2")) else None, win=lo_.get("f2_win") if isinstance(lo_.get("f2_win"), str) else None,
+                                           qui=_tk(lo_.get("f2_quinella"))))
+            except Exception as e:
+                item["lab"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。本番の配分（上の金額）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
@@ -775,7 +800,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),

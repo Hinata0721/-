@@ -1,0 +1,11 @@
+{
+ "frozen": "2026-12-07: trained on races 2022-01-01..2026-12-06 (tuning period 2026-11-01..12-06). Do not retrain or change during the 2-week record.",
+ "model": {"w_hist": 0.6, "gbm_seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+           "note": "3連単 probabilities = history network (30 seeds) and LightGBM (9 seeds) blended on the log scale, 0.6 : 0.4"},
+ "skip": {"wind_max": 4, "note": "skip if not 6 boats, not 6 exhibition times, any motor 2-rate <= 0 or missing, any racer with 0 recent starts (rc_n), or wind > 4 m"},
+ "form1": {"bet": "3連単", "q": 0.78, "kmax": 16, "stake": "prob", "budget_per_ticket": 300, "unit": 100, "min_per_ticket": 100,
+           "note": "tickets = most likely orders until their total probability reaches q; skip the race if that needs more than kmax tickets. Yen per ticket in proportion to its probability (budget 300 x tickets, 100-yen units, at least 100). The equal-stake version (100 each) is also recorded."},
+ "form2": {"bet": "単勝 + 2連複", "win_p_min": 0.68, "qui_q": 0.6, "qui_kmax": 2, "stake": "prob", "win_weight": 3.0, "budget_per_ticket": 300, "unit": 100, "min_per_ticket": 100,
+           "note": "buy only if the top boat's win probability >= win_p_min and the most likely 2連複 pairs reach qui_q within qui_kmax pairs. 単勝: the top boat. 2連複: those pairs (1 or 2). Yen in proportion to probability, the 単勝 probability counted x win_weight (budget 300 x tickets). Equal stakes (100 each) also recorded."},
+ "odds": "not used anywhere (no odds input, no odds filter, no odds stakes)"
+}
