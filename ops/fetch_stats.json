@@ -1643,15 +1643,15 @@
   "refused_runs": 15
  },
  "2026-12-07": {
-  "runs": 75,
-  "pages": 614,
+  "runs": 76,
+  "pages": 621,
   "ok_first": 608,
   "ok_after_retry": 0,
-  "failed": 6,
+  "failed": 13,
   "by_kind": {
    "racelist": {
-    "pages": 63,
-    "failed": 0,
+    "pages": 64,
+    "failed": 1,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1660,8 +1660,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 277,
-    "failed": 6,
+    "pages": 283,
+    "failed": 12,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1697,17 +1697,42 @@
    "鳴門3R": [
     "09:02 beforeinfo 公式サイトがHTTP 403を返した",
     "09:02 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国10R": [
+    "13:12 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "常滑7R": [
+    "13:12 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "宮島8R": [
+    "13:12 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "鳴門11R": [
+    "13:12 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "江戸川7R": [
+    "13:12 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "徳山7R": [
+    "13:12 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "福岡7R": [
+    "13:12 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
    "鳴門1R": "08:11（締切08:35）",
    "三国2R": "09:02（締切09:13）",
-   "鳴門3R": "09:02（締切09:27）"
+   "鳴門3R": "09:02（締切09:27）",
+   "宮島8R": "13:12（締切13:29）",
+   "鳴門11R": "13:12（締切13:31）",
+   "江戸川7R": "13:12（締切13:35）",
+   "徳山7R": "13:12（締切13:36）"
   },
-  "requests": 613,
+  "requests": 617,
   "peak_per_min": 17,
   "max_requests_in_run": 22,
-  "held": 1,
-  "refused_runs": 2
+  "held": 4,
+  "refused_runs": 3
  }
 }
