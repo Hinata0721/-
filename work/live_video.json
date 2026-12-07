@@ -1,8 +1,30 @@
 {
- "day": "2026-12-07",
- "fetched_epoch": 1796653354.462849,
- "fetched": "23:22",
+ "day": "2026-12-08",
+ "fetched_epoch": 1796655932.337392,
+ "fetched": "00:05",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "徳山": {
+   "page": "https://boatcast.jp/live/020503.html",
+   "title": "徳山G1 徳山クラウン争奪戦開設73周年記念競走 最終日 1〜12R",
+   "start": "10:10",
+   "youtube_id": "FvBXcShdwfU",
+   "page_ok": true
+  },
+  "尼崎": {
+   "page": "https://boatcast.jp/live/020534.html",
+   "title": "尼崎一般 ヴィーナスシリーズ第19戦 尼崎プリンセスカップ 初日 1〜12R",
+   "start": "10:10",
+   "youtube_id": "EfDRf49E7DU",
+   "page_ok": true
+  },
+  "蒲郡": {
+   "page": "https://boatcast.jp/live/020506.html",
+   "title": "蒲郡G1 オールジャパン竹島特別 開設71周年記念競走 3日目 1〜12R",
+   "start": "14:00",
+   "youtube_id": "zfqaHK3M9QE",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
