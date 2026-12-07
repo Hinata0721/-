@@ -1643,15 +1643,15 @@
   "refused_runs": 15
  },
  "2026-12-07": {
-  "runs": 116,
-  "pages": 1113,
+  "runs": 117,
+  "pages": 1118,
   "ok_first": 1100,
   "ok_after_retry": 0,
-  "failed": 13,
+  "failed": 18,
   "by_kind": {
    "racelist": {
-    "pages": 111,
-    "failed": 1,
+    "pages": 112,
+    "failed": 2,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1660,8 +1660,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 492,
-    "failed": 12,
+    "pages": 496,
+    "failed": 16,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1718,6 +1718,17 @@
    ],
    "福岡7R": [
     "13:12 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "丸亀5R": [
+    "16:44 beforeinfo 公式サイトがHTTP 403を返した",
+    "16:44 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "大村5R": [
+    "16:44 beforeinfo 公式サイトがHTTP 403を返した",
+    "16:44 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "蒲郡5R": [
+    "16:44 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -1727,12 +1738,14 @@
    "宮島8R": "13:12（締切13:29）",
    "鳴門11R": "13:12（締切13:31）",
    "江戸川7R": "13:12（締切13:35）",
-   "徳山7R": "13:12（締切13:36）"
+   "徳山7R": "13:12（締切13:36）",
+   "丸亀5R": "16:44（締切17:01）",
+   "大村5R": "16:44（締切17:10）"
   },
-  "requests": 1109,
+  "requests": 1112,
   "peak_per_min": 17,
   "max_requests_in_run": 27,
-  "held": 4,
-  "refused_runs": 3
+  "held": 6,
+  "refused_runs": 4
  }
 }
