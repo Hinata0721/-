@@ -1643,9 +1643,9 @@
   "refused_runs": 15
  },
  "2026-12-07": {
-  "runs": 29,
-  "pages": 50,
-  "ok_first": 44,
+  "runs": 30,
+  "pages": 52,
+  "ok_first": 46,
   "ok_after_retry": 0,
   "failed": 6,
   "by_kind": {
@@ -1660,7 +1660,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 25,
+    "pages": 27,
     "failed": 6,
     "retried_ok": 0
    },
@@ -1704,7 +1704,7 @@
    "三国2R": "09:02（締切09:13）",
    "鳴門3R": "09:02（締切09:27）"
   },
-  "requests": 49,
+  "requests": 51,
   "peak_per_min": 7,
   "max_requests_in_run": 7,
   "held": 1,
