@@ -33,12 +33,14 @@ def table(s, stations, elements, y1, m1, d1, y2, m2, d2):
 
 if __name__ == "__main__":
     if sys.argv[1] == "probe":
-        s = sid(); print("sid", bool(s), flush=True)
-        el = call("/top/element", dict(aggrgPeriod=9, isTypeNumber=1)).decode("utf-8", "ignore")
-        for m in re.finditer(r'id="([0-9]{3})"[^>]*>|<input[^>]*name="element"[^>]*id="([^"]+)"', el): pass
-        txt = re.sub(r"<[^>]+>", " ", el); txt = re.sub(r"\s+", " ", txt)
-        print("ELEMENT IDS", sorted(set(re.findall(r'id="(\d{3})"', el)))[:80])
-        print("ELEMENT TEXT", txt[:3000])
-        for code in ("201", "101", "301", "601", "602", "605"):
-            t = table(s, ["s47662"], [code], 2025, 6, 1, 2025, 6, 1)
-            print("=== element", code); print("\n".join(t.splitlines()[:12]), flush=True)
+        t = call("/index.php").decode("utf-8", "ignore")
+        print("INDEX len", len(t)); print("SCRIPTS", re.findall(r'<script[^>]*src="([^"]+)"', t)[:20])
+        print("FORMS", re.findall(r'<form[^>]*>', t)[:10]); print("INPUTS", re.findall(r'<input[^>]*>', t)[:20])
+        for k in ("sid", "PHPSESSID", "element", "show/table", "ajax", ".php"):
+            for m in list(re.finditer(re.escape(k), t))[:3]: print("CTX", k, "|", t[max(0, m.start()-150):m.start()+150].replace("\n", " "))
+        print("COOKIES", open(JAR).read()[-400:])
+        for path in ("/top/element", "/top/element/", "/top/station"):
+            r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-b", JAR, "--data", "aggrgPeriod=9&isTypeNumber=1", BASE + path], capture_output=True); print("TRY", path, r.stdout); time.sleep(4)
+        s_ = re.search(r'PHPSESSID\t([^\s]+)', open(JAR).read()); s_ = s_.group(1) if s_ else ""
+        t2 = table(s_, ["s47662"], ["201"], 2025, 6, 1, 2025, 6, 1)
+        print("=== table 201"); print("\n".join(t2.splitlines()[:12]), flush=True)
