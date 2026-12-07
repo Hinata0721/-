@@ -1,0 +1,41 @@
+# 気象庁「過去の気象データ検索」の日別値（気象台など17地点）を月ごとに取る（2026-12-07、分析用。予想・表示は変えない。手動のみ）
+# 1回ずつ・間は3.5秒以上。200以外なら止める（src/scripts/jma_etrn.py）。保存は表の数値だけ（出典：気象庁ホームページ、加工して利用）
+name: jma-daily
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "probe か fetch", required: false, default: "probe"}
+      start: {description: "開始の年月", required: false, default: "2024-07"}
+      end: {description: "終わりの年月", required: false, default: "2026-11"}
+permissions: {}
+concurrency: {group: jma-daily, cancel-in-progress: false}
+jobs:
+  collect:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ inputs.mode }}
+      START: ${{ inputs.start }}
+      END: ${{ inputs.end }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 取る
+        run: |
+          [[ "$MODE" =~ ^(probe|fetch)$ && "$START" =~ ^20[0-9]{2}-[0-9]{2}$ && "$END" =~ ^20[0-9]{2}-[0-9]{2}$ ]] || { echo bad input; exit 1; }
+          pip install -q pandas
+          mkdir -p data/jma_daily
+          if [ "$MODE" = probe ]; then python3 src/scripts/jma_etrn.py probe; else python3 src/scripts/jma_etrn.py fetch "$START" "$END" "data/jma_daily/daily_${START}_${END}.csv"; fi
+      - name: コミット
+        if: inputs.mode == 'fetch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add data/jma_daily
+          git commit -m "気象庁の日別値（出典：気象庁ホームページ、加工して利用） $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && break; sleep 15; done
