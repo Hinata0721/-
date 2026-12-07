@@ -30,7 +30,7 @@ def num(v):
 def parse(html, name, y, m):
     title = re.search(r"<h3[^>]*>(.*?)</h3>", html, re.S); title = re.sub(r"<[^>]+>", "", title.group(1)) if title else ""
     if name not in title: print("WARN title", name, title[:80], flush=True)
-    t = re.search(r'<table[^>]*id="tablefix1"[^>]*>(.*?)</table>', html, re.S)
+    t = re.search(r"<table[^>]*id=.tablefix1.[^>]*>(.*?)</table>", html, re.S)
     rows = re.findall(r'<tr class="mtx"[^>]*>(.*?)</tr>', t.group(1), re.S) if t else []
     out = []
     for tr in rows:
