@@ -1643,9 +1643,9 @@
   "refused_runs": 15
  },
  "2026-12-07": {
-  "runs": 158,
-  "pages": 1355,
-  "ok_first": 1319,
+  "runs": 159,
+  "pages": 1359,
+  "ok_first": 1323,
   "ok_after_retry": 0,
   "failed": 36,
   "by_kind": {
@@ -1660,12 +1660,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 602,
+    "pages": 605,
     "failed": 32,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 228,
+    "pages": 229,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1778,7 +1778,7 @@
    "大村9R": "18:44（締切19:04）",
    "蒲郡9R": "18:44（締切19:14）"
   },
-  "requests": 1342,
+  "requests": 1346,
   "peak_per_min": 17,
   "max_requests_in_run": 27,
   "held": 13,
