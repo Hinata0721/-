@@ -23,7 +23,9 @@ from big_model import PERMS, CTX, llc, llw, metrics, log, pl
 W = BM.W; OUT = os.path.join(W, "model_big")
 TRAIN_FROM, VALID_FROM, TEST_FROM, TEST_TO = BM.TRAIN_FROM, BM.VALID_FROM, BM.TEST_FROM, BM.TEST_TO
 # 期間をずらした確認（FOLD）：学習の始まりは同じ 2022-01（前へは広げない）で、学習の終わりを早めて、その後の半年を検証・次の半年をテストにする
-FOLDS = {"main": (VALID_FROM, TEST_FROM, TEST_TO), "A": ("2024-07-01", "2025-01-01", "2025-06-30"), "B": ("2025-01-01", "2025-07-01", "2025-12-31")}
+FOLDS = {"main": (VALID_FROM, TEST_FROM, TEST_TO), "A": ("2024-07-01", "2025-01-01", "2025-06-30"), "B": ("2025-01-01", "2025-07-01", "2025-12-31"),
+         # C（2026-12-07、ユーザー「今のやつって2023からとってるんじゃないの」）：学習を2025-09まで延ばし、2025-10〜12を検証にした本番の作り方。混ぜた形と同じデータ量で比べるため
+         "C": ("2025-10-01", "2026-01-01", "2026-11-30")}
 VALID_FROM, TEST_FROM, TEST_TO = FOLDS[os.environ.get("FOLD", "main")]
 # 学習に使う量を変える確認（2026-12-06、ユーザー「学習量を変えて試して」）：学習の始まりだけ遅らせる。空なら 2022-01 から
 TRAIN_FROM = os.environ.get("TRAIN_FROM") or TRAIN_FROM
