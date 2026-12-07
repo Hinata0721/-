@@ -44,7 +44,9 @@ def parse(html, name, y, m):
 
 if __name__ == "__main__":
     if sys.argv[1] == "probe":
-        ti, rows = parse(get(44, 47662, 2025, 6), "東京", 2025, 6); print("TITLE", ti); print(pd.DataFrame(rows).head(5).to_string())
+        h = get(44, 47662, 2025, 6); ti, rows = parse(h, "東京", 2025, 6); print("TITLE", ti); print(pd.DataFrame(rows).head(5).to_string())
+        print("TABLES", re.findall(r"<table[^>]*>", h)[:8]); i = h.find("<table"); j = h.find("id=\"tablefix1\"")
+        print("TRS", re.findall(r"<tr[^>]*>", h)[:12]); k = h.find(">1<", j if j > 0 else 0); print("ROW1", h[k-300:k+700].replace("\n", " "))
         sys.exit(0)
     a, b, outp = sys.argv[2], sys.argv[3], sys.argv[4]
     months = pd.period_range(a, b, freq="M"); allr = []
