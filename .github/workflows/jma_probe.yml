@@ -1,0 +1,13 @@
+# 気象庁「過去の気象データ・ダウンロード」の時別値が取れるか確かめるだけ（2026-12-07、分析用。予想・表示は変えない。手動のみ）
+name: jma-probe
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - run: python3 src/scripts/jma_obsdl.py probe
