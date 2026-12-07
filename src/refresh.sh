@@ -28,6 +28,7 @@ python3 src/scripts/live_prev12.py || echo "WARN live_prev12 failed (続行)"  #
 python3 src/scripts/live_rec_v3.py || echo "WARN live_rec_v3 failed (続行)"  # 3連単の改良形（補正＋5乗の金額）の並行記録。表示・購入には使わない（2026-12-07〜）
 python3 src/scripts/live_lab.py || echo "WARN live_lab failed (続行)"  # PCで作った2つの形（3連単・数を変える／単勝＋2連複）の並行記録。表示・購入には使わない（2026-12-07〜）
 python3 src/scripts/live_ana40.py || echo "WARN live_ana40 failed (続行)"  # 40倍狙い3点の並行記録。表示・購入には使わない（2026-12-07〜）
+python3 src/scripts/live_chain.py || echo "WARN live_chain failed (続行)"  # 3連単の連鎖モデル（13点・20点）の並行記録。表示・購入には使わない（2026-12-08〜）
 python3 src/scripts/live_trial.py || echo "WARN live_trial failed (続行)"  # 回収重視の試し記録（大きいレースの1点・毎日の2点。おすすめではない。2026-12-06〜）
 python3 src/scripts/miss_analysis.py || echo "WARN miss_analysis failed (続行)"
 python3 src/scripts/build_site.py || { echo "ERROR build_site"; exit 1; }

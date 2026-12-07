@@ -275,6 +275,7 @@ def run(day=None, now=None):
     old_preds = {}   # 混ぜた形が本番のとき：今までのモデル（LightGBM＋Plackett-Luce）の予想。裏で並べて記録する（2026-12-04）
     engines = {}     # レースごとに本番の予想に使った形（mix／lgb）
     rec_tr = None    # 3連単の改良形の並行記録（rec_v3）用の、今節の機力・進入の傾向
+    chain_hs = None  # 3連単の連鎖モデルの並行記録（chain_v1）用の、選手ごとのF持ち・直近ST
     lab_out = {}     # PCで作った2つの形の並行記録（lab/labmodel.py）
     if live_kb:
         kr, kb, br, bb = features.load()
@@ -289,6 +290,12 @@ def run(day=None, now=None):
             _t("改良形の記録用の特徴")
         except Exception as e_:
             print("WARN rec_v3 trend", e_, flush=True)
+        try:   # 3連単の連鎖モデルの並行記録（chain_v1）用：選手ごとのF持ち・事故率・直近10走のST（前日まで）
+            import chain_v1 as _CH
+            chain_hs = _CH.hist(kb_hist, dts, pd.to_numeric(bb_today.toban, errors="coerce").dropna().astype(int).unique().tolist())
+            _t("連鎖モデルの記録用の特徴")
+        except Exception as e_:
+            print("WARN chain_v1 hist", e_, flush=True)
         kb = pd.concat([kb, pd.DataFrame(live_kb)], ignore_index=True)
         kr = pd.concat([kr, pd.DataFrame(live_kr)], ignore_index=True)
         br = pd.concat([br, br_today.drop(columns="status")], ignore_index=True)
@@ -728,6 +735,16 @@ def run(day=None, now=None):
                 item["rec_v3"] = _R3.record(C, rows, w.get("wind"), rec_tr, key[0], key[1], PERMS, hard, pkind)
             except Exception as e:
                 item["rec_v3"] = dict(error=str(e)[:120])
+        # ⑨ 3連単の連鎖モデルの並行記録（表示・購入・本番の判定には使わない。2026-12-08 ユーザーの依頼「本番にも使えるくらいに仕上げて」。src/scripts/chain_v1.py）
+        # 改良形の補正＋展示・F持ち・直近ST＋1着→2着→3着の枠のつながり。上位13点と上位20点、金額は確率の5乗に比例（3,600円）
+        if rec_tr is not None and chain_hs is not None and pkind == "main":
+            try:
+                _bt = bb_today[(bb_today.jcd.astype(int) == key[0]) & (bb_today.rno.astype(int) == key[1])]
+                _tob = {int(l_): int(t_) for l_, t_ in zip(_bt.lane, pd.to_numeric(_bt.toban, errors="coerce")) if pd.notna(t_)}
+                _ex = _CH.boat_extra(bi.get(key), _tob, chain_hs)
+                item["chain"] = _CH.record(C, rows, w.get("wind"), rec_tr, _ex, key[0], key[1], PERMS, hard, pkind)
+            except Exception as e:
+                item["chain"] = dict(error=str(e)[:120])
         if key in lab_out and pkind == "main":
             try:
                 lo_ = lab_out[key]
@@ -813,7 +830,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
