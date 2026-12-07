@@ -739,6 +739,19 @@ def run(day=None, now=None):
                                            qui=_tk(lo_.get("f2_quinella"))))
             except Exception as e:
                 item["lab"] = dict(error=str(e)[:120])
+        # ⑧ 40倍狙い3点の並行記録（表示・購入・本番の判定には使わない。2026-12-07 ユーザーの依頼「記録して」）
+        # 本番の確率で「1号艇が負ける確率」が0.7以上のレースだけ、1号艇以外が1着で確率0.2〜1.5%の目を確率の高い順に3点、各100円。
+        # 過去の検証（オッズは使わない）：2026年1〜11月で1日約16R・的中4.4%・回収88%、2024年7月〜2025年12月の各半年は回収71〜83%
+        if pkind == "main":
+            try:
+                Cq = np.asarray(C, float); Cq = Cq / Cq.sum()
+                q40 = float(1.0 - Cq[PERMS[:, 0] == 0].sum())
+                cand = [ci for ci in np.argsort(-Cq) if int(PERMS[ci][0]) != 0 and 0.002 <= Cq[ci] <= 0.015][:3]
+                item["ana40"] = dict(q=round(q40, 4), go=bool(q40 >= 0.7 and len(cand) > 0),
+                                     combos=["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in cand],
+                                     probs=[round(float(Cq[ci]), 5) for ci in cand])
+            except Exception as e:
+                item["ana40"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。本番の配分（上の金額）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
@@ -800,7 +813,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
