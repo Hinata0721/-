@@ -1,0 +1,56 @@
+{
+ "day": "2026-11-26",
+ "races_in_dump": 143,
+ "boats_in_inputs": 864,
+ "code_commit": "5eb3f74347a296476d91d616930cea4de4584145",
+ "data_from_repo_commit": "ab86804e (main 'refresh 2026-12-06T15:16Z'); raw files parsed on this PC with parse.py, then features.py",
+ "files": {
+  "k_boats.parquet": {
+   "bytes": 10159053,
+   "sha256": "e89142fa9bb20803fd4941628d1fb618d91190ec8d1ac188ff21fdc8770a6aa3",
+   "rows": 1642722,
+   "last_date": "2026-12-06"
+  },
+  "b_boats.parquet": {
+   "bytes": 31431991,
+   "sha256": "ead50e07e00767a091c2eab3297f5cf6636abef55237d204b02d1ec9b723508d",
+   "rows": 1664856,
+   "last_date": "2026-12-07"
+  },
+  "k_races.parquet": {
+   "bytes": 3867498,
+   "sha256": "6e1015589133bf64f61d7d6b12cf709161f0993d2200bb191a3dd08a6d453209",
+   "rows": 273787,
+   "last_date": "2026-12-06"
+  },
+  "features.parquet": {
+   "bytes": 254449331,
+   "sha256": "47f47511d0c831ed87c21ab71c31da9e8877cb5b543edd87e8ecbc35eb139196",
+   "rows": 1642722,
+   "last_date": "2026-12-06"
+  }
+ },
+ "k_boats_before_day": {
+  "rows": 1632684,
+  "hash_of_history_columns": "ab95b5afcfe718632465db189be416f5e2c277f4146be37f36bd9420baa59e58"
+ },
+ "features_rows_for_day": {
+  "rows": 864,
+  "hash": "00722f838d8d17ec82212f3414359becd6b7143c11b3b83d6e6a79a2803b6917"
+ },
+ "rating_state": {
+  "asof": "2026-11-25",
+  "rows": 1632684
+ },
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "os": "Windows-11-10.0.26300-SP0"
+ },
+ "env": {
+  "PYTHONUTF8": "1"
+ }
+}
