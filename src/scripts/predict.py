@@ -130,7 +130,7 @@ def ana_scores(C, rows, wind):
             _ANA = json.load(open(f"{W}/ana_model.json", encoding="utf-8"))
         a = _ANA
         if not a.get("first"): return lc
-        nf = len(a["feats"])
+        nf = len(a["feats"]); k = len(a["first"])   # 項目数＋枠5＋風×枠5（2026-12-07：k を定義し忘れて補正なしの並びになっていたのを直す）
         X = np.zeros((6, k))
         for l in range(1, 7):
             r = rows.get(l)
@@ -273,12 +273,20 @@ def run(day=None, now=None):
     contribs = {}
     old_preds = {}   # 混ぜた形が本番のとき：今までのモデル（LightGBM＋Plackett-Luce）の予想。裏で並べて記録する（2026-12-04）
     engines = {}     # レースごとに本番の予想に使った形（mix／lgb）
+    rec_tr = None    # 3連単の改良形の並行記録（rec_v3）用の、今節の機力・進入の傾向
     if live_kb:
         kr, kb, br, bb = features.load()
         _t("過去データ読み込み")
         dts = pd.Timestamp(day)
         kr, kb, br, bb = kr[kr.date < dts], kb[kb.date < dts], br[br.date < dts], bb[bb.date < dts]  # history strictly before the day
         kb_hist, bb_hist = kb, bb   # 混ぜた形の強さの点数（レーティング）用：その日より前の全レース
+        try:
+            import rec_v3 as _R3
+            _bi_today = {tuple(int(v) for v in k_.split("-")): v_.get("info") for k_, v_ in STATE["bi"].items() if v_.get("info")}
+            rec_tr = _R3.trend(kb_hist, dts, bb_today, _bi_today)
+            _t("改良形の記録用の特徴")
+        except Exception as e_:
+            print("WARN rec_v3 trend", e_, flush=True)
         kb = pd.concat([kb, pd.DataFrame(live_kb)], ignore_index=True)
         kr = pd.concat([kr, pd.DataFrame(live_kr)], ignore_index=True)
         br = pd.concat([br, br_today.drop(columns="status")], ignore_index=True)
@@ -699,6 +707,13 @@ def run(day=None, now=None):
                                         go=bool(sc_ >= 0.6973 and not missing and (w.get("wind") or 0) <= 4 and pkind != "noex"))
         except Exception as e:
             item["market15"] = dict(error=str(e)[:120])
+        # ⑦ 3連単の改良形の並行記録（表示・購入・本番の判定には使わない。2026-12-07 ユーザーの依頼「両方記録して」。src/scripts/rec_v3.py）
+        # 本番の確率を補正（選手の強さの差・今節の機力・進入の傾向・枠・風×枠）した上位13点、金額は確率の5乗に比例（3,600円）
+        if rec_tr is not None and pkind == "main":
+            try:
+                item["rec_v3"] = _R3.record(C, rows, w.get("wind"), rec_tr, key[0], key[1], PERMS, hard, pkind)
+            except Exception as e:
+                item["rec_v3"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。本番の配分（上の金額）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
@@ -760,7 +775,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
