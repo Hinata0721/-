@@ -1,0 +1,23 @@
+      1s ratings
+      3s ratings: days 1795 skipped races 0 rt_s sd 0.763 rt_f sd 0.707 rt_m sd 0.335
+      3s ratings done
+    233s gbm_hist: 102 features (26 history)
+    253s gbm win best_iter 424
+    258s cond stage2: train rows 956870 valid rows 134845
+    275s cond stage2: best_iter 287
+    276s cond stage3: train rows 765496 valid rows 107876
+    296s cond stage3: best_iter 368
+    342s seed 1: a 1.0 b 1.0 valid LL -3.7802
+    359s gbm win best_iter 303
+    364s cond stage2: train rows 956870 valid rows 134845
+    382s cond stage2: best_iter 322
+    383s cond stage3: train rows 765496 valid rows 107876
+    403s cond stage3: best_iter 396
+    451s seed 2: a 1.0 b 1.0 valid LL -3.7792
+    468s gbm win best_iter 294
+    472s cond stage2: train rows 956870 valid rows 134845
+    488s cond stage2: best_iter 247
+    489s cond stage3: train rows 765496 valid rows 107876
+    509s cond stage3: best_iter 373
+    555s seed 3: a 1.0 b 1.0 valid LL -3.7796
+    556s saved gbm_hist

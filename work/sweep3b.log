@@ -1,0 +1,11 @@
+=== TAG=cov_l1 LAM=1.0
+     34s seed 1: best valid -LL 3.9578 after 4 epochs
+     66s seed 2: best valid -LL 3.9354 after 5 epochs
+    110s seed 3: best valid -LL 3.9397 after 7 epochs
+    111s saved cov_l1
+=== TAG=cov_l3 LAM=3.0
+     64s seed 1: best valid -LL 4.1971 after 9 epochs
+    121s seed 2: best valid -LL 4.1854 after 9 epochs
+    184s seed 3: best valid -LL 4.1717 after 10 epochs
+    185s saved cov_l3
+=== sweep3 done

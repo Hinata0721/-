@@ -1,0 +1,26 @@
+=== TAG=d128_l4 D=128 NL=4 LR=5e-4 PATIENCE=4
+     87s seed 1: best valid -LL 3.7904 after 13 epochs
+    141s seed 2: best valid -LL 3.7869 after 11 epochs
+    206s seed 3: best valid -LL 3.7909 after 12 epochs
+    207s saved d128_l4
+=== TAG=d256_l4 D=256 NL=4 DROP=0.2 LR=3e-4 BATCH=1024 PATIENCE=4
+     42s seed 1: best valid -LL 3.7985 after 9 epochs
+     79s seed 2: best valid -LL 3.7917 after 16 epochs
+    119s seed 3: best valid -LL 3.7939 after 17 epochs
+    121s saved d256_l4
+=== TAG=d128_l6 D=128 NL=6 DROP=0.15 LR=5e-4 PATIENCE=4
+     85s seed 1: best valid -LL 3.7914 after 13 epochs
+    151s seed 2: best valid -LL 3.7886 after 11 epochs
+    224s seed 3: best valid -LL 3.7906 after 12 epochs
+    225s saved d128_l6
+=== TAG=d64_mr10 D=64 NL=3 MINRUNS=10
+     43s seed 1: best valid -LL 3.7877 after 10 epochs
+     80s seed 2: best valid -LL 3.7900 after 10 epochs
+    120s seed 3: best valid -LL 3.7879 after 11 epochs
+    121s saved d64_mr10
+=== TAG=d128_l4_wd D=128 NL=4 LR=5e-4 WD=1e-2 PATIENCE=4
+     65s seed 1: best valid -LL 3.7902 after 13 epochs
+    114s seed 2: best valid -LL 3.7868 after 11 epochs
+    169s seed 3: best valid -LL 3.7907 after 12 epochs
+    170s saved d128_l4_wd
+=== sweep1 done

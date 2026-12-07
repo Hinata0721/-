@@ -1,0 +1,74 @@
+{
+ "prod_mix@18.0": {
+  "label": "prod_mix",
+  "thr": 0.7241937104252685,
+  "valid": {
+   "n": 3312,
+   "per_day": 18.0,
+   "hit": 0.7986,
+   "roi_equal": 0.7932,
+   "ll": -3.7667
+  },
+  "test": {
+   "n": 6164,
+   "per_day": 18.5,
+   "hit": 0.8069,
+   "roi_equal": 0.8057,
+   "ll": -3.7252
+  }
+ },
+ "prod_nn_only@18.0": {
+  "label": "prod_nn_only",
+  "thr": 0.7366257260953484,
+  "valid": {
+   "n": 3312,
+   "per_day": 18.0,
+   "hit": 0.7998,
+   "roi_equal": 0.7948,
+   "ll": -3.7796
+  },
+  "test": {
+   "n": 6169,
+   "per_day": 18.5,
+   "hit": 0.804,
+   "roi_equal": 0.8062,
+   "ll": -3.7404
+  }
+ },
+ "prod_gbm_only@18.0": {
+  "label": "prod_gbm_only",
+  "thr": 0.7127798570974337,
+  "valid": {
+   "n": 3312,
+   "per_day": 18.0,
+   "hit": 0.7787,
+   "roi_equal": 0.7843,
+   "ll": -3.7808
+  },
+  "test": {
+   "n": 6050,
+   "per_day": 18.1,
+   "hit": 0.7955,
+   "roi_equal": 0.7903,
+   "ll": -3.7387
+  }
+ },
+ "prod_mix@prod_thr": {
+  "label": "prod_mix@prod_thr",
+  "thr": 0.725745,
+  "valid": {
+   "n": 3257,
+   "per_day": 17.7,
+   "hit": 0.8007,
+   "roi_equal": 0.7922,
+   "ll": -3.7667
+  },
+  "test": {
+   "n": 6028,
+   "per_day": 18.0,
+   "hit": 0.8077,
+   "roi_equal": 0.8061,
+   "ll": -3.7252
+  }
+ }
+}

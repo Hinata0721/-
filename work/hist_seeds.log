@@ -1,0 +1,29 @@
+      5s hist_h15_s4_30: races 269308, inputs 82, racers 1732, D64 NL3 heads4 drop0.1 lr0.001 batch512 seeds[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+     79s seed 4: best valid -LL 3.7816 after 12 epochs
+    138s seed 5: best valid -LL 3.7837 after 10 epochs
+    190s seed 6: best valid -LL 3.7833 after 9 epochs
+    243s seed 7: best valid -LL 3.7839 after 9 epochs
+    307s seed 8: best valid -LL 3.7812 after 11 epochs
+    372s seed 9: best valid -LL 3.7825 after 11 epochs
+    437s seed 10: best valid -LL 3.7833 after 11 epochs
+    483s seed 11: best valid -LL 3.7838 after 8 epochs
+    524s seed 12: best valid -LL 3.7854 after 7 epochs
+    575s seed 13: best valid -LL 3.7804 after 9 epochs
+    627s seed 14: best valid -LL 3.7834 after 9 epochs
+    679s seed 15: best valid -LL 3.7844 after 9 epochs
+    738s seed 16: best valid -LL 3.7827 after 10 epochs
+    797s seed 17: best valid -LL 3.7831 after 10 epochs
+    850s seed 18: best valid -LL 3.7821 after 9 epochs
+    903s seed 19: best valid -LL 3.7816 after 9 epochs
+    955s seed 20: best valid -LL 3.7846 after 9 epochs
+   1002s seed 21: best valid -LL 3.7831 after 8 epochs
+   1048s seed 22: best valid -LL 3.7844 after 8 epochs
+   1101s seed 23: best valid -LL 3.7832 after 9 epochs
+   1170s seed 24: best valid -LL 3.7830 after 12 epochs
+   1217s seed 25: best valid -LL 3.7821 after 8 epochs
+   1274s seed 26: best valid -LL 3.7852 after 10 epochs
+   1331s seed 27: best valid -LL 3.7855 after 10 epochs
+   1377s seed 28: best valid -LL 3.7847 after 8 epochs
+   1439s seed 29: best valid -LL 3.7807 after 11 epochs
+   1485s seed 30: best valid -LL 3.7828 after 8 epochs
+   1487s saved hist_h15_s4_30

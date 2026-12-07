@@ -1,0 +1,100 @@
+== prep 11:36:39
+      0s ratings
+      2s ratings: days 1801 skipped races 0 rt_s sd 0.763 rt_f sd 0.707 rt_m sd 0.335
+      2s ratings done
+races train 264917 tune 5279 test 0, last day 2026-12-06 00:00:00, features 76, 253s
+== history 11:40:53
+starts 1642722, features 26, H 15; boats with full history 0.983, with none 0.002; leakage check passed; 3s
+== network, 30 seeds 11:40:56
+      5s final_hist: races 270196, inputs 82, racers 1813, D64 NL3 heads4 drop0.1 lr0.001 batch512 seeds[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+     76s seed 1: best valid -LL 3.7315 after 9 epochs
+    135s seed 2: best valid -LL 3.7330 after 8 epochs
+    195s seed 3: best valid -LL 3.7302 after 8 epochs
+    270s seed 4: best valid -LL 3.7324 after 10 epochs
+    368s seed 5: best valid -LL 3.7333 after 13 epochs
+    435s seed 6: best valid -LL 3.7312 after 9 epochs
+    495s seed 7: best valid -LL 3.7346 after 8 epochs
+    578s seed 8: best valid -LL 3.7307 after 11 epochs
+    638s seed 9: best valid -LL 3.7333 after 8 epochs
+    698s seed 10: best valid -LL 3.7328 after 8 epochs
+    765s seed 11: best valid -LL 3.7331 after 9 epochs
+    855s seed 12: best valid -LL 3.7314 after 12 epochs
+    938s seed 13: best valid -LL 3.7330 after 11 epochs
+   1005s seed 14: best valid -LL 3.7297 after 9 epochs
+   1080s seed 15: best valid -LL 3.7309 after 10 epochs
+   1177s seed 16: best valid -LL 3.7354 after 13 epochs
+   1275s seed 17: best valid -LL 3.7308 after 13 epochs
+   1357s seed 18: best valid -LL 3.7302 after 11 epochs
+   1418s seed 19: best valid -LL 3.7324 after 8 epochs
+   1486s seed 20: best valid -LL 3.7310 after 9 epochs
+   1569s seed 21: best valid -LL 3.7349 after 11 epochs
+   1636s seed 22: best valid -LL 3.7334 after 9 epochs
+   1689s seed 23: best valid -LL 3.7346 after 7 epochs
+   1757s seed 24: best valid -LL 3.7328 after 9 epochs
+   1854s seed 25: best valid -LL 3.7333 after 13 epochs
+   1944s seed 26: best valid -LL 3.7319 after 12 epochs
+   2019s seed 27: best valid -LL 3.7319 after 10 epochs
+   2072s seed 28: best valid -LL 3.7367 after 7 epochs
+   2147s seed 29: best valid -LL 3.7325 after 10 epochs
+   2214s seed 30: best valid -LL 3.7313 after 9 epochs
+   2214s saved final_hist
+== LightGBM, 9 seeds 12:17:52
+      0s ratings
+      2s ratings: days 1801 skipped races 0 rt_s sd 0.763 rt_f sd 0.707 rt_m sd 0.335
+      2s ratings done
+    252s gbm win best_iter 531
+    258s cond stage2: train rows 1323910 valid rows 26380
+    278s cond stage2: best_iter 337
+    279s cond stage3: train rows 1059128 valid rows 21104
+    300s cond stage3: best_iter 281
+    305s seed 1: a 1.1 b 1.1 tuning-period LL -3.7314
+    324s gbm win best_iter 313
+    328s cond stage2: train rows 1323910 valid rows 26380
+    347s cond stage2: best_iter 290
+    348s cond stage3: train rows 1059128 valid rows 21104
+    378s cond stage3: best_iter 601
+    384s seed 2: a 1.1 b 1.0 tuning-period LL -3.7321
+    404s gbm win best_iter 373
+    409s cond stage2: train rows 1323910 valid rows 26380
+    429s cond stage2: best_iter 328
+    430s cond stage3: train rows 1059128 valid rows 21104
+    454s cond stage3: best_iter 395
+    459s seed 3: a 1.1 b 1.0 tuning-period LL -3.7326
+    480s gbm win best_iter 403
+    485s cond stage2: train rows 1323910 valid rows 26380
+    510s cond stage2: best_iter 480
+    511s cond stage3: train rows 1059128 valid rows 21104
+    538s cond stage3: best_iter 502
+    544s seed 4: a 1.1 b 1.0 tuning-period LL -3.7316
+    564s gbm win best_iter 370
+    569s cond stage2: train rows 1323910 valid rows 26380
+    591s cond stage2: best_iter 406
+    592s cond stage3: train rows 1059128 valid rows 21104
+    619s cond stage3: best_iter 484
+    624s seed 5: a 1.0 b 1.0 tuning-period LL -3.7328
+    648s gbm win best_iter 512
+    654s cond stage2: train rows 1323910 valid rows 26380
+    674s cond stage2: best_iter 325
+    674s cond stage3: train rows 1059128 valid rows 21104
+    699s cond stage3: best_iter 411
+    705s seed 6: a 1.0 b 1.0 tuning-period LL -3.7322
+    734s gbm win best_iter 694
+    740s cond stage2: train rows 1323910 valid rows 26380
+    757s cond stage2: best_iter 226
+    758s cond stage3: train rows 1059128 valid rows 21104
+    777s cond stage3: best_iter 229
+    782s seed 7: a 1.1 b 1.1 tuning-period LL -3.7325
+    800s gbm win best_iter 290
+    804s cond stage2: train rows 1323910 valid rows 26380
+    821s cond stage2: best_iter 225
+    822s cond stage3: train rows 1059128 valid rows 21104
+    846s cond stage3: best_iter 352
+    851s seed 8: a 1.1 b 1.1 tuning-period LL -3.7345
+    873s gbm win best_iter 446
+    878s cond stage2: train rows 1323910 valid rows 26380
+    897s cond stage2: best_iter 300
+    898s cond stage3: train rows 1059128 valid rows 21104
+    917s cond stage3: best_iter 235
+    922s seed 9: a 1.1 b 1.1 tuning-period LL -3.7319
+    922s saved final gbm
+== done 12:33:15

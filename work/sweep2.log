@@ -1,0 +1,21 @@
+=== TAG=hist_h30
+    244s seed 1: best valid -LL 3.7838 after 12 epochs
+    325s seed 2: best valid -LL 3.7845 after 10 epochs
+    383s seed 3: best valid -LL 3.7831 after 7 epochs
+    384s saved hist_h30
+=== TAG=hist_h15 HN=15
+     79s seed 1: best valid -LL 3.7831 after 12 epochs
+    136s seed 2: best valid -LL 3.7843 after 10 epochs
+    182s seed 3: best valid -LL 3.7827 after 8 epochs
+    183s saved hist_h15
+=== TAG=hist_h30_big HD=96 HL=3
+    130s seed 1: best valid -LL 3.7846 after 9 epochs
+    267s seed 2: best valid -LL 3.7842 after 10 epochs
+    382s seed 3: best valid -LL 3.7834 after 8 epochs
+    383s saved hist_h30_big
+=== TAG=hist_h30_slow LR=5e-4 PATIENCE=4
+    108s seed 1: best valid -LL 3.7825 after 13 epochs
+    194s seed 2: best valid -LL 3.7851 after 11 epochs
+    287s seed 3: best valid -LL 3.7825 after 12 epochs
+    288s saved hist_h30_slow
+=== sweep2 done
