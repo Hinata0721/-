@@ -723,20 +723,31 @@ function renderHead(){
   const T = M[mode].test, live = D.live_record?.summary;
   const gapH = T.hit - TH, gapR = T.roi - TR;
   document.getElementById('kpi').innerHTML = `
-    <div class="k"><span>的中率</span><b>${pct(T.hit)} <em>／目標${pct(TH,0)}</em></b><small class="gap">${gapH >= 0 ? '目標に到達（95%区間 ' + pct(T.lo) + '〜' + pct(T.hi) + '。下限は80%未満）' : '目標まで あと' + (Math.abs(gapH)*100).toFixed(1) + 'ポイント（未達成）'}</small></div>
+    <div class="k"><span>的中率</span><b>${pct(T.hit)} <em>／目標${pct(TH,0)}</em></b><small class="gap">${gapH >= 0 ? '目標に到達（95%区間 ' + pct(T.lo) + '〜' + pct(T.hi) + (T.lo < TH ? '。下限は80%未満）' : '）') : '目標まで あと' + (Math.abs(gapH)*100).toFixed(1) + 'ポイント（未達成）'}</small></div>
     <div class="k"><span>回収率</span><b>${pct(T.roi)} <em>／目標${pct(TR,0)}</em></b><small class="gap">${gapR >= 0 ? '目標に到達' : '目標まで あと' + (Math.abs(gapR)*100).toFixed(1) + 'ポイント（未達成）'}</small></div>
     <div class="k"><span>サンプル・見送り</span><b>${T.n.toLocaleString()}R</b><small>見送り ${(T.total - T.n).toLocaleString()}R（見送り率 ${pct(T.skip)}）</small></div>
-    <div class="k"><span>ライブ実績（このサイト）</span><b>${live && live.n ? live.n + 'R' : '0R'}</b><small>${live && live.n ? '的中率 ' + pct(live.hit) + '・回収率 ' + pct(live.roi) + (live.n < 100 ? '（参考値）' : '') : 'まだ結果なし（100Rまでは参考値）'}</small></div>`;
-  document.getElementById('basis').textContent = `上の3つはバックテストの最終テスト期間（${T.span}、調整に使っていない期間）の値。買い方は${C.N}点そのまま（金額は${C.stake === 'prob2' ? '確率の2乗に比例・1レース' + (C.budget || 3600).toLocaleString() + '円・100円単位・最低100円' : '払戻がそろう配分'}）。回収率は締切時のオッズで計算した値で、締切前に買う実際の回収率はこれより下がることがあります。v${C.version}`;
+    <div class="k"><span>ライブ実績（このサイト）</span><b>${live && live.n ? live.n + 'R' : '0R'}</b><small>${live && live.n ? '的中率 ' + pct(live.hit) + '・回収率 ' + pct(live.roi_stake ?? live.roi) + (live.n < 100 ? '（参考値）' : '') : 'まだ結果なし（100Rまでは参考値）'}</small></div>`;
+  document.getElementById('basis').textContent = `上の3つはバックテストの最終テスト期間（${T.span}、調整に使っていない期間${C.engine13 === 'mix13' ? '。補正は各月より前のデータだけで学び直した確率、基準は予想の数だけで決めた線' : ''}）の値。買い方は${C.N}点そのまま（金額は${C.stake === 'prob5fit' ? '確率の5乗に比例・1レースの合計' + (C.budget || 3600).toLocaleString() + '円・100円単位・最低100円' : C.stake === 'prob2' ? '確率の2乗に比例・1レース' + (C.budget || 3600).toLocaleString() + '円・100円単位・最低100円' : '払戻がそろう配分'}）。回収率は締切時のオッズで計算した値で、締切前に買う実際の回収率はこれより下がることがあります。v${C.version}`;
 }
 
 // ----- today -----
 function stakes(tix, r){
-  // 金額配分は engine_config.json に従う（stake：prob2＝確率の2乗に比例（2026-12-04〜）／inv_odds＝払戻をそろえる／prob＝確率比例／equal＝均等）。
+  // 金額配分は engine_config.json に従う（stake：prob5fit＝確率の5乗・合計を予算に収める（2026-12-09〜）／prob2＝確率の2乗に比例（2026-12-04〜）／inv_odds＝払戻をそろえる／prob＝確率比例／equal＝均等）。
   // inv_odds でオッズが欠けたら確率比例。predict.py の stake_amounts と同じ計算
   // value_down：割（確率×オッズ）が1未満の買い目の金額の倍率。budget_mult：レースごとの総額の倍率（検証で採用された場合だけ）
   const mode = C.stake || 'inv_odds', allOdds = tix.every(x => x.odds);
   const b = budget * ((r && r.budget_mult) || 1);
+  if (mode === 'prob5fit') {
+    // 2026-12-09〜：確率の5乗に比例。全部に100円を配り、残りを5乗の重みで100円単位に分ける（端数の大きい順）。合計はちょうど予算（predict.py と同じ計算）
+    const n = tix.length, rest = Math.floor(b / 100) - n;
+    if (rest <= 0) return tix.map(x => ({...x, amt: 100}));
+    const w5 = tix.map(x => Math.pow(x.prob || 0, 5)), t5 = w5.reduce((a,c) => a + c, 0) || 1;
+    const xs = w5.map(v => rest * v / t5), bs = xs.map(Math.floor);
+    let left = rest - bs.reduce((a,c) => a + c, 0);
+    const rem = xs.map((v, i) => [Math.round((v - bs[i]) * 1e9) / 1e9, i]).sort((p, q) => q[0] - p[0] || p[1] - q[1]);
+    for (const [, i] of rem) { if (left <= 0) break; bs[i] += 1; left -= 1; }
+    return tix.map((x, i) => ({...x, amt: 100 * (1 + bs[i])}));
+  }
   const w = tix.map(x => mode === 'equal' ? 1 : mode === 'prob2' ? x.prob * x.prob : (mode === 'inv_odds' && allOdds) ? 1 / x.odds : x.prob), tot = w.reduce((a,c) => a + c, 0);
   return tix.map((x, i) => {
     let amt = Math.max(100, Math.round(b * w[i] / tot / 100) * 100);
@@ -1001,12 +1012,12 @@ function renderRecord(){
   <h2>成績（買い方：${C.N}点そのまま）</h2>
   <div class="kpi" id="kpi"></div><p class="basis" id="basis"></p>
   <div class="scroll"><table class="list"><thead><tr><th>期間</th><th class="r">予想</th><th class="r">見送り</th><th class="r">的中率／目標${pct(TH,0)}</th><th class="r">95%区間</th><th class="r">回収率／目標${pct(TR,0)}</th><th class="r">平均点数</th></tr></thead><tbody>
-    <tr><td>ライブ（このサイト）</td><td class="r">${live?.n || 0}R${!live?.n || live.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${live?.skipped ?? 0}R</td><td class="r">${pct(live?.hit)}</td><td class="r">—</td><td class="r">${pct(live?.roi)}</td><td class="r">—</td></tr>
+    <tr><td>ライブ（このサイト）</td><td class="r">${live?.n || 0}R${!live?.n || live.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${live?.skipped ?? 0}R</td><td class="r">${pct(live?.hit)}</td><td class="r">—</td><td class="r">${pct(live?.roi_stake ?? live?.roi)}</td><td class="r">—</td></tr>
     ${live?.pick?.n ? `<tr><td>ライブ ★厳選だけ</td><td class="r">${live.pick.n}R${live.pick.n < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">—</td><td class="r">${pct(live.pick.hit)}</td><td class="r">—</td><td class="r">${pct(live.pick.roi)}</td><td class="r">—</td></tr>` : ''}
     <tr><td><strong>最終テスト ${esc(T.span)}</strong></strong></td><td class="r">${T.n}R</td><td class="r">${(T.total-T.n).toLocaleString()}R（${pct(T.skip)}）</td><td class="r"><strong>${pct(T.hit)}</strong></td><td class="r">${pct(T.lo)}〜${pct(T.hi)}</td><td class="r"><strong>${pct(T.roi)}</strong></td><td class="r">${T.pts.toFixed(1)}点</td></tr>
     <tr><td>検証 ${esc(V.span)}</td><td class="r">${V.n}R</td><td class="r">${(V.total-V.n).toLocaleString()}R（${pct(V.skip)}）</td><td class="r">${pct(V.hit)}</td><td class="r">${pct(V.lo)}〜${pct(V.hi)}</td><td class="r">${pct(V.roi)}</td><td class="r">${V.pts.toFixed(1)}点</td></tr>
   </tbody></table></div>
-  <div class="note red">回収率は目標90%に届いていません（未達成）。的中率も95%区間の下限が80%を下回っています。</div>
+  <div class="note red">回収率は目標90%に届いていません（未達成）。${T.lo < TH ? '的中率も95%区間の下限が80%を下回っています。' : ''}</div>
   ${C.decisions ? `<h3>変更の採否</h3><div class="scroll"><table class="list"><thead><tr><th>変更</th><th>最終テスト（変更前→変更後）</th><th>結論</th></tr></thead><tbody>${C.decisions.map(x => `<tr><td>${esc(x.change)}</td><td>${esc(x.result)}</td><td>${esc(x.verdict)}</td></tr>`).join('')}</tbody></table></div>` : ''}
   ${live?.misses && Object.keys(live.misses).length ? `<h3>外れた理由（ライブ）</h3><p>${Object.entries(live.misses).map(([k,v]) => esc(k) + ' ' + v + 'R').join('・')}</p>` : ''}
   <div class="two"><div><h3>場別（最終テスト）</h3>${rowsTable(m.by_venue, 'venue', '場')}</div>
@@ -1038,7 +1049,7 @@ function renderVideo(){
 // ----- settings -----
 function renderSettings(){
   document.getElementById('v-settings').innerHTML = `<h2>設定</h2>
-  <p>買い方は「${C.N}点そのまま」に固定しています。${C.stake === 'prob2' ? '金額は、モデルの確率の2乗に比例して100円単位で配分します（最低100円）。自信のある買い目ほど多く、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2025年1月〜2026年10月）で、払戻をそろえる配分より回収率が高かった方式です（13点・1レース3,600円で回収85.9%、払戻をそろえる12点は83.0%）。' : '金額は、どの買い目が当たっても払戻がほぼ同じになるよう、オッズの逆数に比例して100円単位で配分します（オッズが取れない時は予測確率に比例）。'}</p>
+  <p>買い方は「${C.N}点そのまま」に固定しています。${C.stake === 'prob5fit' ? '金額は、まず全部の買い目に100円ずつ配り、残りをモデルの確率の5乗に比例して100円単位で配分します。1レースの合計はちょうど下の予算になります。自信のある本命の目に大きく寄せ、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2026年1月〜10月18日・1レース3,600円）では回収88.3%（変更前の確率の2乗の配分・今までの確率では85.1%）。' : C.stake === 'prob2' ? '金額は、モデルの確率の2乗に比例して100円単位で配分します（最低100円）。自信のある買い目ほど多く、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2025年1月〜2026年10月）で、払戻をそろえる配分より回収率が高かった方式です（13点・1レース3,600円で回収85.9%、払戻をそろえる12点は83.0%）。' : '金額は、どの買い目が当たっても払戻がほぼ同じになるよう、オッズの逆数に比例して100円単位で配分します（オッズが取れない時は予測確率に比例）。'}</p>
   <h3>1レースの予算</h3><p><input id="bud" class="amt" style="width:8em" type="number" inputmode="numeric" min="1300" step="100" value="${budget}"> 円　${[2400,3600,5000].map(v => `<button data-b="${v}">${v.toLocaleString()}円</button>`).join(' ')}</p>
   <p class="small">各レースの金額欄で個別に変えることもできます。この設定はこの端末のブラウザにだけ保存されます。</p>`;
   const save = () => { store.set('budget3', budget); renderAll(); };
@@ -1220,8 +1231,8 @@ function renderHistory(){
   ${fs ? `<details><summary>見送り条件の検証結果（検証期間）</summary><div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">予想</th><th class="r">的中率</th><th class="r">回収率</th><th>採用</th></tr></thead><tbody>${fs.rows.map(x => `<tr><td>${esc(x.filter)}</td><td class="r">${x.races}R</td><td class="r">${pct(x.hit)}</td><td class="r">${pct(x.roi)}</td><td>${esc(x.adopted || '')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
   <h3>予想のしくみ</h3>
   <ol><li>公式データ（番組表・競走成績・直前情報・オッズ）だけを使用。取れない項目は「取得できません」と表示し、推測で埋めません。</li>
-  <li>${C.engine === 'mix' ? '3連単120通りの確率を2つのモデルで出し、半々で混ぜています。ひとつは6艇を同時に見るニューラルネット（選手ごとの特徴も覚える）、もうひとつは1着・2着・3着を順に当てる LightGBM。使う項目は勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波に加えて、過去の着順から毎日更新する選手とモーターの強さの点数、レースの格（SG〜G3・優勝戦・準優・進入固定・ナイター）。どちらも30回・9回学び直した平均です。' : '各艇の1着確率を、勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波から計算し、3連単120通りの確率に変換。'}</li>
-  <li>${C.select === 'mix80' ? `上位${C.N}点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。基準は検証期間（2025年7〜12月）で的中率80%になる線です。` : C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
+  <li>${C.engine13 === 'mix13' ? '3連単120通りの確率は、まず2つのモデル（6艇を同時に見るニューラルネットと、1着・2着・3着を順に当てる LightGBM）を半々で混ぜて出します。それに2通りの補正をかけます。ひとつは選手の強さの差・今節の機力・進入の傾向・枠・風×枠（改良形）、もうひとつはそれに展示・F持ち・直近のST・1着→2着→3着の枠のつながりを足したもの（連鎖）です。この2つを65:35で混ぜた確率の上位13点を買い目にします（2026年12月9日から）。' : C.engine === 'mix' ? '3連単120通りの確率を2つのモデルで出し、半々で混ぜています。ひとつは6艇を同時に見るニューラルネット（選手ごとの特徴も覚える）、もうひとつは1着・2着・3着を順に当てる LightGBM。使う項目は勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波に加えて、過去の着順から毎日更新する選手とモーターの強さの点数、レースの格（SG〜G3・優勝戦・準優・進入固定・ナイター）。どちらも30回・9回学び直した平均です。' : '各艇の1着確率を、勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波から計算し、3連単120通りの確率に変換。'}</li>
+  <li>${C.engine13 === 'mix13' ? `上位${C.N}点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。${esc(C.thr_note || '')}。` : C.select === 'mix80' ? `上位${C.N}点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。基準は検証期間（2025年7〜12月）で的中率80%になる線です。` : C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
   <li>締切を過ぎたレースは予想を閉じます。結果は翌日以降、公式の競走成績と自動照合します。</li></ol>
   <div class="note">バックテストとの違い：過去のオッズは締切時のものしか残っていないため、オッズを使う検証は締切時オッズで行いました。前走成績は過去分の公式ページに記載がないことが多く、モデルには使っていません。風・波は過去分がレース時の値、ライブは直前情報の値です。</div>
   <div class="note red">20歳未満は購入できません。表示している成績は過去のもので、今後の的中や利益を保証しません。</div>`;

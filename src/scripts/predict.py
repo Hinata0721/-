@@ -111,9 +111,18 @@ def swap_rule(c18, p18, odds):
     return res
 
 def stake_amounts(tix, mode, budget):
-    """買い目ごとの金額（100円単位・最低100円）。prob2＝確率の2乗に比例（2026-12-04〜）／inv_odds＝払戻をそろえる（オッズが欠けたら確率比例）
+    """買い目ごとの金額（100円単位・最低100円）。prob5fit＝確率の5乗・合計を予算に収める（2026-12-09〜）／prob2＝確率の2乗に比例（2026-12-04〜）／inv_odds＝払戻をそろえる（オッズが欠けたら確率比例）
     ／prob＝確率比例／equal＝均等。サイトの stakes()（template.html）と同じ計算"""
     allodds = all(t.get("odds") for t in tix)
+    if mode == "prob5fit":
+        # 2026-12-09〜：確率の5乗に比例。全部に100円を配り、残りを5乗の重みで100円単位に分ける（端数は大きい順）。合計はちょうど予算
+        n = len(tix); rest = int(budget // 100) - n
+        if rest <= 0: return [100] * n
+        w = [t["prob"] ** 5 for t in tix]; tot = sum(w) or 1.0
+        x = [rest * v / tot for v in w]; b = [math.floor(v) for v in x]
+        left = rest - sum(b); rem = sorted(range(n), key=lambda i: (-round(x[i] - b[i], 9), i))
+        for i in rem[:left]: b[i] += 1
+        return [100 * (1 + v) for v in b]
     if mode == "equal": w = [1.0 for t in tix]
     elif mode == "prob2": w = [t["prob"] ** 2 for t in tix]
     elif mode == "inv_odds" and allodds: w = [1 / t["odds"] for t in tix]
@@ -152,6 +161,8 @@ def run(day=None, now=None):
         now = dt.datetime.fromisoformat(os.environ["PREDICT_AT"])
     now = now or now_jst()
     day = day or now.date()
+    import engine_switch as _ESW
+    _ESW.apply(CFG, day)   # 2026-12-09〜 混ぜた形（連鎖＋改良形）・確率の5乗・1R 3,600円に収める（engine_config の switch）
     races_b, boats_b = get_b(day)
     br_today = pd.DataFrame(races_b); bb_today = pd.DataFrame(boats_b)
     if br_today.empty:
@@ -560,8 +571,28 @@ def run(day=None, now=None):
         # 本番のモデルは予想に使う項目（展示タイム6艇・風・波）がそろった時だけ動く（そろわなければ展示前／取得失敗の参考予想）。
         # 展示STは予想に使わないので、欠けても見送りの理由にしない（表示だけ）
         missing = []
-        order = np.argsort(-C)[:N]
-        conf = float(C[order].sum())
+        # 2026-12-09〜 本番は混ぜた形（engine13＝mix13）：今の確率 C に改良形・連鎖の補正をかけて 0.65:0.35 で混ぜた確率 CS で13点・自信度・判定を出す。
+        # 展示ありの予想（main）だけ。計算できない時は今の確率と今までの基準（prod_before）で判定する。ほかの並行記録は今までどおり C から
+        CS = C; thr_use = float(CFG["thr"]); item["engine13"] = None
+        if CFG.get("engine13") == "mix13" and pkind == "main":
+            try:
+                import mix13 as _MXL
+                if rec_tr is None or chain_hs is None: raise RuntimeError("補正の材料（今節の成績）が読めません")
+                _rw = {int(r.lane): r for _, r in g.iterrows()}
+                _bt0 = bb_today[(bb_today.jcd.astype(int) == key[0]) & (bb_today.rno.astype(int) == key[1])]
+                _tb0 = {int(l_): int(t_) for l_, t_ in zip(_bt0.lane, pd.to_numeric(_bt0.toban, errors="coerce")) if pd.notna(t_)}
+                _ex0 = _CH.boat_extra(bi.get(key), _tb0, chain_hs)
+                CS = np.asarray(_MXL.probs(_CH.probs(C, _rw, w.get("wind"), rec_tr, _ex0, key[0], key[1], PERMS),
+                                           _R3.probs(C, _rw, w.get("wind"), rec_tr, key[0], key[1], PERMS)), float)
+                item["engine13"] = "mix13"
+            except Exception as e_:
+                CS = C; thr_use = float((CFG.get("prod_before") or {}).get("thr") or CFG["thr"])
+                item["engine13"] = "fallback"; item["engine13_error"] = str(e_)[:120]
+                print("WARN mix13 本番", key, e_)
+        elif CFG.get("engine13") == "mix13":
+            thr_use = float((CFG.get("prod_before") or {}).get("thr") or CFG["thr"])
+        order = np.argsort(-CS)[:N]
+        conf = float(CS[order].sum())
         st = info.get("st", {}) if info else {}
         parts = {l: info["boats"][l].get("parts", "") for l in info["boats"]} if info else {}
         item.update(conf=conf, win_probs=[float(p) for p in P], weather=w,
@@ -612,7 +643,7 @@ def run(day=None, now=None):
                 item["skip_reason"] = [f"展示前の予想（{exnote}）。展示が出たら本番の予想で判定します"]
         elif eng == "mix":
             # 2026-12-04 からの本番：混ぜた形の自信度（上位N点の確率の合計。N は engine_config、12/4 夕方から13点）が、検証期間（2025-07〜12）で的中80%になる線以上なら「おすすめ」
-            thm = float(CFG["thr"])
+            thm = thr_use
             item["info_flags"] = [f for f in flags if f not in hard]
             go = conf >= thm and not hard
             item["state"] = "bet" if go else "skip"
@@ -655,8 +686,8 @@ def run(day=None, now=None):
             why = (f"{a}号艇1着：{a}コース1着率{ra.rc_win*100:.0f}%・{exr}／"
                    f"{b}号艇2着：{b}コース2連率{rb.rc_top2*100:.0f}%・勝率{rb.nat_win:.2f}／"
                    f"{c}号艇3着：{c}コース3着内率{rc.rc_top3*100:.0f}%・モーター{rc.motor_2:.0f}%")
-            tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(C[ci]), tier=tier, odds=od,
-                                ev=float(C[ci] * od) if od else None, why=why))
+            tickets.append(dict(combo=f"{a}-{b}-{c}", prob=float(CS[ci]), tier=tier, odds=od,
+                                ev=float(CS[ci] * od) if od else None, why=why))
         item["tickets"] = tickets
         # 穴の参考の目（2026-12-06 ユーザーの選択）：見送りのレースに荒れ度と一緒に出すだけ。おすすめ・13点・金額・判定には使わない。
         # 1号艇以外が1着の目を確率の高い順に CFG["ana_n"] 点（既定8点）。過去の検証（見送りのレース約9万R・100円ずつ）で的中19%・回収78%
@@ -669,6 +700,17 @@ def run(day=None, now=None):
         # 金額（2026-12-04 から 13点・確率の2乗に比例・100円単位・最低100円。engine_config の stake／budget に従う）。
         # サイトの表示（template.html の stakes）と同じ計算。記録（live_log）にも残して、ライブの回収率を実際の金額で数える
         item["stakes"] = stake_amounts(tickets, CFG.get("stake", "inv_odds"), float(CFG.get("budget", 2400)))
+        # 切り替え後（2026-12-09〜）：切り替える前の本番（今の確率 C・基準 prod_before の thr・確率の2乗・3,600円）の判定を横で記録する。悪ければ戻せるように
+        if CFG.get("_switched") and pkind == "main":
+            try:
+                pb = CFG.get("prod_before") or {}; op_ = np.argsort(-C)[:N]
+                cp_ = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in op_]; cfp_ = float(C[op_].sum())
+                item["prod"] = dict(conf=round(cfp_, 5), thr=float(pb.get("thr")), combos=cp_,
+                                    probs=[round(float(C[ci]), 5) for ci in op_],
+                                    stake=stake_amounts([dict(prob=float(C[ci])) for ci in op_], pb.get("stake") or "prob2", float(CFG.get("budget", 3600))),
+                                    go=bool(cfp_ >= float(pb.get("thr")) and not hard))
+            except Exception as e:
+                item["prod"] = dict(error=str(e)[:120])
         # ④の並行記録（表示・購入には使わない）：予想時点オッズで12点の一部を入れ替えた案。ルールは2026-12-02に固定（docs/DATA_SPEC.md 17）
         o18 = np.argsort(-C)[:18]
         c18 = ["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in o18]; p18 = [float(C[ci]) for ci in o18]
@@ -839,7 +881,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), prod=r.get("prod"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
