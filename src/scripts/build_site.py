@@ -119,11 +119,12 @@ def main():
         if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
     out["live"] = live
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
-    det_out = pred_details(rec.get("races") or [])
     # 履歴の全レースはページに埋め込まない（2026-12-06。日ごとに増え続け、1年で百数十MBになって iPhone の Safari が落ちる・公開の上限も超えるため）。
     # ページには「日ごとの件数（index）」と新しい HIST_INLINE_DAYS 日分の行だけを入れ、それより前の日の行は hist/日付.json に分けて、日の欄を開いたときに読む。
     # 行の中身・件数の数え方は変えない（ページ側の数え方と同じ：結果あり＝result が空でない、的中＝result が combos に入っている）
-    races_all = rec.get("races") or []
+    # 会員向け履歴はページ埋め込み・日別ファイルで同じ行を使う。持ち主限定の参考買い目は両方から除く。
+    races_all = [{k: v for k, v in row.items() if k != "ana"} for row in (rec.get("races") or [])]
+    det_out = pred_details(races_all)
     by_day = {}
     for x in races_all:
         by_day.setdefault(x.get("day"), []).append(x)
