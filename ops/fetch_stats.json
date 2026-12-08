@@ -1785,14 +1785,14 @@
   "refused_runs": 7
  },
  "2026-12-08": {
-  "runs": 77,
-  "pages": 690,
-  "ok_first": 658,
+  "runs": 78,
+  "pages": 697,
+  "ok_first": 665,
   "ok_after_retry": 0,
   "failed": 32,
   "by_kind": {
    "racelist": {
-    "pages": 75,
+    "pages": 77,
     "failed": 5,
     "retried_ok": 0
    },
@@ -1802,12 +1802,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 298,
+    "pages": 302,
     "failed": 27,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 108,
+    "pages": 109,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1926,7 +1926,7 @@
    "三国11R": "13:22（締切13:48）",
    "福岡7R": "13:22（締切13:52）"
   },
-  "requests": 678,
+  "requests": 685,
   "peak_per_min": 18,
   "max_requests_in_run": 28,
   "held": 12,
