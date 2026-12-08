@@ -77,17 +77,43 @@ def tags(s):
                 break
     return {"pos": pos, "neg": neg, "asp": a}
 
-def parse_comment(h, known):
-    if not known: return None
-    t = text(h)
-    hits = [(m.start(), m.group(0)) for m in re.finditer(r"(?<!\d)\d{4}(?!\d)", t) if m.group(0) in known]
+def names_by_venue(day):
+    """直近の番組表（raw/B）から、場ごとの 名前→登録番号。コメントのページに登録番号が無い場のため"""
+    import sys, glob, unicodedata
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from parse import parse_b
+    d0 = dt.date.fromisoformat(day); out = {}
+    for k in range(-8, 3):
+        p = f"{ROOT}/raw/B/b{(d0 + dt.timedelta(days=k)).strftime('%y%m%d')}.lzh"
+        if not os.path.exists(p): continue
+        try: _, rows = parse_b(p)
+        except Exception: continue
+        for r in rows:
+            nm = re.sub(r"\s", "", unicodedata.normalize("NFKC", r["name"]))
+            if len(nm) >= 2: out.setdefault(r["jcd"], {})[nm] = str(r["toban"]).zfill(4)
+    return out
+
+def _segments(t, hits):
+    """hits: (名前・番号の開始位置, 終わり位置, 登録番号)。次の人の開始までをその人のコメントとする"""
     out = {}
-    for k, (i, tb) in enumerate(hits):
-        seg = t[i + 4: hits[k + 1][0] if k + 1 < len(hits) else min(len(t), i + 400)]
+    for k, (i, e, tb) in enumerate(hits):
+        seg = t[e: hits[k + 1][0] if k + 1 < len(hits) else min(len(t), e + 400)]
         if len(seg) < 8 or tb in out: continue
         g = tags(seg); g.update({"t": tb, "len": len(seg), "fp": hashlib.sha1(seg.encode()).hexdigest()[:10]})
         out[tb] = g
-    return list(out.values()) if len(out) >= 6 else None
+    v = list(out.values())
+    ok = len(v) >= 6 and sorted(x["len"] for x in v)[len(v) // 2] >= 15  # 短すぎるのは選手の一覧などで、コメントではない
+    return v if ok else None
+
+def parse_comment(h, known, names=None):
+    if not known: return None
+    t = text(h)
+    r = _segments(t, [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"(?<!\d)\d{4}(?!\d)", t) if m.group(0) in known])
+    if r or not names: return r
+    import unicodedata
+    t = re.sub(r"\s", "", unicodedata.normalize("NFKC", t))
+    hits = sorted((m.start(), m.end(), names[nm]) for nm in names for m in re.finditer(re.escape(nm), t))
+    return _segments(t, hits)
 
 def pages(j, base):
     if j in JLC:
@@ -102,6 +128,8 @@ def main():
     st = json.load(open(sp)) if os.path.exists(sp) else {}
     if st.get("day") != day: st = {"day": day, "refused": {}, "seen": st.get("seen", {})}
     known = tobans()
+    try: nmap = names_by_venue(day)
+    except Exception as e: nmap = {}; print("names_by_venue failed", e)
     log = {"at": now.isoformat(timespec="seconds"), "req": 0, "zenken": {}, "comment": {}, "refused": [], "miss": []}
     zf, cf = open(W + "/venue_zenken.jsonl", "a"), open(W + "/venue_comment.jsonl", "a")
     for j, base in SITES.items():
@@ -127,7 +155,7 @@ def main():
                 zf.write(json.dumps({"day": day, "jcd": j, "meet": sig, "rows": r}, ensure_ascii=False) + "\n")
                 log["zenken"][j] = len(r)
             else:
-                r = parse_comment(h, known)
+                r = parse_comment(h, known, nmap.get(j))
                 if not r: continue
                 new = [x for x in r if not st["seen"].get(f"c{j}:{x['t']}:{x['fp']}")]
                 for x in new: st["seen"][f"c{j}:{x['t']}:{x['fp']}"] = day
