@@ -1967,17 +1967,36 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 14,
-  "pages": 0,
+  "runs": 15,
+  "pages": 2,
   "ok_first": 0,
   "ok_after_retry": 0,
-  "failed": 0,
-  "by_kind": {},
-  "failed_races": {},
+  "failed": 2,
+  "by_kind": {
+   "racelist": {
+    "pages": 1,
+    "failed": 1,
+    "retried_ok": 0
+   },
+   "pointrank": {
+    "pages": 1,
+    "failed": 1,
+    "retried_ok": 0
+   }
+  },
+  "failed_races": {
+   "鳴門1R": [
+    "08:01 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "鳴門（得点率）": [
+    "08:01 pointrank 公式サイトがHTTP 403を返した"
+   ]
+  },
   "fetchfail_judged": {},
-  "requests": 0,
-  "peak_per_min": 0,
-  "max_requests_in_run": 0,
-  "held": 0
+  "requests": 2,
+  "peak_per_min": 2,
+  "max_requests_in_run": 2,
+  "held": 0,
+  "refused_runs": 1
  }
 }
