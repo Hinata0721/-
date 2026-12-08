@@ -27,10 +27,11 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('b');p.add_argument('archive');p.add_argument('parser');p.add_argument('latest');p.add_argument('out');a=p.parse_args()
     m=defaultdict(list)
     for r in json.loads(Path(a.archive).read_text())['races']:m[r['day']].append(r)
-    for k,v in json.loads(Path(a.latest).read_text()).items():
-        j,n=map(int,k.split('-'))
-        if isinstance(v.get('tri'),str) and v.get('tri_pay',0)>0:
-            m['2026-12-08'].append(dict(day='2026-12-08',jcd=j,rno=n,result=v['tri'],tri_pay=v['tri_pay']))
+    if a.latest!='-':
+        for k,v in json.loads(Path(a.latest).read_text()).items():
+            j,n=map(int,k.split('-'))
+            if isinstance(v.get('tri'),str) and v.get('tri_pay',0)>0:
+                m['2026-12-08'].append(dict(day='2026-12-08',jcd=j,rno=n,result=v['tri'],tri_pay=v['tri_pay']))
     work=[(Path(a.b)/('b'+d.replace('-','')[2:]+'.lzh'),rr) for d,rr in sorted(m.items())]
     with ProcessPoolExecutor(max_workers=4,initializer=init,initargs=(a.parser,)) as pool:
         out=list(pool.map(day,work,chunksize=8))
