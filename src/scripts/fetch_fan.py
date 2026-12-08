@@ -85,7 +85,7 @@ def main():
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         buf = io.StringIO()
         w = csv.DictWriter(buf, fieldnames=KEEP, lineterminator="\n"); w.writeheader(); w.writerows(rows)
-        with gzip.open(OUT, "wb", mtime=0) as g:
+        with gzip.GzipFile(OUT, "wb", mtime=0) as g:
             g.write(buf.getvalue().encode())
     print("files", len({r['file'] for r in rows}), "rows", len(rows), "new files", got)
 
