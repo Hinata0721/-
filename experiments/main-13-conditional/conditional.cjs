@@ -73,7 +73,16 @@ function card(p){
 }
 function measure(rows,get){
  let hit=0,paid=0,logLoss=0;
- for(const r of rows){const i=id.get(r.result.replaceAll('-','')),p=get(r);const b=card(p).combos.includes(r.result);hit+=b;paid+=b?r.tri_pay:0;logLoss-=Math.log(Math.max(1e-12,p[i]));}
+ const memo=new Map();
+ for(const r of rows){
+   // Historical-only: the input tuple is exactly venue and B context.
+   const k=r.jcd+'/'+r.context;
+   if(!memo.has(k)){
+     const p=get(r);memo.set(k,{p,top:new Set(card(p).combos)});
+   }
+   const {p,top}=memo.get(k),i=id.get(r.result.replaceAll('-','')),b=top.has(r.result);
+   hit+=b;paid+=b?r.tri_pay:0;logLoss-=Math.log(Math.max(1e-12,p[i]));
+ }
  return {n:rows.length,hit,roi:100*paid/(1300*rows.length),logLoss:logLoss/rows.length};
 }
 const step=(model,r,correction)=>conditional(model,r,{correction});
