@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-08T06:14:35.335Z",
- "status": "warn",
+ "checked": "2026-12-08T06:20:02.410Z",
+ "status": "ok",
  "note": null,
  "limit": {
   "htmlMB": 4,
@@ -19,87 +19,78 @@
   "heapMB": 40
  },
  "fails": [],
- "warns": [
-  "index.html#today: elements 12874 > 目安 11000",
-  "index.html#races: elements 12874 > 目安 11000",
-  "index.html#races/skip: elements 12874 > 目安 11000",
-  "index.html#record: elements 12874 > 目安 11000",
-  "index.html#video: elements 12874 > 目安 11000",
-  "index.html#settings: elements 12874 > 目安 11000",
-  "index.html#history: elements 12874 > 目安 11000",
-  "index.html#guide: elements 12874 > 目安 11000"
- ],
+ "warns": [],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 12874,
+   "elements": 6679,
    "heightPx": 1062,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 5.97,
+   "heapMB": 3.99,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 12874,
-   "heightPx": 3025,
-   "boxPx": 2236,
+   "elements": 6679,
+   "heightPx": 2267,
+   "boxPx": 2111,
    "drawn": true,
-   "heapMB": 3.1,
+   "heapMB": 3.81,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 12874,
-   "heightPx": 3025,
-   "boxPx": 2236,
+   "elements": 6679,
+   "heightPx": 2267,
+   "boxPx": 2111,
    "drawn": true,
-   "heapMB": 3.1,
+   "heapMB": 4.41,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 12874,
+   "elements": 6679,
    "heightPx": 10840,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 5.97,
+   "heapMB": 3.96,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 12874,
-   "heightPx": 2470,
+   "elements": 6679,
+   "heightPx": 2534,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 5.92,
+   "heapMB": 3.96,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 12874,
+   "elements": 6679,
    "heightPx": 1026,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 5.92,
+   "heapMB": 4.42,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 12874,
-   "heightPx": 9484,
-   "boxPx": 2722,
+   "elements": 6679,
+   "heightPx": 9403,
+   "boxPx": 2636,
    "drawn": true,
-   "heapMB": 5.92,
+   "heapMB": 4.41,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 12874,
+   "elements": 6679,
    "heightPx": 3875,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 5.93,
+   "heapMB": 3.98,
    "errs": []
   },
   {
