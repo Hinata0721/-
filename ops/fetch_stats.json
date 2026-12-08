@@ -1967,9 +1967,9 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 22,
-  "pages": 36,
-  "ok_first": 24,
+  "runs": 23,
+  "pages": 40,
+  "ok_first": 28,
   "ok_after_retry": 0,
   "failed": 12,
   "by_kind": {
@@ -1984,12 +1984,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 13,
+    "pages": 16,
     "failed": 4,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 3,
+    "pages": 4,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2034,7 +2034,7 @@
   "fetchfail_judged": {
    "鳴門1R": "08:13（締切08:35）"
   },
-  "requests": 30,
+  "requests": 34,
   "peak_per_min": 8,
   "max_requests_in_run": 8,
   "held": 6,
