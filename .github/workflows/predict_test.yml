@@ -47,3 +47,30 @@ jobs:
           if x: print(json.dumps({k: x[0][k] for k in ("venue", "rno", "skip_reason", "tickets") if k in x[0]}, ensure_ascii=False)[:1500])
           print([ (c["item"], c["ok"], c["note"][:40]) for c in (x[0]["datacheck"] if x else [])])
           PY
+      - name: mix13-check
+        run: |
+          python - <<'PY'
+          import json, collections
+          d = json.load(open("work/live_today.json")); rs = d["races"]
+          print("config", d["config"].get("version"), d["config"].get("engine13"), d["config"].get("stake"), d["config"].get("thr"), d["config"].get("_switched"))
+          m = [r for r in rs if r.get("model") == "main" and r["state"] in ("bet", "skip")]
+          print("main", len(m), collections.Counter(r.get("engine13") for r in m), "bet", sum(r["state"] == "bet" for r in m), "prod go", sum(bool((r.get("prod") or {}).get("go")) for r in m))
+          same_go = same_c = n = 0; bad = []
+          for r in m:
+              mx = r.get("mix13") or {}
+              if "go" not in mx: continue
+              n += 1; same_go += (mx["go"] == (r["state"] == "bet"))
+              if mx.get("go"): same_c += (mx["combos"] == [t["combo"] for t in r["tickets"]])
+              if r["state"] == "bet" and sum(r["stakes"]) != 3600: bad.append((r["venue"], r["rno"], sum(r["stakes"])))
+          print("mix13 record vs new production: races", n, "same go", same_go, "same combos(go)", same_c, "stake!=3600", bad[:5])
+          for r in [r for r in m if r["state"] == "bet"][:4]:
+              print(r["venue"], r["rno"], round(r["conf"], 4), [t["combo"] for t in r["tickets"]][:4], r["stakes"], "prod", json.dumps(r.get("prod"), ensure_ascii=False)[:200])
+          print("errors", [(r["venue"], r["rno"], r.get("engine13_error")) for r in m if r.get("engine13") == "fallback"][:5])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mix13-test
+          path: |
+            work/live_today.json
+            site/index.html
+            work/live_record.json

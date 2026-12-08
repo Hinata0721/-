@@ -72,6 +72,13 @@ def pred_details(races):
 
 def main():
     cfg = json.load(open(f"{W}/engine_config.json"))
+    # 本番の切り替え（engine_config の switch）を予想と同じ日付で入れる。日付はページに出す予想の日（なければ今日）
+    import engine_switch as _ESW
+    try:
+        _lday = (json.load(open(f"{W}/live_today.json")) or {}).get("day")
+    except Exception:
+        _lday = None
+    _ESW.apply(cfg, _lday)
     N = cfg["N"]
     out = dict(config=cfg)
     out["by_points"] = []  # 旧版の点数別比較は data/history に保存
@@ -137,6 +144,9 @@ def main():
     out["live_record"] = rec_page
     out["video"] = json.load(open(f"{W}/live_video.json")) if os.path.exists(f"{W}/live_video.json") else None
     out["versions"] = json.load(open(f"{W}/versions.json"))
+    if cfg.get("_switched") and not any(v.get("version") == cfg.get("version") for v in out["versions"]):
+        out["versions"].append(dict(version=cfg["version"], date=cfg["_switched"],
+                                    note="3連単13点の確率を、今の確率に改良形と連鎖の補正をかけて混ぜた形に変更。金額は確率の5乗に比例し、1レースの合計を予算（3,600円）に収める。基準は1日約18Rになる線。2026年1〜10月18日の検証で的中81.8%・回収88.3%（変更前は的中80.6%・回収85.1%）"))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
     out["built"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
     data = json.dumps(out, ensure_ascii=False, default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))

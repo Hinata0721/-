@@ -61,6 +61,13 @@ def main():
     bets = [d for d in out if d["state"] == "bet" and d.get("result")]
     n = len(bets); k = sum(d["hit"] for d in bets)
     inv = sum(100 * len(d["combos"]) for d in bets); pay = sum(d["tri_pay"] for d in bets if d["hit"])
+    # 実際の金額での回収率（2026-12-08〜。記録に金額 stakes があるレースはその金額、ないレースは100円ずつ）。
+    # 上の inv／pay（100円ずつ）は場ごとの絞り込みの判定にも使っているので変えない
+    def _stk(d):
+        s_ = d.get("stakes")
+        return s_ if s_ and len(s_) == len(d["combos"]) else [100] * len(d["combos"])
+    inv_s = sum(sum(_stk(d)) for d in bets)
+    pay_s = sum(_stk(d)[d["combos"].index(d["result"])] / 100 * d["tri_pay"] for d in bets if d["hit"])
     by_v = defaultdict(lambda: [0, 0, 0, 0])
     for d in bets:
         v = by_v[d["venue"]]; v[0] += 1; v[1] += d["hit"]; v[2] += 100 * len(d["combos"]); v[3] += d["tri_pay"] if d["hit"] else 0
@@ -117,7 +124,8 @@ def main():
                      note="見送ったレースにも12点の参考予想を立てて記録（おすすめではない）。均等100円で計算。おすすめの成績には含めない。再学習には使っていない")
     big_misses_bet = sorted([dict(day=d["day"], venue=d["venue"], rno=d["rno"], result=d["result"], pay=d["tri_pay"])
                              for d in bets if not d["hit"]], key=lambda x: -x["pay"])[:10]
-    summary = dict(n=n, k=k, hit=k / n if n else None, roi=pay / inv if inv else None, misses=dict(miss),
+    summary = dict(n=n, k=k, hit=k / n if n else None, roi=pay / inv if inv else None, roi_stake=pay_s / inv_s if inv_s else None,
+                   inv_stake=inv_s, misses=dict(miss),
                    skip_analysis=skip_analysis, top_payout_misses=big_misses_bet,
                    by_conf={b: dict(n=a[0], hit=a[1] / a[0], roi=a[3] / a[2]) for b, a in by_c.items()},
                    skipped=sum(1 for d in out if d["state"] == "skip"), skip_pred=skip_pred,
