@@ -1785,9 +1785,9 @@
   "refused_runs": 7
  },
  "2026-12-08": {
-  "runs": 146,
-  "pages": 1323,
-  "ok_first": 1249,
+  "runs": 147,
+  "pages": 1324,
+  "ok_first": 1250,
   "ok_after_retry": 0,
   "failed": 74,
   "by_kind": {
@@ -1802,7 +1802,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 562,
+    "pages": 563,
     "failed": 62,
     "retried_ok": 0
    },
@@ -2036,7 +2036,7 @@
    "下関10R": "19:06（締切19:25）",
    "丸亀10R": "19:06（締切19:36）"
   },
-  "requests": 1293,
+  "requests": 1294,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 30,
