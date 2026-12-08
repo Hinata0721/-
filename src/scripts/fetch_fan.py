@@ -1,6 +1,6 @@
 """（2026-12-08）公式の「レーサー期別成績（ファン手帳）」を取り、数値だけを data/fan/fan.csv.gz に保存する。
 公式のダウンロードページで配布されているファイル。1件ずつ、間は3秒以上。無いファイルだけ取る。
-使い方: python fetch_fan.py [最初の年 例 2018]
+使い方: python fetch_fan.py [最初のファイル 例 fan2410]
 レイアウトは https://www.boatrace.jp/owpc/pc/extra/data/layout.html （2014年後期以降の形）。
 fanYY10 は翌年1〜6月、fanYY04 はその年7〜12月に使う（級別の適用期間。算出期間の後に公開）。"""
 import csv, gzip, io, os, subprocess, sys, tempfile, time
@@ -46,16 +46,17 @@ def parse(name, text):
 def names(first):
     today = date.today()
     out = []
-    for y in range(first, today.year + 1):
+    for y in range(2000 + int(first[3:5]), today.year + 1):
         for mm in ("04", "10"):
+            n = f"fan{y % 100:02d}{mm}"
             # 4月分は5月以降、10月分は11月以降でないと出ていない
-            if (y, int(mm) + 1) <= (today.year, today.month):
-                out.append(f"fan{y % 100:02d}{mm}")
+            if n >= first and (y, int(mm) + 1) <= (today.year, today.month):
+                out.append(n)
     return out
 
 
 def main():
-    first = int(sys.argv[1]) if len(sys.argv) > 1 else 2018
+    first = sys.argv[1] if len(sys.argv) > 1 else "fan2410"
     have, rows = set(), []
     if os.path.exists(OUT):
         with gzip.open(OUT, "rt") as f:

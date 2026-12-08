@@ -6,7 +6,7 @@ on:
     - cron: "17 3 2 * *"
   workflow_dispatch:
     inputs:
-      first: {description: "最初の年", required: true, default: "2018"}
+      first: {description: "最初のファイル", required: true, default: "fan2410"}
 permissions: {}
 concurrency: {group: fetch-fan, cancel-in-progress: false}
 jobs:
@@ -19,9 +19,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {persist-credentials: false}
       - name: 取得
-        env: {FIRST: "${{ inputs.first || '2018' }}"}
+        env: {FIRST: "${{ inputs.first || 'fan2410' }}"}
         run: |
-          [[ "$FIRST" =~ ^20[0-9]{2}$ ]] || { echo bad; exit 1; }
+          [[ "$FIRST" =~ ^fan[0-9]{2}(04|10)$ ]] || { echo bad; exit 1; }
           pip install -q lhafile
           python3 src/scripts/fetch_fan.py "$FIRST"
       - name: 結果をコミット
