@@ -1785,11 +1785,11 @@
   "refused_runs": 7
  },
  "2026-12-08": {
-  "runs": 151,
-  "pages": 1349,
+  "runs": 152,
+  "pages": 1353,
   "ok_first": 1269,
   "ok_after_retry": 0,
-  "failed": 80,
+  "failed": 84,
   "by_kind": {
    "racelist": {
     "pages": 144,
@@ -1802,8 +1802,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 575,
-    "failed": 68,
+    "pages": 579,
+    "failed": 72,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2010,7 +2010,13 @@
    ],
    "丸亀12R": [
     "20:08 beforeinfo 公式サイトがHTTP 403を返した",
-    "20:08 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "20:08 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "20:19 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:19 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡12R": [
+    "20:19 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:19 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2048,12 +2054,13 @@
    "下関10R": "19:06（締切19:25）",
    "丸亀10R": "19:06（締切19:36）",
    "下関12R": "20:08（締切20:30）",
-   "丸亀12R": "20:08（締切20:38）"
+   "丸亀12R": "20:19（締切20:38）",
+   "蒲郡12R": "20:19（締切20:45）"
   },
-  "requests": 1317,
+  "requests": 1320,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
-  "held": 32,
-  "refused_runs": 13
+  "held": 33,
+  "refused_runs": 14
  }
 }
