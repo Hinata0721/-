@@ -1,0 +1,32 @@
+# （2026-12-09）前検タイムと選手コメントを各場の公式サイトから1日2回、控えめに集める（分析用、予想・表示には使わない）。
+# 浜名湖・宮島・大村は利用条件により対象外。1場2ページまで、間3秒、curl の標準の名乗り。403/429 はその場をその日止める。
+# 残すのは順位・差・言葉の印だけ（文章・タイムそのもの・選手名は残さない）
+name: venue-extra
+on:
+  schedule:
+    - cron: "40 10 * * *"   # 19:40 JST（前検・その日のコメントの後）
+    - cron: "40 22 * * *"   # 07:40 JST（朝のコメント）
+  workflow_dispatch:
+permissions: {}
+concurrency: {group: venue-extra, cancel-in-progress: false}
+jobs:
+  fetch:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 取得
+        run: python3 src/scripts/venue_extra.py
+      - name: 結果をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add work/venue_zenken.jsonl work/venue_comment.jsonl work/venue_extra_state.json || true
+          git commit -m "venue extra $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && break; sleep 15; done
