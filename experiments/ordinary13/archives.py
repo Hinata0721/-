@@ -160,3 +160,20 @@ def inventory():
             live_cards.update(card)
             live_results.update(result)
     return years, live_cards, live_results
+
+
+def six_finishers(day):
+    """Post-race sensitivity cohort. Requires all six numeric placings in the K file."""
+    path = ROOT / "raw/K" / ("k" + day[2:].replace("-", "") + ".lzh")
+    if not path.exists():
+        return set()
+    current, venue = None, None
+    finish = defaultdict(dict)
+    for line in read_lzh(path).splitlines():
+        if line[2:6] == "KBGN":
+            venue, current = int(line[:2]), None
+        elif "H" in line and (m := HEADER.match(unicodedata.normalize("NFKC", line))) and venue:
+            current = day, venue, int(m[1])
+        elif current and (m := re.match(r"^\s+0([1-6])\s+([1-6])\s+\d{4}\s", line)):
+            finish[current][int(m[2])] = int(m[1])
+    return {k for k, lanes in finish.items() if set(lanes.values()) == set(range(1, 7))}

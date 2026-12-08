@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binomtest
 
-from archives import inventory
+from archives import inventory, six_finishers
 from common import BASE, ROOT, TIERS
 from logs import replay
 from models import conditional, fit, ranked
@@ -153,7 +153,10 @@ def test(out, data, lockfile):
         scored.append(row)
     stats = {}
     ordinary = [r for r in scored if r["grade"] == "一般"]
-    for name, sub in [("ordinary", ordinary), ("all_main_display", scored),
+    # Separate return-only sensitivity on races whose archived K lists six finishers.
+    clean = set().union(*(six_finishers(day) for day in sorted({r["day"] for r in ordinary})))
+    for name, sub in [("ordinary_six_finish_in_K", [r for r in ordinary
+                           if (r["day"], r["jcd"], r["rno"]) in clean]), ("ordinary", ordinary), ("all_main_display", scored),
                       ("ordinary_final_pre", [r for r in ordinary if r["final_pre"]])]:
         stats[name] = {s: paired([r for r in sub if s == "all" or r["state"] == s])
                        for s in ("all","bet","skip")}
