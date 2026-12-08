@@ -1785,9 +1785,9 @@
   "refused_runs": 7
  },
  "2026-12-08": {
-  "runs": 115,
-  "pages": 1143,
-  "ok_first": 1082,
+  "runs": 116,
+  "pages": 1147,
+  "ok_first": 1086,
   "ok_after_retry": 0,
   "failed": 61,
   "by_kind": {
@@ -1802,12 +1802,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 482,
+    "pages": 485,
     "failed": 50,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 193,
+    "pages": 194,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2005,7 +2005,7 @@
    "蒲郡1R": "15:00（締切15:24）",
    "江戸川11R": "15:00（締切15:29）"
   },
-  "requests": 1118,
+  "requests": 1122,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 25,
