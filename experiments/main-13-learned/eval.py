@@ -28,7 +28,7 @@ def evaluate(x,y,w,records,cutoff=20260101):
     indices=np.flatnonzero(archive)
     for start in range(0,len(indices),1000):
         i=indices[start:start+1000];q=predict(x[i],y[i],w);ht.append(top(q))
-    matches=(np.concatenate(ht)==ix[:,None]).any(axis=1)
+    matches=(np.concatenate(ht)==ix[:,None]).any(axis=1) if ht else np.empty(0,dtype=bool)
     ratings={tuple(row[:3]):i for i,row in enumerate(y)}
     found=[]
     for r in records:
@@ -46,7 +46,7 @@ def evaluate(x,y,w,records,cutoff=20260101):
     for name,q in [('B_only',p),('market',market),('B_market50',np.sqrt(p*market)),
                    ('B_market75',p**.25*market**.75)]:
         h[name]=(top(q)==outs[:,None]).any(axis=1)
-    h['v2_1']=np.array([r['result'] in r['site'] for _,r in found])
+    h['production']=np.array([r['result'] in r['site'] for _,r in found])
     print('historical',int(matches.sum()),len(matches),'strict',len(found),flush=True)
     cut=np.array([r['cut'] for _,r in found])
     # December 8 at 18:03:27 JST: previous inspection cursor; later slice is very small.
