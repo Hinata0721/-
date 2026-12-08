@@ -1785,14 +1785,14 @@
   "refused_runs": 7
  },
  "2026-12-08": {
-  "runs": 44,
-  "pages": 193,
-  "ok_first": 177,
+  "runs": 45,
+  "pages": 199,
+  "ok_first": 183,
   "ok_after_retry": 0,
   "failed": 16,
   "by_kind": {
    "racelist": {
-    "pages": 24,
+    "pages": 25,
     "failed": 2,
     "retried_ok": 0
    },
@@ -1802,7 +1802,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 86,
+    "pages": 91,
     "failed": 14,
     "retried_ok": 0
    },
@@ -1867,7 +1867,7 @@
    "常滑1R": "09:52（締切10:18）",
    "鳴門5R": "09:52（締切10:21）"
   },
-  "requests": 189,
+  "requests": 195,
   "peak_per_min": 16,
   "max_requests_in_run": 25,
   "held": 4,
