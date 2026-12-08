@@ -155,6 +155,10 @@ def main():
                 zf.write(json.dumps({"day": day, "jcd": j, "meet": sig, "rows": r}, ensure_ascii=False) + "\n")
                 log["zenken"][j] = len(r)
             else:
+                import unicodedata
+                tt = text(h); tn = re.sub(r"\s", "", unicodedata.normalize("NFKC", tt))
+                log.setdefault("cdbg", {})[j] = [len(tt), sum(1 for m in re.finditer(r"(?<!\d)\d{4}(?!\d)", tt) if known and m.group(0) in known),
+                                               sum(1 for nm in (nmap.get(j) or {}) if nm in tn), h.count("<table"), len(nmap.get(j) or {})]
                 r = parse_comment(h, known, nmap.get(j))
                 if not r: continue
                 new = [x for x in r if not st["seen"].get(f"c{j}:{x['t']}:{x['fp']}")]
