@@ -1,8 +1,30 @@
 {
- "day": "2026-12-08",
- "fetched_epoch": 1796739971.367581,
- "fetched": "23:26",
+ "day": "2026-12-09",
+ "fetched_epoch": 1796742203.177683,
+ "fetched": "00:03",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "戸田": {
+   "page": "https://boatcast.jp/live/020510.html",
+   "title": "戸田一般 スカパー！・JLC杯戸田ルーキーシリーズ第24戦 初日 1〜12R",
+   "start": "10:10",
+   "youtube_id": "_iARgxN-tMg",
+   "page_ok": true
+  },
+  "尼崎": {
+   "page": "https://boatcast.jp/live/020535.html",
+   "title": "尼崎一般 ヴィーナスシリーズ第19戦 尼崎プリンセスカップ 2日目 1〜12R",
+   "start": "10:10",
+   "youtube_id": "v6TYJQZb63w",
+   "page_ok": true
+  },
+  "蒲郡": {
+   "page": "https://boatcast.jp/live/020508.html",
+   "title": "蒲郡G1 オールジャパン竹島特別 開設71周年記念競走 4日目 1〜12R",
+   "start": "14:00",
+   "youtube_id": "yK21LuPxfPk",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
