@@ -1,0 +1,2806 @@
+{
+ "input": "864c67e4d08aac097ea87cc916f5c0a1ab080cb1",
+ "rules": {
+  "version": 1,
+  "drop": "穴5点（9〜13番目）のうち、締切前オッズの市場確率が一番低い1点。同じなら後ろの券",
+  "head": {
+   "name": "1着候補を補う",
+   "min_win_prob": 0.15,
+   "pick": "13点で1着に置いていない艇のうち、120通りのオッズから出した1着確率が一番高い艇。その艇を1着にした券のうち市場確率が一番高い1点を入れる"
+  },
+  "third": {
+   "name": "3着候補を補う",
+   "min_third_share": 0.15,
+   "pick": "本命3点にある1着→2着の並びを保ち、その並びで13点にない3着のうち市場確率が一番高い1点を入れる。発動はその並びの中での3着の割合が基準以上のとき"
+  },
+  "note": "当初は本命1の並びだけ・割合25%としたが、結果を見る前の発動数の確認で621件中6件しか発動しなかったため、採点前に本命3点の並び・割合15%へ広げた（発動数だけで決め、結果・配当は見ていない）",
+  "common": "入れる券の市場確率が外す券より高いときだけ入れ替える。オッズの時刻を締切前と確認できないレースは元の13点"
+ },
+ "counts": {
+  "analysis 版2.1": 264,
+  "past 版2.1": 356
+ },
+ "past": {
+  "通常モデル全体": {
+   "head": {
+    "all": {
+     "site": {
+      "n": 356,
+      "hit": 200,
+      "hit_pct": 56.18,
+      "stake": 462800,
+      "returned": 334470,
+      "roi_pct": 72.27
+     },
+     "plan": {
+      "n": 356,
+      "hit": 202,
+      "hit_pct": 56.74,
+      "stake": 462800,
+      "returned": 340360,
+      "roi_pct": 73.54
+     },
+     "swaps": 69,
+     "gained_hits": 2,
+     "gained_pay": 5890,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 5890,
+     "common_max_removed": [
+      "2026-12-06",
+      8,
+      9,
+      6000
+     ],
+     "common_max": {
+      "site": {
+       "n": 355,
+       "hit": 199,
+       "hit_pct": 56.06,
+       "stake": 461500,
+       "returned": 328470,
+       "roi_pct": 71.17
+      },
+      "plan": {
+       "n": 355,
+       "hit": 201,
+       "hit_pct": 56.62,
+       "stake": 461500,
+       "returned": 334360,
+       "roi_pct": 72.45
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "plan": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "swaps": 0,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-06",
+      15,
+      10,
+      2970
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      },
+      "plan": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 319,
+      "hit": 169,
+      "hit_pct": 52.98,
+      "stake": 414700,
+      "returned": 299220,
+      "roi_pct": 72.15
+     },
+     "plan": {
+      "n": 319,
+      "hit": 171,
+      "hit_pct": 53.61,
+      "stake": 414700,
+      "returned": 305110,
+      "roi_pct": 73.57
+     },
+     "swaps": 69,
+     "gained_hits": 2,
+     "gained_pay": 5890,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 5890,
+     "common_max_removed": [
+      "2026-12-06",
+      8,
+      9,
+      6000
+     ],
+     "common_max": {
+      "site": {
+       "n": 318,
+       "hit": 168,
+       "hit_pct": 52.83,
+       "stake": 413400,
+       "returned": 293220,
+       "roi_pct": 70.93
+      },
+      "plan": {
+       "n": 318,
+       "hit": 170,
+       "hit_pct": 53.46,
+       "stake": 413400,
+       "returned": 299110,
+       "roi_pct": 72.35
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-04",
+      "state": "all",
+      "n": 33,
+      "swaps": 3,
+      "site_hit": 21,
+      "plan_hit": 21,
+      "site_roi": 84.41,
+      "plan_roi": 84.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 100.08,
+      "plan_roi": 100.08,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "skip",
+      "n": 23,
+      "swaps": 3,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 77.59,
+      "plan_roi": 77.59,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "all",
+      "n": 168,
+      "swaps": 36,
+      "site_hit": 91,
+      "plan_hit": 91,
+      "site_roi": 65.2,
+      "plan_roi": 65.2,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "bet",
+      "n": 14,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 47.03,
+      "plan_roi": 47.03,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "skip",
+      "n": 154,
+      "swaps": 36,
+      "site_hit": 81,
+      "plan_hit": 81,
+      "site_roi": 66.85,
+      "plan_roi": 66.85,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "all",
+      "n": 155,
+      "swaps": 30,
+      "site_hit": 88,
+      "plan_hit": 90,
+      "site_roi": 77.35,
+      "plan_roi": 80.27,
+      "pay_diff": 5890
+     },
+     {
+      "day": "2026-12-06",
+      "state": "bet",
+      "n": 13,
+      "swaps": 0,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 80.95,
+      "plan_roi": 80.95,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "skip",
+      "n": 142,
+      "swaps": 30,
+      "site_hit": 77,
+      "plan_hit": 79,
+      "site_roi": 77.02,
+      "plan_roi": 80.21,
+      "pay_diff": 5890
+     }
+    ]
+   },
+   "third": {
+    "all": {
+     "site": {
+      "n": 356,
+      "hit": 200,
+      "hit_pct": 56.18,
+      "stake": 462800,
+      "returned": 334470,
+      "roi_pct": 72.27
+     },
+     "plan": {
+      "n": 356,
+      "hit": 202,
+      "hit_pct": 56.74,
+      "stake": 462800,
+      "returned": 351900,
+      "roi_pct": 76.04
+     },
+     "swaps": 51,
+     "gained_hits": 3,
+     "gained_pay": 21290,
+     "lost_hits": 1,
+     "lost_pay": 3860,
+     "pay_diff": 17430,
+     "common_max_removed": [
+      "2026-12-05",
+      22,
+      8,
+      14670
+     ],
+     "common_max": {
+      "site": {
+       "n": 355,
+       "hit": 200,
+       "hit_pct": 56.34,
+       "stake": 461500,
+       "returned": 334470,
+       "roi_pct": 72.47
+      },
+      "plan": {
+       "n": 355,
+       "hit": 201,
+       "hit_pct": 56.62,
+       "stake": 461500,
+       "returned": 337230,
+       "roi_pct": 73.07
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "plan": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "swaps": 0,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-06",
+      15,
+      10,
+      2970
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      },
+      "plan": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 319,
+      "hit": 169,
+      "hit_pct": 52.98,
+      "stake": 414700,
+      "returned": 299220,
+      "roi_pct": 72.15
+     },
+     "plan": {
+      "n": 319,
+      "hit": 171,
+      "hit_pct": 53.61,
+      "stake": 414700,
+      "returned": 316650,
+      "roi_pct": 76.36
+     },
+     "swaps": 51,
+     "gained_hits": 3,
+     "gained_pay": 21290,
+     "lost_hits": 1,
+     "lost_pay": 3860,
+     "pay_diff": 17430,
+     "common_max_removed": [
+      "2026-12-05",
+      22,
+      8,
+      14670
+     ],
+     "common_max": {
+      "site": {
+       "n": 318,
+       "hit": 169,
+       "hit_pct": 53.14,
+       "stake": 413400,
+       "returned": 299220,
+       "roi_pct": 72.38
+      },
+      "plan": {
+       "n": 318,
+       "hit": 170,
+       "hit_pct": 53.46,
+       "stake": 413400,
+       "returned": 301980,
+       "roi_pct": 73.05
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-04",
+      "state": "all",
+      "n": 33,
+      "swaps": 5,
+      "site_hit": 21,
+      "plan_hit": 21,
+      "site_roi": 84.41,
+      "plan_roi": 84.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 100.08,
+      "plan_roi": 100.08,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "skip",
+      "n": 23,
+      "swaps": 5,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 77.59,
+      "plan_roi": 77.59,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "all",
+      "n": 168,
+      "swaps": 29,
+      "site_hit": 91,
+      "plan_hit": 93,
+      "site_roi": 65.2,
+      "plan_roi": 72.99,
+      "pay_diff": 17020
+     },
+     {
+      "day": "2026-12-05",
+      "state": "bet",
+      "n": 14,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 47.03,
+      "plan_roi": 47.03,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "skip",
+      "n": 154,
+      "swaps": 29,
+      "site_hit": 81,
+      "plan_hit": 83,
+      "site_roi": 66.85,
+      "plan_roi": 75.35,
+      "pay_diff": 17020
+     },
+     {
+      "day": "2026-12-06",
+      "state": "all",
+      "n": 155,
+      "swaps": 17,
+      "site_hit": 88,
+      "plan_hit": 88,
+      "site_roi": 77.35,
+      "plan_roi": 77.55,
+      "pay_diff": 410
+     },
+     {
+      "day": "2026-12-06",
+      "state": "bet",
+      "n": 13,
+      "swaps": 0,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 80.95,
+      "plan_roi": 80.95,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "skip",
+      "n": 142,
+      "swaps": 17,
+      "site_hit": 77,
+      "plan_hit": 77,
+      "site_roi": 77.02,
+      "plan_roi": 77.24,
+      "pay_diff": 410
+     }
+    ]
+   }
+  },
+  "一般開催": {
+   "head": {
+    "all": {
+     "site": {
+      "n": 294,
+      "hit": 165,
+      "hit_pct": 56.12,
+      "stake": 382200,
+      "returned": 282470,
+      "roi_pct": 73.91
+     },
+     "plan": {
+      "n": 294,
+      "hit": 167,
+      "hit_pct": 56.8,
+      "stake": 382200,
+      "returned": 288360,
+      "roi_pct": 75.45
+     },
+     "swaps": 62,
+     "gained_hits": 2,
+     "gained_pay": 5890,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 5890,
+     "common_max_removed": [
+      "2026-12-06",
+      8,
+      9,
+      6000
+     ],
+     "common_max": {
+      "site": {
+       "n": 293,
+       "hit": 164,
+       "hit_pct": 55.97,
+       "stake": 380900,
+       "returned": 276470,
+       "roi_pct": 72.58
+      },
+      "plan": {
+       "n": 293,
+       "hit": 166,
+       "hit_pct": 56.66,
+       "stake": 380900,
+       "returned": 282360,
+       "roi_pct": 74.13
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 32,
+      "hit": 27,
+      "hit_pct": 84.38,
+      "stake": 41600,
+      "returned": 29600,
+      "roi_pct": 71.15
+     },
+     "plan": {
+      "n": 32,
+      "hit": 27,
+      "hit_pct": 84.38,
+      "stake": 41600,
+      "returned": 29600,
+      "roi_pct": 71.15
+     },
+     "swaps": 0,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-06",
+      15,
+      10,
+      2970
+     ],
+     "common_max": {
+      "site": {
+       "n": 31,
+       "hit": 26,
+       "hit_pct": 83.87,
+       "stake": 40300,
+       "returned": 26630,
+       "roi_pct": 66.08
+      },
+      "plan": {
+       "n": 31,
+       "hit": 26,
+       "hit_pct": 83.87,
+       "stake": 40300,
+       "returned": 26630,
+       "roi_pct": 66.08
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 262,
+      "hit": 138,
+      "hit_pct": 52.67,
+      "stake": 340600,
+      "returned": 252870,
+      "roi_pct": 74.24
+     },
+     "plan": {
+      "n": 262,
+      "hit": 140,
+      "hit_pct": 53.44,
+      "stake": 340600,
+      "returned": 258760,
+      "roi_pct": 75.97
+     },
+     "swaps": 62,
+     "gained_hits": 2,
+     "gained_pay": 5890,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 5890,
+     "common_max_removed": [
+      "2026-12-06",
+      8,
+      9,
+      6000
+     ],
+     "common_max": {
+      "site": {
+       "n": 261,
+       "hit": 137,
+       "hit_pct": 52.49,
+       "stake": 339300,
+       "returned": 246870,
+       "roi_pct": 72.76
+      },
+      "plan": {
+       "n": 261,
+       "hit": 139,
+       "hit_pct": 53.26,
+       "stake": 339300,
+       "returned": 252760,
+       "roi_pct": 74.49
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-04",
+      "state": "all",
+      "n": 33,
+      "swaps": 3,
+      "site_hit": 21,
+      "plan_hit": 21,
+      "site_roi": 84.41,
+      "plan_roi": 84.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 100.08,
+      "plan_roi": 100.08,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "skip",
+      "n": 23,
+      "swaps": 3,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 77.59,
+      "plan_roi": 77.59,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "all",
+      "n": 144,
+      "swaps": 32,
+      "site_hit": 80,
+      "plan_hit": 80,
+      "site_roi": 69.7,
+      "plan_roi": 69.7,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "bet",
+      "n": 12,
+      "swaps": 0,
+      "site_hit": 9,
+      "plan_hit": 9,
+      "site_roi": 48.33,
+      "plan_roi": 48.33,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "skip",
+      "n": 132,
+      "swaps": 32,
+      "site_hit": 71,
+      "plan_hit": 71,
+      "site_roi": 71.64,
+      "plan_roi": 71.64,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "all",
+      "n": 117,
+      "swaps": 27,
+      "site_hit": 64,
+      "plan_hit": 66,
+      "site_roi": 76.13,
+      "plan_roi": 80.0,
+      "pay_diff": 5890
+     },
+     {
+      "day": "2026-12-06",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 8,
+      "plan_hit": 8,
+      "site_roi": 69.62,
+      "plan_roi": 69.62,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "skip",
+      "n": 107,
+      "swaps": 27,
+      "site_hit": 56,
+      "plan_hit": 58,
+      "site_roi": 76.74,
+      "plan_roi": 80.97,
+      "pay_diff": 5890
+     }
+    ]
+   },
+   "third": {
+    "all": {
+     "site": {
+      "n": 294,
+      "hit": 165,
+      "hit_pct": 56.12,
+      "stake": 382200,
+      "returned": 282470,
+      "roi_pct": 73.91
+     },
+     "plan": {
+      "n": 294,
+      "hit": 166,
+      "hit_pct": 56.46,
+      "stake": 382200,
+      "returned": 295630,
+      "roi_pct": 77.35
+     },
+     "swaps": 44,
+     "gained_hits": 2,
+     "gained_pay": 17020,
+     "lost_hits": 1,
+     "lost_pay": 3860,
+     "pay_diff": 13160,
+     "common_max_removed": [
+      "2026-12-05",
+      22,
+      8,
+      14670
+     ],
+     "common_max": {
+      "site": {
+       "n": 293,
+       "hit": 165,
+       "hit_pct": 56.31,
+       "stake": 380900,
+       "returned": 282470,
+       "roi_pct": 74.16
+      },
+      "plan": {
+       "n": 293,
+       "hit": 165,
+       "hit_pct": 56.31,
+       "stake": 380900,
+       "returned": 280960,
+       "roi_pct": 73.76
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 32,
+      "hit": 27,
+      "hit_pct": 84.38,
+      "stake": 41600,
+      "returned": 29600,
+      "roi_pct": 71.15
+     },
+     "plan": {
+      "n": 32,
+      "hit": 27,
+      "hit_pct": 84.38,
+      "stake": 41600,
+      "returned": 29600,
+      "roi_pct": 71.15
+     },
+     "swaps": 0,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-06",
+      15,
+      10,
+      2970
+     ],
+     "common_max": {
+      "site": {
+       "n": 31,
+       "hit": 26,
+       "hit_pct": 83.87,
+       "stake": 40300,
+       "returned": 26630,
+       "roi_pct": 66.08
+      },
+      "plan": {
+       "n": 31,
+       "hit": 26,
+       "hit_pct": 83.87,
+       "stake": 40300,
+       "returned": 26630,
+       "roi_pct": 66.08
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 262,
+      "hit": 138,
+      "hit_pct": 52.67,
+      "stake": 340600,
+      "returned": 252870,
+      "roi_pct": 74.24
+     },
+     "plan": {
+      "n": 262,
+      "hit": 139,
+      "hit_pct": 53.05,
+      "stake": 340600,
+      "returned": 266030,
+      "roi_pct": 78.11
+     },
+     "swaps": 44,
+     "gained_hits": 2,
+     "gained_pay": 17020,
+     "lost_hits": 1,
+     "lost_pay": 3860,
+     "pay_diff": 13160,
+     "common_max_removed": [
+      "2026-12-05",
+      22,
+      8,
+      14670
+     ],
+     "common_max": {
+      "site": {
+       "n": 261,
+       "hit": 138,
+       "hit_pct": 52.87,
+       "stake": 339300,
+       "returned": 252870,
+       "roi_pct": 74.53
+      },
+      "plan": {
+       "n": 261,
+       "hit": 138,
+       "hit_pct": 52.87,
+       "stake": 339300,
+       "returned": 251360,
+       "roi_pct": 74.08
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-04",
+      "state": "all",
+      "n": 33,
+      "swaps": 5,
+      "site_hit": 21,
+      "plan_hit": 21,
+      "site_roi": 84.41,
+      "plan_roi": 84.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 100.08,
+      "plan_roi": 100.08,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "skip",
+      "n": 23,
+      "swaps": 5,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 77.59,
+      "plan_roi": 77.59,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "all",
+      "n": 144,
+      "swaps": 26,
+      "site_hit": 80,
+      "plan_hit": 82,
+      "site_roi": 69.7,
+      "plan_roi": 78.79,
+      "pay_diff": 17020
+     },
+     {
+      "day": "2026-12-05",
+      "state": "bet",
+      "n": 12,
+      "swaps": 0,
+      "site_hit": 9,
+      "plan_hit": 9,
+      "site_roi": 48.33,
+      "plan_roi": 48.33,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "skip",
+      "n": 132,
+      "swaps": 26,
+      "site_hit": 71,
+      "plan_hit": 73,
+      "site_roi": 71.64,
+      "plan_roi": 81.56,
+      "pay_diff": 17020
+     },
+     {
+      "day": "2026-12-06",
+      "state": "all",
+      "n": 117,
+      "swaps": 13,
+      "site_hit": 64,
+      "plan_hit": 63,
+      "site_roi": 76.13,
+      "plan_roi": 73.59,
+      "pay_diff": -3860
+     },
+     {
+      "day": "2026-12-06",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 8,
+      "plan_hit": 8,
+      "site_roi": 69.62,
+      "plan_roi": 69.62,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "skip",
+      "n": 107,
+      "swaps": 13,
+      "site_hit": 56,
+      "plan_hit": 55,
+      "site_roi": 76.74,
+      "plan_roi": 73.96,
+      "pay_diff": -3860
+     }
+    ]
+   }
+  },
+  "版2.1": {
+   "head": {
+    "all": {
+     "site": {
+      "n": 356,
+      "hit": 200,
+      "hit_pct": 56.18,
+      "stake": 462800,
+      "returned": 334470,
+      "roi_pct": 72.27
+     },
+     "plan": {
+      "n": 356,
+      "hit": 202,
+      "hit_pct": 56.74,
+      "stake": 462800,
+      "returned": 340360,
+      "roi_pct": 73.54
+     },
+     "swaps": 69,
+     "gained_hits": 2,
+     "gained_pay": 5890,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 5890,
+     "common_max_removed": [
+      "2026-12-06",
+      8,
+      9,
+      6000
+     ],
+     "common_max": {
+      "site": {
+       "n": 355,
+       "hit": 199,
+       "hit_pct": 56.06,
+       "stake": 461500,
+       "returned": 328470,
+       "roi_pct": 71.17
+      },
+      "plan": {
+       "n": 355,
+       "hit": 201,
+       "hit_pct": 56.62,
+       "stake": 461500,
+       "returned": 334360,
+       "roi_pct": 72.45
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "plan": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "swaps": 0,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-06",
+      15,
+      10,
+      2970
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      },
+      "plan": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 319,
+      "hit": 169,
+      "hit_pct": 52.98,
+      "stake": 414700,
+      "returned": 299220,
+      "roi_pct": 72.15
+     },
+     "plan": {
+      "n": 319,
+      "hit": 171,
+      "hit_pct": 53.61,
+      "stake": 414700,
+      "returned": 305110,
+      "roi_pct": 73.57
+     },
+     "swaps": 69,
+     "gained_hits": 2,
+     "gained_pay": 5890,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 5890,
+     "common_max_removed": [
+      "2026-12-06",
+      8,
+      9,
+      6000
+     ],
+     "common_max": {
+      "site": {
+       "n": 318,
+       "hit": 168,
+       "hit_pct": 52.83,
+       "stake": 413400,
+       "returned": 293220,
+       "roi_pct": 70.93
+      },
+      "plan": {
+       "n": 318,
+       "hit": 170,
+       "hit_pct": 53.46,
+       "stake": 413400,
+       "returned": 299110,
+       "roi_pct": 72.35
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-04",
+      "state": "all",
+      "n": 33,
+      "swaps": 3,
+      "site_hit": 21,
+      "plan_hit": 21,
+      "site_roi": 84.41,
+      "plan_roi": 84.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 100.08,
+      "plan_roi": 100.08,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "skip",
+      "n": 23,
+      "swaps": 3,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 77.59,
+      "plan_roi": 77.59,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "all",
+      "n": 168,
+      "swaps": 36,
+      "site_hit": 91,
+      "plan_hit": 91,
+      "site_roi": 65.2,
+      "plan_roi": 65.2,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "bet",
+      "n": 14,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 47.03,
+      "plan_roi": 47.03,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "skip",
+      "n": 154,
+      "swaps": 36,
+      "site_hit": 81,
+      "plan_hit": 81,
+      "site_roi": 66.85,
+      "plan_roi": 66.85,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "all",
+      "n": 155,
+      "swaps": 30,
+      "site_hit": 88,
+      "plan_hit": 90,
+      "site_roi": 77.35,
+      "plan_roi": 80.27,
+      "pay_diff": 5890
+     },
+     {
+      "day": "2026-12-06",
+      "state": "bet",
+      "n": 13,
+      "swaps": 0,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 80.95,
+      "plan_roi": 80.95,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "skip",
+      "n": 142,
+      "swaps": 30,
+      "site_hit": 77,
+      "plan_hit": 79,
+      "site_roi": 77.02,
+      "plan_roi": 80.21,
+      "pay_diff": 5890
+     }
+    ]
+   },
+   "third": {
+    "all": {
+     "site": {
+      "n": 356,
+      "hit": 200,
+      "hit_pct": 56.18,
+      "stake": 462800,
+      "returned": 334470,
+      "roi_pct": 72.27
+     },
+     "plan": {
+      "n": 356,
+      "hit": 202,
+      "hit_pct": 56.74,
+      "stake": 462800,
+      "returned": 351900,
+      "roi_pct": 76.04
+     },
+     "swaps": 51,
+     "gained_hits": 3,
+     "gained_pay": 21290,
+     "lost_hits": 1,
+     "lost_pay": 3860,
+     "pay_diff": 17430,
+     "common_max_removed": [
+      "2026-12-05",
+      22,
+      8,
+      14670
+     ],
+     "common_max": {
+      "site": {
+       "n": 355,
+       "hit": 200,
+       "hit_pct": 56.34,
+       "stake": 461500,
+       "returned": 334470,
+       "roi_pct": 72.47
+      },
+      "plan": {
+       "n": 355,
+       "hit": 201,
+       "hit_pct": 56.62,
+       "stake": 461500,
+       "returned": 337230,
+       "roi_pct": 73.07
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "plan": {
+      "n": 37,
+      "hit": 31,
+      "hit_pct": 83.78,
+      "stake": 48100,
+      "returned": 35250,
+      "roi_pct": 73.28
+     },
+     "swaps": 0,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-06",
+      15,
+      10,
+      2970
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      },
+      "plan": {
+       "n": 36,
+       "hit": 30,
+       "hit_pct": 83.33,
+       "stake": 46800,
+       "returned": 32280,
+       "roi_pct": 68.97
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 319,
+      "hit": 169,
+      "hit_pct": 52.98,
+      "stake": 414700,
+      "returned": 299220,
+      "roi_pct": 72.15
+     },
+     "plan": {
+      "n": 319,
+      "hit": 171,
+      "hit_pct": 53.61,
+      "stake": 414700,
+      "returned": 316650,
+      "roi_pct": 76.36
+     },
+     "swaps": 51,
+     "gained_hits": 3,
+     "gained_pay": 21290,
+     "lost_hits": 1,
+     "lost_pay": 3860,
+     "pay_diff": 17430,
+     "common_max_removed": [
+      "2026-12-05",
+      22,
+      8,
+      14670
+     ],
+     "common_max": {
+      "site": {
+       "n": 318,
+       "hit": 169,
+       "hit_pct": 53.14,
+       "stake": 413400,
+       "returned": 299220,
+       "roi_pct": 72.38
+      },
+      "plan": {
+       "n": 318,
+       "hit": 170,
+       "hit_pct": 53.46,
+       "stake": 413400,
+       "returned": 301980,
+       "roi_pct": 73.05
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-04",
+      "state": "all",
+      "n": 33,
+      "swaps": 5,
+      "site_hit": 21,
+      "plan_hit": 21,
+      "site_roi": 84.41,
+      "plan_roi": 84.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 100.08,
+      "plan_roi": 100.08,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-04",
+      "state": "skip",
+      "n": 23,
+      "swaps": 5,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 77.59,
+      "plan_roi": 77.59,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "all",
+      "n": 168,
+      "swaps": 29,
+      "site_hit": 91,
+      "plan_hit": 93,
+      "site_roi": 65.2,
+      "plan_roi": 72.99,
+      "pay_diff": 17020
+     },
+     {
+      "day": "2026-12-05",
+      "state": "bet",
+      "n": 14,
+      "swaps": 0,
+      "site_hit": 10,
+      "plan_hit": 10,
+      "site_roi": 47.03,
+      "plan_roi": 47.03,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-05",
+      "state": "skip",
+      "n": 154,
+      "swaps": 29,
+      "site_hit": 81,
+      "plan_hit": 83,
+      "site_roi": 66.85,
+      "plan_roi": 75.35,
+      "pay_diff": 17020
+     },
+     {
+      "day": "2026-12-06",
+      "state": "all",
+      "n": 155,
+      "swaps": 17,
+      "site_hit": 88,
+      "plan_hit": 88,
+      "site_roi": 77.35,
+      "plan_roi": 77.55,
+      "pay_diff": 410
+     },
+     {
+      "day": "2026-12-06",
+      "state": "bet",
+      "n": 13,
+      "swaps": 0,
+      "site_hit": 11,
+      "plan_hit": 11,
+      "site_roi": 80.95,
+      "plan_roi": 80.95,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-06",
+      "state": "skip",
+      "n": 142,
+      "swaps": 17,
+      "site_hit": 77,
+      "plan_hit": 77,
+      "site_roi": 77.02,
+      "plan_roi": 77.24,
+      "pay_diff": 410
+     }
+    ]
+   }
+  }
+ },
+ "analysis": {
+  "通常モデル全体": {
+   "head": {
+    "all": {
+     "site": {
+      "n": 264,
+      "hit": 172,
+      "hit_pct": 65.15,
+      "stake": 343200,
+      "returned": 298710,
+      "roi_pct": 87.04
+     },
+     "plan": {
+      "n": 264,
+      "hit": 171,
+      "hit_pct": 64.77,
+      "stake": 343200,
+      "returned": 292070,
+      "roi_pct": 85.1
+     },
+     "swaps": 45,
+     "gained_hits": 2,
+     "gained_pay": 3780,
+     "lost_hits": 3,
+     "lost_pay": 10420,
+     "pay_diff": -6640,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 263,
+       "hit": 171,
+       "hit_pct": 65.02,
+       "stake": 341900,
+       "returned": 292120,
+       "roi_pct": 85.44
+      },
+      "plan": {
+       "n": 263,
+       "hit": 170,
+       "hit_pct": 64.64,
+       "stake": 341900,
+       "returned": 285480,
+       "roi_pct": 83.5
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "plan": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "swaps": 1,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-08",
+      13,
+      5,
+      6410
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      },
+      "plan": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 227,
+      "hit": 142,
+      "hit_pct": 62.56,
+      "stake": 295100,
+      "returned": 258780,
+      "roi_pct": 87.69
+     },
+     "plan": {
+      "n": 227,
+      "hit": 141,
+      "hit_pct": 62.11,
+      "stake": 295100,
+      "returned": 252140,
+      "roi_pct": 85.44
+     },
+     "swaps": 44,
+     "gained_hits": 2,
+     "gained_pay": 3780,
+     "lost_hits": 3,
+     "lost_pay": 10420,
+     "pay_diff": -6640,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 226,
+       "hit": 141,
+       "hit_pct": 62.39,
+       "stake": 293800,
+       "returned": 252190,
+       "roi_pct": 85.84
+      },
+      "plan": {
+       "n": 226,
+       "hit": 140,
+       "hit_pct": 61.95,
+       "stake": 293800,
+       "returned": 245550,
+       "roi_pct": 83.58
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-07",
+      "state": "all",
+      "n": 132,
+      "swaps": 23,
+      "site_hit": 91,
+      "plan_hit": 90,
+      "site_roi": 89.7,
+      "plan_roi": 87.81,
+      "pay_diff": -3230
+     },
+     {
+      "day": "2026-12-07",
+      "state": "bet",
+      "n": 23,
+      "swaps": 1,
+      "site_hit": 18,
+      "plan_hit": 18,
+      "site_roi": 76.69,
+      "plan_roi": 76.69,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-07",
+      "state": "skip",
+      "n": 109,
+      "swaps": 22,
+      "site_hit": 73,
+      "plan_hit": 72,
+      "site_roi": 92.44,
+      "plan_roi": 90.16,
+      "pay_diff": -3230
+     },
+     {
+      "day": "2026-12-08",
+      "state": "all",
+      "n": 132,
+      "swaps": 22,
+      "site_hit": 81,
+      "plan_hit": 81,
+      "site_roi": 84.38,
+      "plan_roi": 82.39,
+      "pay_diff": -3410
+     },
+     {
+      "day": "2026-12-08",
+      "state": "bet",
+      "n": 14,
+      "swaps": 0,
+      "site_hit": 12,
+      "plan_hit": 12,
+      "site_roi": 93.41,
+      "plan_roi": 93.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "skip",
+      "n": 118,
+      "swaps": 22,
+      "site_hit": 69,
+      "plan_hit": 69,
+      "site_roi": 83.31,
+      "plan_roi": 81.08,
+      "pay_diff": -3410
+     }
+    ]
+   },
+   "third": {
+    "all": {
+     "site": {
+      "n": 264,
+      "hit": 172,
+      "hit_pct": 65.15,
+      "stake": 343200,
+      "returned": 298710,
+      "roi_pct": 87.04
+     },
+     "plan": {
+      "n": 264,
+      "hit": 171,
+      "hit_pct": 64.77,
+      "stake": 343200,
+      "returned": 292120,
+      "roi_pct": 85.12
+     },
+     "swaps": 37,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 1,
+     "lost_pay": 6590,
+     "pay_diff": -6590,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 263,
+       "hit": 171,
+       "hit_pct": 65.02,
+       "stake": 341900,
+       "returned": 292120,
+       "roi_pct": 85.44
+      },
+      "plan": {
+       "n": 263,
+       "hit": 171,
+       "hit_pct": 65.02,
+       "stake": 341900,
+       "returned": 292120,
+       "roi_pct": 85.44
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "plan": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "swaps": 1,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-08",
+      13,
+      5,
+      6410
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      },
+      "plan": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 227,
+      "hit": 142,
+      "hit_pct": 62.56,
+      "stake": 295100,
+      "returned": 258780,
+      "roi_pct": 87.69
+     },
+     "plan": {
+      "n": 227,
+      "hit": 141,
+      "hit_pct": 62.11,
+      "stake": 295100,
+      "returned": 252190,
+      "roi_pct": 85.46
+     },
+     "swaps": 36,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 1,
+     "lost_pay": 6590,
+     "pay_diff": -6590,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 226,
+       "hit": 141,
+       "hit_pct": 62.39,
+       "stake": 293800,
+       "returned": 252190,
+       "roi_pct": 85.84
+      },
+      "plan": {
+       "n": 226,
+       "hit": 141,
+       "hit_pct": 62.39,
+       "stake": 293800,
+       "returned": 252190,
+       "roi_pct": 85.84
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-07",
+      "state": "all",
+      "n": 132,
+      "swaps": 18,
+      "site_hit": 91,
+      "plan_hit": 90,
+      "site_roi": 89.7,
+      "plan_roi": 85.86,
+      "pay_diff": -6590
+     },
+     {
+      "day": "2026-12-07",
+      "state": "bet",
+      "n": 23,
+      "swaps": 0,
+      "site_hit": 18,
+      "plan_hit": 18,
+      "site_roi": 76.69,
+      "plan_roi": 76.69,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-07",
+      "state": "skip",
+      "n": 109,
+      "swaps": 18,
+      "site_hit": 73,
+      "plan_hit": 72,
+      "site_roi": 92.44,
+      "plan_roi": 87.79,
+      "pay_diff": -6590
+     },
+     {
+      "day": "2026-12-08",
+      "state": "all",
+      "n": 132,
+      "swaps": 19,
+      "site_hit": 81,
+      "plan_hit": 81,
+      "site_roi": 84.38,
+      "plan_roi": 84.38,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "bet",
+      "n": 14,
+      "swaps": 1,
+      "site_hit": 12,
+      "plan_hit": 12,
+      "site_roi": 93.41,
+      "plan_roi": 93.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "skip",
+      "n": 118,
+      "swaps": 18,
+      "site_hit": 69,
+      "plan_hit": 69,
+      "site_roi": 83.31,
+      "plan_roi": 83.31,
+      "pay_diff": 0
+     }
+    ]
+   }
+  },
+  "一般開催": {
+   "head": {
+    "all": {
+     "site": {
+      "n": 204,
+      "hit": 128,
+      "hit_pct": 62.75,
+      "stake": 265200,
+      "returned": 229130,
+      "roi_pct": 86.4
+     },
+     "plan": {
+      "n": 204,
+      "hit": 127,
+      "hit_pct": 62.25,
+      "stake": 265200,
+      "returned": 222490,
+      "roi_pct": 83.9
+     },
+     "swaps": 32,
+     "gained_hits": 2,
+     "gained_pay": 3780,
+     "lost_hits": 3,
+     "lost_pay": 10420,
+     "pay_diff": -6640,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 203,
+       "hit": 127,
+       "hit_pct": 62.56,
+       "stake": 263900,
+       "returned": 222540,
+       "roi_pct": 84.33
+      },
+      "plan": {
+       "n": 203,
+       "hit": 126,
+       "hit_pct": 62.07,
+       "stake": 263900,
+       "returned": 215900,
+       "roi_pct": 81.81
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 27,
+      "hit": 22,
+      "hit_pct": 81.48,
+      "stake": 35100,
+      "returned": 32940,
+      "roi_pct": 93.85
+     },
+     "plan": {
+      "n": 27,
+      "hit": 22,
+      "hit_pct": 81.48,
+      "stake": 35100,
+      "returned": 32940,
+      "roi_pct": 93.85
+     },
+     "swaps": 0,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-08",
+      13,
+      5,
+      6410
+     ],
+     "common_max": {
+      "site": {
+       "n": 26,
+       "hit": 21,
+       "hit_pct": 80.77,
+       "stake": 33800,
+       "returned": 26530,
+       "roi_pct": 78.49
+      },
+      "plan": {
+       "n": 26,
+       "hit": 21,
+       "hit_pct": 80.77,
+       "stake": 33800,
+       "returned": 26530,
+       "roi_pct": 78.49
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 177,
+      "hit": 106,
+      "hit_pct": 59.89,
+      "stake": 230100,
+      "returned": 196190,
+      "roi_pct": 85.26
+     },
+     "plan": {
+      "n": 177,
+      "hit": 105,
+      "hit_pct": 59.32,
+      "stake": 230100,
+      "returned": 189550,
+      "roi_pct": 82.38
+     },
+     "swaps": 32,
+     "gained_hits": 2,
+     "gained_pay": 3780,
+     "lost_hits": 3,
+     "lost_pay": 10420,
+     "pay_diff": -6640,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 176,
+       "hit": 105,
+       "hit_pct": 59.66,
+       "stake": 228800,
+       "returned": 189600,
+       "roi_pct": 82.87
+      },
+      "plan": {
+       "n": 176,
+       "hit": 104,
+       "hit_pct": 59.09,
+       "stake": 228800,
+       "returned": 182960,
+       "roi_pct": 79.97
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-07",
+      "state": "all",
+      "n": 96,
+      "swaps": 17,
+      "site_hit": 64,
+      "plan_hit": 63,
+      "site_roi": 87.17,
+      "plan_roi": 84.58,
+      "pay_diff": -3230
+     },
+     {
+      "day": "2026-12-07",
+      "state": "bet",
+      "n": 17,
+      "swaps": 0,
+      "site_hit": 14,
+      "plan_hit": 14,
+      "site_roi": 87.1,
+      "plan_roi": 87.1,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-07",
+      "state": "skip",
+      "n": 79,
+      "swaps": 17,
+      "site_hit": 50,
+      "plan_hit": 49,
+      "site_roi": 87.19,
+      "plan_roi": 84.04,
+      "pay_diff": -3230
+     },
+     {
+      "day": "2026-12-08",
+      "state": "all",
+      "n": 108,
+      "swaps": 15,
+      "site_hit": 64,
+      "plan_hit": 64,
+      "site_roi": 85.71,
+      "plan_roi": 83.28,
+      "pay_diff": -3410
+     },
+     {
+      "day": "2026-12-08",
+      "state": "bet",
+      "n": 10,
+      "swaps": 0,
+      "site_hit": 8,
+      "plan_hit": 8,
+      "site_roi": 105.31,
+      "plan_roi": 105.31,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "skip",
+      "n": 98,
+      "swaps": 15,
+      "site_hit": 56,
+      "plan_hit": 56,
+      "site_roi": 83.71,
+      "plan_roi": 81.04,
+      "pay_diff": -3410
+     }
+    ]
+   },
+   "third": {
+    "all": {
+     "site": {
+      "n": 204,
+      "hit": 128,
+      "hit_pct": 62.75,
+      "stake": 265200,
+      "returned": 229130,
+      "roi_pct": 86.4
+     },
+     "plan": {
+      "n": 204,
+      "hit": 127,
+      "hit_pct": 62.25,
+      "stake": 265200,
+      "returned": 222540,
+      "roi_pct": 83.91
+     },
+     "swaps": 35,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 1,
+     "lost_pay": 6590,
+     "pay_diff": -6590,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 203,
+       "hit": 127,
+       "hit_pct": 62.56,
+       "stake": 263900,
+       "returned": 222540,
+       "roi_pct": 84.33
+      },
+      "plan": {
+       "n": 203,
+       "hit": 127,
+       "hit_pct": 62.56,
+       "stake": 263900,
+       "returned": 222540,
+       "roi_pct": 84.33
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 27,
+      "hit": 22,
+      "hit_pct": 81.48,
+      "stake": 35100,
+      "returned": 32940,
+      "roi_pct": 93.85
+     },
+     "plan": {
+      "n": 27,
+      "hit": 22,
+      "hit_pct": 81.48,
+      "stake": 35100,
+      "returned": 32940,
+      "roi_pct": 93.85
+     },
+     "swaps": 1,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-08",
+      13,
+      5,
+      6410
+     ],
+     "common_max": {
+      "site": {
+       "n": 26,
+       "hit": 21,
+       "hit_pct": 80.77,
+       "stake": 33800,
+       "returned": 26530,
+       "roi_pct": 78.49
+      },
+      "plan": {
+       "n": 26,
+       "hit": 21,
+       "hit_pct": 80.77,
+       "stake": 33800,
+       "returned": 26530,
+       "roi_pct": 78.49
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 177,
+      "hit": 106,
+      "hit_pct": 59.89,
+      "stake": 230100,
+      "returned": 196190,
+      "roi_pct": 85.26
+     },
+     "plan": {
+      "n": 177,
+      "hit": 105,
+      "hit_pct": 59.32,
+      "stake": 230100,
+      "returned": 189600,
+      "roi_pct": 82.4
+     },
+     "swaps": 34,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 1,
+     "lost_pay": 6590,
+     "pay_diff": -6590,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 176,
+       "hit": 105,
+       "hit_pct": 59.66,
+       "stake": 228800,
+       "returned": 189600,
+       "roi_pct": 82.87
+      },
+      "plan": {
+       "n": 176,
+       "hit": 105,
+       "hit_pct": 59.66,
+       "stake": 228800,
+       "returned": 189600,
+       "roi_pct": 82.87
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-07",
+      "state": "all",
+      "n": 96,
+      "swaps": 17,
+      "site_hit": 64,
+      "plan_hit": 63,
+      "site_roi": 87.17,
+      "plan_roi": 81.89,
+      "pay_diff": -6590
+     },
+     {
+      "day": "2026-12-07",
+      "state": "bet",
+      "n": 17,
+      "swaps": 0,
+      "site_hit": 14,
+      "plan_hit": 14,
+      "site_roi": 87.1,
+      "plan_roi": 87.1,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-07",
+      "state": "skip",
+      "n": 79,
+      "swaps": 17,
+      "site_hit": 50,
+      "plan_hit": 49,
+      "site_roi": 87.19,
+      "plan_roi": 80.77,
+      "pay_diff": -6590
+     },
+     {
+      "day": "2026-12-08",
+      "state": "all",
+      "n": 108,
+      "swaps": 18,
+      "site_hit": 64,
+      "plan_hit": 64,
+      "site_roi": 85.71,
+      "plan_roi": 85.71,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "bet",
+      "n": 10,
+      "swaps": 1,
+      "site_hit": 8,
+      "plan_hit": 8,
+      "site_roi": 105.31,
+      "plan_roi": 105.31,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "skip",
+      "n": 98,
+      "swaps": 17,
+      "site_hit": 56,
+      "plan_hit": 56,
+      "site_roi": 83.71,
+      "plan_roi": 83.71,
+      "pay_diff": 0
+     }
+    ]
+   }
+  },
+  "版2.1": {
+   "head": {
+    "all": {
+     "site": {
+      "n": 264,
+      "hit": 172,
+      "hit_pct": 65.15,
+      "stake": 343200,
+      "returned": 298710,
+      "roi_pct": 87.04
+     },
+     "plan": {
+      "n": 264,
+      "hit": 171,
+      "hit_pct": 64.77,
+      "stake": 343200,
+      "returned": 292070,
+      "roi_pct": 85.1
+     },
+     "swaps": 45,
+     "gained_hits": 2,
+     "gained_pay": 3780,
+     "lost_hits": 3,
+     "lost_pay": 10420,
+     "pay_diff": -6640,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 263,
+       "hit": 171,
+       "hit_pct": 65.02,
+       "stake": 341900,
+       "returned": 292120,
+       "roi_pct": 85.44
+      },
+      "plan": {
+       "n": 263,
+       "hit": 170,
+       "hit_pct": 64.64,
+       "stake": 341900,
+       "returned": 285480,
+       "roi_pct": 83.5
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "plan": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "swaps": 1,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-08",
+      13,
+      5,
+      6410
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      },
+      "plan": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 227,
+      "hit": 142,
+      "hit_pct": 62.56,
+      "stake": 295100,
+      "returned": 258780,
+      "roi_pct": 87.69
+     },
+     "plan": {
+      "n": 227,
+      "hit": 141,
+      "hit_pct": 62.11,
+      "stake": 295100,
+      "returned": 252140,
+      "roi_pct": 85.44
+     },
+     "swaps": 44,
+     "gained_hits": 2,
+     "gained_pay": 3780,
+     "lost_hits": 3,
+     "lost_pay": 10420,
+     "pay_diff": -6640,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 226,
+       "hit": 141,
+       "hit_pct": 62.39,
+       "stake": 293800,
+       "returned": 252190,
+       "roi_pct": 85.84
+      },
+      "plan": {
+       "n": 226,
+       "hit": 140,
+       "hit_pct": 61.95,
+       "stake": 293800,
+       "returned": 245550,
+       "roi_pct": 83.58
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-07",
+      "state": "all",
+      "n": 132,
+      "swaps": 23,
+      "site_hit": 91,
+      "plan_hit": 90,
+      "site_roi": 89.7,
+      "plan_roi": 87.81,
+      "pay_diff": -3230
+     },
+     {
+      "day": "2026-12-07",
+      "state": "bet",
+      "n": 23,
+      "swaps": 1,
+      "site_hit": 18,
+      "plan_hit": 18,
+      "site_roi": 76.69,
+      "plan_roi": 76.69,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-07",
+      "state": "skip",
+      "n": 109,
+      "swaps": 22,
+      "site_hit": 73,
+      "plan_hit": 72,
+      "site_roi": 92.44,
+      "plan_roi": 90.16,
+      "pay_diff": -3230
+     },
+     {
+      "day": "2026-12-08",
+      "state": "all",
+      "n": 132,
+      "swaps": 22,
+      "site_hit": 81,
+      "plan_hit": 81,
+      "site_roi": 84.38,
+      "plan_roi": 82.39,
+      "pay_diff": -3410
+     },
+     {
+      "day": "2026-12-08",
+      "state": "bet",
+      "n": 14,
+      "swaps": 0,
+      "site_hit": 12,
+      "plan_hit": 12,
+      "site_roi": 93.41,
+      "plan_roi": 93.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "skip",
+      "n": 118,
+      "swaps": 22,
+      "site_hit": 69,
+      "plan_hit": 69,
+      "site_roi": 83.31,
+      "plan_roi": 81.08,
+      "pay_diff": -3410
+     }
+    ]
+   },
+   "third": {
+    "all": {
+     "site": {
+      "n": 264,
+      "hit": 172,
+      "hit_pct": 65.15,
+      "stake": 343200,
+      "returned": 298710,
+      "roi_pct": 87.04
+     },
+     "plan": {
+      "n": 264,
+      "hit": 171,
+      "hit_pct": 64.77,
+      "stake": 343200,
+      "returned": 292120,
+      "roi_pct": 85.12
+     },
+     "swaps": 37,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 1,
+     "lost_pay": 6590,
+     "pay_diff": -6590,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 263,
+       "hit": 171,
+       "hit_pct": 65.02,
+       "stake": 341900,
+       "returned": 292120,
+       "roi_pct": 85.44
+      },
+      "plan": {
+       "n": 263,
+       "hit": 171,
+       "hit_pct": 65.02,
+       "stake": 341900,
+       "returned": 292120,
+       "roi_pct": 85.44
+      }
+     }
+    },
+    "bet": {
+     "site": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "plan": {
+      "n": 37,
+      "hit": 30,
+      "hit_pct": 81.08,
+      "stake": 48100,
+      "returned": 39930,
+      "roi_pct": 83.01
+     },
+     "swaps": 1,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 0,
+     "lost_pay": 0,
+     "pay_diff": 0,
+     "common_max_removed": [
+      "2026-12-08",
+      13,
+      5,
+      6410
+     ],
+     "common_max": {
+      "site": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      },
+      "plan": {
+       "n": 36,
+       "hit": 29,
+       "hit_pct": 80.56,
+       "stake": 46800,
+       "returned": 33520,
+       "roi_pct": 71.62
+      }
+     }
+    },
+    "skip": {
+     "site": {
+      "n": 227,
+      "hit": 142,
+      "hit_pct": 62.56,
+      "stake": 295100,
+      "returned": 258780,
+      "roi_pct": 87.69
+     },
+     "plan": {
+      "n": 227,
+      "hit": 141,
+      "hit_pct": 62.11,
+      "stake": 295100,
+      "returned": 252190,
+      "roi_pct": 85.46
+     },
+     "swaps": 36,
+     "gained_hits": 0,
+     "gained_pay": 0,
+     "lost_hits": 1,
+     "lost_pay": 6590,
+     "pay_diff": -6590,
+     "common_max_removed": [
+      "2026-12-07",
+      8,
+      5,
+      6590
+     ],
+     "common_max": {
+      "site": {
+       "n": 226,
+       "hit": 141,
+       "hit_pct": 62.39,
+       "stake": 293800,
+       "returned": 252190,
+       "roi_pct": 85.84
+      },
+      "plan": {
+       "n": 226,
+       "hit": 141,
+       "hit_pct": 62.39,
+       "stake": 293800,
+       "returned": 252190,
+       "roi_pct": 85.84
+      }
+     }
+    },
+    "daily": [
+     {
+      "day": "2026-12-07",
+      "state": "all",
+      "n": 132,
+      "swaps": 18,
+      "site_hit": 91,
+      "plan_hit": 90,
+      "site_roi": 89.7,
+      "plan_roi": 85.86,
+      "pay_diff": -6590
+     },
+     {
+      "day": "2026-12-07",
+      "state": "bet",
+      "n": 23,
+      "swaps": 0,
+      "site_hit": 18,
+      "plan_hit": 18,
+      "site_roi": 76.69,
+      "plan_roi": 76.69,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-07",
+      "state": "skip",
+      "n": 109,
+      "swaps": 18,
+      "site_hit": 73,
+      "plan_hit": 72,
+      "site_roi": 92.44,
+      "plan_roi": 87.79,
+      "pay_diff": -6590
+     },
+     {
+      "day": "2026-12-08",
+      "state": "all",
+      "n": 132,
+      "swaps": 19,
+      "site_hit": 81,
+      "plan_hit": 81,
+      "site_roi": 84.38,
+      "plan_roi": 84.38,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "bet",
+      "n": 14,
+      "swaps": 1,
+      "site_hit": 12,
+      "plan_hit": 12,
+      "site_roi": 93.41,
+      "plan_roi": 93.41,
+      "pay_diff": 0
+     },
+     {
+      "day": "2026-12-08",
+      "state": "skip",
+      "n": 118,
+      "swaps": 18,
+      "site_hit": 69,
+      "plan_hit": 69,
+      "site_roi": 83.31,
+      "plan_roi": 83.31,
+      "pay_diff": 0
+     }
+    ]
+   }
+  }
+ },
+ "final": "未使用日の保存ログなし（優位性は未判定）"
+}
