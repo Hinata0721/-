@@ -10,8 +10,7 @@ def get(url, path=None):
     out = subprocess.run(args, capture_output=True)
     return out.stdout
 
-pages = ["https://www.boatrace.jp/owpc/pc/extra/data/download.html",
-         "https://www.boatrace.jp/owpc/pc/extra/data/layout.html"]
+pages = ["https://www.boatrace.jp/owpc/pc/extra/data/layout.html"]
 for u in pages:
     raw = get(u)
     txt = raw.decode("utf-8", "replace")
@@ -21,8 +20,8 @@ for u in pages:
     body = re.sub(r"<script.*?</script>|<style.*?</style>", "", txt, flags=re.S)
     body = re.sub(r"<[^>]+>", " ", body)
     body = re.sub(r"\s+", " ", body)
-    i = body.find("期別")
-    print("text:", body[max(0, i - 200):i + 6000] if i >= 0 else body[:1500])
+    i = body.find("登録番号")
+    print("text:", body[i:i + 20000] if i >= 0 else body[:1500])
 
 name = sys.argv[1] if len(sys.argv) > 1 else "fan2504"
 for base in ["https://www.boatrace.jp/static_extra/pc_static/download/data/kibetsu/"]:
