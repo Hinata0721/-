@@ -67,6 +67,17 @@ jobs:
               print(r["venue"], r["rno"], round(r["conf"], 4), [t["combo"] for t in r["tickets"]][:4], r["stakes"], "prod", json.dumps(r.get("prod"), ensure_ascii=False)[:200])
           print("errors", [(r["venue"], r["rno"], r.get("engine13_error")) for r in m if r.get("engine13") == "fallback"][:5])
           PY
+      - name: site-stakes-check
+        run: |
+          cat > /tmp/c.js <<'JS'
+          const fs=require('fs');const h=fs.readFileSync('site/index.html','utf8');const L=JSON.parse(fs.readFileSync('work/live_today.json','utf8'));
+          const js=h.slice(h.indexOf('function stakes(tix, r){'),h.indexOf('function verdict(r)'));
+          const C=L.config;let budget=C.budget||3600;eval(js);
+          let n=0,ok=0;for(const r of L.races){if(!r.tickets||!r.stakes)continue;n++;const a=stakes(r.tickets,r).map(x=>x.amt);if(JSON.stringify(a)===JSON.stringify(r.stakes))ok++;else console.log('diff',r.venue,r.rno,a.join(','),r.stakes.join(','));}
+          console.log('site vs predict stakes: races',n,'same',ok,'stake mode',C.stake);
+          for(const b of [2400,5000]){budget=b;const r=L.races.find(r=>r.state==='bet');if(r)console.log('budget',b,stakes(r.tickets,r).map(x=>x.amt).join(','),'sum',stakes(r.tickets,r).reduce((s,x)=>s+x.amt,0));}
+          JS
+          node /tmp/c.js
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: mix13-test
