@@ -1967,14 +1967,14 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 115,
-  "pages": 1038,
-  "ok_first": 981,
+  "runs": 116,
+  "pages": 1041,
+  "ok_first": 984,
   "ok_after_retry": 0,
   "failed": 57,
   "by_kind": {
    "racelist": {
-    "pages": 112,
+    "pages": 113,
     "failed": 13,
     "retried_ok": 0
    },
@@ -1984,7 +1984,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 440,
+    "pages": 442,
     "failed": 39,
     "retried_ok": 0
    },
@@ -2159,7 +2159,7 @@
    "蒲郡4R": "16:34（締切16:52）",
    "下関5R": "16:34（締切17:01）"
   },
-  "requests": 1013,
+  "requests": 1016,
   "peak_per_min": 18,
   "max_requests_in_run": 25,
   "held": 25,
