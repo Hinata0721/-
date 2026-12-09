@@ -1967,14 +1967,14 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 145,
-  "pages": 1208,
-  "ok_first": 1142,
+  "runs": 146,
+  "pages": 1210,
+  "ok_first": 1144,
   "ok_after_retry": 0,
   "failed": 66,
   "by_kind": {
    "racelist": {
-    "pages": 129,
+    "pages": 130,
     "failed": 14,
     "retried_ok": 0
    },
@@ -1984,7 +1984,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 512,
+    "pages": 513,
     "failed": 47,
     "retried_ok": 0
    },
@@ -2187,7 +2187,7 @@
    "丸亀9R": "18:40（締切19:04）",
    "蒲郡10R": "19:21（締切19:47）"
   },
-  "requests": 1182,
+  "requests": 1184,
   "peak_per_min": 18,
   "max_requests_in_run": 25,
   "held": 26,
