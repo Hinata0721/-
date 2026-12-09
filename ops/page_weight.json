@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-09T01:36:01.004Z",
- "status": "warn",
+ "checked": "2026-12-09T01:40:39.703Z",
+ "status": "ok",
  "note": null,
  "limit": {
   "htmlMB": 4,
@@ -19,87 +19,78 @@
   "heapMB": 40
  },
  "fails": [],
- "warns": [
-  "index.html#today: elements 11108 > 目安 11000",
-  "index.html#races: elements 11108 > 目安 11000",
-  "index.html#races/skip: elements 11108 > 目安 11000",
-  "index.html#record: elements 11108 > 目安 11000",
-  "index.html#video: elements 11108 > 目安 11000",
-  "index.html#settings: elements 11108 > 目安 11000",
-  "index.html#history: elements 11108 > 目安 11000",
-  "index.html#guide: elements 11108 > 目安 11000"
- ],
+ "warns": [],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 11108,
-   "heightPx": 5752,
-   "boxPx": 2462,
+   "elements": 10490,
+   "heightPx": 3226,
+   "boxPx": 2358,
    "drawn": true,
-   "heapMB": 4.1,
+   "heapMB": 3.99,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 11108,
+   "elements": 10490,
    "heightPx": 2839,
-   "boxPx": 2215,
+   "boxPx": 2194,
    "drawn": true,
-   "heapMB": 4.22,
+   "heapMB": 4.01,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 11108,
+   "elements": 10490,
    "heightPx": 2839,
-   "boxPx": 2215,
+   "boxPx": 2194,
    "drawn": true,
-   "heapMB": 4.04,
+   "heapMB": 3.99,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 11108,
+   "elements": 10490,
    "heightPx": 10470,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 4.06,
+   "heapMB": 3.99,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 11108,
+   "elements": 10490,
    "heightPx": 2418,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.03,
+   "heapMB": 3.96,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 11108,
+   "elements": 10490,
    "heightPx": 1051,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.03,
+   "heapMB": 3.99,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 11108,
-   "heightPx": 8665,
-   "boxPx": 2644,
+   "elements": 10490,
+   "heightPx": 8872,
+   "boxPx": 2763,
    "drawn": true,
-   "heapMB": 4.04,
+   "heapMB": 3.99,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 11108,
+   "elements": 10490,
    "heightPx": 3875,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.03,
+   "heapMB": 3.94,
    "errs": []
   },
   {
