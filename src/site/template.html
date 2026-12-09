@@ -345,7 +345,7 @@ main.wrap{padding-top:0}
 .tsl li b{min-width:7em}
 #v-today .actions{margin:10px 0 18px}
 .paybar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,#0b72c4,#27aae2);color:#fff;padding:9px max(16px,calc((100% - 620px) / 2)) calc(9px + env(safe-area-inset-bottom))}
-.paybar[hidden]{display:none}
+.paybar[hidden]{display:none}.paybar.kbd{display:none}#vpprobe{position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none}
 .paybar:before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230b72c4'/></svg>") center/100% 100% no-repeat;transform:scaleY(-1)}
 .paybar span{display:block;font-size:12px;font-weight:700;opacity:.92}.paybar b{font:900 18px/1.25 "Noto Sans JP",sans-serif;white-space:nowrap}
 .paybar .hit{text-align:right}.paybar .hit b{color:#fff3b0}
@@ -697,6 +697,7 @@ body.qc .paybar .hit b{color:#fbd9cc}
   <section id="v-history" tabindex="-1"></section>
 </main>
 <footer class="wrap"><nav class="flinks" aria-label="サイトについて"><a href="terms.html">利用規約・ご利用上の注意</a><a href="terms.html#privacy">プライバシーポリシー</a><a href="faq.html">よくある質問</a><a href="terms.html#contact">お問い合わせ</a></nav><p class="fwarn">20歳未満の方は舟券を購入できません。舟券は無理のない範囲で楽しみましょう。</p><p id="foot"></p></footer>
+<div id="vpprobe" aria-hidden="true"></div>
 <div class="paybar" id="paybar" hidden><div><span id="pb-l">合計</span><b id="pb-inv">—</b></div><div class="hit"><span>的中したときの払戻</span><b id="pb-rg">—</b></div></div>
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -1320,8 +1321,31 @@ function payBar(){
   const c = cards.find(x => { const b = x.getBoundingClientRect(); return b.top <= mid && b.bottom >= mid; }) || cards.find(x => x.getBoundingClientRect().bottom > 0) || cards[cards.length - 1];
   document.getElementById('pb-l').textContent = cards.length > 1 ? `合計（${c.dataset.n}）` : '合計';
   document.getElementById('pb-inv').textContent = c.dataset.inv; document.getElementById('pb-rg').textContent = c.dataset.rg;
+  placeBar();
+}
+// 帯をいつも画面の一番下に置く（2026-12-09）。iPhone（iOS 26）では、金額欄でキーボードを出して閉じたあと、
+// 画面に固定した物の基準の高さがキーボードの分だけ縮んだまま戻らないことがあり、bottom:0 の帯が画面の途中に浮く。
+// ・金額を入力している間（キーボードが出ている間）は帯を隠す
+// ・それ以外のときは、本当に見えている高さと、固定の基準の高さ（#vpprobe）を比べ、ずれていれば top で一番下に置き直す
+const isTyping = () => { const a = document.activeElement; return !!(a && a.matches && a.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')); };
+const isHomeApp = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+function placeBar(){
+  const bar = document.getElementById('paybar'), pr = document.getElementById('vpprobe');
+  bar.classList.toggle('kbd', isTyping());
+  if (bar.hidden || isTyping() || !pr) { bar.style.top = bar.style.bottom = ''; return; }
+  const vv = window.visualViewport, base = pr.offsetHeight;
+  let h = Math.max(innerHeight, vv ? vv.offsetTop + vv.height : 0, document.documentElement.clientHeight);
+  // ホーム画面のアプリ（iPhone）は画面いっぱいに出る。見えている高さが画面の4分の3より小さいと出たら、縮んだままの値なので画面の高さを使う
+  if (isHomeApp() && /iPhone/.test(navigator.userAgent)) { const sh = matchMedia('(orientation: landscape)').matches ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height); if (sh && h < sh * 0.75) h = sh; }
+  if (base > 0 && Math.abs(h - base) > 2) { bar.style.bottom = 'auto'; bar.style.top = Math.round(h - bar.offsetHeight) + 'px'; }
+  else bar.style.top = bar.style.bottom = '';
 }
 addEventListener('scroll', () => payBar(), {passive: true});
+addEventListener('resize', () => placeBar());
+if (window.visualViewport) { visualViewport.addEventListener('resize', () => placeBar()); visualViewport.addEventListener('scroll', () => placeBar()); }
+addEventListener('focusin', () => placeBar());
+// キーボードを閉じたあと：少し待ってから置き直す。iOS が基準を戻しやすいよう、今の位置へもう一度スクロールもする
+addEventListener('focusout', () => { [60, 350, 800].forEach((t, i) => setTimeout(() => { if (isTyping()) return; if (i === 0) window.scrollTo(scrollX, scrollY); placeBar(); }, t)); });
 const views = ['today','races','record','video','settings','history','guide'];
 function route(){ const [v0, sub] = location.hash.slice(1).split('/'); return [views.includes(v0) ? v0 : 'today', sub]; }
 function show(jump){ const [v, sub] = route(); views.forEach(id => document.getElementById('v-' + id).classList.toggle('on', id === v)); renderTabs(); payBar();
