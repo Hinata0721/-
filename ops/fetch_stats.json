@@ -1967,25 +1967,25 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 90,
-  "pages": 764,
+  "runs": 91,
+  "pages": 772,
   "ok_first": 721,
   "ok_after_retry": 0,
-  "failed": 43,
+  "failed": 51,
   "by_kind": {
    "racelist": {
-    "pages": 87,
-    "failed": 12,
+    "pages": 88,
+    "failed": 13,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 11,
-    "failed": 4,
+    "pages": 12,
+    "failed": 5,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 322,
-    "failed": 27,
+    "pages": 328,
+    "failed": 33,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2104,6 +2104,24 @@
    ],
    "福岡8R": [
     "13:42 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "尼崎10R": [
+    "14:44 beforeinfo 公式サイトがHTTP 403を返した",
+    "14:44 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "常滑11R": [
+    "14:44 beforeinfo 公式サイトがHTTP 403を返した",
+    "14:44 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "多摩川11R": [
+    "14:44 beforeinfo 公式サイトがHTTP 403を返した",
+    "14:44 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "下関1R": [
+    "14:44 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "下関（得点率）": [
+    "14:44 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2122,12 +2140,15 @@
    "尼崎8R": "13:42（締切14:01）",
    "常滑9R": "13:42（締切14:05）",
    "鳴門12R": "13:42（締切14:07）",
-   "多摩川9R": "13:42（締切14:11）"
+   "多摩川9R": "13:42（締切14:11）",
+   "尼崎10R": "14:44（締切15:03）",
+   "常滑11R": "14:44（締切15:11）",
+   "多摩川11R": "14:44（締切15:14）"
   },
-  "requests": 745,
+  "requests": 749,
   "peak_per_min": 17,
   "max_requests_in_run": 25,
-  "held": 19,
-  "refused_runs": 8
+  "held": 23,
+  "refused_runs": 9
  }
 }
