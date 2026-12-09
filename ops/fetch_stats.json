@@ -1967,15 +1967,15 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 26,
-  "pages": 56,
+  "runs": 27,
+  "pages": 59,
   "ok_first": 44,
   "ok_after_retry": 0,
-  "failed": 12,
+  "failed": 15,
   "by_kind": {
    "racelist": {
-    "pages": 9,
-    "failed": 4,
+    "pages": 10,
+    "failed": 5,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1984,8 +1984,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 22,
-    "failed": 4,
+    "pages": 24,
+    "failed": 6,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2029,15 +2029,23 @@
    ],
    "三国1R": [
     "08:13 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "鳴門3R": [
+    "09:05 beforeinfo 公式サイトがHTTP 403を返した",
+    "09:05 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国3R": [
+    "09:05 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
-   "鳴門1R": "08:13（締切08:35）"
+   "鳴門1R": "08:13（締切08:35）",
+   "鳴門3R": "09:05（締切09:27）"
   },
-  "requests": 50,
+  "requests": 52,
   "peak_per_min": 8,
   "max_requests_in_run": 8,
-  "held": 6,
-  "refused_runs": 3
+  "held": 7,
+  "refused_runs": 4
  }
 }
