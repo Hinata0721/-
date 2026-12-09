@@ -1967,15 +1967,15 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 65,
-  "pages": 470,
+  "runs": 66,
+  "pages": 476,
   "ok_first": 441,
   "ok_after_retry": 0,
-  "failed": 29,
+  "failed": 35,
   "by_kind": {
    "racelist": {
-    "pages": 57,
-    "failed": 9,
+    "pages": 58,
+    "failed": 10,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1984,8 +1984,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 202,
-    "failed": 16,
+    "pages": 207,
+    "failed": 21,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2062,16 +2062,26 @@
     "12:22 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "多摩川6R": [
-    "12:22 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "12:22 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "12:32 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "福岡5R": [
-    "12:22 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "12:22 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "12:32 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "尼崎6R": [
-    "12:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "12:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "12:32 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "鳴門10R": [
-    "12:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "12:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "12:32 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "戸田6R": [
+    "12:32 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "常滑7R": [
+    "12:32 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2081,13 +2091,16 @@
    "尼崎5R": "12:06（締切12:28）",
    "戸田5R": "12:22（締切12:33）",
    "常滑6R": "12:22（締切12:41）",
-   "福岡5R": "12:22（締切12:44）",
-   "多摩川6R": "12:22（締切12:47）"
+   "福岡5R": "12:32（締切12:44）",
+   "多摩川6R": "12:32（締切12:47）",
+   "尼崎6R": "12:32（締切12:54）",
+   "鳴門10R": "12:32（締切12:56）",
+   "戸田6R": "12:32（締切13:00）"
   },
-  "requests": 457,
+  "requests": 461,
   "peak_per_min": 17,
   "max_requests_in_run": 25,
-  "held": 13,
-  "refused_runs": 6
+  "held": 15,
+  "refused_runs": 7
  }
 }
