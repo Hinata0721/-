@@ -1967,14 +1967,14 @@
   "refused_runs": 14
  },
  "2026-12-09": {
-  "runs": 86,
-  "pages": 729,
-  "ok_first": 686,
+  "runs": 87,
+  "pages": 736,
+  "ok_first": 693,
   "ok_after_retry": 0,
   "failed": 43,
   "by_kind": {
    "racelist": {
-    "pages": 83,
+    "pages": 84,
     "failed": 12,
     "retried_ok": 0
    },
@@ -1984,12 +1984,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 308,
+    "pages": 312,
     "failed": 27,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 123,
+    "pages": 125,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2124,7 +2124,7 @@
    "鳴門12R": "13:42（締切14:07）",
    "多摩川9R": "13:42（締切14:11）"
   },
-  "requests": 710,
+  "requests": 717,
   "peak_per_min": 17,
   "max_requests_in_run": 25,
   "held": 19,
