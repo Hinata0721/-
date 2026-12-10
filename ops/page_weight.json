@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T02:08:44.737Z",
+ "checked": "2026-12-10T02:14:16.371Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,48 +20,48 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 2.58MB > 目安 2.5MB"
+  "index.html: htmlMB 2.57MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 9923,
+   "elements": 7695,
    "heightPx": 1062,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.23,
+   "heapMB": 4.21,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 9923,
-   "heightPx": 2813,
-   "boxPx": 2277,
+   "elements": 7695,
+   "heightPx": 2511,
+   "boxPx": 2173,
    "drawn": true,
-   "heapMB": 4.21,
+   "heapMB": 4.14,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 9923,
-   "heightPx": 2813,
-   "boxPx": 2277,
-   "drawn": true,
-   "heapMB": 4.23,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 9923,
-   "heightPx": 10470,
-   "boxPx": 6086,
+   "elements": 7695,
+   "heightPx": 2511,
+   "boxPx": 2173,
    "drawn": true,
    "heapMB": 4.21,
    "errs": []
   },
   {
+   "page": "index.html#record",
+   "elements": 7695,
+   "heightPx": 10470,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 4.2,
+   "errs": []
+  },
+  {
    "page": "index.html#video",
-   "elements": 9923,
+   "elements": 7695,
    "heightPx": 2719,
    "boxPx": 0,
    "drawn": true,
@@ -70,7 +70,7 @@
   },
   {
    "page": "index.html#settings",
-   "elements": 9923,
+   "elements": 7695,
    "heightPx": 1051,
    "boxPx": 0,
    "drawn": true,
@@ -79,20 +79,20 @@
   },
   {
    "page": "index.html#history",
-   "elements": 9923,
-   "heightPx": 8703,
-   "boxPx": 2644,
+   "elements": 7695,
+   "heightPx": 8917,
+   "boxPx": 2817,
    "drawn": true,
-   "heapMB": 4.25,
+   "heapMB": 4.19,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 9923,
+   "elements": 7695,
    "heightPx": 3875,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.21,
+   "heapMB": 4.19,
    "errs": []
   },
   {
