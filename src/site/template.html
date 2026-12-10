@@ -1054,7 +1054,7 @@ function renderRaces(){
   const waitH = `<div class="pagehead"><h2 id="wait">判定待ちのレース</h2><span class="count${wt.length ? '' : ' zero'}">${wt.length}R</span></div>`
     + (wt.length ? `<p class="wnote"><b>まだ判定していないレースが${wt.length}Rあります。</b>展示タイムや水面気象が出ると、本番の予想で判定します。条件を満たしたレースは「おすすめ」に出るので、今日のおすすめはこれから増えることがあります。押すと展示前の参考予想（おすすめではありません）が開きます。</p>
       <div class="rl sk wt">${wt.map((r, i) => { const [vt, vc] = wlab(r);
-        return `${i === 0 || hr(wt[i - 1]) !== hr(r) ? `<p class="wgrp">${Number(hr(r))}時台の締切</p>` : ''}<details><summary><span class="rno v2">${esc(r.venue)} ${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${raceHTML(r, true)}</details>`; }).join('')}</div>`
+        return `${i === 0 || hr(wt[i - 1]) !== hr(r) ? `<p class="wgrp">${Number(hr(r))}時台の締切</p>` : ''}<details><summary><span class="rno v2">${esc(r.venue)} ${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary><div class="lz" data-k="${r.jcd}-${r.rno}"></div></details>`; }).join('')}</div>`
       : `<div class="empty"><b>判定待ちのレースはありません</b><p class="small">開催中のレースは、すべて判定が済んでいます。</p></div>`);
   let h = (sub === 'skip' ? '' : waitH) + `<div class="pagehead"><h2>${sub === 'skip' ? '開催中のレース' : '会場ごとに見る'}</h2><span class="count zero">${open.length}場</span></div>
     <p class="status">最終判定 <b>${esc(jstStamp(L.generated).slice(11))}</b>（日本時間）。「締切まで」は端末の時計で動く残り時間です。各データの取得時刻はレースの「データの取得状況」で確認できます。</p>`;
@@ -1069,14 +1069,17 @@ function renderRaces(){
       <div class="rl">${rs.map(r => { const [vt, vc] = verdict(r), bet = r.state === 'bet' && !isClosed(r);
         return `<details${bet ? ' open' : ''}><summary><span class="rno">${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${r.pick && bet ? '<span class="pickb">★厳選</span>' : ''}${bet ? '' : areBadge(r)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${bet
           ? `<div class="rb"><p class="reason">おすすめのレースです。${C.N}点の買い目と金額は「今日のおすすめ」に出ています。</p>${r.explain && r.explain.head ? `<p class="small">${esc(r.explain.head)}</p>` : ''}<a class="btn solid" href="#today/r-${r.jcd}-${r.rno}">${C.N}点の買い目を見る</a></div>`
-          : raceHTML(r, true)}</details>`; }).join('')}</div>`;
+          : `<div class="lz" data-k="${r.jcd}-${r.rno}"></div>`}</details>`; }).join('')}</div>`;
   }
   const sk = races.filter(isSkipShown).sort((a,b) => a.deadline.localeCompare(b.deadline));
   h += `<h2 class="sec" id="skip">見送りのレース（${sk.length}）</h2>` + (sk.length
     ? `<p class="small">本番の予想で判定して、見送ったレースです（締切前・全会場）。押すと「なぜ見送り？」と展開予想が開きます。</p><div class="rl sk">${sk.map(r => { const [vt, vc] = verdict(r);
-        return `<details><summary><span class="rno v2">${esc(r.venue)} ${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${areBadge(r)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary>${raceHTML(r, true)}</details>`; }).join('')}</div>`
+        return `<details><summary><span class="rno v2">${esc(r.venue)} ${esc(r.rno)}R</span><span class="tm">締切 ${esc(r.deadline)}${areBadge(r)}<span class="cd" data-dl="${esc(r.deadline)}"></span></span><span class="verdict ${vc}">${vt}</span></summary><div class="lz" data-k="${r.jcd}-${r.rno}"></div></details>`; }).join('')}</div>`
     : `<div class="empty"><b>いま見送りのレースはありません</b><p class="small">展示などの直前情報が入って判定されると、見送ったレースがここに出ます。</p></div>`);
   el.innerHTML = h;
+  // 判定待ち・見送り・会場ごとの一覧は、中身を開いたときに作る（朝は全会場で150R以上あり、先に全部作るとページが重すぎて公開が止まるため。2026-12-11）
+  el.querySelectorAll('.rl details').forEach(d => d.addEventListener('toggle', () => { const z = d.querySelector(':scope > .lz'); if (!d.open || !z) return;
+    const r = races.find(x => `${x.jcd}-${x.rno}` === z.dataset.k); if (r) { z.outerHTML = raceHTML(r, true); tick(); } }));
   el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { selV = Number(b.dataset.v); renderRaces(); tick(); document.querySelector('#v-races h2.sec')?.scrollIntoView({block: 'start'}); });
 }
 // サイトの最終判定（予想を計算した日時）からの経過。表示は日本時間。gen は "+09:00" 付きの ISO 文字列
