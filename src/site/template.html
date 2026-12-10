@@ -313,6 +313,16 @@ main.wrap{padding-top:0}
 .arex .note2{font-size:12px;color:#56708a;margin:6px 0 0}
 .tc.s .g{background:#eef3f8}.tc.s .g>span:before{background:#8a9aab}
 .wy .note2{font-size:12px;color:#56708a;margin:8px 0 0}
+.wy ol.pl{list-style:none;margin:0;padding:0;counter-reset:pl}.wy ol.pl li{padding:4px 0 4px 22px;counter-increment:pl}
+.wy ol.pl li:before{content:counter(pl);position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:#e1f0fc;color:#0b72c4;font:900 10.5px/16px "Noto Sans JP",sans-serif;text-align:center}
+.wy .mdl{margin:2px 0 4px;font-size:12px;color:#56708a}.wy .mdl b{color:#132a44}
+.wy table.dtb{width:100%;border-collapse:collapse;table-layout:fixed;margin:2px 0 0;font-size:11.5px;color:#36506a}
+.wy .dtb th{font-weight:700;font-size:10.5px;color:#56708a;padding:3px 1px;text-align:center;line-height:1.25;border-bottom:1px solid #d6e9f7}
+.wy .dtb th:first-child{width:28px}
+.wy .dtb td{text-align:center;padding:4px 1px;border-bottom:1px solid #eef3f8;line-height:1.25;font-variant-numeric:tabular-nums}
+.wy .dtb td small{display:block;font-size:9.5px;color:#8a9aab}
+.wy .dtb td.bst{color:#0b72c4;font-weight:900;background:#eef7fd}
+.wy .dtb tr.axr td:first-child{box-shadow:inset 3px 0 0 #0b72c4}
 .tk2 .g>span:before{background:linear-gradient(135deg,#0b72c4,#3cc3e6)}.tk2 .g{background:linear-gradient(90deg,#e1f0fc,#e4f8fc)}
 .tk2 .wb{padding:8px 14px 12px;font-size:13px;color:#36506a}
 .tk2 .ld{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#f2f8fd;color:#132a44;font-weight:900;font-size:14px;line-height:1.55}
@@ -825,6 +835,17 @@ function anaHTML(r, a){
     <div class="scroll"><table class="tk"><thead><tr><th>順</th><th>買い目</th><th class="r">確率</th><th class="r">想定オッズ</th></tr></thead><tbody>${t.map((x, i) => `<tr><td>${i + 1}</td><td>${boats(x.combo)}</td><td class="r">${pct(x.prob)}</td><td class="r">${x.odds ? Number(x.odds).toFixed(1) + '倍' : '取得できません'}</td></tr>`).join('')}</tbody></table></div>
     <p class="small">オッズは${esc(r.odds_fetched || '—')}時点で、締切までに変わります。</p></details>`;
 }
+// 6艇のデータ比較（予想に使っている項目の実際の値。各列の一番よい値に色）
+function dataHTML(x, axis){
+  const d = x.data || []; if (d.length !== 6) return '';
+  const best = (k, lo) => { const v = d.map(r => r[k]).filter(v => v != null && v > 0); return v.length ? (lo ? Math.min(...v) : Math.max(...v)) : null; };
+  const B = {nat: best('nat'), rcw: best('rcw'), mot: best('mot'), ex: best('ex', true), st: best('st', true), rt: best('rt', true)};
+  const c = (k, v, txt, sub) => `<td class="${v != null && v === B[k] ? 'bst' : ''}">${txt}${sub ? `<small>${sub}</small>` : ''}</td>`;
+  const f2 = v => v != null ? Number(v).toFixed(2) : '—', p0 = v => v != null ? pct(v, 0) : '—';
+  const hasRt = d.some(r => r.rt != null);
+  return `<h4>6艇のデータ比較（予想に使っている数字）</h4><table class="dtb"><thead><tr><th>艇</th><th>級<br>勝率</th><th>その<br>コース<br>1着率</th><th>モーター<br>2連率</th><th>展示<br>タイム</th><th>平均<br>ST</th>${hasRt ? '<th>強さ<br>の点数</th>' : ''}</tr></thead><tbody>${d.map(r => `<tr class="${r.lane === axis ? 'axr' : ''}"><td><span class="b b${esc(r.lane)}">${esc(r.lane)}</span></td>${c('nat', r.nat, f2(r.nat), esc(r.cls || ''))}${c('rcw', r.rcw, p0(r.rcw), r.rcn ? r.rcn + '走' : '記録なし')}${c('mot', r.mot, r.mot ? Number(r.mot).toFixed(0) + '%' : '新')}${c('ex', r.ex, f2(r.ex))}${c('st', r.st, r.st != null ? Number(r.st).toFixed(2).replace(/^0/, '') : '—')}${hasRt ? c('rt', r.rt, r.rt != null ? r.rt + '位' : '—') : ''}</tr>`).join('')}</tbody></table>
+    <p class="note2">勝率は全国勝率、その1着率は枠と同じコースでの過去の1着率（少ない走数は平均に寄せた値）。平均STは本番のスタートの平均。強さの点数は過去の全レースの着順から計算した選手の強さの順位。青は6艇で一番よい値です。</p>`;
+}
 function whyHTML(r){
   const x = r.explain; if (!x || !x.axis) return '';
   const bet = r.state === 'bet', pre = r.skip_kind === 'noex' || r.skip_kind === 'fetchfail';
@@ -832,18 +853,23 @@ function whyHTML(r){
   const ax = x.axis, nm = (l, n) => `<span class="b b${esc(l)}">${esc(l)}</span>${n ? `<b>${esc(n)}</b>` : ''}`;
   const li = (c, t) => `<li class="${c}">${esc(t)}</li>`;
   const plus = ax.plus || [], minus = ax.minus || [];
-  const axH = `<h4>${bet ? '' : '参考予想の'}1着の本命${pre ? '（展示を使わない予想）' : ''}</h4><p class="ax">${nm(ax.lane, ax.name)}<b>1着確率 ${pct(ax.p)}</b><span class="p2">2番手は${esc(ax.second)}号艇 ${pct(ax.p2)}</span></p>`
+  const md = x.models, mdH = md && md.nn && md.gbm ? `<p class="mdl">2つのAIの1着確率：選手を覚えるAI <b>${pct(md.nn[ax.lane - 1], 0)}</b>・数字を比べるAI <b>${pct(md.gbm[ax.lane - 1], 0)}</b></p>` : '';
+  const axH = `<h4>${bet ? '' : '参考予想の'}1着の本命${pre ? '（展示を使わない予想）' : ''}の根拠</h4><p class="ax">${nm(ax.lane, ax.name)}<b>1着確率 ${pct(ax.p)}</b><span class="p2">2番手は${esc(ax.second)}号艇 ${pct(ax.p2)}</span></p>${mdH}`
     + (plus.length || minus.length ? `<ul>${plus.map(t => li('up', t)).join('')}${minus.map(t => li('dn', '不安な点：' + t)).join('')}</ul>` : '');
   const pts = x.partners || [];
-  const ptH = pts.length ? `<h4>${bet ? '' : '参考予想の'}2着・3着の相手（${C.N}点のうち2・3着に入る回数）</h4><ul>${pts.map(p => `<li class="pt">${nm(p.lane, p.name)}<span>${esc(p.n)}回・1着確率 ${pct(p.p)}${p.top ? '・' + esc(p.top) : ''}</span></li>`).join('')}</ul>` : '';
+  const ptH = pts.length ? `<h4>${bet ? '' : '参考予想の'}2着・3着の相手と根拠（${C.N}点のうち2・3着に入る回数）</h4><ul>${pts.map(p => `<li class="pt">${nm(p.lane, p.name)}<span>${esc(p.n)}回・1着確率 ${pct(p.p)}${p.top ? '・' + esc(p.top) : ''}</span></li>`).join('')}</ul>` : '';
   const ckH = (x.checks || []).length ? `<h4>判定の条件</h4><ul class="ck">${x.checks.map(c => `<li class="${c.ok ? 'y' : 'n'}"><span>${esc(c.label)}</span><b>${esc(c.value)}</b><small>${esc(c.rule)}${c.note ? '・' + esc(c.note) : ''}</small></li>`).join('')}</ul>` : '';
   const sc = x.score;
   const scH = sc && (sc.parts || []).length ? `<details class="sp"><summary>点数を動かした数字</summary><ul>${sc.parts.map(p => li(p.eff > 0 ? 'up' : 'dn', `${p.label} ${p.value}（点数 ${p.eff > 0 ? '+' : '−'}${Math.abs(p.eff).toFixed(2)}）`)).join('')}</ul><p class="note2">レース選びの点数は、これらの数字を全レースの平均と比べて足し合わせたものです（▲上げた・▼下げた）。</p></details>` : '';
   const info = (x.info || []).length ? `<p class="note2">参考（見送りの条件ではありません）：${esc(x.info.join('／'))}</p>` : '';
   const how = plus.length || minus.length ? '<p class="note2">本命の▲▼は、予想のモデルがその艇の1着確率を上げた・下げた主な項目です（大きい順）。</p>' : '';
   const tk = x.tenkai && (x.tenkai.steps || []).length;
-  const apH = tk && (axH + ptH) ? `<details class="ax2"><summary>${bet ? '' : '参考予想の'}本命と相手の決め手（くわしく）</summary>${axH}${ptH}${how}</details>` : axH + ptH;
-  const body = bet ? apH + ckH + scH : ckH + scH + apH;
+  const plH = x.plan && (x.plan.lines || []).length ? `<h4>${bet ? 'この' + C.N + '点にした理由' : '参考の' + C.N + '点'}</h4><ol class="pl">${x.plan.lines.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '';
+  const dtH = dataHTML(x, ax.lane);
+  const mix = x.why_src === 'mix';
+  const how2 = mix ? `<p class="note2">予想は2つのAI（選手ごとの走りを覚えるAIと、数字を比べるAI）の確率を半々に混ぜています。▲▼は、数字を比べるAIがその艇の1着確率を上げた・下げた主な項目です（大きい順）。選手を覚えるAIは中身を項目に分けられないため、1着確率だけ載せています。</p>` : how;
+  const apH = tk && (axH + ptH) && !bet ? `<details class="ax2"><summary>参考予想の本命と相手の決め手（くわしく）</summary>${axH}${ptH}${how2}</details>` : axH + ptH + (bet ? how2 : '');
+  const body = bet ? plH + apH + dtH + ckH + scH : ckH + scH + apH + (plH || dtH ? `<details class="ax2"><summary>参考の${C.N}点と6艇のデータ（くわしく）</summary>${plH}${dtH}</details>` : '');
   return `<div class="tc wy ${bet ? 'h' : 's'}" role="group" aria-label="${ttl}"><div class="g"><span>${ttl}</span></div><div class="wb"><p class="hd">${esc(x.head || '')}</p>${body}${info}${tk ? '' : how}</div></div>`;
 }
 function raceHTML(r, bare){
