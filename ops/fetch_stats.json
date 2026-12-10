@@ -1836,14 +1836,14 @@
   "refused_runs": 13
  },
  "2026-12-10": {
-  "runs": 148,
-  "pages": 1443,
-  "ok_first": 1405,
+  "runs": 149,
+  "pages": 1445,
+  "ok_first": 1407,
   "ok_after_retry": 0,
   "failed": 38,
   "by_kind": {
    "racelist": {
-    "pages": 144,
+    "pages": 145,
     "failed": 5,
     "retried_ok": 0
    },
@@ -1853,7 +1853,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 621,
+    "pages": 622,
     "failed": 33,
     "retried_ok": 0
    },
@@ -1979,7 +1979,7 @@
    "若松10R": "19:09（締切19:25）",
    "下関10R": "19:09（締切19:36）"
   },
-  "requests": 1431,
+  "requests": 1433,
   "peak_per_min": 18,
   "max_requests_in_run": 28,
   "held": 12,
