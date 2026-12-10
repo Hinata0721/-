@@ -853,7 +853,8 @@ function whyHTML(r){
   const ax = x.axis, nm = (l, n) => `<span class="b b${esc(l)}">${esc(l)}</span>${n ? `<b>${esc(n)}</b>` : ''}`;
   const li = (c, t) => `<li class="${c}">${esc(t)}</li>`;
   const plus = ax.plus || [], minus = ax.minus || [];
-  const md = x.models, mdH = md && md.nn && md.gbm ? `<p class="mdl">2つのAIの1着確率：選手を覚えるAI <b>${pct(md.nn[ax.lane - 1], 0)}</b>・数字を比べるAI <b>${pct(md.gbm[ax.lane - 1], 0)}</b></p>` : '';
+  const md = x.models, L = ax.lane - 1;
+  const mdH = md && md.nn && md.gbm ? `<p class="mdl">1着確率の内訳：選手を覚えるAI <b>${pct(md.nn[L], 0)}</b>・数字を比べるAI <b>${pct(md.gbm[L], 0)}</b>${md.mix ? `→混ぜて <b>${pct(md.mix[L], 0)}</b>` : ''}${md.corrected && md.final ? `→展示・今節の機力・スタート・進入の補正後 <b>${pct(md.final[L], 0)}</b>` : ''}</p>` : '';
   const axH = `<h4>${bet ? '' : '参考予想の'}1着の本命${pre ? '（展示を使わない予想）' : ''}の根拠</h4><p class="ax">${nm(ax.lane, ax.name)}<b>1着確率 ${pct(ax.p)}</b><span class="p2">2番手は${esc(ax.second)}号艇 ${pct(ax.p2)}</span></p>${mdH}`
     + (plus.length || minus.length ? `<ul>${plus.map(t => li('up', t)).join('')}${minus.map(t => li('dn', '不安な点：' + t)).join('')}</ul>` : '');
   const pts = x.partners || [];
@@ -867,7 +868,7 @@ function whyHTML(r){
   const plH = x.plan && (x.plan.lines || []).length ? `<h4>${bet ? 'この' + C.N + '点にした理由' : '参考の' + C.N + '点'}</h4><ol class="pl">${x.plan.lines.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '';
   const dtH = dataHTML(x, ax.lane);
   const mix = x.why_src === 'mix';
-  const how2 = mix ? `<p class="note2">予想は2つのAI（選手ごとの走りを覚えるAIと、数字を比べるAI）の確率を半々に混ぜています。▲▼は、数字を比べるAIがその艇の1着確率を上げた・下げた主な項目です（大きい順）。選手を覚えるAIは中身を項目に分けられないため、1着確率だけ載せています。</p>` : how;
+  const how2 = mix ? `<p class="note2">予想は、2つのAI（選手ごとの走りを覚えるAIと、数字を比べるAI）の確率を半々に混ぜ、展示・今節の機力・スタート・進入の傾向で補正したものです。▲▼は、数字を比べるAIがその艇の1着確率を上げた・下げた主な項目です（大きい順）。選手を覚えるAIは中身を項目に分けられないため、1着確率だけ載せています。</p>` : how;
   const apH = tk && (axH + ptH) && !bet ? `<details class="ax2"><summary>参考予想の本命と相手の決め手（くわしく）</summary>${axH}${ptH}${how2}</details>` : axH + ptH + (bet ? how2 : '');
   const body = bet ? plH + apH + dtH + ckH + scH : ckH + scH + apH + (plH || dtH ? `<details class="ax2"><summary>参考の${C.N}点と6艇のデータ（くわしく）</summary>${plH}${dtH}</details>` : '');
   return `<div class="tc wy ${bet ? 'h' : 's'}" role="group" aria-label="${ttl}"><div class="g"><span>${ttl}</span></div><div class="wb"><p class="hd">${esc(x.head || '')}</p>${body}${info}${tk ? '' : how}</div></div>`;

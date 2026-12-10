@@ -286,6 +286,10 @@ def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, 
     ex["head"] = head
     if mixx and mixx.get("nn") is not None and mixx.get("gbm") is not None:
         ex["models"] = dict(nn=[round(float(x), 4) for x in mixx["nn"]], gbm=[round(float(x), 4) for x in mixx["gbm"]])
+        if mixx.get("base") is not None:
+            ex["models"]["mix"] = [round(float(x), 4) for x in mixx["base"]]
+            ex["models"]["final"] = [round(float(x), 4) for x in P]
+            ex["models"]["corrected"] = bool(mixx.get("corrected"))
     try:
         ex["plan"] = plan(item, P, C, combos, cfg, kind)
     except Exception as e_:
@@ -376,7 +380,8 @@ def plan(item, P, C, combos, cfg, kind):
     n = len(combos); tot = sum(pr.get(c, 0) for c in combos)
     lines = []
     bet = item.get("state") == "bet"
-    lines.append(f"モデルが出した3連単120通りの確率を高い順に並べ、上から{n}点を選んでいます（点数は毎回{n}点）。")
+    lines.append(f"モデルが出した3連単120通りの確率を高い順に並べ、上から{n}点を選んでいます（点数は毎回{n}点）。"
+                 + ("確率は、2つのAIを混ぜた確率に、展示・今節の機力・スタート・進入の傾向の補正をかけたものです。" if item.get("engine13") == "mix13" else ""))
     thr = cfg.get("thr")
     if thr is not None:
         lines.append(f"{n}点のどれかが来る確率は合わせて{_pct(tot, 1)}（これが自信度）。" +
