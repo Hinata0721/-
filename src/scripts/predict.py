@@ -283,6 +283,8 @@ def run(day=None, now=None):
     results = []
     preds = {}
     contribs = {}
+    mixx = {}        # 理由の表示用：混ぜた形の中の LightGBM の寄与と、2つのモデルの1着確率（予想・判定・金額には使わない）
+    kim_st = None    # 理由の表示用：選手のコース別の1着と決まり手
     old_preds = {}   # 混ぜた形が本番のとき：今までのモデル（LightGBM＋Plackett-Luce）の予想。裏で並べて記録する（2026-12-04）
     engines = {}     # レースごとに本番の予想に使った形（mix／lgb）
     rec_tr = None    # 3連単の改良形の並行記録（rec_v3）用の、今節の機力・進入の傾向
@@ -294,6 +296,11 @@ def run(day=None, now=None):
         dts = pd.Timestamp(day)
         kr, kb, br, bb = kr[kr.date < dts], kb[kb.date < dts], br[br.date < dts], bb[bb.date < dts]  # history strictly before the day
         kb_hist, bb_hist = kb, bb   # 混ぜた形の強さの点数（レーティング）用：その日より前の全レース
+        try:   # 理由の表示用（explain.py）：今日の選手のコース別の出走数と1着の決まり手。予想には使わない
+            kim_st = _EX.kimarite_stats(kr, kb, pd.to_numeric(bb_today.toban, errors="coerce").dropna().astype(int).unique().tolist())
+            _t("理由用の決まり手")
+        except Exception as e_:
+            print("WARN kimarite_stats", e_, flush=True)
         try:
             import rec_v3 as _R3
             _bi_today = {tuple(int(v) for v in k_.split("-")): v_.get("info") for k_, v_ in STATE["bi"].items() if v_.get("info")}
@@ -342,6 +349,18 @@ def run(day=None, now=None):
                         dfm_ = _MX.flags(_MX.add_rating_feats(part, rst))
                         Pm, Cm = _MX.predict(dfm_, _MIXM)
                         eng_ = "mix"
+                        # 理由の表示用（explain.py）：本番の確率を出したモデルの中身。失敗しても予想は続ける（ここでは確率は変えない）
+                        try:
+                            _pp = _MX.predict(dfm_, _MIXM, parts=True)[2]
+                            _fx = list(_MIXM["gb"][0]["fx"])
+                            _shs = [np.asarray(g_["win"].predict(dfm_[_fx], pred_contrib=True)) for g_ in _MIXM["gb"] if list(g_["fx"]) == _fx]
+                            _msh = np.mean(_shs, 0).reshape(-1, 6, len(_fx) + 1)
+                            for _n in range(len(dfm_) // 6):
+                                _gg = dfm_.iloc[_n * 6:(_n + 1) * 6]
+                                mixx[(int(_gg.jcd.iloc[0]), int(_gg.rno.iloc[0]))] = dict(sh=_msh[_n], fs=_fx, g=_gg, nn=_pp["Wn"][_n], gbm=_pp["Wg"][_n])
+                            _t("理由用の寄与（混ぜた形）")
+                        except Exception as e_:
+                            print("WARN mix contrib", e_, flush=True)
                         # ⑧ PCで作った2つの形の並行記録（表示・購入・本番の判定には使わない。2026-12-07 ユーザーの依頼「両方記録して」。lab/README.md）
                         # ① 3連単・買い目の数をレースごとに変える形 ② 単勝1点＋2連複2点以内。モデルは12/6までで学習し2週間固定。オッズは使わない
                         try:
@@ -844,7 +863,8 @@ def run(day=None, now=None):
         try:
             sh_, fs_e = contribs.get(key, (None, FEATS))
             item["explain"] = _EX.build(item, P, C, preds[key][2], sh_, fs_e, [t["combo"] for t in tickets], pkind, S2CFG, CFG,
-                                        near_min=NEAR_MIN, venue=item["venue"], rl=rl)
+                                        near_min=NEAR_MIN, venue=item["venue"], rl=rl,
+                                        mixx=mixx.get(key) if engines.get(key) == "mix" else None, kim=kim_st)
         except Exception as e_:
             print("WARN explain", key, e_)
         results.append(item)
