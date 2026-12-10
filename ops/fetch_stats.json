@@ -1836,9 +1836,9 @@
   "refused_runs": 13
  },
  "2026-12-10": {
-  "runs": 161,
-  "pages": 1507,
-  "ok_first": 1463,
+  "runs": 162,
+  "pages": 1509,
+  "ok_first": 1465,
   "ok_after_retry": 0,
   "failed": 44,
   "by_kind": {
@@ -1853,12 +1853,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 650,
+    "pages": 651,
     "failed": 39,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 270,
+    "pages": 271,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1993,7 +1993,7 @@
    "下関11R": "19:50（締切20:07）",
    "蒲郡11R": "19:50（締切20:16）"
   },
-  "requests": 1493,
+  "requests": 1495,
   "peak_per_min": 18,
   "max_requests_in_run": 28,
   "held": 14,
