@@ -523,7 +523,7 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None, kim=None
     wk = weak(axis)
     if wk:
         t.append(f"不安な点：{wk}。")
-    if c1 == 1 and vtr["v_c1_90"] is not None:
+    if c1 == 1 and vtr["v_c1_90"] is not None and not any("1コース1着率" in e for e in ev):
         t.append(f"{venue}の1コースの1着率は直近90日で{_pct(vtr['v_c1_90'])}。")
     # 崩れるなら：1着確率で本命の次の2艇（5%以上）
     chs = [l for l in order[1:3] if P[l - 1] >= 0.05]
@@ -608,4 +608,14 @@ def tenkai(item, P, C, g, contrib, feats, combos, kind, venue, rl=None, kim=None
         lead = f"{axis}号艇（{_pct(P[axis - 1])}）と{l2}号艇（{_pct(P[l2 - 1])}）の1着争いで、本命を絞り切れない展開。"
     tbl = [dict(lane=l, name=names.get(l), p1=round(float(M[0][l - 1]), 4), p2=round(float(M[1][l - 1]), 4),
                 p3=round(float(M[2][l - 1]), 4)) for l in range(1, 7)]
+    # 同じ説明書き（何から計算した点数か）は最初の1回だけ残す
+    for note in ("（過去の全レースの着順から計算）", "（直近の着順ほど重く計算）"):
+        seen = False
+        for st_ in steps:
+            t_ = st_.get("text") or ""
+            if note not in t_: continue
+            if seen: st_["text"] = t_.replace(note, "")
+            else:
+                i_ = t_.index(note) + len(note)
+                st_["text"] = t_[:i_] + t_[i_:].replace(note, ""); seen = True
     return dict(lead=lead, steps=steps, table=tbl, line=list(combos[:3]))
