@@ -862,9 +862,13 @@ def run(day=None, now=None):
         # 予想・見送りの理由（判断に使った数字だけから作る。explain.py）
         try:
             sh_, fs_e = contribs.get(key, (None, FEATS))
-            item["explain"] = _EX.build(item, P, C, preds[key][2], sh_, fs_e, [t["combo"] for t in tickets], pkind, S2CFG, CFG,
+            # 理由は買い目を選んだ確率（CS：混ぜた形に今節・展示・スタートの補正をかけたもの）で書く。1着確率もその確率から
+            _CSx = np.asarray(CS, float); _P1 = _EX._marg(_CSx)[0] if item.get("engine13") == "mix13" else P
+            _mx = mixx.get(key) if engines.get(key) == "mix" else None
+            if _mx is not None: _mx = dict(_mx, base=P, corrected=item.get("engine13") == "mix13")
+            item["explain"] = _EX.build(item, _P1, _CSx, preds[key][2], sh_, fs_e, [t["combo"] for t in tickets], pkind, S2CFG, CFG,
                                         near_min=NEAR_MIN, venue=item["venue"], rl=rl,
-                                        mixx=mixx.get(key) if engines.get(key) == "mix" else None, kim=kim_st)
+                                        mixx=_mx, kim=kim_st)
         except Exception as e_:
             print("WARN explain", key, e_)
         results.append(item)
