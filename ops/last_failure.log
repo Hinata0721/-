@@ -1,20 +1,20 @@
-2026-12-11 00:53 step=予想の更新（refresh.sh）
-https://github.com/Hinata0721/-/actions/runs/48584977255
+2026-12-11 00:59 step=予想の更新（refresh.sh）
+https://github.com/Hinata0721/-/actions/runs/48586438270
 
-refresh start 2026-12-11 00:51:04
+refresh start 2026-12-11 00:57:10
 {}
 [bi] 直前情報 取得 0R（そろった 0R）・前回の結果を使用 0R・取れない 0R
 [time]    0.0s 直前情報 0R
-[time]    1.0s 過去データ読み込み
-[time]    1.2s 理由用の決まり手
-[time]    3.7s 改良形の記録用の特徴
-[time]    3.9s 連鎖モデルの記録用の特徴
-[time]    9.1s 特徴量の計算
-[time]   11.4s モデル 156R（展示なしの予想 156R）
-[time]   11.6s オッズ・出走表 0R/0R
-2026-12-11T00:52:23.785944+09:00 Counter({'skip': 156})
+[time]    0.7s 過去データ読み込み
+[time]    0.9s 理由用の決まり手
+[time]    2.8s 改良形の記録用の特徴
+[time]    3.0s 連鎖モデルの記録用の特徴
+[time]    7.7s 特徴量の計算
+[time]    9.8s モデル 156R（展示なしの予想 156R）
+[time]    9.9s オッズ・出走表 0R/0R
+2026-12-11T00:58:11.673541+09:00 Counter({'skip': 156})
 [fetch] この回 0ページ・公式へのアクセス 0件（1分あたり最大 0件）・失敗 0・取り直して取得 0
-[time]   23.2s 完了
+[time]   21.2s 完了
 live_video: 前回の結果を使う 00:06
 00:06 True {'戸田': 'wAGfP_lEwBQ', '尼崎': '0Ogi9NiiM5k', '蒲郡': 'btBbUiZPfek'}
 orig_tenji: 0ページ取得、0レース記録（今日の記録 0レース）
@@ -31,14 +31,14 @@ orig_tenji: 0ページ取得、0レース記録（今日の記録 0レース）
 big {"races": 0, "hits": 0, "inv": 0.0, "ret": 0.0, "hit": null, "roi": null} pending 0
 daily2 {"races": 5, "hits": 4, "inv": 1000.0, "ret": 1910.0, "hit": 0.8, "roi": 1.91} pending 0
 miss_analysis {'bet': (129, 16), 'skip': (1129, 487)}
-ok 3054276
-nightly: skip 夜の回ではない（開始 00:50）
+ok 3054269
+nightly: skip 夜の回ではない（開始 00:56）
 page_weight index.html#today       部品 112918 高さ 1110px 最大の枠 0px メモリ 5.82MB
 page_weight index.html#races       部品 112918 高さ 12781px 最大の枠 2319px メモリ 5.54MB
 page_weight index.html#races/skip  部品 10424 高さ 2925px 最大の枠 2194px メモリ 5.63MB
-page_weight index.html#record      部品 112918 高さ 10470px 最大の枠 6086px メモリ 5.82MB
+page_weight index.html#record      部品 112918 高さ 10470px 最大の枠 6086px メモリ 5.83MB
 page_weight index.html#video       部品 112918 高さ 3042px 最大の枠 0px メモリ 5.82MB
-page_weight index.html#settings    部品 112918 高さ 1051px 最大の枠 0px メモリ 5.82MB
+page_weight index.html#settings    部品 112918 高さ 1051px 最大の枠 0px メモリ 5.83MB
 page_weight index.html#history     部品 112918 高さ 13347px 最大の枠 4348px メモリ 5.83MB
 page_weight index.html#guide       部品 112918 高さ 3875px 最大の枠 0px メモリ 5.83MB
 page_weight faq.html               部品 218 高さ 2380px 最大の枠 308px メモリ 0.53MB
