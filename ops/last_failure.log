@@ -1,36 +1,34 @@
-2026-12-11 09:54 step=予想の更新（refresh.sh）
-https://github.com/Hinata0721/-/actions/runs/48685211444
+2026-12-11 09:59 step=予想の更新（refresh.sh）
+https://github.com/Hinata0721/-/actions/runs/48685946087
 
-refresh start 2026-12-11 09:51:54
+refresh start 2026-12-11 09:57:03
 {}
-[fetch-slow] beforeinfo jcd=10 R4 12s
-[fetch-slow] beforeinfo jcd=17 R1 16s
-[bi] 直前情報 取得 4R（そろった 1R）・前回の結果を使用 1R・取れない 0R
-[time]   20.5s 直前情報 5R
-[time]   21.2s 過去データ読み込み
-[time]   21.4s 理由用の決まり手
-[time]   23.1s 改良形の記録用の特徴
-[time]   23.3s 連鎖モデルの記録用の特徴
-[time]   28.0s 特徴量の計算
-[time]   31.0s 理由用の寄与（混ぜた形）
-[time]   32.0s PCの形 2R
-[time]   32.0s 混ぜた形 2R（mix）
-[fetch-slow] pointrank jcd=11 R0 12s
-[time]   33.6s モデル 147R（展示なしの予想 145R）
-[time]   43.2s オッズ・出走表 1R/6R
-snapshot 1R → /home/runner/work/-/-/snapshots/2026/12/20261211.jsonl.gz
-2026-12-11T09:52:49.207412+09:00 Counter({'skip': 146, 'closed': 9, 'bet': 1})
-[fetch] この回 7ページ・公式へのアクセス 7件（1分あたり最大 7件）・失敗 0・取り直して取得 0
-[time]   51.8s 完了
-live_video: 前回の結果を使う 08:55
-08:55 True {'戸田': 'wAGfP_lEwBQ', '尼崎': '0Ogi9NiiM5k', '蒲郡': 'btBbUiZPfek'}
+[fetch-slow] beforeinfo jcd=10 R4 14s
+[fetch-slow] beforeinfo jcd=17 R1 15s
+[bi] 直前情報 取得 6R（そろった 2R）・前回の結果を使用 0R・取れない 0R
+[time]   25.0s 直前情報 6R
+[time]   25.7s 過去データ読み込み
+[time]   25.9s 理由用の決まり手
+[time]   27.9s 改良形の記録用の特徴
+[time]   28.1s 連鎖モデルの記録用の特徴
+[time]   33.1s 特徴量の計算
+[time]   36.3s 理由用の寄与（混ぜた形）
+[time]   37.4s PCの形 2R
+[time]   37.4s 混ぜた形 2R（mix）
+[fetch-slow] racelist jcd=9 R1 14s
+[time]   39.3s モデル 146R（展示なしの予想 144R）
+[time]   64.7s オッズ・出走表 2R/8R
+snapshot 2R → /home/runner/work/-/-/snapshots/2026/12/20261211.jsonl.gz
+2026-12-11T09:58:04.185972+09:00 Counter({'skip': 146, 'closed': 10})
+[fetch] この回 16ページ・公式へのアクセス 16件（1分あたり最大 16件）・失敗 0・取り直して取得 0
+[time]   74.7s 完了
+09:59 True {'戸田': 'wAGfP_lEwBQ', '尼崎': '0Ogi9NiiM5k', '蒲郡': 'btBbUiZPfek'}
 orig_tenji: 0ページ取得、0レース記録（今日の記録 0レース）
-day_results: 結果ページを 1 件見た
-{'n': 132, 'k': 115, 'hit': 0.8712121212121212, 'roi': 0.8303476723629936, 'roi_stake': 0.8794680149483403, 'inv_stake': 454900, 'misses': {'軸艇が1着を逃した': 13, '3着が買い目外': 3, '2着が買い目外': 1}, 'skip_analysis': {'直前情報の条件（進入・部品交換・風・場の成績）': {'races': 40, 'would_hit': 19, 'correct_skip': 21, 'would_hit_rate': 0.475, 'would_roi_equal': 0.5895061728395061, 'big_missed': 3}, '自信度不足（基準より3ポイント以上低い）': {'races': 803, 'would_hit': 455, 'correct_skip': 348, 'would_hit_rate': 0.5666251556662516, 'would_roi_equal': 0.7919965075669383, 'big_missed': 97}, 'レース選びの点数が基準に届かない': {'races': 170, 'would_hit': 88, 'correct_skip': 82, 'would_hit_rate': 0.5176470588235295, 'would_roi_equal': 0.6763235294117647, 'big_missed': 17}, 'データ不足': {'races': 10, 'would_hit': 6, 'correct_skip': 4, 'would_hit_rate': 0.6, 'would_roi_equal': 0.5608333333333333, 'big_missed': 0}, '取得失敗のまま締切（展示なしの予想）': {'races': 3, 'would_hit': 2, 'correct_skip': 1, 'would_hit_rate': 0.6666666666666666, 'would_roi_equal': 0.31351351351351353, 'big_missed': 0}, '自信度不足（基準まで3ポイント以内）': {'races': 85, 'would_hit': 62, 'correct_skip': 23, 'would_hit_rate': 0.7294117647058823, 'would_roi_equal': 0.7997275204359673, 'big_missed': 9}, '展示が出ないまま締切（展示なしの予想）': {'races': 24, 'would_hit': 14, 'correct_skip': 10, 'would_hit_rate': 0.5833333333333334, 'would_roi_equal': 0.44415584415584414, 'big_missed': 0}}, 'top_payout_misses': [{'day': '2026-12-07', 'venue': '宮島', 'rno': 5, 'result': '2-4-5', 'pay': 114750}, {'day': '2026-12-10', 'venue': '三国', 'rno': 12, 'result': '4-2-6', 'pay': 102190}, {'day': '2026-12-03', 'venue': '唐津', 'rno': 7, 'result': '3-2-5', 'pay': 72010}, {'day': '2026-12-06', 'venue': '福岡', 'rno': 1, 'result': '6-2-3', 'pay': 30420}, {'day': '2026-12-05', 'venue': 'びわこ', 'rno': 10, 'result': '3-4-2', 'pay': 20930}, {'day': '2026-12-07', 'venue': '宮島', 'rno': 1, 'result': '1-6-2', 'pay': 20070}, {'day': '2026-12-05', 'venue': '唐津', 'rno': 2, 'result': '2-4-3', 'pay': 14270}, {'day': '2026-12-09', 'venue': '蒲郡', 'rno': 9, 'result': '2-5-3', 'pay': 13510}, {'day': '2026-12-11', 'venue': '唐津', 'rno': 3, 'result': '1-4-5', 'pay': 10220}, {'day': '2026-12-07', 'venue': '徳山', 'rno': 11, 'result': '3-1-5', 'pay': 8760}], 'by_conf': {'72〜75%': {'n': 36, 'hit': 0.8055555555555556, 'roi': 0.6790393013100436}, '75%以上': {'n': 96, 'hit': 0.8958333333333334, 'roi': 0.8862792574656981}}, 'skipped': 1141, 'skip_pred': {'n': 1135, 'k': 646, 'hit': 0.5691629955947136, 'roi_equal': 0.7587708333333333, 'misses': {'軸艇が1着を逃した': 381, '2着が買い目外': 46, '3着が買い目外': 62}, 'pending': 6, 'note': '見送ったレースにも12点の参考予想を立てて記録（おすすめではない）。均等100円で計算。おすすめの成績には含めない。再学習には使っていない'}, 'pick': {'n': 11, 'hit': 0.9090909090909091, 'roi': 0.8094202898550724}, 'by_venue': {'多摩川': {'n': 7, 'hit': 1.0, 'roi': 1.0280898876404494}, '下関': {'n': 8, 'hit': 1.0, 'roi': 0.6592233009708738}, '浜名湖': {'n': 2, 'hit': 1.0, 'roi': 0.6833333333333333}, '若松': {'n': 4, 'hit': 1.0, 'roi': 0.788}, '唐津': {'n': 6, 'hit': 0.5, 'roi': 0.22432432432432434}, '住之江': {'n': 3, 'hit': 1.0, 'roi': 0.8794871794871795}, '宮島': {'n': 11, 'hit': 0.8181818181818182, 'roi': 0.5091549295774648}, '芦屋': {'n': 7, 'hit': 1.0, 'roi': 1.013953488372093}, '福岡': {'n': 11, 'hit': 0.9090909090909091, 'roi': 1.1921985815602838}, '大村': {'n': 5, 'hit': 0.8, 'roi': 0.7153846153846154}, '常滑': {'n': 13, 'hit': 0.7692307692307693, 'roi': 0.6266272189349112}, 'びわこ': {'n': 4, 'hit': 0.75, 'roi': 0.47115384615384615}, '丸亀': {'n': 11, 'hit': 0.9090909090909091, 'roi': 1.1825174825174825}, '徳山': {'n': 9, 'hit': 0.7777777777777778, 'roi': 0.7230769230769231}, '戸田': {'n': 1, 'hit': 1.0, 'roi': 0.5076923076923077}, '江戸川': {'n': 1, 'hit': 1.0, 'roi': 0.47692307692307695}, '蒲郡': {'n': 5, 'hit': 0.8, 'roi': 0.4523076923076923}, '三国': {'n': 9, 'hit': 0.8888888888888888, 'roi': 1.1162393162393163}, '尼崎': {'n': 12, 'hit': 0.9166666666666666, 'roi': 0.9570512820512821}, '津': {'n': 2, 'hit': 1.0, 'roi': 2.2153846153846155}, '児島': {'n': 1, 'hit': 1.0, 'roi': 0.3923076923076923}}}
-{"updated": "2026-12-11", "records": 7896, "races_settled": 1211, "races_pending": 16, "days": 9, "current": {"races": 128, "hits": 112, "inv": 466100.0, "ret": 421730.0, "hit": 0.875, "roi": 0.9048058356575842, "per_day": 14.222222222222221}, "select2": {"races": 49, "hits": 40, "inv": 122300.0, "ret": 101140.0, "hit": 0.8163265306122449, "roi": 0.826982829108749, "per_day": 5.444444444444445}, "judge_dates": ["2027-03-31", "2027-06-30"], "min_n": 300, "verdict": "判定前（判定日 2027-03-31、今49R）", "note": "レース選びの二段目の並行記録。2026-12-02 にユーザーの選択で本番のおすすめに切り替えたため、それ以降は「current」と同じになる。2026-12-04 からは本番が混ぜた形になり、select2 側は今までのモデルの12点・配分で数える。各レースの締切前の最後の記録で比べる"}
-{"updated": "2026-12-11", "records": 3275, "races_settled": 1027, "races_pending": 12, "days": 8, "current": {"races": 124, "hits": 109, "inv": 456000.0, "ret": 414010.0, "hit": 0.8790322580645161, "roi": 0.9079166666666667, "per_day": 15.5}, "market15": {"races": 62, "hits": 52, "inv": 152000.0, "ret": 123510.0, "hit": 0.8387096774193549, "roi": 0.8125657894736842, "per_day": 7.75}, "note": "オッズで選ぶ形（1日約15Rの見込み）の並行記録。表示・購入には使わない。各レースの締切前の最後の記録で数える"}
+{'n': 132, 'k': 115, 'hit': 0.8712121212121212, 'roi': 0.8303476723629936, 'roi_stake': 0.8794680149483403, 'inv_stake': 454900, 'misses': {'軸艇が1着を逃した': 13, '3着が買い目外': 3, '2着が買い目外': 1}, 'skip_analysis': {'直前情報の条件（進入・部品交換・風・場の成績）': {'races': 40, 'would_hit': 19, 'correct_skip': 21, 'would_hit_rate': 0.475, 'would_roi_equal': 0.5895061728395061, 'big_missed': 3}, '自信度不足（基準より3ポイント以上低い）': {'races': 803, 'would_hit': 455, 'correct_skip': 348, 'would_hit_rate': 0.5666251556662516, 'would_roi_equal': 0.7919965075669383, 'big_missed': 97}, 'レース選びの点数が基準に届かない': {'races': 170, 'would_hit': 88, 'correct_skip': 82, 'would_hit_rate': 0.5176470588235295, 'would_roi_equal': 0.6763235294117647, 'big_missed': 17}, 'データ不足': {'races': 10, 'would_hit': 6, 'correct_skip': 4, 'would_hit_rate': 0.6, 'would_roi_equal': 0.5608333333333333, 'big_missed': 0}, '取得失敗のまま締切（展示なしの予想）': {'races': 3, 'would_hit': 2, 'correct_skip': 1, 'would_hit_rate': 0.6666666666666666, 'would_roi_equal': 0.31351351351351353, 'big_missed': 0}, '自信度不足（基準まで3ポイント以内）': {'races': 85, 'would_hit': 62, 'correct_skip': 23, 'would_hit_rate': 0.7294117647058823, 'would_roi_equal': 0.7997275204359673, 'big_missed': 9}, '展示が出ないまま締切（展示なしの予想）': {'races': 24, 'would_hit': 14, 'correct_skip': 10, 'would_hit_rate': 0.5833333333333334, 'would_roi_equal': 0.44415584415584414, 'big_missed': 0}}, 'top_payout_misses': [{'day': '2026-12-07', 'venue': '宮島', 'rno': 5, 'result': '2-4-5', 'pay': 114750}, {'day': '2026-12-10', 'venue': '三国', 'rno': 12, 'result': '4-2-6', 'pay': 102190}, {'day': '2026-12-03', 'venue': '唐津', 'rno': 7, 'result': '3-2-5', 'pay': 72010}, {'day': '2026-12-06', 'venue': '福岡', 'rno': 1, 'result': '6-2-3', 'pay': 30420}, {'day': '2026-12-05', 'venue': 'びわこ', 'rno': 10, 'result': '3-4-2', 'pay': 20930}, {'day': '2026-12-07', 'venue': '宮島', 'rno': 1, 'result': '1-6-2', 'pay': 20070}, {'day': '2026-12-05', 'venue': '唐津', 'rno': 2, 'result': '2-4-3', 'pay': 14270}, {'day': '2026-12-09', 'venue': '蒲郡', 'rno': 9, 'result': '2-5-3', 'pay': 13510}, {'day': '2026-12-11', 'venue': '唐津', 'rno': 3, 'result': '1-4-5', 'pay': 10220}, {'day': '2026-12-07', 'venue': '徳山', 'rno': 11, 'result': '3-1-5', 'pay': 8760}], 'by_conf': {'72〜75%': {'n': 36, 'hit': 0.8055555555555556, 'roi': 0.6790393013100436}, '75%以上': {'n': 96, 'hit': 0.8958333333333334, 'roi': 0.8862792574656981}}, 'skipped': 1145, 'skip_pred': {'n': 1135, 'k': 646, 'hit': 0.5691629955947136, 'roi_equal': 0.7587708333333333, 'misses': {'軸艇が1着を逃した': 381, '2着が買い目外': 46, '3着が買い目外': 62}, 'pending': 10, 'note': '見送ったレースにも12点の参考予想を立てて記録（おすすめではない）。均等100円で計算。おすすめの成績には含めない。再学習には使っていない'}, 'pick': {'n': 11, 'hit': 0.9090909090909091, 'roi': 0.8094202898550724}, 'by_venue': {'多摩川': {'n': 7, 'hit': 1.0, 'roi': 1.0280898876404494}, '下関': {'n': 8, 'hit': 1.0, 'roi': 0.6592233009708738}, '浜名湖': {'n': 2, 'hit': 1.0, 'roi': 0.6833333333333333}, '若松': {'n': 4, 'hit': 1.0, 'roi': 0.788}, '唐津': {'n': 6, 'hit': 0.5, 'roi': 0.22432432432432434}, '住之江': {'n': 3, 'hit': 1.0, 'roi': 0.8794871794871795}, '宮島': {'n': 11, 'hit': 0.8181818181818182, 'roi': 0.5091549295774648}, '芦屋': {'n': 7, 'hit': 1.0, 'roi': 1.013953488372093}, '福岡': {'n': 11, 'hit': 0.9090909090909091, 'roi': 1.1921985815602838}, '大村': {'n': 5, 'hit': 0.8, 'roi': 0.7153846153846154}, '常滑': {'n': 13, 'hit': 0.7692307692307693, 'roi': 0.6266272189349112}, 'びわこ': {'n': 4, 'hit': 0.75, 'roi': 0.47115384615384615}, '丸亀': {'n': 11, 'hit': 0.9090909090909091, 'roi': 1.1825174825174825}, '徳山': {'n': 9, 'hit': 0.7777777777777778, 'roi': 0.7230769230769231}, '戸田': {'n': 1, 'hit': 1.0, 'roi': 0.5076923076923077}, '江戸川': {'n': 1, 'hit': 1.0, 'roi': 0.47692307692307695}, '蒲郡': {'n': 5, 'hit': 0.8, 'roi': 0.4523076923076923}, '三国': {'n': 9, 'hit': 0.8888888888888888, 'roi': 1.1162393162393163}, '尼崎': {'n': 12, 'hit': 0.9166666666666666, 'roi': 0.9570512820512821}, '津': {'n': 2, 'hit': 1.0, 'roi': 2.2153846153846155}, '児島': {'n': 1, 'hit': 1.0, 'roi': 0.3923076923076923}}}
+{"updated": "2026-12-11", "records": 7904, "races_settled": 1211, "races_pending": 19, "days": 9, "current": {"races": 128, "hits": 112, "inv": 466100.0, "ret": 421730.0, "hit": 0.875, "roi": 0.9048058356575842, "per_day": 14.222222222222221}, "select2": {"races": 49, "hits": 40, "inv": 122300.0, "ret": 101140.0, "hit": 0.8163265306122449, "roi": 0.826982829108749, "per_day": 5.444444444444445}, "judge_dates": ["2027-03-31", "2027-06-30"], "min_n": 300, "verdict": "判定前（判定日 2027-03-31、今49R）", "note": "レース選びの二段目の並行記録。2026-12-02 にユーザーの選択で本番のおすすめに切り替えたため、それ以降は「current」と同じになる。2026-12-04 からは本番が混ぜた形になり、select2 側は今までのモデルの12点・配分で数える。各レースの締切前の最後の記録で比べる"}
+{"updated": "2026-12-11", "records": 3277, "races_settled": 1027, "races_pending": 13, "days": 8, "current": {"races": 124, "hits": 109, "inv": 456000.0, "ret": 414010.0, "hit": 0.8790322580645161, "roi": 0.9079166666666667, "per_day": 15.5}, "market15": {"races": 62, "hits": 52, "inv": 152000.0, "ret": 123510.0, "hit": 0.8387096774193549, "roi": 0.8125657894736842, "per_day": 7.75}, "note": "オッズで選ぶ形（1日約15Rの見込み）の並行記録。表示・購入には使わない。各レースの締切前の最後の記録で数える"}
 {"updated": "2026-12-11", "threshold": 0.75, "races_pending": 1, "days": 9, "tansho75": {"races": 180, "hits": 148, "inv": 18000.0, "ret": 17470.0, "hit": 0.8222222222222222, "roi": 0.9705555555555555, "per_day": 20.0}, "note": "単勝1点（モデルの1着確率0.75以上の艇）の並行記録。表示・購入には使わない。各レースの締切前の最後の記録で数える"}
-{"updated": "2026-12-11", "days": 8, "races_pending": 1, "current13": {"races": 113, "hits": 97, "inv": 432100.0, "ret": 383630.0, "inv_flat": 146900.0, "ret_flat": 124470.0, "hit": 0.8584070796460177, "roi": 0.8878268919231659, "roi_flat": 0.8473110959836624, "per_day": 14.125}, "prev12": {"races": 87, "hits": 77, "inv": 214200.0, "ret": 200500.0, "inv_flat": 104400.0, "ret_flat": 96420.0, "hit": 0.8850574712643678, "roi": 0.9360410830999066, "roi_flat": 0.9235632183908046, "per_day": 10.875}, "overlap": {"races": 85, "cur_only": 28, "prev_only": 2}, "note": "今の本番（13点・確率の2乗に比例・3,600円）と、12/4夕方までの形（12点・払戻をそろえる・2,400円）の同じレースでの比較。回収率は実際の金額で計算（roi_flat は1点100円ずつの場合）。締切前の最後の記録で数える"}
+{"updated": "2026-12-11", "days": 8, "races_pending": 0, "current13": {"races": 113, "hits": 97, "inv": 432100.0, "ret": 383630.0, "inv_flat": 146900.0, "ret_flat": 124470.0, "hit": 0.8584070796460177, "roi": 0.8878268919231659, "roi_flat": 0.8473110959836624, "per_day": 14.125}, "prev12": {"races": 87, "hits": 77, "inv": 214200.0, "ret": 200500.0, "inv_flat": 104400.0, "ret_flat": 96420.0, "hit": 0.8850574712643678, "roi": 0.9360410830999066, "roi_flat": 0.9235632183908046, "per_day": 10.875}, "overlap": {"races": 85, "cur_only": 28, "prev_only": 2}, "note": "今の本番（13点・確率の2乗に比例・3,600円）と、12/4夕方までの形（12点・払戻をそろえる・2,400円）の同じレースでの比較。回収率は実際の金額で計算（roi_flat は1点100円ずつの場合）。締切前の最後の記録で数える"}
 {"updated": "2026-12-11", "days": 5, "races_pending": 1, "current13": {"races": 71, "hits": 62, "inv": 267600.0, "ret": 239700.0, "inv_flat": 92300.0, "ret_flat": 83070.0, "hit": 0.8732394366197183, "roi": 0.8957399103139013, "roi_flat": 0.9, "per_day": 14.2}, "rec_v3": {"races": 73, "hits": 62, "inv": 328500.0, "ret": 313740.0, "inv_flat": 94900.0, "ret_flat": 81750.0, "hit": 0.8493150684931506, "roi": 0.955068493150685, "roi_flat": 0.8614330874604847, "per_day": 14.6}, "overlap": {"both": 68, "current_only": 3, "rec_v3_only": 5}, "note": "今の本番（13点・確率の2乗に比例・3,600円）と、改良形（補正した上位13点・確率の5乗に比例・3,600円）の同じ期間での比較。回収率は実際の金額で計算（roi_flat は1点100円ずつの場合）。締切前の最後の記録で数える。予想は学習に使わない"}
 {"updated": "2026-12-11", "days": 5, "current13": {"races": 65, "hits": 57, "inv": 243700.0, "ret": 215400.0, "inv_flat": 84500.0, "ret_flat": 77460.0, "plus": 23, "hit": 0.8769230769230769, "roi": 0.8838736151005334, "roi_flat": 0.9166863905325444, "per_day": 13.0, "plus_rate": 0.35384615384615387}, "form1_3t_var": {"races": 89, "hits": 74, "inv": 354000.0, "ret": 312230.0, "inv_flat": 118400.0, "ret_flat": 96690.0, "plus": 45, "hit": 0.8314606741573034, "roi": 0.8820056497175142, "roi_flat": 0.8166385135135135, "per_day": 17.8, "plus_rate": 0.5056179775280899}, "form2_win_qui": {"races": 78, "hits": 67, "inv": 69800.0, "ret": 63550.0, "inv_flat": 23000.0, "ret_flat": 19990.0, "plus": 42, "hit": 0.8589743589743589, "roi": 0.910458452722063, "roi_flat": 0.8691304347826087, "per_day": 15.6, "plus_rate": 0.5384615384615384}, "pending": {"form1": 1, "form2": 4}, "note": "PCで作った2つの形（①3連単・買い目の数を変える ②単勝1点＋2連複2点以内）と今の本番の同じ期間での比較。回収率は記録した金額で計算（roi_flat は1点100円ずつ）。②の結果は翌日の競走成績で数える。予想は学習に使わない"}
 {"updated": "2026-12-11", "days": 5, "races_pending": 0, "ana40": {"races": 45, "hits": 3, "inv": 13500.0, "ret": 12990.0, "hits_40x": 1, "hit": 0.06666666666666667, "roi": 0.9622222222222222, "per_day": 9.0, "avg_hit_pay": 4330.0}, "current13": {"races": 55, "hits": 50, "inv": 203800.0, "ret": 182920.0, "hits_40x": 2, "hit": 0.9090909090909091, "roi": 0.8975466143277723, "per_day": 11.0, "avg_hit_pay": 1372.4}, "ana8_skip": {"races": 362, "hits": 62, "inv": 289600.0, "ret": 187570.0, "hits_40x": 11, "hit": 0.1712707182320442, "roi": 0.6476864640883978, "per_day": 72.4, "avg_hit_pay": 3025.3225806451615}, "note": "40倍狙い3点（1号艇が負ける確率0.7以上のレースで、1号艇以外が1着・確率0.2〜1.5%の目を3点、各100円）と、今の本番（13点・実際の金額）、見送りレースの穴の参考の目（8点・各100円）の同じ期間での比較。hits_40x は払戻4,000円以上の当たりの数。締切前の最後の記録で数える。予想は学習に使わない"}
@@ -39,25 +37,25 @@ day_results: 結果ページを 1 件見た
 big {"races": 0, "hits": 0, "inv": 0.0, "ret": 0.0, "hit": null, "roi": null} pending 0
 daily2 {"races": 5, "hits": 4, "inv": 1000.0, "ret": 1910.0, "hit": 0.8, "roi": 1.91} pending 0
 miss_analysis {'bet': (132, 17), 'skip': (1135, 489)}
-ok 2514691
-nightly: skip 夜の回ではない（開始 09:51）
-page_weight index.html#today       部品 103224 高さ 2274px 最大の枠 2153px メモリ 5.1MB
-page_weight index.html#races       部品 103224 高さ 12037px 最大の枠 2319px メモリ 4.83MB
-page_weight index.html#races/skip  部品 7945 高さ 2898px 最大の枠 2257px メモリ 27.18MB
-page_weight index.html#record      部品 103224 高さ 10470px 最大の枠 6086px メモリ 5.1MB
-page_weight index.html#video       部品 103224 高さ 3042px 最大の枠 0px メモリ 5.09MB
-page_weight index.html#settings    部品 103224 高さ 1051px 最大の枠 0px メモリ 4.83MB
-page_weight index.html#history     部品 103224 高さ 8407px 最大の枠 2644px メモリ 5.1MB
-page_weight index.html#guide       部品 103224 高さ 3875px 最大の枠 0px メモリ 5.1MB
+ok 2512305
+nightly: skip 夜の回ではない（開始 09:56）
+page_weight index.html#today       部品 103930 高さ 1110px 最大の枠 0px メモリ 5.02MB
+page_weight index.html#races       部品 103930 高さ 11838px 最大の枠 2340px メモリ 4.76MB
+page_weight index.html#races/skip  部品 9300 高さ 2758px 最大の枠 2319px メモリ 4.72MB
+page_weight index.html#record      部品 103930 高さ 10470px 最大の枠 6086px メモリ 5.02MB
+page_weight index.html#video       部品 103930 高さ 3042px 最大の枠 0px メモリ 5.02MB
+page_weight index.html#settings    部品 103930 高さ 1051px 最大の枠 0px メモリ 5.02MB
+page_weight index.html#history     部品 103930 高さ 8507px 最大の枠 2644px メモリ 5.02MB
+page_weight index.html#guide       部品 103930 高さ 3875px 最大の枠 0px メモリ 5.02MB
 page_weight faq.html               部品 218 高さ 2380px 最大の枠 308px メモリ 0.53MB
 page_weight terms.html             部品 219 高さ 8731px 最大の枠 0px メモリ 0.52MB
-WARN page_weight 目安超え: index.html: htmlMB 3.47MB > 目安 2.5MB
-ERROR page_weight 上限超え: index.html#today: elements 103224 > 上限 15000
-ERROR page_weight 上限超え: index.html#races: elements 103224 > 上限 15000
-ERROR page_weight 上限超え: index.html#record: elements 103224 > 上限 15000
-ERROR page_weight 上限超え: index.html#video: elements 103224 > 上限 15000
-ERROR page_weight 上限超え: index.html#settings: elements 103224 > 上限 15000
-ERROR page_weight 上限超え: index.html#history: elements 103224 > 上限 15000
-ERROR page_weight 上限超え: index.html#guide: elements 103224 > 上限 15000
+WARN page_weight 目安超え: index.html: htmlMB 3.46MB > 目安 2.5MB
+ERROR page_weight 上限超え: index.html#today: elements 103930 > 上限 15000
+ERROR page_weight 上限超え: index.html#races: elements 103930 > 上限 15000
+ERROR page_weight 上限超え: index.html#record: elements 103930 > 上限 15000
+ERROR page_weight 上限超え: index.html#video: elements 103930 > 上限 15000
+ERROR page_weight 上限超え: index.html#settings: elements 103930 > 上限 15000
+ERROR page_weight 上限超え: index.html#history: elements 103930 > 上限 15000
+ERROR page_weight 上限超え: index.html#guide: elements 103930 > 上限 15000
 ERROR page_weight: 重すぎるので、この回は公開しません（今出ている版がそのまま残ります）
 ERROR page_weight（重すぎるので公開しません。ops/page_weight.json を見てください）
