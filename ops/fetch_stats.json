@@ -1599,15 +1599,15 @@
   "refused_runs": 8
  },
  "2026-12-11": {
-  "runs": 113,
-  "pages": 1394,
+  "runs": 114,
+  "pages": 1399,
   "ok_first": 1319,
   "ok_after_retry": 0,
-  "failed": 75,
+  "failed": 80,
   "by_kind": {
    "racelist": {
-    "pages": 150,
-    "failed": 15,
+    "pages": 151,
+    "failed": 16,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1616,8 +1616,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 590,
-    "failed": 60,
+    "pages": 594,
+    "failed": 64,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1842,10 +1842,17 @@
    ],
    "下関5R": [
     "16:46 beforeinfo 公式サイトがHTTP 403を返した",
-    "16:46 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "16:46 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "16:56 beforeinfo 公式サイトがHTTP 403を返した",
+    "16:56 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "蒲郡5R": [
-    "16:46 racelist 公式サイトがHTTP 403を返した"
+    "16:46 racelist 公式サイトがHTTP 403を返した",
+    "16:56 beforeinfo 公式サイトがHTTP 403を返した",
+    "16:56 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松6R": [
+    "16:56 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -1889,12 +1896,13 @@
    "津12R": "15:38（締切16:05）",
    "若松3R": "15:38（締切16:08）",
    "若松5R": "16:46（締切17:01）",
-   "下関5R": "16:46（締切17:10）"
+   "下関5R": "16:56（締切17:10）",
+   "蒲郡5R": "16:56（締切17:19）"
   },
-  "requests": 1351,
+  "requests": 1354,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
-  "held": 43,
-  "refused_runs": 8
+  "held": 45,
+  "refused_runs": 9
  }
 }
