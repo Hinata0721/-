@@ -1,20 +1,20 @@
-2026-12-12 00:58 step=予想の更新（refresh.sh）
-https://github.com/Hinata0721/-/actions/runs/48819106372
+2026-12-12 01:03 step=予想の更新（refresh.sh）
+https://github.com/Hinata0721/-/actions/runs/48820081185
 
-refresh start 2026-12-12 00:56:22
+refresh start 2026-12-12 01:01:27
 {}
 [bi] 直前情報 取得 0R（そろった 0R）・前回の結果を使用 0R・取れない 0R
 [time]    0.0s 直前情報 0R
 [time]    0.7s 過去データ読み込み
-[time]    0.9s 理由用の決まり手
+[time]    1.0s 理由用の決まり手
 [time]    2.9s 改良形の記録用の特徴
-[time]    3.0s 連鎖モデルの記録用の特徴
-[time]    7.9s 特徴量の計算
-[time]   10.2s モデル 168R（展示なしの予想 168R）
-[time]   10.4s オッズ・出走表 0R/0R
-2026-12-12T00:57:23.648987+09:00 Counter({'skip': 168})
+[time]    3.1s 連鎖モデルの記録用の特徴
+[time]    8.2s 特徴量の計算
+[time]   10.5s モデル 168R（展示なしの予想 168R）
+[time]   10.6s オッズ・出走表 0R/0R
+2026-12-12T01:02:28.991153+09:00 Counter({'skip': 168})
 [fetch] この回 0ページ・公式へのアクセス 0件（1分あたり最大 0件）・失敗 0・取り直して取得 0
-[time]   20.8s 完了
+[time]   23.0s 完了
 live_video: 前回の結果を使う 00:06
 00:06 True {'戸田': 'L3nXCkgOJeM', '尼崎': 'CKBznuvAOEI'}
 orig_tenji: 0ページ取得、0レース記録（今日の記録 0レース）
@@ -33,15 +33,15 @@ daily2 {"races": 6, "hits": 4, "inv": 1200.0, "ret": 1910.0, "hit": 0.6666666666
 ana15 {"races": 0, "hits": 0, "inv": 0.0, "ret": 0.0, "hit": null, "roi": null} {'x10': 0, 'x100': 0, 'x200': 0} pending 0
 miss_analysis {'bet': (145, 19), 'skip': (1269, 547)}
 ok 3353632
-nightly: skip 夜の回ではない（開始 00:55）
-page_weight index.html#today       部品 3770 高さ 1472px 最大の枠 0px メモリ 8.13MB
-page_weight index.html#races       部品 3770 高さ 13489px 最大の枠 0px メモリ 6.45MB
-page_weight index.html#races/skip  部品 2575 高さ 2925px 最大の枠 0px メモリ 6.29MB
-page_weight index.html#record      部品 3770 高さ 10470px 最大の枠 6086px メモリ 6.75MB
-page_weight index.html#video       部品 3770 高さ 2977px 最大の枠 0px メモリ 8.05MB
-page_weight index.html#settings    部品 3770 高さ 1051px 最大の枠 0px メモリ 6.83MB
-page_weight index.html#history     部品 3770 高さ 12863px 最大の枠 4293px メモリ 8.08MB
-page_weight index.html#guide       部品 3770 高さ 3875px 最大の枠 0px メモリ 6.82MB
+nightly: skip 夜の回ではない（開始 01:00）
+page_weight index.html#today       部品 3770 高さ 1472px 最大の枠 0px メモリ 6.81MB
+page_weight index.html#races       部品 3770 高さ 13489px 最大の枠 0px メモリ 6.49MB
+page_weight index.html#races/skip  部品 2575 高さ 2925px 最大の枠 0px メモリ 7.41MB
+page_weight index.html#record      部品 3770 高さ 10470px 最大の枠 6086px メモリ 6.79MB
+page_weight index.html#video       部品 3770 高さ 2977px 最大の枠 0px メモリ 6.83MB
+page_weight index.html#settings    部品 3770 高さ 1051px 最大の枠 0px メモリ 8.08MB
+page_weight index.html#history     部品 3770 高さ 12863px 最大の枠 4293px メモリ 6.75MB
+page_weight index.html#guide       部品 3770 高さ 3875px 最大の枠 0px メモリ 8.07MB
 page_weight faq.html               部品 218 高さ 2380px 最大の枠 308px メモリ 0.53MB
 page_weight terms.html             部品 219 高さ 8731px 最大の枠 0px メモリ 0.52MB
 ERROR page_weight 上限超え: index.html: htmlMB 4.42MB > 上限 4MB
