@@ -1527,11 +1527,11 @@
   "refused_runs": 13
  },
  "2026-12-12": {
-  "runs": 19,
-  "pages": 10,
+  "runs": 20,
+  "pages": 16,
   "ok_first": 10,
   "ok_after_retry": 0,
-  "failed": 0,
+  "failed": 6,
   "by_kind": {
    "racelist": {
     "pages": 3,
@@ -1544,16 +1544,34 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 4,
-    "failed": 0,
+    "pages": 10,
+    "failed": 6,
     "retried_ok": 0
    }
   },
-  "failed_races": {},
-  "fetchfail_judged": {},
-  "requests": 10,
+  "failed_races": {
+   "唐津1R": [
+    "08:23 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:23 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "徳山1R": [
+    "08:23 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋1R": [
+    "08:23 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ]
+  },
+  "fetchfail_judged": {
+   "唐津1R": "08:23（締切08:35）",
+   "徳山1R": "08:23（締切08:43）",
+   "芦屋1R": "08:23（締切08:51）"
+  },
+  "requests": 14,
   "peak_per_min": 4,
   "max_requests_in_run": 4,
-  "held": 0
+  "held": 2,
+  "refused_runs": 1
  }
 }
