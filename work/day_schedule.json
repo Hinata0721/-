@@ -1,6 +1,12 @@
 {
  "day": "2026-12-12",
- "source": "番組表なし（いちばん早い8:32に間に合う7:45から）",
- "start": "07:45",
- "start_epoch": 1797029100
+ "source": "公式ダウンロード（番組表）",
+ "first_deadline": "08:35",
+ "first_race": "唐津1R",
+ "last_deadline": "20:45",
+ "last_race": "住之江12R",
+ "venues": 14,
+ "lead_min": 45,
+ "start": "07:50",
+ "start_epoch": 1797029400
 }
