@@ -1599,9 +1599,9 @@
   "refused_runs": 8
  },
  "2026-12-11": {
-  "runs": 107,
-  "pages": 1356,
-  "ok_first": 1288,
+  "runs": 108,
+  "pages": 1362,
+  "ok_first": 1294,
   "ok_after_retry": 0,
   "failed": 68,
   "by_kind": {
@@ -1616,27 +1616,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 571,
+    "pages": 573,
     "failed": 54,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 236,
+    "pages": 237,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 130,
+    "pages": 131,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 130,
+    "pages": 131,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 130,
+    "pages": 131,
     "failed": 0,
     "retried_ok": 0
    }
@@ -1874,7 +1874,7 @@
    "津12R": "15:38（締切16:05）",
    "若松3R": "15:38（締切16:08）"
   },
-  "requests": 1316,
+  "requests": 1322,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 40,
