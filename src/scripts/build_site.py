@@ -116,6 +116,7 @@ def main():
     ana_owner = {}
     for r in ((live or {}).get("races") or []):
         a_ = r.pop("ana", None)
+        r.pop("ana15", None)  # 穴専用15点の並行記録も持ち主だけ（2026-12-11）。集計は site/owner/trial.json に入る
         if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
     out["live"] = live
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
@@ -124,6 +125,7 @@ def main():
     # ページには「日ごとの件数（index）」と新しい HIST_INLINE_DAYS 日分の行だけを入れ、それより前の日の行は hist/日付.json に分けて、日の欄を開いたときに読む。
     # 行の中身・件数の数え方は変えない（ページ側の数え方と同じ：結果あり＝result が空でない、的中＝result が combos に入っている）
     races_all = rec.get("races") or []
+    for x in races_all: x.pop("ana15", None)  # 穴専用15点の並行記録はページ・履歴のファイルに入れない（持ち主だけ。2026-12-11）
     by_day = {}
     for x in races_all:
         by_day.setdefault(x.get("day"), []).append(x)

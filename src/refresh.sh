@@ -31,6 +31,7 @@ python3 src/scripts/live_ana40.py || echo "WARN live_ana40 failed (続行)"  # 4
 python3 src/scripts/live_chain.py || echo "WARN live_chain failed (続行)"  # 3連単の連鎖モデル（13点・20点）の並行記録。表示・購入には使わない（2026-12-08〜）
 python3 src/scripts/live_mix13.py || echo "WARN live_mix13 failed (続行)"  # 連鎖＋改良形を混ぜた形（13点）の並行記録。表示・購入には使わない（2026-12-08〜）
 python3 src/scripts/live_trial.py || echo "WARN live_trial failed (続行)"  # 回収重視の試し記録（大きいレースの1点・毎日の2点。おすすめではない。2026-12-06〜）
+python3 src/scripts/live_ana15.py || echo "WARN live_ana15 failed (続行)"  # 穴専用の3連単15点の並行記録（持ち主だけ・おすすめではない。2026-12-11〜）
 python3 src/scripts/miss_analysis.py || echo "WARN miss_analysis failed (続行)"
 python3 src/scripts/build_site.py || { echo "ERROR build_site"; exit 1; }
 # 毎晩の学習し直し：日本時間4:35以降に始まった夜の回だけ動く（それ以外はすぐ終わる）。入れ替えは直近28日の比較で勝った時だけ

@@ -1292,6 +1292,7 @@ function trialHistHTML(){
     const rows = (B.rows || []).slice(0, 60).map(r => `<tr><td>${md(r.day)} ${esc(r.venue)}${esc(r.rno)}R</td><td>${r.combos.map(boats).join(' ')}</td><td>${r.result ? boats(r.result) : '結果待ち'}</td><td class="r">${r.hit == null ? '—' : r.hit ? `<b>的中</b> ${yen(r.ret)}` : '外れ'}</td></tr>`).join('');
     return `<h3>${esc(B.name)}</h3>
     <p class="small">${esc(B.rule)}で買ったことにして数えます。${esc(md(B.start))}から記録しています。過去のデータでの検証：${bt}。${esc(B.caution)}</p>
+    ${B.extra ? `<p class="small">${esc(B.extra)}</p>` : ''}
     ${t.races ? `<div class="scroll"><table class="list"><thead><tr><th>記録</th><th class="r">レース数</th><th class="r">的中率</th><th class="r">回収率</th></tr></thead><tbody><tr><td>合計</td><td class="r">${t.races}R${t.races < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${pct(t.hit)}</td><td class="r">${pct(t.roi)}</td></tr></tbody></table></div>`
       : `<p class="small">${esc(md(B.start))}から記録を始めます。対象のレースが出ると、ここに買い目と結果が並びます。</p>`}
     ${rows ? `<div class="scroll"><table class="list"><thead><tr><th>レース</th><th>買い目</th><th>結果</th><th class="r">払戻</th></tr></thead><tbody>${rows}</tbody></table></div>${B.pending ? `<p class="small">結果待ち ${B.pending}R</p>` : ''}` : ''}`; };
@@ -1689,7 +1690,7 @@ ${isAndroid && !test ? HOME_AND : isIOS && !test ? HOME_IOS : HOME_IOS + HOME_AN
     adm.after(a); after = a;
     // 回収重視の試し記録（持ち主だけ。2026-12-06）：記録は持ち主にだけ返るファイルから読む
     const tr = document.createElement('a'); tr.href = '#history/h-trial';
-    tr.innerHTML = '<span>回収重視の試し記録<small>大きいレースの1点・毎日の2点（持ち主だけ）</small></span>';
+    tr.innerHTML = '<span>回収重視の試し記録<small>大きいレースの1点・毎日の2点・穴15点（持ち主だけ）</small></span>';
     after.after(tr); after = tr;
     fetch('owner/trial.json', {cache: 'no-store', credentials: 'same-origin'}).then(r => r.ok ? r.json() : null).then(j => {
       if (!j) return; TRIAL = j; const b = document.getElementById('h-trial-box'); if (b) b.innerHTML = trialHistHTML();

@@ -839,6 +839,14 @@ def run(day=None, now=None):
                                      probs=[round(float(Cq[ci]), 5) for ci in cand])
             except Exception as e:
                 item["ana40"] = dict(error=str(e)[:120])
+        # ⑪ 穴専用の3連単15点の並行記録（表示は持ち主だけ・購入・本番の判定には使わない。2026-12-11 ユーザーの依頼「一番最適解を作ってよ」。src/scripts/ana15.py）
+        # 混ぜた形の確率から、10倍以上になりそうな目10点＋万舟になりそうな目5点。レースの点数が基準以上（1日約7R）なら15点を各100円で買ったことにする
+        if pkind == "main" and eng == "mix":
+            try:
+                import ana15 as _A15
+                item["ana15"] = _A15.record(C, P, PERMS)
+            except Exception as e:
+                item["ana15"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。本番の配分（上の金額）で買った場合の期待払戻÷投資
         if odds and all(t["odds"] for t in tickets):
             pr = np.array([t["prob"] for t in tickets]); od_ = np.array([t["odds"] for t in tickets])
@@ -905,7 +913,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), prod=r.get("prod"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), ana15=r.get("ana15"), chain=r.get("chain"), mix13=r.get("mix13"), prod=r.get("prod"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
