@@ -116,9 +116,17 @@ def main():
     ana_owner = {}
     for r in ((live or {}).get("races") or []):
         a_ = r.pop("ana", None)
-        r.pop("ana15", None)  # 穴専用15点の並行記録も持ち主だけ（2026-12-11）。集計は site/owner/trial.json に入る
+        # 穴専用15点（2026-12-11 ユーザーの選択「注意書き付きで出して」）：判定が出たレースの15点だけページに残す（点数・確率の中身は残さない）
+        a15_ = r.pop("ana15", None)
+        if isinstance(a15_, dict) and a15_.get("go") and a15_.get("combos"):
+            r["ana15"] = dict(go=True, combos=a15_["combos"], odds=a15_.get("odds"))
         if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
     out["live"] = live
+    try:  # 穴専用15点の実際のレースでの記録（件数だけ。行は持ち主だけの trial.json）
+        _t15 = next((x for x in ((json.load(open(f"{W}/live_record.json")) or {}).get("trial") or {}).get("tracks") or [] if x.get("id") == "ana15"), None)
+        out["ana15_live"] = dict(start=_t15.get("start"), total=_t15.get("total"), counts=_t15.get("counts"), pending=_t15.get("pending")) if _t15 else None
+    except Exception as e:
+        print("WARN ana15_live", e); out["ana15_live"] = None
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
     det_out = pred_details(rec.get("races") or [])
     # 履歴の全レースはページに埋め込まない（2026-12-06。日ごとに増え続け、1年で百数十MBになって iPhone の Safari が落ちる・公開の上限も超えるため）。

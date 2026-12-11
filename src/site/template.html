@@ -353,6 +353,18 @@ main.wrap{padding-top:0}
 .tsl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .tsl li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 12px;border:1px solid #d8e2ec;border-radius:10px;background:#fff}
 .tsl li b{min-width:7em}
+.a15n{font-size:13px;color:#56708a;margin:8px 2px 0;padding:10px 12px;border-radius:10px;background:#f6f2fb;border-left:5px solid #7b4fb0}
+.a15n b{color:#3d1f63}
+.a15l{display:grid;gap:8px;margin:10px 0 0}
+.a15{border:1px solid #ddd0ee;border-left:5px solid #7b4fb0;border-radius:10px;background:#fff}
+.a15>summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:10px 12px;cursor:pointer;list-style:none}
+.a15>summary::-webkit-details-marker{display:none}
+.a15>summary:after{content:"▼";margin-left:auto;font-size:11px;color:#7b4fb0}.a15[open]>summary:after{content:"▲"}
+.a15>summary b{color:#3d1f63}.a15 .bd{padding:0 12px 10px}
+.a15 .gh{margin:8px 0 4px;font-size:13px;font-weight:700;color:#3d1f63}
+.a15 .cl{display:flex;flex-wrap:wrap;gap:6px 10px}.a15 .cl span.o{font-size:12px;color:#56708a;margin-left:3px}
+.a15 .cl>div{display:flex;align-items:center;padding:3px 6px;border-radius:8px;background:#f6f2fb}
+.a15tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#7b4fb0;color:#fff}
 #v-today .actions{margin:10px 0 18px}
 .paybar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,#0b72c4,#27aae2);color:#fff;padding:9px max(16px,calc((100% - 620px) / 2)) calc(9px + env(safe-area-inset-bottom))}
 .paybar[hidden]{display:none}.paybar.kbd{display:none}#vpprobe{position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none}
@@ -950,6 +962,7 @@ function raceHTML(r, bare){
     <tr><td><span class="kd k-of">公式</span> 同じ月の平均風速（過去の年）</td><td>${vtr.v_wind_month != null ? vtr.v_wind_month.toFixed(1) + 'm' : '取得できません'}</td></tr>
     <tr><td><span class="kd k-of">公式</span> 新モーター期間か</td><td>${vv.newmotor != null ? (vv.newmotor >= 0.3 ? '<span class="ng">新モーター期間（モーター実績なしが' + pct(vv.newmotor,0) + '）</span>' : 'いいえ（実績なし ' + pct(vv.newmotor,0) + '）') : '取得できません'}</td></tr>
     </tbody></table></div><p class="small">出所：公式ダウンロード（競走成績・番組表）と boatrace.jp の場データから計算。</p></details>` : '';
+  if (r.ana15?.go && !isClosed(r) && (r.state === 'bet' || r.state === 'skip')) body += `<details class="a15"><summary><b>穴専用15点（別枠・参考）</b><span class="a15tag">おすすめとは別</span></summary><div class="bd">${a15Note()}${a15Body(r)}</div></details>`;
   const rb = `<div class="rb">${body}${isClosed(r) ? '<p class="reason">締切を過ぎたため予想を閉じました</p>' : dcHTML(r) + vtHTML}</div>`;
   if (bare) return rb;
   return `<article class="race${r.state === 'bet' && !isClosed(r) ? ' rec' : ''}" id="r-${r.jcd}-${r.rno}" data-k="${r.jcd}-${r.rno}"><header><div><h3>${esc(r.venue)} ${esc(r.rno)}R${r.pick && !isClosed(r) ? ' <span class="pickb">★厳選</span>' : ''}</h3><span class="small">締切 ${esc(r.deadline)}　<span class="cd" data-dl="${esc(r.deadline)}"></span></span></div><span class="verdict ${vc}">${vt}</span></header>
@@ -1019,6 +1032,26 @@ function tanshoHTML(races){
     : `<p class="nbn">いま単勝のおすすめはありません。直前情報が入ると自動で判定します。</p>`;
   return h;
 }
+// 穴専用15点（別枠・2026-12-11 ユーザーの選択「注意書き付きで出して」）。13点のおすすめ・金額・合計とは別。金額の入力は付けない（合計の帯に入らない）
+function a15Body(r){
+  const a = r.ana15 || {}, cs = a.combos || [], od = a.odds || [];
+  const it = i => `<div>${boats(cs[i])}<span class="o">${od[i] ? Number(od[i]).toFixed(1) + '倍' : '—'}</span></div>`;
+  const idx = n => cs.map((_, i) => i).slice(n[0], n[1]);
+  return `<p class="gh">10倍以上を狙う ${Math.min(10, cs.length)}点</p><div class="cl">${idx([0, 10]).map(it).join('')}</div>
+    ${cs.length > 10 ? `<p class="gh">万舟（100倍以上）を狙う ${cs.length - 10}点</p><div class="cl">${idx([10, cs.length]).map(it).join('')}</div>` : ''}
+    <p class="small">各100円の参考です。オッズは${esc(r.odds_fetched || '—')}時点の想定で、締切までに変わります。</p>`;
+}
+function a15Note(){
+  const x = D.ana15_live, t = x?.total || {}, k = x?.counts || {};
+  const live = t.races ? `実際のレースでの記録（${esc(String(x.start || '').slice(5).replace('-', '/'))}から）：${t.races}R・10倍以上の的中 ${k.x10}R（${pct(k.x10 / t.races, 1)}）・100倍以上 ${k.x100}本・回収 ${pct(t.roi, 0)}。` : '実際のレースでの記録はまだありません（12月11日から記録しています）。';
+  return `<p class="a15n"><b>おすすめの13点とは別の、穴を狙う買い方です。</b>荒れそうなレースだけ（1日7Rほど）、10倍以上の配当になりそうな目10点と、万舟（100倍以上）になりそうな目5点を出します。過去の検証（2026年1〜11月）では、10倍以上の配当で当たったのが47.0%、100倍以上の当たりが32本、200倍以上が9本でした。ただし15点を100円ずつ買うと<b>回収率は約77%で、負け越す成績</b>です。${live}13点の合計や成績には含めません。買うかどうかはご自身で決めてください。</p>`;
+}
+function a15HTML(races){
+  const xs = races.filter(r => r.ana15?.go && !isClosed(r)).sort((a, b) => a.deadline.localeCompare(b.deadline));
+  return `<h2 class="sec" id="ana15">穴専用15点（別枠・参考）</h2>${a15Note()}
+    ${xs.length ? `<div class="a15l">${xs.map(r => `<details class="a15"><summary><b>${esc(r.venue)} ${esc(r.rno)}R</b><span class="small">締切 ${esc(r.deadline)}</span><span class="a15tag">穴専用15点</span></summary><div class="bd">${a15Body(r)}</div></details>`).join('')}</div>`
+      : '<p class="nbn">いま穴専用15点の出ているレースはありません。展示などの直前情報が入ると自動で判定します。</p>'}`;
+}
 function renderToday(){
   // トップ：今日のおすすめ（締切前の「予想あり」）だけを、締切の早い順に大きく出す
   const el = document.getElementById('v-today');
@@ -1034,6 +1067,7 @@ function renderToday(){
       <div class="kv"><div>判定待ち<b>${waiting}R</b></div><div>開催中<b>${open.length}場</b></div><div>次の締切<b>${nx ? esc(nx.venue) + ' ' + esc(nx.deadline) : '—'}</b></div></div></div>
       <p class="nbn">見送ったレースの参考予想（おすすめではない買い目）は「判定待ち」「見送り」のタブ（開催中のレース）で見られます。</p>
       <div class="actions"><a class="btn solid" href="#races">${waiting ? `判定待ちのレースを見る（${waiting}R）` : '開催中のレースを見る'}</a><a class="btn" href="#history">これまでの結果</a></div>`;
+  h += a15HTML(races);
   h += tanshoHTML(races);
   el.innerHTML = h;
   renderTabs();

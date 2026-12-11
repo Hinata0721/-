@@ -845,6 +845,8 @@ def run(day=None, now=None):
             try:
                 import ana15 as _A15
                 item["ana15"] = _A15.record(C, P, PERMS)
+                if item["ana15"].get("go"):  # 表示用の想定オッズ（その時点。締切までに変わる）
+                    item["ana15"]["odds"] = [odds.get(c_) if odds else None for c_ in item["ana15"]["combos"]]
             except Exception as e:
                 item["ana15"] = dict(error=str(e)[:120])
         # 割（モデルの確率×その時点のオッズ）。本番の配分（上の金額）で買った場合の期待払戻÷投資
