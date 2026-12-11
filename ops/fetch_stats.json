@@ -1599,51 +1599,51 @@
   "refused_runs": 8
  },
  "2026-12-11": {
-  "runs": 33,
-  "pages": 109,
-  "ok_first": 109,
+  "runs": 34,
+  "pages": 118,
+  "ok_first": 118,
   "ok_after_retry": 0,
   "failed": 0,
   "by_kind": {
    "racelist": {
-    "pages": 12,
+    "pages": 14,
     "failed": 0,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 3,
+    "pages": 4,
     "failed": 0,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 48,
+    "pages": 50,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 16,
+    "pages": 17,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 10,
+    "pages": 11,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 10,
+    "pages": 11,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 10,
+    "pages": 11,
     "failed": 0,
     "retried_ok": 0
    }
   },
   "failed_races": {},
   "fetchfail_judged": {},
-  "requests": 109,
+  "requests": 118,
   "peak_per_min": 10,
   "max_requests_in_run": 10,
   "held": 0
