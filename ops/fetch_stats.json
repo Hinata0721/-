@@ -1599,29 +1599,29 @@
   "refused_runs": 8
  },
  "2026-12-11": {
-  "runs": 88,
-  "pages": 1074,
-  "ok_first": 1023,
+  "runs": 89,
+  "pages": 1088,
+  "ok_first": 1037,
   "ok_after_retry": 0,
   "failed": 51,
   "by_kind": {
    "racelist": {
-    "pages": 117,
+    "pages": 120,
     "failed": 10,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 10,
+    "pages": 12,
     "failed": 0,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 453,
+    "pages": 459,
     "failed": 41,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 182,
+    "pages": 185,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1822,7 +1822,7 @@
    "多摩川9R": "13:49（締切14:15）",
    "津9R": "13:49（締切14:19）"
   },
-  "requests": 1043,
+  "requests": 1057,
   "peak_per_min": 19,
   "max_requests_in_run": 35,
   "held": 31,
