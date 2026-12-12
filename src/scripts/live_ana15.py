@@ -22,7 +22,8 @@ def main():
         seen.append(d.get("day") or "")
         if not x.get("go") or not x.get("combos"): continue
         r = dict(day=d["day"], jcd=int(d["jcd"]), rno=int(d["rno"]), venue=d.get("venue"), deadline=d.get("deadline"),
-                 combos=x["combos"], result=d.get("result") or None)
+                 combos=x["combos"], probs=x.get("probs"), odds=x.get("odds"), result=d.get("result") or None,
+                 wp=[round(float(v), 3) for v in d.get("win_probs") or []] or None)
         pay = d.get("tri_pay")
         if r["result"] and pay is not None and pay == pay:
             pay = float(pay); r["hit"] = r["result"] in r["combos"]; r["ret"] = pay if r["hit"] else 0.0

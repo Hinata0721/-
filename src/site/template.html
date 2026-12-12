@@ -364,6 +364,10 @@ main.wrap{padding-top:0}
 .a15 .gh{margin:8px 0 4px;font-size:13px;font-weight:700;color:#3d1f63}
 .a15 .cl{display:flex;flex-wrap:wrap;gap:6px 10px}.a15 .cl span.o{font-size:12px;color:#56708a;margin-left:3px}
 .a15 .cl>div{display:flex;align-items:center;padding:3px 6px;border-radius:8px;background:#f6f2fb}
+.a15 .cl>div.hit{background:#ffe9a8;box-shadow:0 0 0 2px #e8a500}
+.a15w{margin:6px 0 0;padding-left:18px;font-size:13px;color:#36506a}.a15w li{margin:2px 0}
+.a15r>summary .pay{margin-left:auto}.a15r>summary:after{margin-left:8px}
+.gh2{font-size:13px;color:#56708a;margin:10px 2px 0}
 .a15tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#7b4fb0;color:#fff}
 #v-today .actions{margin:10px 0 18px}
 .paybar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,#0b72c4,#27aae2);color:#fff;padding:9px max(16px,calc((100% - 620px) / 2)) calc(9px + env(safe-area-inset-bottom))}
@@ -1033,13 +1037,28 @@ function tanshoHTML(races){
   return h;
 }
 // 穴専用15点（別枠・2026-12-11 ユーザーの選択「注意書き付きで出して」）。13点のおすすめ・金額・合計とは別。金額の入力は付けない（合計の帯に入らない）
+function a15Why(wp, probs, cs){
+  // 穴専用15点の理由（判断に使った数字だけから作る）：1号艇の1着確率・1着の確率が高い他の艇・15点の合計確率
+  const w = (wp || []).map(Number), p = (probs || []).map(Number), li = [];
+  if (w.length === 6) {
+    li.push(`1号艇が1着になる確率は${pct(w[0], 0)}です。${w[0] < 0.5 ? '1号艇が負ける見込みが高めで、荒れやすいレースです。' : ''}`);
+    const o = w.map((v, i) => [i + 1, v]).slice(1).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    li.push(`1号艇以外で1着の確率が高いのは ${o.map(([l, v]) => `<span class="b b${l}">${l}</span>${pct(v, 0)}`).join('・')} です。`);
+  }
+  if (cs.length) {
+    const hd = {}; cs.forEach(c => { const h = c.split('-')[0]; hd[h] = (hd[h] || 0) + 1; });
+    li.push(`15点の1着は ${Object.entries(hd).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<span class="b b${l}">${l}</span>${n}点`).join('・')} です。`);
+  }
+  if (p.length) li.push(`15点のどれかが当たる確率は${pct(p.reduce((a, b) => a + b, 0), 0)}（予想の確率の合計）です。高配当になりやすい目を、確率が低すぎないものから選んでいます。`);
+  return li.length ? `<ul class="a15w">${li.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+}
 function a15Body(r){
-  const a = r.ana15 || {}, cs = a.combos || [], od = a.odds || [];
-  const it = i => `<div>${boats(cs[i])}<span class="o">${od[i] ? Number(od[i]).toFixed(1) + '倍' : '—'}</span></div>`;
+  const a = r.ana15 || {}, cs = a.combos || [], od = a.odds || [], pr = a.probs || [];
+  const it = i => `<div class="${r.result && r.result === cs[i] ? 'hit' : ''}">${boats(cs[i])}<span class="o">${pr[i] != null ? pct(pr[i], 1) : ''}${od[i] ? '・' + Number(od[i]).toFixed(1) + '倍' : ''}</span></div>`;
   const idx = n => cs.map((_, i) => i).slice(n[0], n[1]);
-  return `<p class="gh">10倍以上を狙う ${Math.min(10, cs.length)}点</p><div class="cl">${idx([0, 10]).map(it).join('')}</div>
+  return `${a15Why(r.win_probs || a.wp, pr, cs)}<p class="gh">10倍以上を狙う ${Math.min(10, cs.length)}点</p><div class="cl">${idx([0, 10]).map(it).join('')}</div>
     ${cs.length > 10 ? `<p class="gh">万舟（100倍以上）を狙う ${cs.length - 10}点</p><div class="cl">${idx([10, cs.length]).map(it).join('')}</div>` : ''}
-    <p class="small">各100円の参考です。オッズは${esc(r.odds_fetched || '—')}時点の想定で、締切までに変わります。</p>`;
+    <p class="small">各100円の参考です。数字は予想の確率と、${r.odds_fetched ? esc(r.odds_fetched) + '時点の' : 'その時点の'}想定オッズ（締切までに変わります）。</p>`;
 }
 function a15Note(){
   const x = D.ana15_live, t = x?.total || {}, k = x?.counts || {};
@@ -1060,10 +1079,10 @@ function a15HistHTML(){
   const grp = r => { const i = (r.combos || []).indexOf(r.result); return i < 0 ? '' : i < 10 ? '10倍狙い' : '万舟狙い'; };
   const sum = t.races ? `<div class="scroll"><table class="list"><thead><tr><th>穴専用15点</th><th class="r">レース数</th><th class="r">的中率</th><th class="r">10倍以上の的中</th><th class="r">100倍以上</th><th class="r">回収率</th></tr></thead><tbody><tr><td>合計（各100円）</td><td class="r">${t.races}R${t.races < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${pct(t.hit)}</td><td class="r">${k.x10}R（${pct(k.x10 / t.races, 1)}）</td><td class="r">${k.x100}本</td><td class="r">${pct(t.roi)}</td></tr></tbody></table></div>`
     : '<p class="nbn">結果が出たレースがたまると、ここに成績が出ます。</p>';
-  const rows = rs.map(r => `<tr><td>${md(r.day)} ${esc(r.venue)}${esc(r.rno)}R</td><td>${r.result ? boats(r.result) : '結果待ち'}</td><td>${r.hit ? `<span class="a15tag">${grp(r)}</span>` : ''}</td><td class="r">${r.hit == null ? '—' : r.hit ? `<b>的中</b> ${yen(r.ret)}` : '外れ'}</td></tr>`).join('');
+  const rows = rs.map(r => `<details class="a15 a15r"><summary><b>${md(r.day)} ${esc(r.venue)}${esc(r.rno)}R</b><span>${r.result ? '結果 ' + boats(r.result) : '結果待ち'}</span>${r.hit ? `<span class="a15tag">${grp(r)}</span>` : ''}<span class="pay">${r.hit == null ? '—' : r.hit ? `<b>的中</b> ${yen(r.ret)}` : '外れ'}</span></summary><div class="bd">${a15Body({...r, ana15: {combos: r.combos, probs: r.probs, odds: r.odds, wp: r.wp}})}</div></details>`).join('');
   return `<h2 class="sec" id="h-ana15">穴専用15点の結果（別枠・おすすめの13点とは別）</h2>
   <p class="a15n">「今日のおすすめ」の下に出している穴専用15点（10倍狙い10点＋万舟狙い5点）を、各100円で買ったことにした場合の結果です。${esc(md(x.start))}から記録しています。13点の履歴・合計・成績には含めません。過去の検証（2026年1〜11月）では回収率が約77%で、負け越す成績でした。払戻は100円あたりの公式の払戻です。</p>
-  ${sum}${rows ? `<details class="a15"><summary><b>レースごとの結果</b><span class="small">新しい順・${rs.length}R</span></summary><div class="bd"><div class="scroll"><table class="list"><thead><tr><th>レース</th><th>結果</th><th>当たった目</th><th class="r">払戻</th></tr></thead><tbody>${rows}</tbody></table></div>${x.pending ? `<p class="small">結果待ち ${x.pending}R</p>` : ''}</div></details>` : ''}`;
+  ${sum}${rows ? `<p class="gh2">レースごとの結果（新しい順・${rs.length}R）。押すと予想した15点と理由が開きます。当たった目は色がつきます。</p><div class="a15l">${rows}</div>${x.pending ? `<p class="small">結果待ち ${x.pending}R</p>` : ''}` : ''}`;
 }
 function renderToday(){
   // トップ：今日のおすすめ（締切前の「予想あり」）だけを、締切の早い順に大きく出す
