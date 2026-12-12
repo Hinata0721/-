@@ -1527,9 +1527,9 @@
   "refused_runs": 13
  },
  "2026-12-12": {
-  "runs": 111,
-  "pages": 1467,
-  "ok_first": 1318,
+  "runs": 112,
+  "pages": 1470,
+  "ok_first": 1321,
   "ok_after_retry": 0,
   "failed": 149,
   "by_kind": {
@@ -1544,7 +1544,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 646,
+    "pages": 649,
     "failed": 119,
     "retried_ok": 0
    },
@@ -1976,7 +1976,7 @@
    "下関4R": "16:27（締切16:43）",
    "住之江4R": "16:27（締切16:52）"
   },
-  "requests": 1380,
+  "requests": 1383,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 87,
