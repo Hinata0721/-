@@ -1,22 +1,21 @@
-2026-12-13 00:03 step=予想の更新（refresh.sh）
-https://github.com/Hinata0721/-/actions/runs/48988660167
+2026-12-13 00:07 step=予想の更新（refresh.sh）
+https://github.com/Hinata0721/-/actions/runs/48989199144
 
-refresh start 2026-12-13 00:00:21
-livelog: live_log の 1015 行を日ごとのファイル（snapshots/live_log/）へ移した
-livelog: odds_history の 285 行を日ごとのファイル（snapshots/odds_history/）へ移した
-{"K261212": "ok", "B261213": "ok"}
+refresh start 2026-12-13 00:05:35
+{}
 [bi] 直前情報 取得 0R（そろった 0R）・前回の結果を使用 0R・取れない 0R
-[time]    0.1s 直前情報 0R
-[time]    0.6s 過去データ読み込み
-[time]    0.7s 理由用の決まり手
-[time]    2.3s 改良形の記録用の特徴
-[time]    2.5s 連鎖モデルの記録用の特徴
-[time]    5.7s 特徴量の計算
-[time]    7.6s モデル 204R（展示なしの予想 204R）
-[time]    7.7s オッズ・出走表 0R/0R
-2026-12-13T00:01:28.711683+09:00 Counter({'skip': 204})
+[time]    0.0s 直前情報 0R
+[time]    0.7s 過去データ読み込み
+[time]    1.0s 理由用の決まり手
+[time]    2.9s 改良形の記録用の特徴
+[time]    3.1s 連鎖モデルの記録用の特徴
+[time]    7.5s 特徴量の計算
+[time]    9.6s モデル 204R（展示なしの予想 204R）
+[time]    9.7s オッズ・出走表 0R/0R
+2026-12-13T00:06:29.175191+09:00 Counter({'skip': 204})
 [fetch] この回 0ページ・公式へのアクセス 0件（1分あたり最大 0件）・失敗 0・取り直して取得 0
-[time]   15.4s 完了
+[time]   18.9s 完了
+live_video: 前回の結果を使う 00:01
 00:01 True {'尼崎': '-00CNA5bAk4', '戸田': 'ouP-_a0sASw'}
 orig_tenji: 0ページ取得、0レース記録（今日の記録 0レース）
 {'n': 170, 'k': 148, 'hit': 0.8705882352941177, 'roi': 0.8537654039251483, 'roi_stake': 0.9052053405441947, 'inv_stake': 591700, 'misses': {'軸艇が1着を逃した': 16, '3着が買い目外': 4, '2着が買い目外': 2}, 'skip_analysis': {'直前情報の条件（進入・部品交換・風・場の成績）': {'races': 41, 'would_hit': 20, 'correct_skip': 21, 'would_hit_rate': 0.4878048780487805, 'would_roi_equal': 0.5889779559118237, 'big_missed': 3}, '自信度不足（基準より3ポイント以上低い）': {'races': 1020, 'would_hit': 577, 'correct_skip': 443, 'would_hit_rate': 0.5656862745098039, 'would_roi_equal': 0.7854749028867393, 'big_missed': 123}, 'レース選びの点数が基準に届かない': {'races': 170, 'would_hit': 88, 'correct_skip': 82, 'would_hit_rate': 0.5176470588235295, 'would_roi_equal': 0.6763235294117647, 'big_missed': 17}, 'データ不足': {'races': 10, 'would_hit': 6, 'correct_skip': 4, 'would_hit_rate': 0.6, 'would_roi_equal': 0.5608333333333333, 'big_missed': 0}, '取得失敗のまま締切（展示なしの予想）': {'races': 6, 'would_hit': 3, 'correct_skip': 3, 'would_hit_rate': 0.5, 'would_roi_equal': 0.5592105263157895, 'big_missed': 1}, '自信度不足（基準まで3ポイント以内）': {'races': 132, 'would_hit': 95, 'correct_skip': 37, 'would_hit_rate': 0.7196969696969697, 'would_roi_equal': 0.7614485981308411, 'big_missed': 14}, '展示が出ないまま締切（展示なしの予想）': {'races': 33, 'would_hit': 19, 'correct_skip': 14, 'would_hit_rate': 0.5757575757575758, 'would_roi_equal': 0.3981176470588235, 'big_missed': 0}}, 'top_payout_misses': [{'day': '2026-12-11', 'venue': '下関', 'rno': 4, 'result': '6-5-3', 'pay': 625030}, {'day': '2026-12-07', 'venue': '宮島', 'rno': 5, 'result': '2-4-5', 'pay': 114750}, {'day': '2026-12-10', 'venue': '三国', 'rno': 12, 'result': '4-2-6', 'pay': 102190}, {'day': '2026-12-03', 'venue': '唐津', 'rno': 7, 'result': '3-2-5', 'pay': 72010}, {'day': '2026-12-06', 'venue': '福岡', 'rno': 1, 'result': '6-2-3', 'pay': 30420}, {'day': '2026-12-05', 'venue': 'びわこ', 'rno': 10, 'result': '3-4-2', 'pay': 20930}, {'day': '2026-12-07', 'venue': '宮島', 'rno': 1, 'result': '1-6-2', 'pay': 20070}, {'day': '2026-12-05', 'venue': '唐津', 'rno': 2, 'result': '2-4-3', 'pay': 14270}, {'day': '2026-12-09', 'venue': '蒲郡', 'rno': 9, 'result': '2-5-3', 'pay': 13510}, {'day': '2026-12-11', 'venue': '唐津', 'rno': 3, 'result': '1-4-5', 'pay': 10220}], 'by_conf': {'72〜75%': {'n': 36, 'hit': 0.8055555555555556, 'roi': 0.6790393013100436}, '75%以上': {'n': 134, 'hit': 0.8880597014925373, 'roi': 0.8999422965954992}}, 'skipped': 1413, 'skip_pred': {'n': 1412, 'k': 808, 'hit': 0.5722379603399433, 'roi_equal': 0.7537747902894284, 'misses': {'軸艇が1着を逃した': 472, '2着が買い目外': 53, '3着が買い目外': 79}, 'pending': 1, 'note': '見送ったレースにも12点の参考予想を立てて記録（おすすめではない）。均等100円で計算。おすすめの成績には含めない。再学習には使っていない'}, 'pick': {'n': 13, 'hit': 0.9230769230769231, 'roi': 0.8591463414634146}, 'by_venue': {'多摩川': {'n': 11, 'hit': 1.0, 'roi': 0.8872340425531915}, '下関': {'n': 11, 'hit': 0.9090909090909091, 'roi': 0.8894366197183099}, '浜名湖': {'n': 3, 'hit': 1.0, 'roi': 0.672972972972973}, '若松': {'n': 8, 'hit': 0.875, 'roi': 0.515686274509804}, '唐津': {'n': 11, 'hit': 0.7272727272727273, 'roi': 0.5870503597122302}, '住之江': {'n': 5, 'hit': 0.8, 'roi': 0.62}, '宮島': {'n': 17, 'hit': 0.8235294117647058, 'roi': 0.545}, '芦屋': {'n': 9, 'hit': 1.0, 'roi': 1.0392857142857144}, '福岡': {'n': 11, 'hit': 0.9090909090909091, 'roi': 1.1921985815602838}, '大村': {'n': 5, 'hit': 0.8, 'roi': 0.7153846153846154}, '常滑': {'n': 13, 'hit': 0.7692307692307693, 'roi': 0.6266272189349112}, 'びわこ': {'n': 4, 'hit': 0.75, 'roi': 0.47115384615384615}, '丸亀': {'n': 11, 'hit': 0.9090909090909091, 'roi': 1.1825174825174825}, '徳山': {'n': 12, 'hit': 0.8333333333333334, 'roi': 1.035897435897436}, '戸田': {'n': 1, 'hit': 1.0, 'roi': 0.5076923076923077}, '江戸川': {'n': 1, 'hit': 1.0, 'roi': 0.47692307692307695}, '蒲郡': {'n': 5, 'hit': 0.8, 'roi': 0.4523076923076923}, '三国': {'n': 9, 'hit': 0.8888888888888888, 'roi': 1.1162393162393163}, '尼崎': {'n': 16, 'hit': 0.875, 'roi': 1.1985576923076924}, '津': {'n': 5, 'hit': 1.0, 'roi': 1.133846153846154}, '児島': {'n': 2, 'hit': 1.0, 'roi': 0.46153846153846156}}}
@@ -35,17 +34,15 @@ daily2 {"races": 9, "hits": 4, "inv": 1800.0, "ret": 1910.0, "hit": 0.4444444444
 ana15 {"races": 1, "hits": 0, "inv": 1500.0, "ret": 0.0, "hit": 0.0, "roi": 0.0} {'x50': 0, 'x10': 0, 'x100': 0, 'x200': 0} pending 0
 miss_analysis {'bet': (170, 22), 'skip': (1412, 604)}
 ok 3871011
-00:01:57 nightly: features
-00:02:15 nightly: train full: base 191468R + new 1724R
-00:02:43 nightly: {"day": "2026-12-12", "status": "done", "verdict": "比べる材料がまだない（評価期間 2026-11-15〜2026-12-12 より前の新しいレースが0R。新しいデータで判定できるのは 2026-12-29 の夜から）", "minutes": 0.8, "adopted": null, "error": null}
+nightly: skip 夜の回ではない（開始 00:04）
 page_weight index.html#today       部品 4801 高さ 1493px 最大の枠 0px メモリ 10.62MB
-page_weight index.html#races       部品 4801 高さ 15910px 最大の枠 0px メモリ 7.05MB
+page_weight index.html#races       部品 4801 高さ 15910px 最大の枠 0px メモリ 7.01MB
 page_weight index.html#races/skip  部品 3354 高さ 3222px 最大の枠 0px メモリ 11.51MB
-page_weight index.html#record      部品 4801 高さ 10470px 最大の枠 6086px メモリ 10.64MB
-page_weight index.html#video       部品 4801 高さ 3494px 最大の枠 0px メモリ 8.69MB
-page_weight index.html#settings    部品 4801 高さ 1051px 最大の枠 0px メモリ 10.6MB
-page_weight index.html#history     部品 4801 高さ 14683px 最大の枠 4488px メモリ 10.56MB
-page_weight index.html#guide       部品 4801 高さ 3875px 最大の枠 0px メモリ 8.71MB
+page_weight index.html#record      部品 4801 高さ 10470px 最大の枠 6086px メモリ 10.6MB
+page_weight index.html#video       部品 4801 高さ 3494px 最大の枠 0px メモリ 10.64MB
+page_weight index.html#settings    部品 4801 高さ 1051px 最大の枠 0px メモリ 10.58MB
+page_weight index.html#history     部品 4801 高さ 14683px 最大の枠 4488px メモリ 10.65MB
+page_weight index.html#guide       部品 4801 高さ 3875px 最大の枠 0px メモリ 8.67MB
 page_weight faq.html               部品 218 高さ 2380px 最大の枠 308px メモリ 0.53MB
 page_weight terms.html             部品 219 高さ 8731px 最大の枠 0px メモリ 0.52MB
 ERROR page_weight 上限超え: index.html: htmlMB 5.13MB > 上限 4MB
