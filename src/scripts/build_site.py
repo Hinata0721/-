@@ -119,13 +119,13 @@ def main():
         # 穴専用15点（2026-12-11 ユーザーの選択「注意書き付きで出して」）：判定が出たレースの15点だけページに残す（点数・確率の中身は残さない）
         a15_ = r.pop("ana15", None)
         if isinstance(a15_, dict) and a15_.get("go") and a15_.get("combos"):
-            r["ana15"] = dict(go=True, combos=a15_["combos"], probs=a15_.get("probs"), odds=a15_.get("odds"))
+            r["ana15"] = dict(go=True, combos=a15_["combos"], probs=a15_.get("probs"), odds=a15_.get("odds"), form=a15_.get("form") or "x10")
         if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
     out["live"] = live
     try:  # 穴専用15点の実際のレースでの記録（件数だけ。行は持ち主だけの trial.json）
         _t15 = next((x for x in ((json.load(open(f"{W}/live_record.json")) or {}).get("trial") or {}).get("tracks") or [] if x.get("id") == "ana15"), None)
-        out["ana15_live"] = dict(start=_t15.get("start"), total=_t15.get("total"), counts=_t15.get("counts"), pending=_t15.get("pending"),
-                                rows=[{k: r.get(k) for k in ("day", "venue", "rno", "deadline", "combos", "probs", "odds", "wp", "result", "hit", "ret")} for r in (_t15.get("rows") or [])[:60]]) if _t15 else None
+        out["ana15_live"] = dict(start=_t15.get("start"), total=_t15.get("total"), counts=_t15.get("counts"), pending=_t15.get("pending"), old=_t15.get("old"),
+                                rows=[{k: r.get(k) for k in ("day", "venue", "rno", "deadline", "combos", "probs", "odds", "wp", "form", "result", "hit", "ret")} for r in (_t15.get("rows") or [])[:60]]) if _t15 else None
     except Exception as e:
         print("WARN ana15_live", e); out["ana15_live"] = None
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
