@@ -1527,15 +1527,15 @@
   "refused_runs": 13
  },
  "2026-12-12": {
-  "runs": 105,
-  "pages": 1430,
+  "runs": 106,
+  "pages": 1435,
   "ok_first": 1291,
   "ok_after_retry": 0,
-  "failed": 139,
+  "failed": 144,
   "by_kind": {
    "racelist": {
-    "pages": 169,
-    "failed": 27,
+    "pages": 170,
+    "failed": 28,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1544,8 +1544,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 625,
-    "failed": 111,
+    "pages": 629,
+    "failed": 115,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1887,7 +1887,16 @@
     "15:44 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "尼崎12R": [
-    "15:44 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "15:44 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "16:12 beforeinfo 公式サイトがHTTP 403を返した",
+    "16:12 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松4R": [
+    "16:12 beforeinfo 公式サイトがHTTP 403を返した",
+    "16:12 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "下関4R": [
+    "16:12 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -1953,12 +1962,13 @@
    "浜名湖12R": "15:44（締切15:59）",
    "若松3R": "15:44（締切16:09）",
    "下関3R": "15:44（締切16:11）",
-   "児島12R": "15:44（締切16:13）"
+   "児島12R": "15:44（締切16:13）",
+   "若松4R": "16:12（締切16:35）"
   },
-  "requests": 1347,
+  "requests": 1350,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 83,
-  "refused_runs": 14
+  "held": 85,
+  "refused_runs": 15
  }
 }
