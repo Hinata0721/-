@@ -1,0 +1,109 @@
+{
+  "by_day": {
+    "2026-12-10": {
+      "bet": {
+        "base": {
+          "diagnosis": {
+            "hit": 19,
+            "winner_missing": 1
+          },
+          "hit_rate": 0.95,
+          "hits": 19,
+          "payout_yen": 22520,
+          "roi": 0.8661538461538462
+        },
+        "candidate": {
+          "diagnosis": {
+            "hit": 19,
+            "winner_missing": 1
+          },
+          "hit_rate": 0.95,
+          "hits": 19,
+          "payout_yen": 22520,
+          "roi": 0.8661538461538462
+        },
+        "gained": 0,
+        "lost": 0,
+        "races": 20,
+        "stake_yen_each": 26000,
+        "swaps": 0
+      },
+      "skip": {
+        "races": 0
+      }
+    }
+  },
+  "flow": {
+    "eligible": 20
+  },
+  "recommended": {
+    "all": {
+      "base": {
+        "diagnosis": {
+          "hit": 19,
+          "winner_missing": 1
+        },
+        "hit_rate": 0.95,
+        "hits": 19,
+        "payout_yen": 22520,
+        "roi": 0.8661538461538462
+      },
+      "candidate": {
+        "diagnosis": {
+          "hit": 19,
+          "winner_missing": 1
+        },
+        "hit_rate": 0.95,
+        "hits": 19,
+        "payout_yen": 22520,
+        "roi": 0.8661538461538462
+      },
+      "gained": 0,
+      "lost": 0,
+      "races": 20,
+      "stake_yen_each": 26000,
+      "swaps": 0
+    },
+    "largest_removed": [
+      "2026-12-10",
+      9,
+      11
+    ],
+    "without_largest": {
+      "base": {
+        "diagnosis": {
+          "hit": 18,
+          "winner_missing": 1
+        },
+        "hit_rate": 0.9473684210526315,
+        "hits": 18,
+        "payout_yen": 18210,
+        "roi": 0.737246963562753
+      },
+      "candidate": {
+        "diagnosis": {
+          "hit": 18,
+          "winner_missing": 1
+        },
+        "hit_rate": 0.9473684210526315,
+        "hits": 18,
+        "payout_yen": 18210,
+        "roi": 0.737246963562753
+      },
+      "gained": 0,
+      "lost": 0,
+      "races": 19,
+      "stake_yen_each": 24700,
+      "swaps": 0
+    }
+  },
+  "skipped": {
+    "all": {
+      "races": 0
+    },
+    "largest_removed": null,
+    "without_largest": {
+      "races": 0
+    }
+  }
+}
