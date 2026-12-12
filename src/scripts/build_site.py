@@ -124,7 +124,8 @@ def main():
     out["live"] = live
     try:  # 穴専用15点の実際のレースでの記録（件数だけ。行は持ち主だけの trial.json）
         _t15 = next((x for x in ((json.load(open(f"{W}/live_record.json")) or {}).get("trial") or {}).get("tracks") or [] if x.get("id") == "ana15"), None)
-        out["ana15_live"] = dict(start=_t15.get("start"), total=_t15.get("total"), counts=_t15.get("counts"), pending=_t15.get("pending")) if _t15 else None
+        out["ana15_live"] = dict(start=_t15.get("start"), total=_t15.get("total"), counts=_t15.get("counts"), pending=_t15.get("pending"),
+                                rows=[{k: r.get(k) for k in ("day", "venue", "rno", "deadline", "combos", "result", "hit", "ret")} for r in (_t15.get("rows") or [])[:60]]) if _t15 else None
     except Exception as e:
         print("WARN ana15_live", e); out["ana15_live"] = None
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)

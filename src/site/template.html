@@ -1052,6 +1052,19 @@ function a15HTML(races){
     ${xs.length ? `<div class="a15l">${xs.map(r => `<details class="a15"><summary><b>${esc(r.venue)} ${esc(r.rno)}R</b><span class="small">締切 ${esc(r.deadline)}</span><span class="a15tag">穴専用15点</span></summary><div class="bd">${a15Body(r)}</div></details>`).join('')}</div>`
       : '<p class="nbn">いま穴専用15点の出ているレースはありません。展示などの直前情報が入ると自動で判定します。</p>'}`;
 }
+// 穴専用15点の結果（履歴・別枠。2026-12-12 ユーザーの依頼「穴の予想の結果は見れるの」「履歴で」）。13点の履歴・合計・成績とは別に数える
+function a15HistHTML(){
+  const x = D.ana15_live; if (!x) return '';
+  const t = x.total || {}, k = x.counts || {}, rs = x.rows || [];
+  const md = s => String(s || '').slice(5).replace('-', '/');
+  const grp = r => { const i = (r.combos || []).indexOf(r.result); return i < 0 ? '' : i < 10 ? '10倍狙い' : '万舟狙い'; };
+  const sum = t.races ? `<div class="scroll"><table class="list"><thead><tr><th>穴専用15点</th><th class="r">レース数</th><th class="r">的中率</th><th class="r">10倍以上の的中</th><th class="r">100倍以上</th><th class="r">回収率</th></tr></thead><tbody><tr><td>合計（各100円）</td><td class="r">${t.races}R${t.races < 100 ? ' <span class="ref">参考値</span>' : ''}</td><td class="r">${pct(t.hit)}</td><td class="r">${k.x10}R（${pct(k.x10 / t.races, 1)}）</td><td class="r">${k.x100}本</td><td class="r">${pct(t.roi)}</td></tr></tbody></table></div>`
+    : '<p class="nbn">結果が出たレースがたまると、ここに成績が出ます。</p>';
+  const rows = rs.map(r => `<tr><td>${md(r.day)} ${esc(r.venue)}${esc(r.rno)}R</td><td>${r.result ? boats(r.result) : '結果待ち'}</td><td>${r.hit ? `<span class="a15tag">${grp(r)}</span>` : ''}</td><td class="r">${r.hit == null ? '—' : r.hit ? `<b>的中</b> ${yen(r.ret)}` : '外れ'}</td></tr>`).join('');
+  return `<h2 class="sec" id="h-ana15">穴専用15点の結果（別枠・おすすめの13点とは別）</h2>
+  <p class="a15n">「今日のおすすめ」の下に出している穴専用15点（10倍狙い10点＋万舟狙い5点）を、各100円で買ったことにした場合の結果です。${esc(md(x.start))}から記録しています。13点の履歴・合計・成績には含めません。過去の検証（2026年1〜11月）では回収率が約77%で、負け越す成績でした。払戻は100円あたりの公式の払戻です。</p>
+  ${sum}${rows ? `<details class="a15"><summary><b>レースごとの結果</b><span class="small">新しい順・${rs.length}R</span></summary><div class="bd"><div class="scroll"><table class="list"><thead><tr><th>レース</th><th>結果</th><th>当たった目</th><th class="r">払戻</th></tr></thead><tbody>${rows}</tbody></table></div>${x.pending ? `<p class="small">結果待ち ${x.pending}R</p>` : ''}</div></details>` : ''}`;
+}
 function renderToday(){
   // トップ：今日のおすすめ（締切前の「予想あり」）だけを、締切の早い順に大きく出す
   const el = document.getElementById('v-today');
@@ -1346,6 +1359,7 @@ function renderHistory(){
     <p class="small">同じレースで、今の買い方（13点・確率の2乗に比例・1レース3,600円）と、12月4日の夕方までの買い方（12点・払戻をそろえる配分・2,400円）を並べて記録しています。回収率は実際の金額で計算。1か月ほど比べて、13点のほうが悪ければ12点に戻します。</p>
     <div class="scroll"><table class="list"><thead><tr><th>買い方</th><th class="r">予想</th><th class="r">1日あたり</th><th class="r">的中率</th><th class="r">回収率</th></tr></thead><tbody>
     ${row('今：13点', pv.current13)}${row('前：12点', pv.prev12)}</tbody></table></div>${pv.races_pending ? `<p class="small">結果待ち ${pv.races_pending}R</p>` : ''}`; })()}
+  ${a15HistHTML()}
   <div id="h-trial-box">${trialHistHTML()}</div>
   <h2 class="sec" id="h-skip">見送りレースの参考予想と結果（おすすめとは別枠）</h2>
   ${(() => { const sp = D.live_record?.summary?.skip_pred, hg = histGroups('skip');
