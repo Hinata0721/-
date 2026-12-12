@@ -31,6 +31,7 @@ python3 src/scripts/live_ana40.py || echo "WARN live_ana40 failed (続行)"  # 4
 python3 src/scripts/live_chain.py || echo "WARN live_chain failed (続行)"  # 3連単の連鎖モデル（13点・20点）の並行記録。表示・購入には使わない（2026-12-08〜）
 python3 src/scripts/live_mix13.py || echo "WARN live_mix13 failed (続行)"  # 連鎖＋改良形を混ぜた形（13点）の並行記録。表示・購入には使わない（2026-12-08〜）
 python3 src/scripts/live_margin13.py || echo "WARN live_margin13 failed (続行)"  # 着差補正つき13点の並行記録。表示・購入には使わない（2026-12-12〜）
+python3 src/scripts/live_trio20.py || echo "WARN live_trio20 failed (続行)"  # Trio20（ChatGPTの独立モデル）13点の並行記録。表示・購入には使わない（2026-12-12〜）
 python3 src/scripts/live_trial.py || echo "WARN live_trial failed (続行)"  # 回収重視の試し記録（大きいレースの1点・毎日の2点。おすすめではない。2026-12-06〜）
 python3 src/scripts/live_ana15.py || echo "WARN live_ana15 failed (続行)"  # 穴専用の3連単15点の並行記録（持ち主だけ・おすすめではない。2026-12-11〜）
 python3 src/scripts/miss_analysis.py || echo "WARN miss_analysis failed (続行)"
