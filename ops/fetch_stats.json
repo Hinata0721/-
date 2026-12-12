@@ -1665,15 +1665,15 @@
   "refused_runs": 21
  },
  "2026-12-13": {
-  "runs": 25,
-  "pages": 47,
+  "runs": 26,
+  "pages": 52,
   "ok_first": 43,
   "ok_after_retry": 0,
-  "failed": 4,
+  "failed": 9,
   "by_kind": {
    "racelist": {
-    "pages": 6,
-    "failed": 0,
+    "pages": 7,
+    "failed": 1,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1682,8 +1682,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 22,
-    "failed": 4,
+    "pages": 26,
+    "failed": 8,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1718,18 +1718,28 @@
     "08:39 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "徳山2R": [
-    "08:39 beforeinfo 公式サイトがHTTP 403を返した"
+    "08:39 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:56 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:56 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋2R": [
+    "08:56 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:56 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "唐津3R": [
+    "08:56 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
    "芦屋1R": "08:39（締切08:51）",
    "唐津2R": "08:39（締切09:01）",
-   "徳山2R": "08:39（締切09:09）"
+   "徳山2R": "08:56（締切09:09）",
+   "芦屋2R": "08:56（締切09:17）"
   },
-  "requests": 47,
+  "requests": 50,
   "peak_per_min": 8,
   "max_requests_in_run": 8,
-  "held": 0,
-  "refused_runs": 1
+  "held": 2,
+  "refused_runs": 2
  }
 }
