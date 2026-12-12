@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12T04:33:33.716Z",
+ "checked": "2026-12-12T04:38:18.144Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,79 +20,79 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 2.92MB > 目安 2.5MB"
+  "index.html: htmlMB 2.88MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3641,
-   "heightPx": 2499,
-   "boxPx": 2132,
+   "elements": 2867,
+   "heightPx": 1472,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.56,
+   "heapMB": 7.18,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3641,
-   "heightPx": 7863,
-   "boxPx": 262,
+   "elements": 2867,
+   "heightPx": 7659,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 6.77,
+   "heapMB": 6.22,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 3088,
-   "heightPx": 2839,
-   "boxPx": 262,
+   "elements": 2314,
+   "heightPx": 2635,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.69,
+   "heapMB": 4.48,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 3641,
+   "elements": 2867,
    "heightPx": 10470,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 7.51,
+   "heapMB": 7.12,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 3641,
+   "elements": 2867,
    "heightPx": 3049,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.51,
+   "heapMB": 7.12,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 3641,
+   "elements": 2867,
    "heightPx": 1051,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.51,
+   "heapMB": 7.12,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3641,
-   "heightPx": 10524,
-   "boxPx": 2829,
+   "elements": 2867,
+   "heightPx": 10331,
+   "boxPx": 2644,
    "drawn": true,
-   "heapMB": 7.51,
+   "heapMB": 7.12,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3641,
+   "elements": 2867,
    "heightPx": 3875,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.51,
+   "heapMB": 7.12,
    "errs": []
   },
   {
