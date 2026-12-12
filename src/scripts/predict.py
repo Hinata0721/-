@@ -815,6 +815,16 @@ def run(day=None, now=None):
                 item["mix13"] = _MX.record(_pc, _pr, w.get("wind"), PERMS, hard, pkind)
             except Exception as e:
                 item["mix13"] = dict(error=str(e)[:120])
+        # ⑪ 着差補正つき13点の並行記録（表示・購入・本番の判定には使わない。2026-12-12 ユーザーの依頼「記録して」。src/scripts/margin13.py）
+        # 本番の混ぜた形の120通り（CS）を、2日前までの公式成績から作った過去の着差で補正した上位13点。線・金額・見送りは本番と同じ
+        if item.get("engine13") == "mix13" and pkind == "main":
+            try:
+                import margin13 as _MG
+                _bm = bb_today[(bb_today.jcd.astype(int) == key[0]) & (bb_today.rno.astype(int) == key[1])]
+                _ro = {int(r_.lane): (int(r_.toban), int(r_.motor)) for r_ in _bm.itertuples()}
+                item["margin13"] = _MG.record(CS, str(day), key[0], _ro, w.get("wind"), PERMS, hard, pkind)
+            except Exception as e:
+                item["margin13"] = dict(error=str(e)[:120])
         if key in lab_out and pkind == "main":
             try:
                 lo_ = lab_out[key]
@@ -915,7 +925,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), ana15=r.get("ana15"), chain=r.get("chain"), mix13=r.get("mix13"), prod=r.get("prod"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), ana15=r.get("ana15"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), prod=r.get("prod"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
