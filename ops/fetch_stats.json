@@ -1527,44 +1527,44 @@
   "refused_runs": 13
  },
  "2026-12-12": {
-  "runs": 90,
-  "pages": 1172,
-  "ok_first": 1075,
+  "runs": 91,
+  "pages": 1187,
+  "ok_first": 1090,
   "ok_after_retry": 0,
   "failed": 97,
   "by_kind": {
    "racelist": {
-    "pages": 139,
+    "pages": 142,
     "failed": 19,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 13,
+    "pages": 15,
     "failed": 1,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 518,
+    "pages": 524,
     "failed": 77,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 178,
+    "pages": 179,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 108,
+    "pages": 109,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 108,
+    "pages": 109,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 108,
+    "pages": 109,
     "failed": 0,
     "retried_ok": 0
    }
@@ -1851,7 +1851,7 @@
    "児島9R": "14:22（締切14:44）",
    "戸田10R": "14:22（締切14:52）"
   },
-  "requests": 1115,
+  "requests": 1130,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 57,
