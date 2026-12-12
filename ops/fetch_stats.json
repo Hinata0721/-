@@ -1527,14 +1527,14 @@
   "refused_runs": 13
  },
  "2026-12-12": {
-  "runs": 33,
-  "pages": 98,
-  "ok_first": 88,
+  "runs": 34,
+  "pages": 101,
+  "ok_first": 91,
   "ok_after_retry": 0,
   "failed": 10,
   "by_kind": {
    "racelist": {
-    "pages": 11,
+    "pages": 12,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1544,7 +1544,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 46,
+    "pages": 48,
     "failed": 10,
     "retried_ok": 0
    },
@@ -1603,7 +1603,7 @@
    "徳山3R": "09:14（締切09:35）",
    "芦屋3R": "09:14（締切09:43）"
   },
-  "requests": 96,
+  "requests": 99,
   "peak_per_min": 9,
   "max_requests_in_run": 9,
   "held": 2,
