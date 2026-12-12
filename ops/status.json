@@ -1,11 +1,6 @@
 {
- "consecutive_failures": 0,
+ "consecutive_failures": 1,
  "history": [
-  {
-   "at": "2026-12-11 00:43",
-   "step": "予想の更新（refresh.sh）",
-   "run": "https://github.com/Hinata0721/-/actions/runs/48583173070"
-  },
   {
    "at": "2026-12-11 00:47",
    "step": "予想の更新（refresh.sh）",
@@ -250,17 +245,15 @@
    "at": "2026-12-12 07:57",
    "step": "予想の更新（refresh.sh）",
    "run": "https://github.com/Hinata0721/-/actions/runs/48893340337"
+  },
+  {
+   "at": "2026-12-13 00:03",
+   "step": "予想の更新（refresh.sh）",
+   "run": "https://github.com/Hinata0721/-/actions/runs/48988660167"
   }
  ],
  "last_success": "2026-12-12 23:56",
  "runs": [
-  {
-   "at": "2026-12-10 14:35",
-   "started": "2026-12-10 14:33:34",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/48480450338"
-  },
   {
    "at": "2026-12-10 14:41",
    "started": "2026-12-10 14:38:41",
@@ -3753,27 +3746,30 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/48988162371"
+  },
+  {
+   "at": "2026-12-13 00:03",
+   "started": "2026-12-12 23:59:46",
+   "result": "failure",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/48988660167"
   }
  ],
  "fetch_today": {
-  "day": "2026-12-12",
-  "runs": 196,
-  "pages": 1720,
-  "failed": 177,
+  "day": "2026-12-13",
+  "runs": 1,
+  "pages": 0,
+  "failed": 0,
   "ok_after_retry": 0,
-  "races_with_failure": 105,
-  "races_shown_as_fetchfail": 73,
-  "races_fetchfail_at_deadline": 3,
-  "fetchfail_at_deadline": [
-   "下関8R",
-   "宮島4R",
-   "戸田9R"
-  ],
-  "requests": 1622,
-  "peak_per_min": 19,
-  "max_requests_in_run": 39,
-  "refused_runs": 21,
-  "held": 98
+  "races_with_failure": 0,
+  "races_shown_as_fetchfail": 0,
+  "races_fetchfail_at_deadline": 0,
+  "fetchfail_at_deadline": [],
+  "requests": 0,
+  "peak_per_min": 0,
+  "max_requests_in_run": 0,
+  "refused_runs": 0,
+  "held": 0
  },
- "last_failure": "2026-12-12 07:57"
+ "last_failure": "2026-12-13 00:03"
 }

@@ -1,8 +1,23 @@
 {
- "day": "2026-12-12",
- "fetched_epoch": 1797085464.073245,
- "fetched": "23:24",
+ "day": "2026-12-13",
+ "fetched_epoch": 1797087704.374112,
+ "fetched": "00:01",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "尼崎": {
+   "page": "https://boatcast.jp/live/020539.html",
+   "title": "尼崎一般 ヴィーナスシリーズ第19戦 尼崎プリンセスカップ 最終日 1〜12R",
+   "start": "10:10",
+   "youtube_id": "-00CNA5bAk4",
+   "page_ok": true
+  },
+  "戸田": {
+   "page": "https://boatcast.jp/live/020513.html",
+   "title": "戸田一般 スカパー！・JLC杯戸田ルーキーシリーズ第24戦 5日目 1〜12R",
+   "start": "10:10",
+   "youtube_id": "ouP-_a0sASw",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
