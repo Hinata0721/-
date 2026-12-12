@@ -1,20 +1,20 @@
-2026-12-13 00:39 step=予想の更新（refresh.sh）
-https://github.com/Hinata0721/-/actions/runs/48992444759
+2026-12-13 00:45 step=予想の更新（refresh.sh）
+https://github.com/Hinata0721/-/actions/runs/48992978373
 
-refresh start 2026-12-13 00:37:26
+refresh start 2026-12-13 00:42:31
 {}
 [bi] 直前情報 取得 0R（そろった 0R）・前回の結果を使用 0R・取れない 0R
 [time]    0.0s 直前情報 0R
-[time]    0.8s 過去データ読み込み
-[time]    1.1s 理由用の決まり手
-[time]    3.0s 改良形の記録用の特徴
-[time]    3.3s 連鎖モデルの記録用の特徴
-[time]    7.8s 特徴量の計算
-[time]   10.0s モデル 204R（展示なしの予想 204R）
-[time]   10.1s オッズ・出走表 0R/0R
-2026-12-13T00:38:20.401716+09:00 Counter({'skip': 204})
+[time]    1.0s 過去データ読み込み
+[time]    1.3s 理由用の決まり手
+[time]    4.1s 改良形の記録用の特徴
+[time]    4.4s 連鎖モデルの記録用の特徴
+[time]    9.6s 特徴量の計算
+[time]   13.0s モデル 204R（展示なしの予想 204R）
+[time]   13.2s オッズ・出走表 0R/0R
+2026-12-13T00:43:49.057407+09:00 Counter({'skip': 204})
 [fetch] この回 0ページ・公式へのアクセス 0件（1分あたり最大 0件）・失敗 0・取り直して取得 0
-[time]   19.9s 完了
+[time]   29.8s 完了
 live_video: 前回の結果を使う 00:01
 00:01 True {'尼崎': '-00CNA5bAk4', '戸田': 'ouP-_a0sASw'}
 orig_tenji: 0ページ取得、0レース記録（今日の記録 0レース）
@@ -29,20 +29,21 @@ orig_tenji: 0ページ取得、0レース記録（今日の記録 0レース）
 {"updated": "2026-12-12", "days": 5, "races_pending": 0, "current13": {"races": 91, "hits": 81, "inv": 332900.0, "ret": 309010.0, "inv_flat": 118300.0, "ret_flat": 112440.0, "hit": 0.8901098901098901, "roi": 0.9282367077200361, "roi_flat": 0.9504649196956889, "per_day": 18.2}, "rec_v3": {"races": 99, "hits": 87, "inv": 442900.0, "ret": 443200.0, "inv_flat": 128700.0, "ret_flat": 117740.0, "hit": 0.8787878787878788, "roi": 1.0006773538044704, "roi_flat": 0.9148407148407148, "per_day": 19.8}, "chain13": {"races": 88, "hits": 78, "inv": 395100.0, "ret": 378230.0, "inv_flat": 114400.0, "ret_flat": 107710.0, "hit": 0.8863636363636364, "roi": 0.9573019488737029, "roi_flat": 0.941520979020979, "per_day": 17.6}, "chain20": {"races": 89, "hits": 82, "inv": 461900.0, "ret": 395180.0, "inv_flat": 178000.0, "ret_flat": 119130.0, "hit": 0.9213483146067416, "roi": 0.8555531500324746, "roi_flat": 0.6692696629213483, "per_day": 17.8}, "note": "今の本番（13点）・改良形（13点）と、連鎖モデル（13点・20点。確率の5乗に比例・3,600円）の同じ期間での比較。回収率は実際の金額で計算（roi_flat は1点100円ずつの場合）。締切前の最後の記録で数える。予想は学習に使わない"}
 {"updated": "2026-12-12", "days": 5, "races_pending": 0, "current13": {"races": 91, "hits": 81, "inv": 332900.0, "ret": 309010.0, "inv_flat": 118300.0, "ret_flat": 112440.0, "hit": 0.8901098901098901, "roi": 0.9282367077200361, "roi_flat": 0.9504649196956889, "per_day": 18.2}, "rec_v3": {"races": 99, "hits": 87, "inv": 442900.0, "ret": 443200.0, "inv_flat": 128700.0, "ret_flat": 117740.0, "hit": 0.8787878787878788, "roi": 1.0006773538044704, "roi_flat": 0.9148407148407148, "per_day": 19.8}, "chain13": {"races": 88, "hits": 78, "inv": 395100.0, "ret": 378230.0, "inv_flat": 114400.0, "ret_flat": 107710.0, "hit": 0.8863636363636364, "roi": 0.9573019488737029, "roi_flat": 0.941520979020979, "per_day": 17.6}, "mix13": {"races": 89, "hits": 79, "inv": 399600.0, "ret": 387980.0, "inv_flat": 115700.0, "ret_flat": 110860.0, "hit": 0.8876404494382022, "roi": 0.970920920920921, "roi_flat": 0.9581676750216076, "per_day": 17.8}, "note": "今の本番（13点）・改良形・連鎖13点と、連鎖0.65＋改良形0.35を混ぜた形（13点・確率の5乗に比例・3,600円）の同じ期間での比較。回収率は実際の金額で計算（roi_flat は1点100円ずつの場合）。締切前の最後の記録で数える。予想は学習に使わない"}
 {"updated": "2026-12-12", "days": 1, "races_pending": 0, "current13": {"races": 1, "hits": 1, "inv": 3600.0, "ret": 3020.0, "inv_flat": 1300.0, "ret_flat": 3020.0, "hit": 1.0, "roi": 0.8388888888888889, "roi_flat": 2.3230769230769233, "per_day": 1.0}, "margin13": {"races": 1, "hits": 1, "inv": 3600.0, "ret": 3020.0, "inv_flat": 1300.0, "ret_flat": 3020.0, "hit": 1.0, "roi": 0.8388888888888889, "roi_flat": 2.3230769230769233, "per_day": 1.0}, "same_races": 1, "hits_gained": 0, "hits_lost": 0, "note": "今の本番（13点）と、本番の確率を過去の着差で補正した13点（確率の5乗に比例・3,600円・線は本番と同じ）の同じ期間での比較。回収率は実際の金額で計算（roi_flat は1点100円ずつの場合）。締切前の最後の記録で数える。お金は使わない記録"}
+{"updated": "2026-12-12", "days": 0, "races_pending": 0, "current13": {"races": 0, "hits": 0, "inv": 0.0, "ret": 0.0, "inv_flat": 0.0, "ret_flat": 0.0, "hit": null, "roi": null, "roi_flat": null, "per_day": null}, "trio20": {"races": 0, "hits": 0, "inv": 0.0, "ret": 0.0, "inv_flat": 0.0, "ret_flat": 0.0, "hit": null, "roi": null, "roi_flat": null, "per_day": null}, "same_races": 0, "hits_gained": 0, "hits_lost": 0, "note": "今の本番（13点）と、ChatGPT の独立モデル Trio20 の13点（確率の5乗に比例・3,600円・線0.7399は2025年10〜12月で1日18R）の同じ期間での比較。回収率は実際の金額で計算（roi_flat は1点100円ずつの場合）。締切前の最後の記録で数える。お金は使わない記録"}
 big {"races": 0, "hits": 0, "inv": 0.0, "ret": 0.0, "hit": null, "roi": null} pending 0
 daily2 {"races": 9, "hits": 4, "inv": 1800.0, "ret": 1910.0, "hit": 0.4444444444444444, "roi": 1.0611111111111111} pending 0
 ana15 {"races": 1, "hits": 0, "inv": 1500.0, "ret": 0.0, "hit": 0.0, "roi": 0.0} {'x50': 0, 'x10': 0, 'x100': 0, 'x200': 0} pending 0
 miss_analysis {'bet': (170, 22), 'skip': (1412, 604)}
-ok 3871011
-nightly: skip 夜の回ではない（開始 00:36）
+ok 3871634
+nightly: skip 夜の回ではない（開始 00:41）
 page_weight index.html#today       部品 4801 高さ 1493px 最大の枠 0px メモリ 10.62MB
-page_weight index.html#races       部品 4801 高さ 15910px 最大の枠 0px メモリ 10.18MB
-page_weight index.html#races/skip  部品 3354 高さ 3222px 最大の枠 0px メモリ 11.52MB
-page_weight index.html#record      部品 4801 高さ 10470px 最大の枠 6086px メモリ 10.61MB
-page_weight index.html#video       部品 4801 高さ 3494px 最大の枠 0px メモリ 8.67MB
-page_weight index.html#settings    部品 4801 高さ 1051px 最大の枠 0px メモリ 10.6MB
-page_weight index.html#history     部品 4801 高さ 14683px 最大の枠 4488px メモリ 10.6MB
-page_weight index.html#guide       部品 4801 高さ 3875px 最大の枠 0px メモリ 8.67MB
+page_weight index.html#races       部品 4801 高さ 15910px 最大の枠 0px メモリ 10.26MB
+page_weight index.html#races/skip  部品 3354 高さ 3222px 最大の枠 0px メモリ 9.42MB
+page_weight index.html#record      部品 4801 高さ 10470px 最大の枠 6086px メモリ 10.6MB
+page_weight index.html#video       部品 4801 高さ 3494px 最大の枠 0px メモリ 8.64MB
+page_weight index.html#settings    部品 4801 高さ 1051px 最大の枠 0px メモリ 8.68MB
+page_weight index.html#history     部品 4801 高さ 14683px 最大の枠 4488px メモリ 10.64MB
+page_weight index.html#guide       部品 4801 高さ 3875px 最大の枠 0px メモリ 8.64MB
 page_weight faq.html               部品 218 高さ 2380px 最大の枠 308px メモリ 0.53MB
 page_weight terms.html             部品 219 高さ 8731px 最大の枠 0px メモリ 0.52MB
 ERROR page_weight 上限超え: index.html: htmlMB 5.13MB > 上限 4MB
