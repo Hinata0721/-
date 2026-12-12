@@ -1527,29 +1527,29 @@
   "refused_runs": 13
  },
  "2026-12-12": {
-  "runs": 39,
-  "pages": 153,
-  "ok_first": 136,
+  "runs": 40,
+  "pages": 164,
+  "ok_first": 147,
   "ok_after_retry": 0,
   "failed": 17,
   "by_kind": {
    "racelist": {
-    "pages": 21,
+    "pages": 23,
     "failed": 2,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 9,
+    "pages": 10,
     "failed": 1,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 68,
+    "pages": 75,
     "failed": 14,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 16,
+    "pages": 17,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1627,7 +1627,7 @@
    "芦屋4R": "09:50（締切10:09）",
    "宮島1R": "09:50（締切10:20）"
   },
-  "requests": 148,
+  "requests": 159,
   "peak_per_min": 17,
   "max_requests_in_run": 19,
   "held": 5,
