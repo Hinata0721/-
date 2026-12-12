@@ -1527,9 +1527,9 @@
   "refused_runs": 13
  },
  "2026-12-12": {
-  "runs": 118,
-  "pages": 1510,
-  "ok_first": 1361,
+  "runs": 119,
+  "pages": 1514,
+  "ok_first": 1365,
   "ok_after_retry": 0,
   "failed": 149,
   "by_kind": {
@@ -1544,12 +1544,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 666,
+    "pages": 669,
     "failed": 119,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 230,
+    "pages": 231,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1976,7 +1976,7 @@
    "下関4R": "16:27（締切16:43）",
    "住之江4R": "16:27（締切16:52）"
   },
-  "requests": 1423,
+  "requests": 1427,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 87,
