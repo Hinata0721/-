@@ -1665,11 +1665,11 @@
   "refused_runs": 21
  },
  "2026-12-13": {
-  "runs": 22,
-  "pages": 28,
+  "runs": 23,
+  "pages": 32,
   "ok_first": 28,
   "ok_after_retry": 0,
-  "failed": 0,
+  "failed": 4,
   "by_kind": {
    "racelist": {
     "pages": 5,
@@ -1682,8 +1682,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 12,
-    "failed": 0,
+    "pages": 16,
+    "failed": 4,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1707,11 +1707,29 @@
     "retried_ok": 0
    }
   },
-  "failed_races": {},
-  "fetchfail_judged": {},
-  "requests": 28,
+  "failed_races": {
+   "徳山1R": [
+    "08:39 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "芦屋1R": [
+    "08:39 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "唐津2R": [
+    "08:39 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "徳山2R": [
+    "08:39 beforeinfo 公式サイトがHTTP 403を返した"
+   ]
+  },
+  "fetchfail_judged": {
+   "芦屋1R": "08:39（締切08:51）",
+   "唐津2R": "08:39（締切09:01）",
+   "徳山2R": "08:39（締切09:09）"
+  },
+  "requests": 32,
   "peak_per_min": 7,
   "max_requests_in_run": 7,
-  "held": 0
+  "held": 0,
+  "refused_runs": 1
  }
 }
