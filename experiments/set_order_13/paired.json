@@ -1,0 +1,579 @@
+{
+  "v21_log_only": {
+    "forecasts": 421,
+    "unsettled": 1,
+    "bet": {
+      "all": {
+        "n": 57,
+        "cost_each": 74100,
+        "changed": 48,
+        "gained": 2,
+        "lost": 1,
+        "base": {
+          "outcomes": {
+            "exact": 47,
+            "third": 4,
+            "second": 4,
+            "winner": 2
+          },
+          "hit_pct": 82.456,
+          "yen": 55440,
+          "return_pct": 74.818
+        },
+        "new": {
+          "outcomes": {
+            "exact": 48,
+            "second": 4,
+            "third": 2,
+            "winner": 3
+          },
+          "hit_pct": 84.211,
+          "yen": 61100,
+          "return_pct": 82.456
+        }
+      },
+      "removed": [
+        [
+          "2026-12-05",
+          8,
+          10
+        ],
+        6220
+      ],
+      "without_largest": {
+        "n": 56,
+        "cost_each": 72800,
+        "changed": 47,
+        "gained": 1,
+        "lost": 1,
+        "base": {
+          "outcomes": {
+            "exact": 47,
+            "second": 4,
+            "third": 3,
+            "winner": 2
+          },
+          "hit_pct": 83.929,
+          "yen": 55440,
+          "return_pct": 76.154
+        },
+        "new": {
+          "outcomes": {
+            "exact": 47,
+            "second": 4,
+            "third": 2,
+            "winner": 3
+          },
+          "hit_pct": 83.929,
+          "yen": 54880,
+          "return_pct": 75.385
+        }
+      },
+      "daily": {
+        "2026-12-04": {
+          "n": 10,
+          "cost_each": 13000,
+          "changed": 9,
+          "gained": 0,
+          "lost": 0,
+          "base": {
+            "outcomes": {
+              "exact": 10
+            },
+            "hit_pct": 100.0,
+            "yen": 13010,
+            "return_pct": 100.077
+          },
+          "new": {
+            "outcomes": {
+              "exact": 10
+            },
+            "hit_pct": 100.0,
+            "yen": 13010,
+            "return_pct": 100.077
+          }
+        },
+        "2026-12-05": {
+          "n": 12,
+          "cost_each": 15600,
+          "changed": 8,
+          "gained": 1,
+          "lost": 0,
+          "base": {
+            "outcomes": {
+              "exact": 9,
+              "third": 2,
+              "second": 1
+            },
+            "hit_pct": 75.0,
+            "yen": 7540,
+            "return_pct": 48.333
+          },
+          "new": {
+            "outcomes": {
+              "exact": 10,
+              "second": 1,
+              "third": 1
+            },
+            "hit_pct": 83.333,
+            "yen": 13760,
+            "return_pct": 88.205
+          }
+        },
+        "2026-12-06": {
+          "n": 10,
+          "cost_each": 13000,
+          "changed": 7,
+          "gained": 0,
+          "lost": 0,
+          "base": {
+            "outcomes": {
+              "exact": 8,
+              "second": 1,
+              "winner": 1
+            },
+            "hit_pct": 80.0,
+            "yen": 9050,
+            "return_pct": 69.615
+          },
+          "new": {
+            "outcomes": {
+              "exact": 8,
+              "second": 1,
+              "winner": 1
+            },
+            "hit_pct": 80.0,
+            "yen": 9050,
+            "return_pct": 69.615
+          }
+        },
+        "2026-12-07": {
+          "n": 17,
+          "cost_each": 22100,
+          "changed": 16,
+          "gained": 1,
+          "lost": 1,
+          "base": {
+            "outcomes": {
+              "exact": 14,
+              "third": 1,
+              "second": 2
+            },
+            "hit_pct": 82.353,
+            "yen": 19250,
+            "return_pct": 87.104
+          },
+          "new": {
+            "outcomes": {
+              "exact": 14,
+              "second": 2,
+              "winner": 1
+            },
+            "hit_pct": 82.353,
+            "yen": 18690,
+            "return_pct": 84.57
+          }
+        },
+        "2026-12-08": {
+          "n": 8,
+          "cost_each": 10400,
+          "changed": 8,
+          "gained": 0,
+          "lost": 0,
+          "base": {
+            "outcomes": {
+              "exact": 6,
+              "winner": 1,
+              "third": 1
+            },
+            "hit_pct": 75.0,
+            "yen": 6590,
+            "return_pct": 63.365
+          },
+          "new": {
+            "outcomes": {
+              "exact": 6,
+              "winner": 1,
+              "third": 1
+            },
+            "hit_pct": 75.0,
+            "yen": 6590,
+            "return_pct": 63.365
+          }
+        }
+      }
+    },
+    "skip": {
+      "all": {
+        "n": 363,
+        "cost_each": 471900,
+        "changed": 351,
+        "gained": 14,
+        "lost": 26,
+        "base": {
+          "outcomes": {
+            "winner": 72,
+            "exact": 197,
+            "second": 56,
+            "third": 38
+          },
+          "hit_pct": 54.27,
+          "yen": 368840,
+          "return_pct": 78.161
+        },
+        "new": {
+          "outcomes": {
+            "winner": 81,
+            "exact": 185,
+            "second": 57,
+            "third": 40
+          },
+          "hit_pct": 50.964,
+          "yen": 364240,
+          "return_pct": 77.186
+        }
+      },
+      "removed": [
+        [
+          "2026-12-05",
+          3,
+          4
+        ],
+        9980
+      ],
+      "without_largest": {
+        "n": 362,
+        "cost_each": 470600,
+        "changed": 350,
+        "gained": 13,
+        "lost": 26,
+        "base": {
+          "outcomes": {
+            "winner": 71,
+            "exact": 197,
+            "second": 56,
+            "third": 38
+          },
+          "hit_pct": 54.42,
+          "yen": 368840,
+          "return_pct": 78.377
+        },
+        "new": {
+          "outcomes": {
+            "winner": 81,
+            "exact": 184,
+            "second": 57,
+            "third": 40
+          },
+          "hit_pct": 50.829,
+          "yen": 354260,
+          "return_pct": 75.278
+        }
+      },
+      "daily": {
+        "2026-12-04": {
+          "n": 22,
+          "cost_each": 28600,
+          "changed": 22,
+          "gained": 1,
+          "lost": 1,
+          "base": {
+            "outcomes": {
+              "winner": 7,
+              "exact": 10,
+              "second": 3,
+              "third": 2
+            },
+            "hit_pct": 45.455,
+            "yen": 21420,
+            "return_pct": 74.895
+          },
+          "new": {
+            "outcomes": {
+              "winner": 9,
+              "exact": 10,
+              "second": 2,
+              "third": 1
+            },
+            "hit_pct": 45.455,
+            "yen": 22880,
+            "return_pct": 80.0
+          }
+        },
+        "2026-12-05": {
+          "n": 120,
+          "cost_each": 156000,
+          "changed": 117,
+          "gained": 4,
+          "lost": 10,
+          "base": {
+            "outcomes": {
+              "exact": 65,
+              "third": 13,
+              "second": 17,
+              "winner": 25
+            },
+            "hit_pct": 54.167,
+            "yen": 111560,
+            "return_pct": 71.513
+          },
+          "new": {
+            "outcomes": {
+              "exact": 59,
+              "third": 17,
+              "second": 21,
+              "winner": 23
+            },
+            "hit_pct": 49.167,
+            "yen": 108330,
+            "return_pct": 69.442
+          }
+        },
+        "2026-12-06": {
+          "n": 74,
+          "cost_each": 96200,
+          "changed": 72,
+          "gained": 5,
+          "lost": 4,
+          "base": {
+            "outcomes": {
+              "exact": 33,
+              "second": 16,
+              "third": 9,
+              "winner": 16
+            },
+            "hit_pct": 44.595,
+            "yen": 65100,
+            "return_pct": 67.672
+          },
+          "new": {
+            "outcomes": {
+              "exact": 34,
+              "winner": 17,
+              "second": 16,
+              "third": 7
+            },
+            "hit_pct": 45.946,
+            "yen": 69840,
+            "return_pct": 72.599
+          }
+        },
+        "2026-12-07": {
+          "n": 72,
+          "cost_each": 93600,
+          "changed": 67,
+          "gained": 1,
+          "lost": 6,
+          "base": {
+            "outcomes": {
+              "exact": 46,
+              "second": 9,
+              "winner": 13,
+              "third": 4
+            },
+            "hit_pct": 63.889,
+            "yen": 84600,
+            "return_pct": 90.385
+          },
+          "new": {
+            "outcomes": {
+              "exact": 41,
+              "second": 9,
+              "winner": 16,
+              "third": 6
+            },
+            "hit_pct": 56.944,
+            "yen": 71720,
+            "return_pct": 76.624
+          }
+        },
+        "2026-12-08": {
+          "n": 75,
+          "cost_each": 97500,
+          "changed": 73,
+          "gained": 3,
+          "lost": 5,
+          "base": {
+            "outcomes": {
+              "exact": 43,
+              "winner": 11,
+              "second": 11,
+              "third": 10
+            },
+            "hit_pct": 57.333,
+            "yen": 86160,
+            "return_pct": 88.369
+          },
+          "new": {
+            "outcomes": {
+              "exact": 41,
+              "winner": 16,
+              "third": 9,
+              "second": 9
+            },
+            "hit_pct": 54.667,
+            "yen": 91470,
+            "return_pct": 93.815
+          }
+        }
+      }
+    }
+  },
+  "v22_site": {
+    "forecasts": 21,
+    "unsettled": 0,
+    "bet": {
+      "all": {
+        "n": 20,
+        "cost_each": 26000,
+        "changed": 18,
+        "gained": 0,
+        "lost": 2,
+        "base": {
+          "outcomes": {
+            "exact": 19,
+            "winner": 1
+          },
+          "hit_pct": 95.0,
+          "yen": 22520,
+          "return_pct": 86.615
+        },
+        "new": {
+          "outcomes": {
+            "exact": 17,
+            "third": 1,
+            "second": 1,
+            "winner": 1
+          },
+          "hit_pct": 85.0,
+          "yen": 15560,
+          "return_pct": 59.846
+        }
+      },
+      "removed": [
+        [
+          "2026-12-10",
+          9,
+          11
+        ],
+        4310
+      ],
+      "without_largest": {
+        "n": 19,
+        "cost_each": 24700,
+        "changed": 17,
+        "gained": 0,
+        "lost": 1,
+        "base": {
+          "outcomes": {
+            "exact": 18,
+            "winner": 1
+          },
+          "hit_pct": 94.737,
+          "yen": 18210,
+          "return_pct": 73.725
+        },
+        "new": {
+          "outcomes": {
+            "exact": 17,
+            "third": 1,
+            "winner": 1
+          },
+          "hit_pct": 89.474,
+          "yen": 15560,
+          "return_pct": 62.996
+        }
+      },
+      "daily": {
+        "2026-12-10": {
+          "n": 20,
+          "cost_each": 26000,
+          "changed": 18,
+          "gained": 0,
+          "lost": 2,
+          "base": {
+            "outcomes": {
+              "exact": 19,
+              "winner": 1
+            },
+            "hit_pct": 95.0,
+            "yen": 22520,
+            "return_pct": 86.615
+          },
+          "new": {
+            "outcomes": {
+              "exact": 17,
+              "third": 1,
+              "second": 1,
+              "winner": 1
+            },
+            "hit_pct": 85.0,
+            "yen": 15560,
+            "return_pct": 59.846
+          }
+        }
+      }
+    },
+    "skip": {
+      "all": {
+        "n": 1,
+        "cost_each": 1300,
+        "changed": 1,
+        "gained": 0,
+        "lost": 0,
+        "base": {
+          "outcomes": {
+            "exact": 1
+          },
+          "hit_pct": 100.0,
+          "yen": 860,
+          "return_pct": 66.154
+        },
+        "new": {
+          "outcomes": {
+            "exact": 1
+          },
+          "hit_pct": 100.0,
+          "yen": 860,
+          "return_pct": 66.154
+        }
+      },
+      "removed": [
+        [
+          "2026-12-10",
+          16,
+          12
+        ],
+        860
+      ],
+      "without_largest": {
+        "n": 0
+      },
+      "daily": {
+        "2026-12-10": {
+          "n": 1,
+          "cost_each": 1300,
+          "changed": 1,
+          "gained": 0,
+          "lost": 0,
+          "base": {
+            "outcomes": {
+              "exact": 1
+            },
+            "hit_pct": 100.0,
+            "yen": 860,
+            "return_pct": 66.154
+          },
+          "new": {
+            "outcomes": {
+              "exact": 1
+            },
+            "hit_pct": 100.0,
+            "yen": 860,
+            "return_pct": 66.154
+          }
+        }
+      }
+    }
+  }
+}
