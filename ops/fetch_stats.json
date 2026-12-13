@@ -1665,14 +1665,14 @@
   "refused_runs": 21
  },
  "2026-12-13": {
-  "runs": 143,
-  "pages": 1975,
-  "ok_first": 1895,
+  "runs": 144,
+  "pages": 1979,
+  "ok_first": 1899,
   "ok_after_retry": 0,
   "failed": 80,
   "by_kind": {
    "racelist": {
-    "pages": 215,
+    "pages": 216,
     "failed": 15,
     "retried_ok": 0
    },
@@ -1682,12 +1682,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 807,
+    "pages": 809,
     "failed": 63,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 337,
+    "pages": 338,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1967,7 +1967,7 @@
    "若松11R": "19:36（締切19:57）",
    "下関11R": "19:36（締切20:04）"
   },
-  "requests": 1938,
+  "requests": 1942,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 37,
