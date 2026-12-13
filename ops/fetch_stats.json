@@ -1665,14 +1665,14 @@
   "refused_runs": 21
  },
  "2026-12-13": {
-  "runs": 122,
-  "pages": 1815,
-  "ok_first": 1753,
+  "runs": 123,
+  "pages": 1820,
+  "ok_first": 1758,
   "ok_after_retry": 0,
   "failed": 62,
   "by_kind": {
    "racelist": {
-    "pages": 199,
+    "pages": 200,
     "failed": 13,
     "retried_ok": 0
    },
@@ -1682,12 +1682,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 736,
+    "pages": 739,
     "failed": 47,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 309,
+    "pages": 310,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1922,7 +1922,7 @@
    "住之江7R": "17:52（締切18:11）",
    "丸亀7R": "17:52（締切18:18）"
   },
-  "requests": 1784,
+  "requests": 1789,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 31,
