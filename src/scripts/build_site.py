@@ -126,10 +126,7 @@ def main():
     ana_owner = {}
     for r in ((live or {}).get("races") or []):
         a_ = r.pop("ana", None)
-        # 穴専用15点（2026-12-11 ユーザーの選択「注意書き付きで出して」）：判定が出たレースの15点だけページに残す（点数・確率の中身は残さない）
-        a15_ = r.pop("ana15", None)
-        if isinstance(a15_, dict) and a15_.get("go") and a15_.get("combos"):
-            r["ana15"] = dict(go=True, combos=a15_["combos"], probs=a15_.get("probs"), odds=a15_.get("odds"), form=a15_.get("form") or "x10")
+        r.pop("ana15", None)  # 穴専用15点は 2026-12-13 ユーザーの依頼「穴の専用モデルは消して」で外した（古い記録が残っていてもページに出さない）
         if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
     for r in ((live or {}).get("races") or []):
         for k in PAGE_DROP: r.pop(k, None)
@@ -146,19 +143,13 @@ def main():
               {k: round(v / 1e6, 3) for k, v in sorted(_ks.items(), key=lambda kv: -kv[1])[:12]})
     except Exception as e:
         print("WARN page_size live", e)
-    try:  # 穴専用15点の実際のレースでの記録（件数だけ。行は持ち主だけの trial.json）
-        _t15 = next((x for x in ((json.load(open(f"{W}/live_record.json")) or {}).get("trial") or {}).get("tracks") or [] if x.get("id") == "ana15"), None)
-        out["ana15_live"] = dict(start=_t15.get("start"), total=_t15.get("total"), counts=_t15.get("counts"), pending=_t15.get("pending"), old=_t15.get("old"),
-                                rows=[{k: r.get(k) for k in ("day", "venue", "rno", "deadline", "combos", "probs", "odds", "wp", "form", "result", "hit", "ret")} for r in (_t15.get("rows") or [])[:60]]) if _t15 else None
-    except Exception as e:
-        print("WARN ana15_live", e); out["ana15_live"] = None
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
     det_out = pred_details(rec.get("races") or [])
     # 履歴の全レースはページに埋め込まない（2026-12-06。日ごとに増え続け、1年で百数十MBになって iPhone の Safari が落ちる・公開の上限も超えるため）。
     # ページには「日ごとの件数（index）」と新しい HIST_INLINE_DAYS 日分の行だけを入れ、それより前の日の行は hist/日付.json に分けて、日の欄を開いたときに読む。
     # 行の中身・件数の数え方は変えない（ページ側の数え方と同じ：結果あり＝result が空でない、的中＝result が combos に入っている）
     races_all = rec.get("races") or []
-    for x in races_all: x.pop("ana15", None)  # 穴専用15点の並行記録はページ・履歴のファイルに入れない（持ち主だけ。2026-12-11）
+    for x in races_all: x.pop("ana15", None)  # 穴専用15点（2026-12-13 に外した）の古い記録はページ・履歴のファイルに入れない
     by_day = {}
     for x in races_all:
         by_day.setdefault(x.get("day"), []).append(x)
