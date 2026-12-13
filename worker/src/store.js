@@ -917,6 +917,53 @@ export class AuthStore extends DurableObject {
       }
     } catch (e) { console.log("alarm sync", e && e.message); }
     if (!synced) { await this.sendDeadlines(); await this.ensureAlarm(); }
+    try { await this.checkStale(); } catch (e) { console.log("stale check", e && e.message); }
+  }
+
+  // ---------- サイトの更新が止まったら持ち主に知らせる（2026-12-13） ----------
+  // 12/13 は 0時半から公開が止まり、昼まで前の予想が出たままだった。見張り（alarm）は日中15分ごと・締切前は3分ごとに動くので、
+  // そのたびに「最後に公開された時刻（push.json の built）」を見て、レースのある時間に30分以上新しくなっていなければ、持ち主の端末に通知する。
+  // レースのある時間：その日の一覧が読めていれば「最初の締切の45分前〜最後の締切」。読めていない（日付が古いまま）なら 9:30〜21:00。
+  // 同じ止まり方では1回だけ（3時間たっても止まったままなら、もう一度）。直ったら「直りました」も1回送る。
+  stalePlan(now = Date.now()) {
+    const st = this.get("pstate");
+    if (!st || !st.built) return null;
+    const b = /^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})/.exec(String(st.built));
+    if (!b) return null;
+    const builtMs = Date.UTC(+b[1], +b[2] - 1, +b[3], +b[4] - 9, +b[5]);
+    const j = new Date(now + 9 * 3600000), today = j.toISOString().slice(0, 10), mins = j.getUTCHours() * 60 + j.getUTCMinutes();
+    const dls = Object.values(st.seen || {}).map((x) => x.dl).filter(Boolean);
+    const active = st.day === today && dls.length
+      ? now >= Math.min(...dls) - 45 * MIN && now <= Math.max(...dls)
+      : mins >= 9 * 60 + 30 && mins <= 21 * 60;
+    return { built: st.built, builtMs, active, stale: active && now - builtMs > 30 * MIN };
+  }
+
+  ownerSubs() {
+    return this.sql.exec("SELECT s.* FROM subs s JOIN creds c ON c.id=s.cred WHERE c.role='o' AND c.revoked IS NULL").toArray();
+  }
+
+  async checkStale(now = Date.now()) {
+    const pl = this.stalePlan(now);
+    if (!pl) return { sent: 0 };
+    const al = this.get("stale_alert");
+    if (!pl.stale) {
+      // 止まっていたのが直った（新しい版が公開された）
+      if (al && al.built !== pl.built && !al.fixed && now - pl.builtMs < 30 * MIN) {
+        this.set("stale_alert", { ...al, fixed: now });
+        const rows = this.ownerSubs();
+        const sent = rows.length ? await this.sendMany(rows, { title: "競艇予想：サイトの更新が戻りました", body: `${hm(String(pl.built).slice(11))} に新しい予想が公開されました。`, tag: "stale", url: "/#today" }, { ttl: 3600, urgency: "normal" }) : 0;
+        return { sent, fixed: true };
+      }
+      return { sent: 0 };
+    }
+    if (al && al.built === pl.built && !al.fixed && now - al.at < 3 * 3600000) return { sent: 0, already: true };
+    this.set("stale_alert", { built: pl.built, at: now });
+    const rows = this.ownerSubs();
+    if (!rows.length) return { sent: 0, noSubs: true };
+    const ago = Math.round((now - pl.builtMs) / MIN);
+    const sent = await this.sendMany(rows, { title: "競艇予想：サイトの更新が止まっています", body: `最後の公開は ${hm(String(pl.built).slice(11))}（${ago}分前）。今の予想が出ていない可能性があります。`, tag: "stale", url: "/#today" }, { ttl: 3 * 3600, urgency: "high" });
+    return { sent };
   }
 
   // 公開のたびに（見張りが /_auth/health を開いたとき）Worker から呼ばれる

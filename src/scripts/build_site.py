@@ -51,8 +51,15 @@ def with_csp(html):
 
 # 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
 PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20",
-             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error")
-HIST_INLINE_DAYS = 2  # 履歴の行をページに埋め込む日数（新しい日から）。それより前は site/hist/日付.json
+             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries")
+# 履歴の行はページに埋め込まない（2026-12-13 ユーザーの指示「絶対今後こんなのダメ」。重さで公開が止まった対策）。
+# 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。
+# これでページの重さは「その日のレース数」だけで決まり、日がたっても増えない
+HIST_INLINE_DAYS = 0
+# 非常用の軽量化（refresh.sh が重さチェックで止まりそうなときだけ PAGE_SLIM=1/2 で作り直す。ふだんは 0）
+#  1: 今日のレースの「データの取得状況」の表と、レースごとの場の特性（場の欄にも同じものがある）を外す
+#  2: さらに、見送りのレースの理由・展開の文を外す（おすすめのレースはそのまま）
+PAGE_SLIM = int(os.environ.get("PAGE_SLIM") or 0)
 
 def pred_details(races):
     """履歴に出す行（おすすめ・見送りの参考予想それぞれ新しい50件）について、予想を出した時点の全文を work/pred_detail/日付.json から取り出す。
@@ -126,6 +133,10 @@ def main():
         if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
     for r in ((live or {}).get("races") or []):
         for k in PAGE_DROP: r.pop(k, None)
+        if PAGE_SLIM >= 1:
+            r.pop("datacheck", None); r.pop("venue_traits", None)
+        if PAGE_SLIM >= 2 and r.get("state") != "bet":
+            r.pop("explain", None)
     out["live"] = live
     try:  # 今日のレース分の重さの内訳（ログ用）
         _ks = {}
@@ -159,7 +170,7 @@ def main():
         if not day: continue
         hist_days[day] = dict(b=_cnt([x for x in xs if x.get("state") == "bet"]),
                               s=_cnt([x for x in xs if x.get("state") == "skip" and x.get("combos")]))
-    inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:])
+    inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:]) if HIST_INLINE_DAYS > 0 else set()  # [-0:] は全部になるので 0 は空に
     # 回収重視の試し記録（trial）は持ち主だけが見る（2026-12-06 ユーザーの選択）。ページには入れず site/owner/trial.json に分ける。
     # site/owner/ の下は鍵つきのサイト（worker）が持ち主にしか返さない
     rec_page = {k: v for k, v in rec.items() if k not in ("races", "trial")}
@@ -178,6 +189,7 @@ def main():
         out["versions"].append(dict(version=cfg["version"], date=cfg["_switched"],
                                     note="3連単13点の確率を、今の確率に改良形と連鎖の補正をかけて混ぜた形に変更。金額は確率の5乗に比例し、1レースの合計を予算（3,600円）に収める。基準は1日約18Rになる線。2026年1〜10月18日の検証で的中81.8%・回収88.3%（変更前は的中80.6%・回収85.1%）"))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
+    out["slim"] = PAGE_SLIM
     out["built"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
     try:  # ページの重さの内訳（ログ用）
         print("page_size", {k: round(len(json.dumps(v, ensure_ascii=False, default=str).encode()) / 1e6, 2) for k, v in out.items()})
