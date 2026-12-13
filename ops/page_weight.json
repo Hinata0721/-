@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13T02:55:46.090Z",
+ "checked": "2026-12-13T03:01:31.453Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,79 +20,79 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 3.97MB > 目安 2.5MB"
+  "index.html: htmlMB 3.95MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 5239,
-   "heightPx": 2556,
-   "boxPx": 2090,
+   "elements": 6033,
+   "heightPx": 3925,
+   "boxPx": 2132,
    "drawn": true,
-   "heapMB": 6.09,
+   "heapMB": 6.08,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 5239,
-   "heightPx": 12198,
+   "elements": 6033,
+   "heightPx": 12021,
    "boxPx": 262,
    "drawn": true,
-   "heapMB": 8.44,
+   "heapMB": 8.36,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 4237,
-   "heightPx": 3363,
+   "elements": 5045,
+   "heightPx": 3304,
    "boxPx": 262,
    "drawn": true,
-   "heapMB": 6.24,
+   "heapMB": 6.37,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 5239,
+   "elements": 6033,
    "heightPx": 10470,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 6.03,
+   "heapMB": 7.32,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 5239,
+   "elements": 6033,
    "heightPx": 3559,
    "boxPx": 0,
-   "drawn": true,
-   "heapMB": 6.01,
-   "errs": []
-  },
-  {
-   "page": "index.html#settings",
-   "elements": 5239,
-   "heightPx": 1051,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 5.99,
-   "errs": []
-  },
-  {
-   "page": "index.html#history",
-   "elements": 5239,
-   "heightPx": 11537,
-   "boxPx": 2644,
    "drawn": true,
    "heapMB": 6.03,
    "errs": []
   },
   {
+   "page": "index.html#settings",
+   "elements": 6033,
+   "heightPx": 1051,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 6.03,
+   "errs": []
+  },
+  {
+   "page": "index.html#history",
+   "elements": 6033,
+   "heightPx": 11758,
+   "boxPx": 2658,
+   "drawn": true,
+   "heapMB": 6.02,
+   "errs": []
+  },
+  {
    "page": "index.html#guide",
-   "elements": 5239,
+   "elements": 6033,
    "heightPx": 3875,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 6.02,
+   "heapMB": 7.27,
    "errs": []
   },
   {
