@@ -1665,15 +1665,15 @@
   "refused_runs": 21
  },
  "2026-12-13": {
-  "runs": 119,
-  "pages": 1789,
+  "runs": 120,
+  "pages": 1794,
   "ok_first": 1732,
   "ok_after_retry": 0,
-  "failed": 57,
+  "failed": 62,
   "by_kind": {
    "racelist": {
-    "pages": 196,
-    "failed": 12,
+    "pages": 197,
+    "failed": 13,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1682,8 +1682,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 725,
-    "failed": 43,
+    "pages": 729,
+    "failed": 47,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1868,6 +1868,21 @@
    ],
    "丸亀6R": [
     "17:18 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松7R": [
+    "17:52 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関7R": [
+    "17:52 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "住之江7R": [
+    "17:52 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀7R": [
+    "17:52 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "若松8R": [
+    "17:52 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -1902,12 +1917,15 @@
    "丸亀3R": "15:55（締切16:25）",
    "若松6R": "17:18（締切17:29）",
    "下関6R": "17:18（締切17:37）",
-   "住之江6R": "17:18（締切17:44）"
+   "住之江6R": "17:18（締切17:44）",
+   "下関7R": "17:52（締切18:04）",
+   "住之江7R": "17:52（締切18:11）",
+   "丸亀7R": "17:52（締切18:18）"
   },
-  "requests": 1759,
+  "requests": 1763,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
-  "held": 30,
-  "refused_runs": 7
+  "held": 31,
+  "refused_runs": 8
  }
 }
