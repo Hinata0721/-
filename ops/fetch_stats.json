@@ -1665,14 +1665,14 @@
   "refused_runs": 21
  },
  "2026-12-13": {
-  "runs": 79,
-  "pages": 1145,
-  "ok_first": 1112,
+  "runs": 80,
+  "pages": 1191,
+  "ok_first": 1158,
   "ok_after_retry": 0,
   "failed": 33,
   "by_kind": {
    "racelist": {
-    "pages": 128,
+    "pages": 131,
     "failed": 5,
     "retried_ok": 0
    },
@@ -1682,27 +1682,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 474,
+    "pages": 487,
     "failed": 26,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 186,
+    "pages": 195,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 114,
+    "pages": 121,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 114,
+    "pages": 121,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 114,
+    "pages": 121,
     "failed": 0,
     "retried_ok": 0
    }
@@ -1823,9 +1823,9 @@
    "浜名湖9R": "13:58（締切14:27）",
    "常滑10R": "13:58（締切14:28）"
   },
-  "requests": 1127,
+  "requests": 1173,
   "peak_per_min": 19,
-  "max_requests_in_run": 36,
+  "max_requests_in_run": 46,
   "held": 18,
   "refused_runs": 4
  }
