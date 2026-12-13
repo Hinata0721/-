@@ -1665,14 +1665,14 @@
   "refused_runs": 21
  },
  "2026-12-13": {
-  "runs": 134,
-  "pages": 1906,
-  "ok_first": 1833,
+  "runs": 135,
+  "pages": 1915,
+  "ok_first": 1842,
   "ok_after_retry": 0,
   "failed": 73,
   "by_kind": {
    "racelist": {
-    "pages": 208,
+    "pages": 209,
     "failed": 14,
     "retried_ok": 0
    },
@@ -1682,27 +1682,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 778,
+    "pages": 781,
     "failed": 57,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 325,
+    "pages": 327,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 192,
+    "pages": 193,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 192,
+    "pages": 193,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 192,
+    "pages": 193,
     "failed": 0,
     "retried_ok": 0
    }
@@ -1950,7 +1950,7 @@
    "住之江9R": "18:48（締切19:09）",
    "丸亀9R": "18:48（締切19:16）"
   },
-  "requests": 1872,
+  "requests": 1881,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 34,
