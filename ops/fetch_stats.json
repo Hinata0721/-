@@ -1832,24 +1832,24 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 17,
-  "pages": 10,
-  "ok_first": 6,
+  "runs": 18,
+  "pages": 14,
+  "ok_first": 10,
   "ok_after_retry": 0,
   "failed": 4,
   "by_kind": {
    "racelist": {
-    "pages": 3,
+    "pages": 4,
     "failed": 1,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 3,
+    "pages": 4,
     "failed": 1,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 4,
+    "pages": 6,
     "failed": 2,
     "retried_ok": 0
    }
@@ -1869,7 +1869,7 @@
   "fetchfail_judged": {
    "唐津1R": "08:10（締切08:35）"
   },
-  "requests": 8,
+  "requests": 12,
   "peak_per_min": 4,
   "max_requests_in_run": 4,
   "held": 2,
