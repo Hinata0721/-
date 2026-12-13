@@ -50,7 +50,8 @@ def with_csp(html):
     return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta, 1)
 
 # 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
-PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20")
+PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20",
+             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error")
 HIST_INLINE_DAYS = 2  # 履歴の行をページに埋め込む日数（新しい日から）。それより前は site/hist/日付.json
 
 def pred_details(races):
@@ -126,7 +127,14 @@ def main():
     for r in ((live or {}).get("races") or []):
         for k in PAGE_DROP: r.pop(k, None)
     out["live"] = live
-    print("page_size live", round(len(json.dumps(live, ensure_ascii=False, default=str).encode()) / 1e6, 2), "MB")
+    try:  # 今日のレース分の重さの内訳（ログ用）
+        _ks = {}
+        for r in ((live or {}).get("races") or []):
+            for k, v in r.items(): _ks[k] = _ks.get(k, 0) + len(json.dumps(v, ensure_ascii=False, default=str).encode())
+        print("page_size live", round(len(json.dumps(live, ensure_ascii=False, default=str).encode()) / 1e6, 2), "MB",
+              {k: round(v / 1e6, 3) for k, v in sorted(_ks.items(), key=lambda kv: -kv[1])[:12]})
+    except Exception as e:
+        print("WARN page_size live", e)
     try:  # 穴専用15点の実際のレースでの記録（件数だけ。行は持ち主だけの trial.json）
         _t15 = next((x for x in ((json.load(open(f"{W}/live_record.json")) or {}).get("trial") or {}).get("tracks") or [] if x.get("id") == "ana15"), None)
         out["ana15_live"] = dict(start=_t15.get("start"), total=_t15.get("total"), counts=_t15.get("counts"), pending=_t15.get("pending"), old=_t15.get("old"),
