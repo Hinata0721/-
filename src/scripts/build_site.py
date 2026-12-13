@@ -183,7 +183,7 @@ def main():
         print("page_size", {k: round(len(json.dumps(v, ensure_ascii=False, default=str).encode()) / 1e6, 2) for k, v in out.items()})
     except Exception as e:
         print("WARN page_size", e)
-    data = json.dumps(out, ensure_ascii=False, default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
+    data = json.dumps(out, ensure_ascii=False, separators=(",", ":"), default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
     # ページに埋め込むデータの中の < > & と行区切り文字を \\uXXXX にする（公式サイト由来の文字列で <script> が閉じられたり、HTMLとして読まれたりしないように）
     data = (data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
                 .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
