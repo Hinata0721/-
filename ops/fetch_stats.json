@@ -1832,28 +1832,47 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 15,
-  "pages": 2,
+  "runs": 16,
+  "pages": 6,
   "ok_first": 2,
   "ok_after_retry": 0,
-  "failed": 0,
+  "failed": 4,
   "by_kind": {
    "racelist": {
-    "pages": 1,
-    "failed": 0,
+    "pages": 2,
+    "failed": 1,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 1,
-    "failed": 0,
+    "pages": 2,
+    "failed": 1,
+    "retried_ok": 0
+   },
+   "beforeinfo": {
+    "pages": 2,
+    "failed": 2,
     "retried_ok": 0
    }
   },
-  "failed_races": {},
-  "fetchfail_judged": {},
-  "requests": 2,
+  "failed_races": {
+   "唐津1R": [
+    "08:10 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:10 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "徳山1R": [
+    "08:10 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "徳山（得点率）": [
+    "08:10 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ]
+  },
+  "fetchfail_judged": {
+   "唐津1R": "08:10（締切08:35）"
+  },
+  "requests": 4,
   "peak_per_min": 2,
   "max_requests_in_run": 2,
-  "held": 0
+  "held": 2,
+  "refused_runs": 1
  }
 }
