@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T05:16:46.681Z",
+ "checked": "2026-12-14T05:22:09.474Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,74 +23,74 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 2815,
-   "heightPx": 1146,
-   "boxPx": 0,
+   "elements": 3539,
+   "heightPx": 2173,
+   "boxPx": 2111,
+   "drawn": true,
+   "heapMB": 3.61,
+   "errs": []
+  },
+  {
+   "page": "index.html#races",
+   "elements": 3539,
+   "heightPx": 6711,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 3.2,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 3099,
+   "heightPx": 2665,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 3.93,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 3539,
+   "heightPx": 10470,
+   "boxPx": 6086,
    "drawn": true,
    "heapMB": 3.62,
    "errs": []
   },
   {
-   "page": "index.html#races",
-   "elements": 2815,
-   "heightPx": 6881,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 2.93,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 2361,
-   "heightPx": 2717,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 3.82,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 2815,
-   "heightPx": 10470,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 3.47,
-   "errs": []
-  },
-  {
    "page": "index.html#video",
-   "elements": 2815,
-   "heightPx": 2915,
+   "elements": 3539,
+   "heightPx": 2590,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.47,
+   "heapMB": 3.61,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 2815,
+   "elements": 3539,
    "heightPx": 1051,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.49,
+   "heapMB": 3.6,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 2815,
-   "heightPx": 10720,
+   "elements": 3539,
+   "heightPx": 10862,
    "boxPx": 2948,
    "drawn": true,
-   "heapMB": 3.46,
+   "heapMB": 3.63,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 2815,
+   "elements": 3539,
    "heightPx": 3875,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.48,
+   "heapMB": 3.37,
    "errs": []
   },
   {
