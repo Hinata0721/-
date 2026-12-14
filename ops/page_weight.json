@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T01:28:58.471Z",
+ "checked": "2026-12-14T01:34:28.946Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,74 +23,74 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 5610,
-   "heightPx": 4871,
+   "elements": 4053,
+   "heightPx": 2138,
    "boxPx": 2277,
    "drawn": true,
-   "heapMB": 4.28,
+   "heapMB": 3.96,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 5610,
+   "elements": 4053,
    "heightPx": 12435,
    "boxPx": 262,
+   "drawn": true,
+   "heapMB": 4.52,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 3021,
+   "heightPx": 3297,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 4.07,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 4053,
+   "heightPx": 10470,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 3.98,
+   "errs": []
+  },
+  {
+   "page": "index.html#video",
+   "elements": 4053,
+   "heightPx": 2891,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 4.27,
+   "errs": []
+  },
+  {
+   "page": "index.html#settings",
+   "elements": 4053,
+   "heightPx": 1051,
+   "boxPx": 0,
    "drawn": true,
    "heapMB": 5.4,
    "errs": []
   },
   {
-   "page": "index.html#races/skip",
-   "elements": 4557,
-   "heightPx": 3120,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 4.49,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 5610,
-   "heightPx": 10470,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 4.26,
-   "errs": []
-  },
-  {
-   "page": "index.html#video",
-   "elements": 5610,
-   "heightPx": 2891,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.26,
-   "errs": []
-  },
-  {
-   "page": "index.html#settings",
-   "elements": 5610,
-   "heightPx": 1051,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.59,
-   "errs": []
-  },
-  {
    "page": "index.html#history",
-   "elements": 5610,
+   "elements": 4053,
    "heightPx": 9791,
-   "boxPx": 3034,
+   "boxPx": 2969,
    "drawn": true,
-   "heapMB": 4.28,
+   "heapMB": 3.97,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 5610,
+   "elements": 4053,
    "heightPx": 3875,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.27,
+   "heapMB": 5.41,
    "errs": []
   },
   {
