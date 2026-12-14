@@ -1832,9 +1832,9 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 153,
-  "pages": 1713,
-  "ok_first": 1548,
+  "runs": 154,
+  "pages": 1715,
+  "ok_first": 1550,
   "ok_after_retry": 0,
   "failed": 165,
   "by_kind": {
@@ -1849,12 +1849,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 725,
+    "pages": 726,
     "failed": 127,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 276,
+    "pages": 277,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2328,7 +2328,7 @@
    "住之江12R": "20:15（締切20:38）",
    "丸亀12R": "20:15（締切20:45）"
   },
-  "requests": 1619,
+  "requests": 1621,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
   "held": 94,
