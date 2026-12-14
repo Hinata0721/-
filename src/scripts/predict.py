@@ -830,9 +830,18 @@ def run(day=None, now=None):
         if pkind == "main" and info:
             try:
                 import trio20 as _T20
-                item["trio20"] = _T20.record(day, key[0], key[1], info)
+                item["trio20"], _t20p = _T20.record_with_probs(day, key[0], key[1], info)
             except Exception as e:
-                item["trio20"] = dict(error=str(e)[:120])
+                item["trio20"] = dict(error=str(e)[:120]); _t20p = None
+            # ⑬ 本番×Trio20 の20R版（13点）の並行記録（表示・購入・本番の判定には使わない。2026-12-14 ユーザーの選択「まず横で記録」。src/scripts/pool20.py）
+            # 本番の120通りと Trio20 の120通りを半々で混ぜ、線0.73898・確率の6乗。Trio20 が無い時は本番と同じ判定。120通りは snapshots/pool20_p120/ に残す
+            try:
+                import pool20 as _PL
+                _T = _PL.t20_in_perms(_t20p, PERMS) if _t20p is not None else None
+                item["pool20"] = _PL.record(CS, _T, thr_use, item.get("engine13") == "mix13", hard, pkind, w.get("wind"), PERMS)
+                _PL.save_p120(day, key[0], key[1], now.isoformat(timespec="seconds"), CS, _T)
+            except Exception as e:
+                item["pool20"] = dict(error=str(e)[:120])
         if key in lab_out and pkind == "main":
             try:
                 lo_ = lab_out[key]
@@ -923,7 +932,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), prod=r.get("prod"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), prod=r.get("prod"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),

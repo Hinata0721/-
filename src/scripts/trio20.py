@@ -92,13 +92,17 @@ def tickets(p):
     assert units.min() >= 1 and units.sum() == 36
     return ix, units, float(v.sum())
 
-def record(day, jcd, rno, info):
-    """1レース分の記録（item["trio20"]）。go が真なら Trio20 が買う13点（お金は使わない）"""
+def record_with_probs(day, jcd, rno, info):
+    """record と同じ記録に加えて、120通りの確率（trio20pkg の LABEL の並び）を返す。出せない時は None（2026-12-14〜、20R版の並行記録で使う）"""
     row = pre_row(jcd, rno, info); why = reason(row)
     boats = _today(day)["roster"].get((int(jcd), int(rno)))
-    if boats is None: return dict(go=False, skip="roster")
-    if why != "ok": return dict(go=False, skip=why)
+    if boats is None: return dict(go=False, skip="roster"), None
+    if why != "ok": return dict(go=False, skip=why), None
     M = model(); p = probs(day, row, boats)
     ix, u, conf = tickets(p)
     return dict(go=bool(conf >= M["thr"]), conf=round(conf, 5), thr=round(M["thr"], 4),
-                combos=[str(M["net"].LABEL[i]) for i in ix], stake=[int(100 * v) for v in u])
+                combos=[str(M["net"].LABEL[i]) for i in ix], stake=[int(100 * v) for v in u]), np.asarray(p, float)
+
+def record(day, jcd, rno, info):
+    """1レース分の記録（item["trio20"]）。go が真なら Trio20 が買う13点（お金は使わない）"""
+    return record_with_probs(day, jcd, rno, info)[0]
