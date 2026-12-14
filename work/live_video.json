@@ -1,16 +1,8 @@
 {
  "day": "2026-12-14",
- "fetched_epoch": 1797232516.672136,
- "fetched": "16:15",
+ "fetched_epoch": 1797236131.926036,
+ "fetched": "17:15",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {
-  "戸田": {
-   "page": "https://boatcast.jp/live/020514.html",
-   "title": "戸田一般 スカパー！・JLC杯戸田ルーキーシリーズ第24戦 最終日 1〜12R",
-   "start": "10:10",
-   "youtube_id": "36FUGEZl-LM",
-   "page_ok": true
-  }
- },
+ "venues": {},
  "ok": true
 }
