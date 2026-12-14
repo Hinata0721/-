@@ -1832,14 +1832,14 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 146,
-  "pages": 1682,
-  "ok_first": 1521,
+  "runs": 147,
+  "pages": 1684,
+  "ok_first": 1523,
   "ok_after_retry": 0,
   "failed": 161,
   "by_kind": {
    "racelist": {
-    "pages": 202,
+    "pages": 203,
     "failed": 36,
     "retried_ok": 0
    },
@@ -1849,7 +1849,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 711,
+    "pages": 712,
     "failed": 123,
     "retried_ok": 0
    },
@@ -2318,7 +2318,7 @@
    "住之江10R": "19:13（締切19:36）",
    "住之江11R": "19:44（締切20:07）"
   },
-  "requests": 1589,
+  "requests": 1591,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
   "held": 93,
