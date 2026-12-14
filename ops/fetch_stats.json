@@ -1832,14 +1832,14 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 28,
-  "pages": 87,
-  "ok_first": 71,
+  "runs": 29,
+  "pages": 90,
+  "ok_first": 74,
   "ok_after_retry": 0,
   "failed": 16,
   "by_kind": {
    "racelist": {
-    "pages": 12,
+    "pages": 13,
     "failed": 3,
     "retried_ok": 0
    },
@@ -1849,7 +1849,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 40,
+    "pages": 42,
     "failed": 12,
     "retried_ok": 0
    },
@@ -1915,7 +1915,7 @@
    "唐津3R": "09:09（締切09:27）",
    "徳山3R": "09:09（締切09:35）"
   },
-  "requests": 80,
+  "requests": 83,
   "peak_per_min": 13,
   "max_requests_in_run": 13,
   "held": 7,
