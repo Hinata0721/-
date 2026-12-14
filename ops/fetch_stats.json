@@ -1832,44 +1832,44 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 38,
-  "pages": 176,
-  "ok_first": 151,
+  "runs": 39,
+  "pages": 194,
+  "ok_first": 169,
   "ok_after_retry": 0,
   "failed": 25,
   "by_kind": {
    "racelist": {
-    "pages": 27,
+    "pages": 28,
     "failed": 5,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 11,
+    "pages": 12,
     "failed": 2,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 76,
+    "pages": 84,
     "failed": 18,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 20,
+    "pages": 22,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 14,
+    "pages": 16,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 14,
+    "pages": 16,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 14,
+    "pages": 16,
     "failed": 0,
     "retried_ok": 0
    }
@@ -1946,7 +1946,7 @@
    "浜名湖1R": "10:05（締切10:30）",
    "津1R": "10:05（締切10:32）"
   },
-  "requests": 164,
+  "requests": 182,
   "peak_per_min": 17,
   "max_requests_in_run": 23,
   "held": 12,
