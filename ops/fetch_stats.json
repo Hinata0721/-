@@ -1832,25 +1832,25 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 36,
-  "pages": 144,
+  "runs": 37,
+  "pages": 153,
   "ok_first": 128,
   "ok_after_retry": 0,
-  "failed": 16,
+  "failed": 25,
   "by_kind": {
    "racelist": {
-    "pages": 20,
-    "failed": 3,
+    "pages": 22,
+    "failed": 5,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 7,
-    "failed": 1,
+    "pages": 8,
+    "failed": 2,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 63,
-    "failed": 12,
+    "pages": 69,
+    "failed": 18,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1906,6 +1906,31 @@
    ],
    "芦屋3R": [
     "09:09 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "常滑1R": [
+    "10:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "唐津5R": [
+    "10:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "びわこ1R": [
+    "10:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "徳山5R": [
+    "10:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "津1R": [
+    "10:05 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "10:05 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "浜名湖1R": [
+    "10:05 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋5R": [
+    "10:05 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "津（得点率）": [
+    "10:05 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -1913,12 +1938,18 @@
    "徳山1R": "08:28（締切08:43）",
    "芦屋1R": "08:28（締切08:51）",
    "唐津3R": "09:09（締切09:27）",
-   "徳山3R": "09:09（締切09:35）"
+   "徳山3R": "09:09（締切09:35）",
+   "常滑1R": "10:05（締切10:17）",
+   "唐津5R": "10:05（締切10:22）",
+   "びわこ1R": "10:05（締切10:26）",
+   "徳山5R": "10:05（締切10:28）",
+   "浜名湖1R": "10:05（締切10:30）",
+   "津1R": "10:05（締切10:32）"
   },
-  "requests": 137,
+  "requests": 141,
   "peak_per_min": 13,
   "max_requests_in_run": 13,
-  "held": 7,
-  "refused_runs": 3
+  "held": 12,
+  "refused_runs": 4
  }
 }
