@@ -1832,9 +1832,9 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 102,
-  "pages": 1429,
-  "ok_first": 1283,
+  "runs": 103,
+  "pages": 1431,
+  "ok_first": 1285,
   "ok_after_retry": 0,
   "failed": 146,
   "by_kind": {
@@ -1849,7 +1849,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 602,
+    "pages": 604,
     "failed": 111,
     "retried_ok": 0
    },
@@ -2276,7 +2276,7 @@
    "丸亀3R": "16:03（締切16:25）",
    "福岡12R": "16:03（締切16:30）"
   },
-  "requests": 1340,
+  "requests": 1342,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
   "held": 89,
