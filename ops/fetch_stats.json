@@ -1832,15 +1832,15 @@
   "refused_runs": 11
  },
  "2026-12-14": {
-  "runs": 136,
-  "pages": 1629,
+  "runs": 137,
+  "pages": 1632,
   "ok_first": 1474,
   "ok_after_retry": 0,
-  "failed": 155,
+  "failed": 158,
   "by_kind": {
    "racelist": {
-    "pages": 195,
-    "failed": 34,
+    "pages": 196,
+    "failed": 35,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1849,8 +1849,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 690,
-    "failed": 119,
+    "pages": 692,
+    "failed": 121,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2223,6 +2223,13 @@
    "丸亀8R": [
     "18:16 beforeinfo 公式サイトがHTTP 403を返した",
     "18:16 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "住之江10R": [
+    "19:13 beforeinfo 公式サイトがHTTP 403を返した",
+    "19:13 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "丸亀10R": [
+    "19:13 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2300,12 +2307,13 @@
    "住之江5R": "16:49（締切17:10）",
    "丸亀5R": "16:49（締切17:19）",
    "住之江8R": "18:16（締切18:33）",
-   "丸亀8R": "18:16（締切18:43）"
+   "丸亀8R": "18:16（締切18:43）",
+   "住之江10R": "19:13（締切19:36）"
   },
-  "requests": 1538,
+  "requests": 1540,
   "peak_per_min": 19,
   "max_requests_in_run": 43,
-  "held": 91,
-  "refused_runs": 17
+  "held": 92,
+  "refused_runs": 18
  }
 }
