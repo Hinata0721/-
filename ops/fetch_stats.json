@@ -2056,14 +2056,14 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 32,
-  "pages": 96,
-  "ok_first": 91,
+  "runs": 33,
+  "pages": 99,
+  "ok_first": 94,
   "ok_after_retry": 0,
   "failed": 5,
   "by_kind": {
    "racelist": {
-    "pages": 11,
+    "pages": 12,
     "failed": 1,
     "retried_ok": 0
    },
@@ -2073,7 +2073,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 45,
+    "pages": 47,
     "failed": 4,
     "retried_ok": 0
    },
@@ -2115,7 +2115,7 @@
    "徳山1R": "08:37（締切08:51）",
    "鳴門2R": "08:37（締切09:01）"
   },
-  "requests": 94,
+  "requests": 97,
   "peak_per_min": 11,
   "max_requests_in_run": 11,
   "held": 2,
