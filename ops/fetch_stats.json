@@ -2056,9 +2056,9 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 131,
-  "pages": 1481,
-  "ok_first": 1375,
+  "runs": 132,
+  "pages": 1483,
+  "ok_first": 1377,
   "ok_after_retry": 0,
   "failed": 106,
   "by_kind": {
@@ -2073,7 +2073,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 632,
+    "pages": 634,
     "failed": 85,
     "retried_ok": 0
    },
@@ -2400,7 +2400,7 @@
    "丸亀7R": "17:34（締切17:51）",
    "大村7R": "17:34（締切17:54）"
   },
-  "requests": 1433,
+  "requests": 1435,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 48,
