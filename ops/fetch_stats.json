@@ -2056,14 +2056,14 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 101,
-  "pages": 1246,
-  "ok_first": 1166,
+  "runs": 102,
+  "pages": 1275,
+  "ok_first": 1195,
   "ok_after_retry": 0,
   "failed": 80,
   "by_kind": {
    "racelist": {
-    "pages": 146,
+    "pages": 148,
     "failed": 19,
     "retried_ok": 0
    },
@@ -2073,27 +2073,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 528,
+    "pages": 537,
     "failed": 61,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 202,
+    "pages": 208,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 119,
+    "pages": 123,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 119,
+    "pages": 123,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 119,
+    "pages": 123,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2340,7 +2340,7 @@
    "丸亀3R": "15:43（締切16:08）",
    "津12R": "15:43（締切16:10）"
   },
-  "requests": 1205,
+  "requests": 1234,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 41,
