@@ -2056,9 +2056,9 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 105,
-  "pages": 1310,
-  "ok_first": 1225,
+  "runs": 106,
+  "pages": 1324,
+  "ok_first": 1239,
   "ok_after_retry": 0,
   "failed": 85,
   "by_kind": {
@@ -2073,27 +2073,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 554,
+    "pages": 559,
     "failed": 66,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 214,
+    "pages": 217,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 126,
+    "pages": 128,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 126,
+    "pages": 128,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 126,
+    "pages": 128,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2357,7 +2357,7 @@
    "住之江4R": "16:05（締切16:28）",
    "丸亀4R": "16:05（締切16:34）"
   },
-  "requests": 1268,
+  "requests": 1282,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 42,
