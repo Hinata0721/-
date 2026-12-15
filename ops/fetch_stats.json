@@ -2056,9 +2056,9 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 109,
-  "pages": 1347,
-  "ok_first": 1256,
+  "runs": 110,
+  "pages": 1350,
+  "ok_first": 1259,
   "ok_after_retry": 0,
   "failed": 91,
   "by_kind": {
@@ -2073,7 +2073,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 570,
+    "pages": 573,
     "failed": 71,
     "retried_ok": 0
    },
@@ -2368,7 +2368,7 @@
    "丸亀4R": "16:21（締切16:34）",
    "住之江5R": "16:21（締切16:50）"
   },
-  "requests": 1303,
+  "requests": 1306,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 44,
