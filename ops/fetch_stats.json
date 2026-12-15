@@ -2056,15 +2056,15 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 33,
-  "pages": 99,
+  "runs": 34,
+  "pages": 104,
   "ok_first": 94,
   "ok_after_retry": 0,
-  "failed": 5,
+  "failed": 10,
   "by_kind": {
    "racelist": {
-    "pages": 12,
-    "failed": 1,
+    "pages": 13,
+    "failed": 2,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2073,8 +2073,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 47,
-    "failed": 4,
+    "pages": 51,
+    "failed": 8,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2109,16 +2109,34 @@
    ],
    "唐津2R": [
     "08:37 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "唐津3R": [
+    "09:34 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "徳山3R": [
+    "09:34 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "鳴門4R": [
+    "09:34 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "唐津4R": [
+    "09:34 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "徳山4R": [
+    "09:34 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
    "徳山1R": "08:37（締切08:51）",
-   "鳴門2R": "08:37（締切09:01）"
+   "鳴門2R": "08:37（締切09:01）",
+   "徳山3R": "09:34（締切09:43）",
+   "鳴門4R": "09:34（締切09:53）",
+   "唐津4R": "09:34（締切10:01）"
   },
-  "requests": 97,
+  "requests": 101,
   "peak_per_min": 11,
   "max_requests_in_run": 11,
-  "held": 2,
-  "refused_runs": 1
+  "held": 3,
+  "refused_runs": 2
  }
 }
