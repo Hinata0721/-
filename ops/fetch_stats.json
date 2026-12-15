@@ -2056,11 +2056,11 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 148,
-  "pages": 1561,
+  "runs": 149,
+  "pages": 1565,
   "ok_first": 1447,
   "ok_after_retry": 0,
-  "failed": 114,
+  "failed": 118,
   "by_kind": {
    "racelist": {
     "pages": 174,
@@ -2073,8 +2073,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 666,
-    "failed": 93,
+    "pages": 670,
+    "failed": 97,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2362,6 +2362,14 @@
    "大村10R": [
     "19:08 beforeinfo 公式サイトがHTTP 403を返した",
     "19:08 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀11R": [
+    "19:54 beforeinfo 公式サイトがHTTP 403を返した",
+    "19:54 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "大村11R": [
+    "19:54 beforeinfo 公式サイトがHTTP 403を返した",
+    "19:54 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2419,10 +2427,10 @@
    "大村9R": "18:32（締切18:56）",
    "大村10R": "19:08（締切19:28）"
   },
-  "requests": 1511,
+  "requests": 1514,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 50,
-  "refused_runs": 17
+  "held": 51,
+  "refused_runs": 18
  }
 }
