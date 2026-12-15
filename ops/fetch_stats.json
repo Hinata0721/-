@@ -2056,44 +2056,44 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 37,
-  "pages": 129,
-  "ok_first": 114,
+  "runs": 38,
+  "pages": 140,
+  "ok_first": 125,
   "ok_after_retry": 0,
   "failed": 15,
   "by_kind": {
    "racelist": {
-    "pages": 18,
+    "pages": 20,
     "failed": 3,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 5,
+    "pages": 6,
     "failed": 0,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 61,
+    "pages": 65,
     "failed": 12,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 15,
+    "pages": 16,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 10,
+    "pages": 11,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 10,
+    "pages": 11,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 10,
+    "pages": 11,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2139,7 +2139,7 @@
    "唐津4R": "09:40（締切10:01）",
    "徳山4R": "09:40（締切10:09）"
   },
-  "requests": 125,
+  "requests": 136,
   "peak_per_min": 11,
   "max_requests_in_run": 11,
   "held": 4,
