@@ -2056,24 +2056,24 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 38,
-  "pages": 140,
-  "ok_first": 125,
+  "runs": 39,
+  "pages": 147,
+  "ok_first": 132,
   "ok_after_retry": 0,
   "failed": 15,
   "by_kind": {
    "racelist": {
-    "pages": 20,
+    "pages": 21,
     "failed": 3,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 6,
+    "pages": 7,
     "failed": 0,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 65,
+    "pages": 70,
     "failed": 12,
     "retried_ok": 0
    },
@@ -2139,7 +2139,7 @@
    "唐津4R": "09:40（締切10:01）",
    "徳山4R": "09:40（締切10:09）"
   },
-  "requests": 136,
+  "requests": 143,
   "peak_per_min": 11,
   "max_requests_in_run": 11,
   "held": 4,
