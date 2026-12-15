@@ -2056,15 +2056,15 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 84,
-  "pages": 974,
+  "runs": 85,
+  "pages": 981,
   "ok_first": 910,
   "ok_after_retry": 0,
-  "failed": 64,
+  "failed": 71,
   "by_kind": {
    "racelist": {
-    "pages": 117,
-    "failed": 17,
+    "pages": 118,
+    "failed": 18,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2073,8 +2073,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 411,
-    "failed": 47,
+    "pages": 417,
+    "failed": 53,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2244,16 +2244,31 @@
     "13:56 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "浜名湖9R": [
-    "13:56 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "13:56 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "14:18 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "唐津12R": [
     "13:56 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "徳山12R": [
-    "13:56 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "13:56 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "14:18 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "江戸川9R": [
-    "13:56 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "13:56 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "14:18 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "常滑10R": [
+    "14:18 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "児島9R": [
+    "14:18 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "福岡9R": [
+    "14:18 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "浜名湖10R": [
+    "14:18 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2286,12 +2301,16 @@
    "福岡8R": "13:56（締切14:14）",
    "津9R": "13:56（締切14:18）",
    "浜名湖9R": "13:56（締切14:21）",
-   "唐津12R": "13:56（締切14:23）"
+   "唐津12R": "13:56（締切14:23）",
+   "江戸川9R": "14:18（締切14:30）",
+   "常滑10R": "14:18（締切14:33）",
+   "児島9R": "14:18（締切14:43）",
+   "福岡9R": "14:18（締切14:47）"
   },
-  "requests": 941,
+  "requests": 945,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 33,
-  "refused_runs": 8
+  "held": 36,
+  "refused_runs": 9
  }
 }
