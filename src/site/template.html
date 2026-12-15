@@ -520,7 +520,7 @@ body.gp-pre .gpb{background:#fff;border:2px solid #e9c46a;color:#132a44}
 body.gp-pre .gpb .gk{color:#a2700b}
 body.gp-pre .gpb .gc{background:#fff6dc;color:#7a5200}
 /* 会場が大村のレースに印 */
-body.gp .rh h3[data-gp]:after,body.gp .race>header h3[data-gp]:after,body.gp .ven .vn b[data-gp]:after{content:attr(data-gp);display:inline-block;margin-left:8px;vertical-align:4px;font:900 11px/1 "Noto Sans JP",sans-serif;padding:4px 8px;border-radius:99px}
+body.gp .rh h3[data-gp]:after,body.gp .race>header h3[data-gp]:after,body.gp .ven .vn b[data-gp]:after,body.gp summary .rno[data-gp]:after{content:attr(data-gp);display:inline-block;margin-left:8px;vertical-align:4px;font:900 11px/1 "Noto Sans JP",sans-serif;padding:4px 8px;border-radius:99px}
 
 /* 案1 ネイビー×ゴールド（高級感） */
 body.gp .appbar{background:linear-gradient(120deg,#0a2650,#0f3a74 55%,#16518f)}
@@ -539,7 +539,7 @@ body.gp .gpb .gc{background:#0f3a74;color:#fff}
 body.gp .gpb .gc i{color:#f8e3a0}
 body.gp .rhc{box-shadow:0 0 0 2px #e9c46a,0 3px 10px #8a621022}
 body.gp .rh small{color:#a2700b}
-body.gp .rh h3[data-gp]:after,body.gp .race>header h3[data-gp]:after,body.gp .ven .vn b[data-gp]:after{background:linear-gradient(120deg,#c99a3c,#f3d77f);color:#1d2a44}
+body.gp .rh h3[data-gp]:after,body.gp .race>header h3[data-gp]:after,body.gp .ven .vn b[data-gp]:after,body.gp summary .rno[data-gp]:after{background:linear-gradient(120deg,#c99a3c,#f3d77f);color:#1d2a44}
 body.gp .paybar{background:linear-gradient(120deg,#0a2650,#0f3a74)}
 body.gp .paybar:before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230a2650'/></svg>") center/100% 100% no-repeat}
 body.gp .paybar .hit b{color:#f8e3a0}
@@ -1579,7 +1579,7 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
     draw();
     if (on) {
       if (e.band !== 'gp') setInterval(draw, 60000);
-      const mark = () => document.querySelectorAll(`[id^="r-${e.jcd}-"] h3:not([data-${e.id}]), .rhc h3:not([data-${e.id}])`).forEach(h => {
+      const mark = () => document.querySelectorAll(`[id^="r-${e.jcd}-"] h3:not([data-${e.id}]), .rhc h3:not([data-${e.id}]), summary .rno:not([data-${e.id}])`).forEach(h => {
         if (h.closest(`[id^="r-${e.jcd}-"]`) || h.textContent.trim().startsWith(e.venue + ' ')) h.dataset[e.id] = e.mark;
       }) || document.querySelectorAll(`.ven .vn b:not([data-${e.id}])`).forEach(b => { if (b.textContent.trim() === e.venue) b.dataset[e.id] = e.mark; });
       mark(); new MutationObserver(mark).observe(document.querySelector('main'), {childList: true, subtree: true});
