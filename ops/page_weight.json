@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15T04:09:42.635Z",
+ "checked": "2026-12-15T04:15:45.732Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,74 +23,74 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3608,
-   "heightPx": 2134,
-   "boxPx": 2215,
+   "elements": 2838,
+   "heightPx": 1106,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.45,
+   "heapMB": 3.17,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3608,
-   "heightPx": 8260,
-   "boxPx": 262,
+   "elements": 2838,
+   "heightPx": 7708,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.86,
+   "heapMB": 3.43,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 3013,
-   "heightPx": 2882,
-   "boxPx": 262,
+   "elements": 2271,
+   "heightPx": 2566,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.61,
+   "heapMB": 3.26,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 3608,
+   "elements": 2838,
    "heightPx": 10466,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 3.45,
+   "heapMB": 3.2,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 3608,
+   "elements": 2838,
    "heightPx": 2976,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.44,
+   "heapMB": 3.19,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 3608,
+   "elements": 2838,
    "heightPx": 1047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.42,
+   "heapMB": 3.18,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3608,
-   "heightPx": 10278,
-   "boxPx": 2825,
+   "elements": 2838,
+   "heightPx": 10471,
+   "boxPx": 2932,
    "drawn": true,
-   "heapMB": 3.45,
+   "heapMB": 3.19,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3608,
+   "elements": 2838,
    "heightPx": 3871,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.45,
+   "heapMB": 3.17,
    "errs": []
   },
   {
