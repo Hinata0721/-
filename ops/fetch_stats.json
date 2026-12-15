@@ -2056,9 +2056,9 @@
   "refused_runs": 20
  },
  "2026-12-15": {
-  "runs": 145,
-  "pages": 1551,
-  "ok_first": 1437,
+  "runs": 146,
+  "pages": 1552,
+  "ok_first": 1438,
   "ok_after_retry": 0,
   "failed": 114,
   "by_kind": {
@@ -2073,7 +2073,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 662,
+    "pages": 663,
     "failed": 93,
     "retried_ok": 0
    },
@@ -2419,7 +2419,7 @@
    "大村9R": "18:32（締切18:56）",
    "大村10R": "19:08（締切19:28）"
   },
-  "requests": 1501,
+  "requests": 1502,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 50,
