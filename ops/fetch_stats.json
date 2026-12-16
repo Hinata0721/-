@@ -2215,14 +2215,14 @@
   "refused_runs": 19
  },
  "2026-12-16": {
-  "runs": 133,
-  "pages": 1589,
-  "ok_first": 1483,
+  "runs": 134,
+  "pages": 1592,
+  "ok_first": 1486,
   "ok_after_retry": 0,
   "failed": 106,
   "by_kind": {
    "racelist": {
-    "pages": 182,
+    "pages": 183,
     "failed": 21,
     "retried_ok": 0
    },
@@ -2232,7 +2232,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 695,
+    "pages": 697,
     "failed": 85,
     "retried_ok": 0
    },
@@ -2583,7 +2583,7 @@
    "住之江8R": "17:53（締切18:06）",
    "丸亀8R": "17:53（締切18:17）"
   },
-  "requests": 1526,
+  "requests": 1529,
   "peak_per_min": 19,
   "max_requests_in_run": 42,
   "held": 63,
