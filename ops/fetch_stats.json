@@ -2215,14 +2215,14 @@
   "refused_runs": 19
  },
  "2026-12-16": {
-  "runs": 117,
-  "pages": 1499,
-  "ok_first": 1398,
+  "runs": 118,
+  "pages": 1502,
+  "ok_first": 1401,
   "ok_after_retry": 0,
   "failed": 101,
   "by_kind": {
    "racelist": {
-    "pages": 173,
+    "pages": 174,
     "failed": 20,
     "retried_ok": 0
    },
@@ -2232,7 +2232,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 657,
+    "pages": 659,
     "failed": 81,
     "retried_ok": 0
    },
@@ -2570,7 +2570,7 @@
    "住之江4R": "16:04（締切16:28）",
    "丸亀4R": "16:04（締切16:34）"
   },
-  "requests": 1438,
+  "requests": 1441,
   "peak_per_min": 19,
   "max_requests_in_run": 42,
   "held": 61,
