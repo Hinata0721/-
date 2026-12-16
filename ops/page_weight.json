@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-16T19:38:24.185Z",
- "status": "ok",
+ "checked": "2026-12-16T22:52:00.007Z",
+ "status": "warn",
  "note": null,
  "limit": {
   "htmlMB": 5,
@@ -19,7 +19,9 @@
   "heapMB": 40
  },
  "fails": [],
- "warns": [],
+ "warns": [
+  "index.html: htmlMB 2.51MB > 目安 2.5MB"
+ ],
  "rows": [
   {
    "page": "index.html#today",
@@ -27,7 +29,7 @@
    "heightPx": 1106,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.67,
+   "heapMB": 4.66,
    "errs": []
   },
   {
@@ -36,7 +38,7 @@
    "heightPx": 12717,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 5.11,
+   "heapMB": 5.09,
    "errs": []
   },
   {
@@ -45,7 +47,7 @@
    "heightPx": 2861,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.75,
+   "heapMB": 4.76,
    "errs": []
   },
   {
@@ -54,7 +56,7 @@
    "heightPx": 10466,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 4.67,
+   "heapMB": 4.69,
    "errs": []
   },
   {
@@ -81,7 +83,7 @@
    "heightPx": 14125,
    "boxPx": 4642,
    "drawn": true,
-   "heapMB": 4.66,
+   "heapMB": 4.69,
    "errs": []
   },
   {
@@ -90,7 +92,7 @@
    "heightPx": 3871,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.73,
+   "heapMB": 4.71,
    "errs": []
   },
   {
