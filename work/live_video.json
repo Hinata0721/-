@@ -1,8 +1,16 @@
 {
- "day": "2026-12-16",
- "fetched_epoch": 1797431037.669304,
- "fetched": "23:23",
+ "day": "2026-12-17",
+ "fetched_epoch": 1797433326.46691,
+ "fetched": "00:02",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "大村": {
+   "page": "https://boatcast.jp/live/020647.html",
+   "title": "大村SG 第41回グランプリ/グランプリシリーズ 3日目 1〜12R",
+   "start": "13:40",
+   "youtube_id": "Av-MmyA07w4",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
