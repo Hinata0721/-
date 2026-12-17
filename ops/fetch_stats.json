@@ -2433,14 +2433,14 @@
   "refused_runs": 12
  },
  "2026-12-17": {
-  "runs": 126,
-  "pages": 1444,
-  "ok_first": 1347,
+  "runs": 127,
+  "pages": 1448,
+  "ok_first": 1351,
   "ok_after_retry": 0,
   "failed": 97,
   "by_kind": {
    "racelist": {
-    "pages": 162,
+    "pages": 163,
     "failed": 17,
     "retried_ok": 0
    },
@@ -2450,12 +2450,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 627,
+    "pages": 629,
     "failed": 77,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 231,
+    "pages": 232,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2756,7 +2756,7 @@
    "丸亀8R": "17:55（締切18:22）",
    "大村8R": "17:55（締切18:25）"
   },
-  "requests": 1396,
+  "requests": 1400,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
   "held": 48,
