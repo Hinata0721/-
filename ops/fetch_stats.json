@@ -2433,11 +2433,11 @@
   "refused_runs": 12
  },
  "2026-12-17": {
-  "runs": 149,
-  "pages": 1564,
+  "runs": 150,
+  "pages": 1568,
   "ok_first": 1450,
   "ok_after_retry": 0,
-  "failed": 114,
+  "failed": 118,
   "by_kind": {
    "racelist": {
     "pages": 176,
@@ -2450,8 +2450,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 678,
-    "failed": 91,
+    "pages": 682,
+    "failed": 95,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2733,6 +2733,14 @@
    ],
    "蒲郡12R": [
     "19:58 racelist 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀12R": [
+    "20:19 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:19 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "大村12R": [
+    "20:19 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:19 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2785,12 +2793,13 @@
    "蒲郡10R": "18:59（締切19:11）",
    "丸亀10R": "18:59（締切19:19）",
    "大村10R": "18:59（締切19:28）",
-   "大村11R": "19:41（締切20:04）"
+   "大村11R": "19:41（締切20:04）",
+   "大村12R": "20:19（締切20:40）"
   },
-  "requests": 1510,
+  "requests": 1513,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
-  "held": 54,
-  "refused_runs": 17
+  "held": 55,
+  "refused_runs": 18
  }
 }
