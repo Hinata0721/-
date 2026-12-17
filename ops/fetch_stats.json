@@ -2433,15 +2433,15 @@
   "refused_runs": 12
  },
  "2026-12-17": {
-  "runs": 110,
-  "pages": 1338,
+  "runs": 111,
+  "pages": 1343,
   "ok_first": 1258,
   "ok_after_retry": 0,
-  "failed": 80,
+  "failed": 85,
   "by_kind": {
    "racelist": {
-    "pages": 152,
-    "failed": 16,
+    "pages": 153,
+    "failed": 17,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2450,8 +2450,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 576,
-    "failed": 61,
+    "pages": 580,
+    "failed": 65,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2670,7 +2670,20 @@
     "16:19 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "大村5R": [
-    "16:19 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "16:19 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "16:53 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡5R": [
+    "16:53 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀5R": [
+    "16:53 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡6R": [
+    "16:53 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "大村6R": [
+    "16:53 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2713,12 +2726,14 @@
    "福岡7R": "13:28（締切13:55）",
    "宮島9R": "13:28（締切13:58）",
    "蒲郡4R": "16:19（締切16:32）",
-   "丸亀4R": "16:19（締切16:38）"
+   "丸亀4R": "16:19（締切16:38）",
+   "丸亀5R": "16:53（締切17:03）",
+   "蒲郡6R": "16:53（締切17:21）"
   },
-  "requests": 1295,
+  "requests": 1299,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
-  "held": 43,
-  "refused_runs": 10
+  "held": 44,
+  "refused_runs": 11
  }
 }
