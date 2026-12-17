@@ -2433,14 +2433,14 @@
   "refused_runs": 12
  },
  "2026-12-17": {
-  "runs": 27,
-  "pages": 73,
-  "ok_first": 57,
+  "runs": 28,
+  "pages": 76,
+  "ok_first": 60,
   "ok_after_retry": 0,
   "failed": 16,
   "by_kind": {
    "racelist": {
-    "pages": 11,
+    "pages": 12,
     "failed": 3,
     "retried_ok": 0
    },
@@ -2450,7 +2450,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 36,
+    "pages": 38,
     "failed": 12,
     "retried_ok": 0
    },
@@ -2513,7 +2513,7 @@
    "徳山2R": "08:54（締切09:09）",
    "三国2R": "08:54（締切09:17）"
   },
-  "requests": 66,
+  "requests": 69,
   "peak_per_min": 9,
   "max_requests_in_run": 9,
   "held": 7,
