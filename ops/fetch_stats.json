@@ -2433,14 +2433,14 @@
   "refused_runs": 12
  },
  "2026-12-17": {
-  "runs": 130,
-  "pages": 1460,
-  "ok_first": 1363,
+  "runs": 131,
+  "pages": 1473,
+  "ok_first": 1376,
   "ok_after_retry": 0,
   "failed": 97,
   "by_kind": {
    "racelist": {
-    "pages": 164,
+    "pages": 165,
     "failed": 17,
     "retried_ok": 0
    },
@@ -2450,27 +2450,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 636,
+    "pages": 639,
     "failed": 77,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 233,
+    "pages": 236,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 137,
+    "pages": 139,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 137,
+    "pages": 139,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 137,
+    "pages": 139,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2756,7 +2756,7 @@
    "丸亀8R": "17:55（締切18:22）",
    "大村8R": "17:55（締切18:25）"
   },
-  "requests": 1412,
+  "requests": 1425,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
   "held": 48,
