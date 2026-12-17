@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/49057481524"
   }
  ],
- "last_success": "2026-12-17 15:23",
+ "last_success": "2026-12-17 15:29",
  "runs": [
-  {
-   "at": "2026-12-14 22:19",
-   "started": "2026-12-14 22:17:51",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/49295293785"
-  },
   {
    "at": "2026-12-14 22:29",
    "started": "2026-12-14 22:28:08",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/49991132222"
+  },
+  {
+   "at": "2026-12-17 15:29",
+   "started": "2026-12-17 15:25:50",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/49991868472"
   }
  ],
  "fetch_today": {
   "day": "2026-12-17",
-  "runs": 94,
-  "pages": 1163,
+  "runs": 95,
+  "pages": 1184,
   "failed": 75,
   "ok_after_retry": 0,
   "races_with_failure": 53,
@@ -3767,7 +3767,7 @@
   "fetchfail_at_deadline": [
    "鳴門2R"
   ],
-  "requests": 1121,
+  "requests": 1142,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
   "refused_runs": 9,
