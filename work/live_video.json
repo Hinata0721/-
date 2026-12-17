@@ -1,8 +1,23 @@
 {
- "day": "2026-12-17",
- "fetched_epoch": 1797518133.006713,
- "fetched": "23:35",
+ "day": "2026-12-18",
+ "fetched_epoch": 1797520126.999599,
+ "fetched": "00:08",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "芦屋": {
+   "page": "https://boatcast.jp/live/020522.html",
+   "title": "芦屋一般 ルーキーシリーズ第25戦スカパー！・JLCカップ 初日 1〜12R",
+   "start": "08:10",
+   "youtube_id": "wwNBe8Krnao",
+   "page_ok": true
+  },
+  "大村": {
+   "page": "https://boatcast.jp/live/020648.html",
+   "title": "大村SG 第41回グランプリ/グランプリシリーズ 4日目 1〜12R",
+   "start": "13:40",
+   "youtube_id": "dJLkl4hzfYk",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
