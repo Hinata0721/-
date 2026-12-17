@@ -2433,9 +2433,9 @@
   "refused_runs": 12
  },
  "2026-12-17": {
-  "runs": 129,
-  "pages": 1458,
-  "ok_first": 1361,
+  "runs": 130,
+  "pages": 1460,
+  "ok_first": 1363,
   "ok_after_retry": 0,
   "failed": 97,
   "by_kind": {
@@ -2450,7 +2450,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 634,
+    "pages": 636,
     "failed": 77,
     "retried_ok": 0
    },
@@ -2756,7 +2756,7 @@
    "丸亀8R": "17:55（締切18:22）",
    "大村8R": "17:55（締切18:25）"
   },
-  "requests": 1410,
+  "requests": 1412,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
   "held": 48,
