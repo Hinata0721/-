@@ -2463,14 +2463,14 @@
   "refused_runs": 18
  },
  "2026-12-18": {
-  "runs": 36,
-  "pages": 157,
-  "ok_first": 129,
+  "runs": 37,
+  "pages": 163,
+  "ok_first": 135,
   "ok_after_retry": 0,
   "failed": 28,
   "by_kind": {
    "racelist": {
-    "pages": 24,
+    "pages": 25,
     "failed": 6,
     "retried_ok": 0
    },
@@ -2480,7 +2480,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 70,
+    "pages": 75,
     "failed": 18,
     "retried_ok": 0
    },
@@ -2578,7 +2578,7 @@
    "三国4R": "09:48（締切10:09）",
    "宮島1R": "09:48（締切10:17）"
   },
-  "requests": 143,
+  "requests": 149,
   "peak_per_min": 15,
   "max_requests_in_run": 16,
   "held": 14,
