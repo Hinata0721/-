@@ -2402,11 +2402,11 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 21,
-  "pages": 31,
+  "runs": 22,
+  "pages": 35,
   "ok_first": 25,
   "ok_after_retry": 0,
-  "failed": 6,
+  "failed": 10,
   "by_kind": {
    "racelist": {
     "pages": 5,
@@ -2419,8 +2419,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 15,
-    "failed": 6,
+    "pages": 19,
+    "failed": 10,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2451,22 +2451,32 @@
    ],
    "芦屋1R": [
     "08:23 beforeinfo 公式サイトがHTTP 403を返した",
-    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "08:41 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "三国1R": [
     "08:23 beforeinfo 公式サイトがHTTP 403を返した",
-    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "08:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "鳴門2R": [
+    "08:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "芦屋2R": [
+    "08:41 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
    "鳴門1R": "08:23（締切08:35）",
    "芦屋1R": "08:23（締切08:43）",
-   "三国1R": "08:23（締切08:51）"
+   "三国1R": "08:41（締切08:51）",
+   "鳴門2R": "08:41（締切09:01）",
+   "芦屋2R": "08:41（締切09:09）"
   },
-  "requests": 29,
+  "requests": 33,
   "peak_per_min": 12,
   "max_requests_in_run": 12,
   "held": 2,
-  "refused_runs": 1
+  "refused_runs": 2
  }
 }
