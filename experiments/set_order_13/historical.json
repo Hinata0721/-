@@ -1,0 +1,131 @@
+[
+  {
+    "train": [
+      20220101,
+      20240630,
+      138700
+    ],
+    "iterations": [
+      45,
+      45
+    ],
+    "valid_start": 20240701,
+    "valid_n": 21428,
+    "valid_selected": 3312,
+    "scale": [
+      0.977862704391106,
+      1.0131450243064988
+    ],
+    "threshold": 0.692698825720237,
+    "test": [
+      20250101,
+      20250701
+    ],
+    "days": 181,
+    "eligible": 20919,
+    "selected": {
+      "races": 3305,
+      "per_day": 18.26,
+      "hits": 2517,
+      "hit_pct": 76.157,
+      "return_yen": 3324500,
+      "return_pct": 77.377,
+      "nll": 3.257237739742196
+    },
+    "skipped": {
+      "races": 17614,
+      "per_day": 97.315,
+      "hits": 9710,
+      "hit_pct": 55.127,
+      "return_yen": 17935740,
+      "return_pct": 78.328,
+      "nll": 3.9089414246662617
+    }
+  },
+  {
+    "train": [
+      20220101,
+      20241231,
+      166260
+    ],
+    "iterations": [
+      45,
+      45
+    ],
+    "valid_start": 20250101,
+    "valid_n": 20919,
+    "valid_selected": 3258,
+    "scale": [
+      1.0268044352907653,
+      1.0409130609960071
+    ],
+    "threshold": 0.7111733629880556,
+    "test": [
+      20250701,
+      20260101
+    ],
+    "days": 184,
+    "eligible": 21654,
+    "selected": {
+      "races": 3680,
+      "per_day": 20.0,
+      "hits": 2730,
+      "hit_pct": 74.185,
+      "return_yen": 3646240,
+      "return_pct": 76.217,
+      "nll": 3.3329798756890052
+    },
+    "skipped": {
+      "races": 17974,
+      "per_day": 97.685,
+      "hits": 9611,
+      "hit_pct": 53.472,
+      "return_yen": 17718900,
+      "return_pct": 75.831,
+      "nll": 3.940246069863646
+    }
+  },
+  {
+    "train": [
+      20220101,
+      20250630,
+      194133
+    ],
+    "iterations": [
+      45,
+      45
+    ],
+    "valid_start": 20250701,
+    "valid_n": 21654,
+    "valid_selected": 3312,
+    "scale": [
+      0.9910875720270057,
+      1.0140729806292323
+    ],
+    "threshold": 0.7036521730556976,
+    "test": [
+      20260101,
+      20261201
+    ],
+    "days": 334,
+    "eligible": 40459,
+    "selected": {
+      "races": 5919,
+      "per_day": 17.722,
+      "hits": 4487,
+      "hit_pct": 75.807,
+      "return_yen": 5872270,
+      "return_pct": 76.316,
+      "nll": 3.2593670788804
+    },
+    "skipped": {
+      "races": 34540,
+      "per_day": 103.413,
+      "hits": 19217,
+      "hit_pct": 55.637,
+      "return_yen": 34409000,
+      "return_pct": 76.631,
+      "nll": 3.8870239696163145
+    }
+  }
+]
