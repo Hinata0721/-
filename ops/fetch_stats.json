@@ -2402,14 +2402,14 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 20,
-  "pages": 28,
-  "ok_first": 22,
+  "runs": 21,
+  "pages": 31,
+  "ok_first": 25,
   "ok_after_retry": 0,
   "failed": 6,
   "by_kind": {
    "racelist": {
-    "pages": 4,
+    "pages": 5,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2419,7 +2419,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 13,
+    "pages": 15,
     "failed": 6,
     "retried_ok": 0
    },
@@ -2463,7 +2463,7 @@
    "芦屋1R": "08:23（締切08:43）",
    "三国1R": "08:23（締切08:51）"
   },
-  "requests": 26,
+  "requests": 29,
   "peak_per_min": 12,
   "max_requests_in_run": 12,
   "held": 2,
