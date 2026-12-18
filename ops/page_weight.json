@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18T06:55:41.956Z",
+ "checked": "2026-12-18T07:02:00.121Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,74 +23,74 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 2449,
+   "elements": 2432,
    "heightPx": 1106,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 3,
+   "errs": []
+  },
+  {
+   "page": "index.html#races",
+   "elements": 2432,
+   "heightPx": 4472,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 3.24,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 2225,
+   "heightPx": 2442,
    "boxPx": 0,
    "drawn": true,
    "heapMB": 3.16,
    "errs": []
   },
   {
-   "page": "index.html#races",
-   "elements": 2449,
-   "heightPx": 4775,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 3.43,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 2228,
-   "heightPx": 2626,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 3.33,
-   "errs": []
-  },
-  {
    "page": "index.html#record",
-   "elements": 2449,
+   "elements": 2432,
    "heightPx": 10466,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 3.17,
+   "heapMB": 3,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 2449,
-   "heightPx": 2075,
+   "elements": 2432,
+   "heightPx": 1749,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.17,
+   "heapMB": 3.02,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 2449,
+   "elements": 2432,
    "heightPx": 1047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.17,
+   "heapMB": 3.02,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 2449,
-   "heightPx": 10728,
-   "boxPx": 3337,
+   "elements": 2432,
+   "heightPx": 10835,
+   "boxPx": 3443,
    "drawn": true,
-   "heapMB": 3.17,
+   "heapMB": 3.02,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 2449,
+   "elements": 2432,
    "heightPx": 3871,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.17,
+   "heapMB": 3,
    "errs": []
   },
   {
