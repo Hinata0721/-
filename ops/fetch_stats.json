@@ -2463,9 +2463,9 @@
   "refused_runs": 18
  },
  "2026-12-18": {
-  "runs": 99,
-  "pages": 1276,
-  "ok_first": 1126,
+  "runs": 100,
+  "pages": 1278,
+  "ok_first": 1128,
   "ok_after_retry": 0,
   "failed": 150,
   "by_kind": {
@@ -2480,7 +2480,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 531,
+    "pages": 533,
     "failed": 105,
     "retried_ok": 0
    },
@@ -2872,7 +2872,7 @@
    "蒲郡4R": "16:21（締切16:32）",
    "丸亀4R": "16:21（締切16:43）"
   },
-  "requests": 1188,
+  "requests": 1190,
   "peak_per_min": 19,
   "max_requests_in_run": 41,
   "held": 88,
