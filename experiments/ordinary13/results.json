@@ -1,0 +1,1933 @@
+{
+  "input": "2616c095c4a469276a53c5cac6503a13b8b87e97",
+  "lock_sha256": "39998e5cf7956f957a6b5ee32719ac80fd86538ebbd5b81d7a1b356d108aa6e2",
+  "annual": {
+    "2022": {
+      "csv_valid": 55554,
+      "K_valid": 55537,
+      "multiple": 17,
+      "csv_only": 0,
+      "conflicting_result": 0,
+      "B_days": 365,
+      "K_days": 365,
+      "B_races": 56436,
+      "B6": 56436,
+      "result": 55537,
+      "B6_result": 55537,
+      "result_without_B6": 0
+    },
+    "2023": {
+      "csv_valid": 55365,
+      "K_valid": 55346,
+      "multiple": 19,
+      "csv_only": 0,
+      "conflicting_result": 0,
+      "B_days": 365,
+      "K_days": 365,
+      "B_races": 55992,
+      "B6": 55992,
+      "result": 55346,
+      "B6_result": 55346,
+      "result_without_B6": 0
+    },
+    "2024": {
+      "csv_valid": 55341,
+      "K_valid": 55331,
+      "multiple": 10,
+      "csv_only": 0,
+      "conflicting_result": 0,
+      "B_days": 366,
+      "K_days": 366,
+      "B_races": 56064,
+      "B6": 56064,
+      "result": 55331,
+      "B6_result": 55331,
+      "result_without_B6": 0
+    },
+    "2025": {
+      "csv_valid": 55138,
+      "K_valid": 55115,
+      "multiple": 23,
+      "csv_only": 0,
+      "conflicting_result": 0,
+      "B_days": 365,
+      "K_days": 365,
+      "B_races": 55908,
+      "B6": 55908,
+      "result": 55115,
+      "B6_result": 55115,
+      "result_without_B6": 0
+    },
+    "2026": {
+      "csv_valid": 51764,
+      "K_valid": 52360,
+      "multiple": 15,
+      "csv_only": 0,
+      "conflicting_result": 0,
+      "B_days": 342,
+      "K_days": 341,
+      "B_races": 53208,
+      "B6": 53208,
+      "result": 52478,
+      "B6_result": 52478,
+      "result_without_B6": 0,
+      "odds120_pre": 935,
+      "live_any": 985,
+      "snapshot_any": 930,
+      "snapshot_ex_wind_pre": 883,
+      "final13": 611,
+      "proven13": 611,
+      "ordinary_settled13": 489
+    }
+  },
+  "replay": {
+    "top18_matches": 611,
+    "details_match": 611,
+    "history_matches": 611,
+    "final_pre": 407,
+    "replay_at": 611,
+    "settled": 606
+  },
+  "test": {
+    "ordinary_six_finish_in_K": {
+      "all": {
+        "site": {
+          "n": 89,
+          "hit": 59,
+          "stake": 115700,
+          "returned": 104510,
+          "hit_pct": 66.292,
+          "roi_pct": 90.328,
+          "errors": {
+            "hit": 59,
+            "second_absent": 12,
+            "head_absent": 13,
+            "third_absent": 5
+          },
+          "tiers": {
+            "本命": 25,
+            "抑え": 23,
+            "穴": 11
+          }
+        },
+        "challenger": {
+          "n": 89,
+          "hit": 61,
+          "stake": 115700,
+          "returned": 104650,
+          "hit_pct": 68.539,
+          "roi_pct": 90.449,
+          "errors": {
+            "hit": 61,
+            "second_absent": 13,
+            "head_absent": 12,
+            "third_absent": 3
+          },
+          "tiers": {
+            "本命": 28,
+            "抑え": 19,
+            "穴": 14
+          }
+        },
+        "both": 57,
+        "site_only": 2,
+        "challenger_only": 4,
+        "neither": 26,
+        "mcnemar_p": 0.6875,
+        "common_max": {
+          "removed": [
+            "2026-12-07",
+            8,
+            5,
+            6590
+          ],
+          "site": {
+            "n": 88,
+            "hit": 58,
+            "stake": 114400,
+            "returned": 97920,
+            "hit_pct": 65.909,
+            "roi_pct": 85.594,
+            "errors": {
+              "hit": 58,
+              "second_absent": 12,
+              "head_absent": 13,
+              "third_absent": 5
+            },
+            "tiers": {
+              "本命": 25,
+              "抑え": 23,
+              "穴": 10
+            }
+          },
+          "challenger": {
+            "n": 88,
+            "hit": 61,
+            "stake": 114400,
+            "returned": 104650,
+            "hit_pct": 69.318,
+            "roi_pct": 91.477,
+            "errors": {
+              "hit": 61,
+              "second_absent": 13,
+              "head_absent": 12,
+              "third_absent": 2
+            },
+            "tiers": {
+              "本命": 28,
+              "抑え": 19,
+              "穴": 14
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-07",
+              8,
+              5,
+              6590
+            ],
+            "n": 88,
+            "hit": 58,
+            "stake": 114400,
+            "returned": 97920,
+            "hit_pct": 65.909,
+            "roi_pct": 85.594,
+            "errors": {
+              "hit": 58,
+              "second_absent": 12,
+              "head_absent": 13,
+              "third_absent": 5
+            },
+            "tiers": {
+              "本命": 25,
+              "抑え": 23,
+              "穴": 10
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-07",
+              22,
+              11,
+              4190
+            ],
+            "n": 88,
+            "hit": 60,
+            "stake": 114400,
+            "returned": 100460,
+            "hit_pct": 68.182,
+            "roi_pct": 87.815,
+            "errors": {
+              "hit": 60,
+              "second_absent": 13,
+              "head_absent": 12,
+              "third_absent": 3
+            },
+            "tiers": {
+              "本命": 28,
+              "抑え": 19,
+              "穴": 13
+            }
+          }
+        }
+      },
+      "bet": {
+        "site": {
+          "n": 17,
+          "hit": 14,
+          "stake": 22100,
+          "returned": 19250,
+          "hit_pct": 82.353,
+          "roi_pct": 87.104,
+          "errors": {
+            "hit": 14,
+            "third_absent": 1,
+            "second_absent": 2
+          },
+          "tiers": {
+            "本命": 8,
+            "穴": 4,
+            "抑え": 2
+          }
+        },
+        "challenger": {
+          "n": 17,
+          "hit": 15,
+          "stake": 22100,
+          "returned": 22880,
+          "hit_pct": 88.235,
+          "roi_pct": 103.529,
+          "errors": {
+            "hit": 15,
+            "second_absent": 2
+          },
+          "tiers": {
+            "本命": 8,
+            "穴": 4,
+            "抑え": 3
+          }
+        },
+        "both": 14,
+        "site_only": 0,
+        "challenger_only": 1,
+        "neither": 2,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-07",
+            22,
+            11,
+            4190
+          ],
+          "site": {
+            "n": 16,
+            "hit": 13,
+            "stake": 20800,
+            "returned": 15060,
+            "hit_pct": 81.25,
+            "roi_pct": 72.404,
+            "errors": {
+              "hit": 13,
+              "third_absent": 1,
+              "second_absent": 2
+            },
+            "tiers": {
+              "本命": 8,
+              "穴": 3,
+              "抑え": 2
+            }
+          },
+          "challenger": {
+            "n": 16,
+            "hit": 14,
+            "stake": 20800,
+            "returned": 18690,
+            "hit_pct": 87.5,
+            "roi_pct": 89.856,
+            "errors": {
+              "hit": 14,
+              "second_absent": 2
+            },
+            "tiers": {
+              "本命": 8,
+              "穴": 3,
+              "抑え": 3
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-07",
+              22,
+              11,
+              4190
+            ],
+            "n": 16,
+            "hit": 13,
+            "stake": 20800,
+            "returned": 15060,
+            "hit_pct": 81.25,
+            "roi_pct": 72.404,
+            "errors": {
+              "hit": 13,
+              "third_absent": 1,
+              "second_absent": 2
+            },
+            "tiers": {
+              "本命": 8,
+              "穴": 3,
+              "抑え": 2
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-07",
+              22,
+              11,
+              4190
+            ],
+            "n": 16,
+            "hit": 14,
+            "stake": 20800,
+            "returned": 18690,
+            "hit_pct": 87.5,
+            "roi_pct": 89.856,
+            "errors": {
+              "hit": 14,
+              "second_absent": 2
+            },
+            "tiers": {
+              "本命": 8,
+              "穴": 3,
+              "抑え": 3
+            }
+          }
+        }
+      },
+      "skip": {
+        "site": {
+          "n": 72,
+          "hit": 45,
+          "stake": 93600,
+          "returned": 85260,
+          "hit_pct": 62.5,
+          "roi_pct": 91.09,
+          "errors": {
+            "hit": 45,
+            "second_absent": 10,
+            "head_absent": 13,
+            "third_absent": 4
+          },
+          "tiers": {
+            "本命": 17,
+            "抑え": 21,
+            "穴": 7
+          }
+        },
+        "challenger": {
+          "n": 72,
+          "hit": 46,
+          "stake": 93600,
+          "returned": 81770,
+          "hit_pct": 63.889,
+          "roi_pct": 87.361,
+          "errors": {
+            "hit": 46,
+            "second_absent": 11,
+            "head_absent": 12,
+            "third_absent": 3
+          },
+          "tiers": {
+            "本命": 20,
+            "抑え": 16,
+            "穴": 10
+          }
+        },
+        "both": 43,
+        "site_only": 2,
+        "challenger_only": 3,
+        "neither": 24,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-07",
+            8,
+            5,
+            6590
+          ],
+          "site": {
+            "n": 71,
+            "hit": 44,
+            "stake": 92300,
+            "returned": 78670,
+            "hit_pct": 61.972,
+            "roi_pct": 85.233,
+            "errors": {
+              "hit": 44,
+              "second_absent": 10,
+              "head_absent": 13,
+              "third_absent": 4
+            },
+            "tiers": {
+              "本命": 17,
+              "抑え": 21,
+              "穴": 6
+            }
+          },
+          "challenger": {
+            "n": 71,
+            "hit": 46,
+            "stake": 92300,
+            "returned": 81770,
+            "hit_pct": 64.789,
+            "roi_pct": 88.592,
+            "errors": {
+              "hit": 46,
+              "second_absent": 11,
+              "head_absent": 12,
+              "third_absent": 2
+            },
+            "tiers": {
+              "本命": 20,
+              "抑え": 16,
+              "穴": 10
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-07",
+              8,
+              5,
+              6590
+            ],
+            "n": 71,
+            "hit": 44,
+            "stake": 92300,
+            "returned": 78670,
+            "hit_pct": 61.972,
+            "roi_pct": 85.233,
+            "errors": {
+              "hit": 44,
+              "second_absent": 10,
+              "head_absent": 13,
+              "third_absent": 4
+            },
+            "tiers": {
+              "本命": 17,
+              "抑え": 21,
+              "穴": 6
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-07",
+              15,
+              12,
+              3780
+            ],
+            "n": 71,
+            "hit": 45,
+            "stake": 92300,
+            "returned": 77990,
+            "hit_pct": 63.38,
+            "roi_pct": 84.496,
+            "errors": {
+              "hit": 45,
+              "second_absent": 11,
+              "head_absent": 12,
+              "third_absent": 3
+            },
+            "tiers": {
+              "本命": 20,
+              "抑え": 16,
+              "穴": 9
+            }
+          }
+        }
+      }
+    },
+    "ordinary": {
+      "all": {
+        "site": {
+          "n": 195,
+          "hit": 122,
+          "stake": 253500,
+          "returned": 214670,
+          "hit_pct": 62.564,
+          "roi_pct": 84.682,
+          "errors": {
+            "hit": 122,
+            "second_absent": 27,
+            "head_absent": 29,
+            "third_absent": 17
+          },
+          "tiers": {
+            "本命": 46,
+            "抑え": 47,
+            "穴": 29
+          }
+        },
+        "challenger": {
+          "n": 195,
+          "hit": 125,
+          "stake": 253500,
+          "returned": 210980,
+          "hit_pct": 64.103,
+          "roi_pct": 83.227,
+          "errors": {
+            "hit": 125,
+            "second_absent": 27,
+            "head_absent": 20,
+            "third_absent": 23
+          },
+          "tiers": {
+            "本命": 51,
+            "抑え": 47,
+            "穴": 27
+          }
+        },
+        "both": 114,
+        "site_only": 8,
+        "challenger_only": 11,
+        "neither": 62,
+        "mcnemar_p": 0.64761,
+        "common_max": {
+          "removed": [
+            "2026-12-07",
+            8,
+            5,
+            6590
+          ],
+          "site": {
+            "n": 194,
+            "hit": 121,
+            "stake": 252200,
+            "returned": 208080,
+            "hit_pct": 62.371,
+            "roi_pct": 82.506,
+            "errors": {
+              "hit": 121,
+              "second_absent": 27,
+              "head_absent": 29,
+              "third_absent": 17
+            },
+            "tiers": {
+              "本命": 46,
+              "抑え": 47,
+              "穴": 28
+            }
+          },
+          "challenger": {
+            "n": 194,
+            "hit": 125,
+            "stake": 252200,
+            "returned": 210980,
+            "hit_pct": 64.433,
+            "roi_pct": 83.656,
+            "errors": {
+              "hit": 125,
+              "second_absent": 27,
+              "head_absent": 20,
+              "third_absent": 22
+            },
+            "tiers": {
+              "本命": 51,
+              "抑え": 47,
+              "穴": 27
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-07",
+              8,
+              5,
+              6590
+            ],
+            "n": 194,
+            "hit": 121,
+            "stake": 252200,
+            "returned": 208080,
+            "hit_pct": 62.371,
+            "roi_pct": 82.506,
+            "errors": {
+              "hit": 121,
+              "second_absent": 27,
+              "head_absent": 29,
+              "third_absent": 17
+            },
+            "tiers": {
+              "本命": 46,
+              "抑え": 47,
+              "穴": 28
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-08",
+              19,
+              8,
+              4540
+            ],
+            "n": 194,
+            "hit": 124,
+            "stake": 252200,
+            "returned": 206440,
+            "hit_pct": 63.918,
+            "roi_pct": 81.856,
+            "errors": {
+              "hit": 124,
+              "second_absent": 27,
+              "head_absent": 20,
+              "third_absent": 23
+            },
+            "tiers": {
+              "本命": 51,
+              "抑え": 47,
+              "穴": 26
+            }
+          }
+        }
+      },
+      "bet": {
+        "site": {
+          "n": 24,
+          "hit": 20,
+          "stake": 31200,
+          "returned": 28380,
+          "hit_pct": 83.333,
+          "roi_pct": 90.962,
+          "errors": {
+            "hit": 20,
+            "third_absent": 1,
+            "second_absent": 2,
+            "head_absent": 1
+          },
+          "tiers": {
+            "本命": 12,
+            "穴": 5,
+            "抑え": 3
+          }
+        },
+        "challenger": {
+          "n": 24,
+          "hit": 20,
+          "stake": 31200,
+          "returned": 25600,
+          "hit_pct": 83.333,
+          "roi_pct": 82.051,
+          "errors": {
+            "hit": 20,
+            "second_absent": 2,
+            "third_absent": 1,
+            "head_absent": 1
+          },
+          "tiers": {
+            "本命": 12,
+            "穴": 4,
+            "抑え": 4
+          }
+        },
+        "both": 19,
+        "site_only": 1,
+        "challenger_only": 1,
+        "neither": 3,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-08",
+            13,
+            5,
+            6410
+          ],
+          "site": {
+            "n": 23,
+            "hit": 19,
+            "stake": 29900,
+            "returned": 21970,
+            "hit_pct": 82.609,
+            "roi_pct": 73.478,
+            "errors": {
+              "hit": 19,
+              "third_absent": 1,
+              "second_absent": 2,
+              "head_absent": 1
+            },
+            "tiers": {
+              "本命": 12,
+              "穴": 4,
+              "抑え": 3
+            }
+          },
+          "challenger": {
+            "n": 23,
+            "hit": 20,
+            "stake": 29900,
+            "returned": 25600,
+            "hit_pct": 86.957,
+            "roi_pct": 85.619,
+            "errors": {
+              "hit": 20,
+              "second_absent": 2,
+              "head_absent": 1
+            },
+            "tiers": {
+              "本命": 12,
+              "穴": 4,
+              "抑え": 4
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-08",
+              13,
+              5,
+              6410
+            ],
+            "n": 23,
+            "hit": 19,
+            "stake": 29900,
+            "returned": 21970,
+            "hit_pct": 82.609,
+            "roi_pct": 73.478,
+            "errors": {
+              "hit": 19,
+              "third_absent": 1,
+              "second_absent": 2,
+              "head_absent": 1
+            },
+            "tiers": {
+              "本命": 12,
+              "穴": 4,
+              "抑え": 3
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-07",
+              22,
+              11,
+              4190
+            ],
+            "n": 23,
+            "hit": 19,
+            "stake": 29900,
+            "returned": 21410,
+            "hit_pct": 82.609,
+            "roi_pct": 71.605,
+            "errors": {
+              "hit": 19,
+              "second_absent": 2,
+              "third_absent": 1,
+              "head_absent": 1
+            },
+            "tiers": {
+              "本命": 12,
+              "穴": 3,
+              "抑え": 4
+            }
+          }
+        }
+      },
+      "skip": {
+        "site": {
+          "n": 171,
+          "hit": 102,
+          "stake": 222300,
+          "returned": 186290,
+          "hit_pct": 59.649,
+          "roi_pct": 83.801,
+          "errors": {
+            "hit": 102,
+            "second_absent": 25,
+            "head_absent": 28,
+            "third_absent": 16
+          },
+          "tiers": {
+            "本命": 34,
+            "抑え": 44,
+            "穴": 24
+          }
+        },
+        "challenger": {
+          "n": 171,
+          "hit": 105,
+          "stake": 222300,
+          "returned": 185380,
+          "hit_pct": 61.404,
+          "roi_pct": 83.392,
+          "errors": {
+            "hit": 105,
+            "second_absent": 25,
+            "head_absent": 19,
+            "third_absent": 22
+          },
+          "tiers": {
+            "本命": 39,
+            "抑え": 43,
+            "穴": 23
+          }
+        },
+        "both": 95,
+        "site_only": 7,
+        "challenger_only": 10,
+        "neither": 59,
+        "mcnemar_p": 0.62906,
+        "common_max": {
+          "removed": [
+            "2026-12-07",
+            8,
+            5,
+            6590
+          ],
+          "site": {
+            "n": 170,
+            "hit": 101,
+            "stake": 221000,
+            "returned": 179700,
+            "hit_pct": 59.412,
+            "roi_pct": 81.312,
+            "errors": {
+              "hit": 101,
+              "second_absent": 25,
+              "head_absent": 28,
+              "third_absent": 16
+            },
+            "tiers": {
+              "本命": 34,
+              "抑え": 44,
+              "穴": 23
+            }
+          },
+          "challenger": {
+            "n": 170,
+            "hit": 105,
+            "stake": 221000,
+            "returned": 185380,
+            "hit_pct": 61.765,
+            "roi_pct": 83.882,
+            "errors": {
+              "hit": 105,
+              "second_absent": 25,
+              "head_absent": 19,
+              "third_absent": 21
+            },
+            "tiers": {
+              "本命": 39,
+              "抑え": 43,
+              "穴": 23
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-07",
+              8,
+              5,
+              6590
+            ],
+            "n": 170,
+            "hit": 101,
+            "stake": 221000,
+            "returned": 179700,
+            "hit_pct": 59.412,
+            "roi_pct": 81.312,
+            "errors": {
+              "hit": 101,
+              "second_absent": 25,
+              "head_absent": 28,
+              "third_absent": 16
+            },
+            "tiers": {
+              "本命": 34,
+              "抑え": 44,
+              "穴": 23
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-08",
+              19,
+              8,
+              4540
+            ],
+            "n": 170,
+            "hit": 104,
+            "stake": 221000,
+            "returned": 180840,
+            "hit_pct": 61.176,
+            "roi_pct": 81.828,
+            "errors": {
+              "hit": 104,
+              "second_absent": 25,
+              "head_absent": 19,
+              "third_absent": 22
+            },
+            "tiers": {
+              "本命": 39,
+              "抑え": 43,
+              "穴": 22
+            }
+          }
+        }
+      }
+    },
+    "all_main_display": {
+      "all": {
+        "site": {
+          "n": 250,
+          "hit": 161,
+          "stake": 325000,
+          "returned": 279170,
+          "hit_pct": 64.4,
+          "roi_pct": 85.898,
+          "errors": {
+            "hit": 161,
+            "second_absent": 28,
+            "head_absent": 41,
+            "third_absent": 20
+          },
+          "tiers": {
+            "本命": 64,
+            "抑え": 60,
+            "穴": 37
+          }
+        },
+        "challenger": {
+          "n": 250,
+          "hit": 161,
+          "stake": 325000,
+          "returned": 260120,
+          "hit_pct": 64.4,
+          "roi_pct": 80.037,
+          "errors": {
+            "hit": 161,
+            "second_absent": 31,
+            "third_absent": 28,
+            "head_absent": 30
+          },
+          "tiers": {
+            "本命": 71,
+            "抑え": 58,
+            "穴": 32
+          }
+        },
+        "both": 150,
+        "site_only": 11,
+        "challenger_only": 11,
+        "neither": 78,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-07",
+            8,
+            5,
+            6590
+          ],
+          "site": {
+            "n": 249,
+            "hit": 160,
+            "stake": 323700,
+            "returned": 272580,
+            "hit_pct": 64.257,
+            "roi_pct": 84.208,
+            "errors": {
+              "hit": 160,
+              "second_absent": 28,
+              "head_absent": 41,
+              "third_absent": 20
+            },
+            "tiers": {
+              "本命": 64,
+              "抑え": 60,
+              "穴": 36
+            }
+          },
+          "challenger": {
+            "n": 249,
+            "hit": 161,
+            "stake": 323700,
+            "returned": 260120,
+            "hit_pct": 64.659,
+            "roi_pct": 80.358,
+            "errors": {
+              "hit": 161,
+              "second_absent": 31,
+              "third_absent": 27,
+              "head_absent": 30
+            },
+            "tiers": {
+              "本命": 71,
+              "抑え": 58,
+              "穴": 32
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-07",
+              8,
+              5,
+              6590
+            ],
+            "n": 249,
+            "hit": 160,
+            "stake": 323700,
+            "returned": 272580,
+            "hit_pct": 64.257,
+            "roi_pct": 84.208,
+            "errors": {
+              "hit": 160,
+              "second_absent": 28,
+              "head_absent": 41,
+              "third_absent": 20
+            },
+            "tiers": {
+              "本命": 64,
+              "抑え": 60,
+              "穴": 36
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-08",
+              19,
+              8,
+              4540
+            ],
+            "n": 249,
+            "hit": 160,
+            "stake": 323700,
+            "returned": 255580,
+            "hit_pct": 64.257,
+            "roi_pct": 78.956,
+            "errors": {
+              "hit": 160,
+              "second_absent": 31,
+              "third_absent": 28,
+              "head_absent": 30
+            },
+            "tiers": {
+              "本命": 71,
+              "抑え": 58,
+              "穴": 31
+            }
+          }
+        }
+      },
+      "bet": {
+        "site": {
+          "n": 33,
+          "hit": 27,
+          "stake": 42900,
+          "returned": 34870,
+          "hit_pct": 81.818,
+          "roi_pct": 81.282,
+          "errors": {
+            "hit": 27,
+            "third_absent": 2,
+            "second_absent": 2,
+            "head_absent": 2
+          },
+          "tiers": {
+            "本命": 16,
+            "穴": 5,
+            "抑え": 6
+          }
+        },
+        "challenger": {
+          "n": 33,
+          "hit": 27,
+          "stake": 42900,
+          "returned": 32090,
+          "hit_pct": 81.818,
+          "roi_pct": 74.802,
+          "errors": {
+            "hit": 27,
+            "second_absent": 2,
+            "head_absent": 3,
+            "third_absent": 1
+          },
+          "tiers": {
+            "本命": 17,
+            "穴": 4,
+            "抑え": 6
+          }
+        },
+        "both": 26,
+        "site_only": 1,
+        "challenger_only": 1,
+        "neither": 5,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-08",
+            13,
+            5,
+            6410
+          ],
+          "site": {
+            "n": 32,
+            "hit": 26,
+            "stake": 41600,
+            "returned": 28460,
+            "hit_pct": 81.25,
+            "roi_pct": 68.413,
+            "errors": {
+              "hit": 26,
+              "third_absent": 2,
+              "second_absent": 2,
+              "head_absent": 2
+            },
+            "tiers": {
+              "本命": 16,
+              "穴": 4,
+              "抑え": 6
+            }
+          },
+          "challenger": {
+            "n": 32,
+            "hit": 27,
+            "stake": 41600,
+            "returned": 32090,
+            "hit_pct": 84.375,
+            "roi_pct": 77.139,
+            "errors": {
+              "hit": 27,
+              "second_absent": 2,
+              "head_absent": 3
+            },
+            "tiers": {
+              "本命": 17,
+              "穴": 4,
+              "抑え": 6
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-08",
+              13,
+              5,
+              6410
+            ],
+            "n": 32,
+            "hit": 26,
+            "stake": 41600,
+            "returned": 28460,
+            "hit_pct": 81.25,
+            "roi_pct": 68.413,
+            "errors": {
+              "hit": 26,
+              "third_absent": 2,
+              "second_absent": 2,
+              "head_absent": 2
+            },
+            "tiers": {
+              "本命": 16,
+              "穴": 4,
+              "抑え": 6
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-07",
+              22,
+              11,
+              4190
+            ],
+            "n": 32,
+            "hit": 26,
+            "stake": 41600,
+            "returned": 27900,
+            "hit_pct": 81.25,
+            "roi_pct": 67.067,
+            "errors": {
+              "hit": 26,
+              "second_absent": 2,
+              "head_absent": 3,
+              "third_absent": 1
+            },
+            "tiers": {
+              "本命": 17,
+              "穴": 3,
+              "抑え": 6
+            }
+          }
+        }
+      },
+      "skip": {
+        "site": {
+          "n": 217,
+          "hit": 134,
+          "stake": 282100,
+          "returned": 244300,
+          "hit_pct": 61.751,
+          "roi_pct": 86.6,
+          "errors": {
+            "hit": 134,
+            "second_absent": 26,
+            "head_absent": 39,
+            "third_absent": 18
+          },
+          "tiers": {
+            "本命": 48,
+            "抑え": 54,
+            "穴": 32
+          }
+        },
+        "challenger": {
+          "n": 217,
+          "hit": 134,
+          "stake": 282100,
+          "returned": 228030,
+          "hit_pct": 61.751,
+          "roi_pct": 80.833,
+          "errors": {
+            "hit": 134,
+            "second_absent": 29,
+            "third_absent": 27,
+            "head_absent": 27
+          },
+          "tiers": {
+            "本命": 54,
+            "抑え": 52,
+            "穴": 28
+          }
+        },
+        "both": 124,
+        "site_only": 10,
+        "challenger_only": 10,
+        "neither": 73,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-07",
+            8,
+            5,
+            6590
+          ],
+          "site": {
+            "n": 216,
+            "hit": 133,
+            "stake": 280800,
+            "returned": 237710,
+            "hit_pct": 61.574,
+            "roi_pct": 84.655,
+            "errors": {
+              "hit": 133,
+              "second_absent": 26,
+              "head_absent": 39,
+              "third_absent": 18
+            },
+            "tiers": {
+              "本命": 48,
+              "抑え": 54,
+              "穴": 31
+            }
+          },
+          "challenger": {
+            "n": 216,
+            "hit": 134,
+            "stake": 280800,
+            "returned": 228030,
+            "hit_pct": 62.037,
+            "roi_pct": 81.207,
+            "errors": {
+              "hit": 134,
+              "second_absent": 29,
+              "third_absent": 26,
+              "head_absent": 27
+            },
+            "tiers": {
+              "本命": 54,
+              "抑え": 52,
+              "穴": 28
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-07",
+              8,
+              5,
+              6590
+            ],
+            "n": 216,
+            "hit": 133,
+            "stake": 280800,
+            "returned": 237710,
+            "hit_pct": 61.574,
+            "roi_pct": 84.655,
+            "errors": {
+              "hit": 133,
+              "second_absent": 26,
+              "head_absent": 39,
+              "third_absent": 18
+            },
+            "tiers": {
+              "本命": 48,
+              "抑え": 54,
+              "穴": 31
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-08",
+              19,
+              8,
+              4540
+            ],
+            "n": 216,
+            "hit": 133,
+            "stake": 280800,
+            "returned": 223490,
+            "hit_pct": 61.574,
+            "roi_pct": 79.59,
+            "errors": {
+              "hit": 133,
+              "second_absent": 29,
+              "third_absent": 27,
+              "head_absent": 27
+            },
+            "tiers": {
+              "本命": 54,
+              "抑え": 52,
+              "穴": 27
+            }
+          }
+        }
+      }
+    },
+    "ordinary_final_pre": {
+      "all": {
+        "site": {
+          "n": 119,
+          "hit": 77,
+          "stake": 154700,
+          "returned": 128940,
+          "hit_pct": 64.706,
+          "roi_pct": 83.348,
+          "errors": {
+            "hit": 77,
+            "second_absent": 17,
+            "third_absent": 12,
+            "head_absent": 13
+          },
+          "tiers": {
+            "本命": 31,
+            "穴": 19,
+            "抑え": 27
+          }
+        },
+        "challenger": {
+          "n": 119,
+          "hit": 78,
+          "stake": 154700,
+          "returned": 124250,
+          "hit_pct": 65.546,
+          "roi_pct": 80.317,
+          "errors": {
+            "hit": 78,
+            "second_absent": 17,
+            "head_absent": 10,
+            "third_absent": 14
+          },
+          "tiers": {
+            "本命": 35,
+            "抑え": 28,
+            "穴": 15
+          }
+        },
+        "both": 71,
+        "site_only": 6,
+        "challenger_only": 7,
+        "neither": 35,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-08",
+            13,
+            5,
+            6410
+          ],
+          "site": {
+            "n": 118,
+            "hit": 76,
+            "stake": 153400,
+            "returned": 122530,
+            "hit_pct": 64.407,
+            "roi_pct": 79.876,
+            "errors": {
+              "hit": 76,
+              "second_absent": 17,
+              "third_absent": 12,
+              "head_absent": 13
+            },
+            "tiers": {
+              "本命": 31,
+              "穴": 18,
+              "抑え": 27
+            }
+          },
+          "challenger": {
+            "n": 118,
+            "hit": 78,
+            "stake": 153400,
+            "returned": 124250,
+            "hit_pct": 66.102,
+            "roi_pct": 80.997,
+            "errors": {
+              "hit": 78,
+              "second_absent": 17,
+              "head_absent": 10,
+              "third_absent": 13
+            },
+            "tiers": {
+              "本命": 35,
+              "抑え": 28,
+              "穴": 15
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-08",
+              13,
+              5,
+              6410
+            ],
+            "n": 118,
+            "hit": 76,
+            "stake": 153400,
+            "returned": 122530,
+            "hit_pct": 64.407,
+            "roi_pct": 79.876,
+            "errors": {
+              "hit": 76,
+              "second_absent": 17,
+              "third_absent": 12,
+              "head_absent": 13
+            },
+            "tiers": {
+              "本命": 31,
+              "穴": 18,
+              "抑え": 27
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-08",
+              19,
+              8,
+              4540
+            ],
+            "n": 118,
+            "hit": 77,
+            "stake": 153400,
+            "returned": 119710,
+            "hit_pct": 65.254,
+            "roi_pct": 78.038,
+            "errors": {
+              "hit": 77,
+              "second_absent": 17,
+              "head_absent": 10,
+              "third_absent": 14
+            },
+            "tiers": {
+              "本命": 35,
+              "抑え": 28,
+              "穴": 14
+            }
+          }
+        }
+      },
+      "bet": {
+        "site": {
+          "n": 15,
+          "hit": 13,
+          "stake": 19500,
+          "returned": 17670,
+          "hit_pct": 86.667,
+          "roi_pct": 90.615,
+          "errors": {
+            "hit": 13,
+            "third_absent": 1,
+            "second_absent": 1
+          },
+          "tiers": {
+            "本命": 9,
+            "穴": 3,
+            "抑え": 1
+          }
+        },
+        "challenger": {
+          "n": 15,
+          "hit": 13,
+          "stake": 19500,
+          "returned": 14890,
+          "hit_pct": 86.667,
+          "roi_pct": 76.359,
+          "errors": {
+            "hit": 13,
+            "second_absent": 1,
+            "third_absent": 1
+          },
+          "tiers": {
+            "本命": 9,
+            "穴": 2,
+            "抑え": 2
+          }
+        },
+        "both": 12,
+        "site_only": 1,
+        "challenger_only": 1,
+        "neither": 1,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-08",
+            13,
+            5,
+            6410
+          ],
+          "site": {
+            "n": 14,
+            "hit": 12,
+            "stake": 18200,
+            "returned": 11260,
+            "hit_pct": 85.714,
+            "roi_pct": 61.868,
+            "errors": {
+              "hit": 12,
+              "third_absent": 1,
+              "second_absent": 1
+            },
+            "tiers": {
+              "本命": 9,
+              "穴": 2,
+              "抑え": 1
+            }
+          },
+          "challenger": {
+            "n": 14,
+            "hit": 13,
+            "stake": 18200,
+            "returned": 14890,
+            "hit_pct": 92.857,
+            "roi_pct": 81.813,
+            "errors": {
+              "hit": 13,
+              "second_absent": 1
+            },
+            "tiers": {
+              "本命": 9,
+              "穴": 2,
+              "抑え": 2
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-08",
+              13,
+              5,
+              6410
+            ],
+            "n": 14,
+            "hit": 12,
+            "stake": 18200,
+            "returned": 11260,
+            "hit_pct": 85.714,
+            "roi_pct": 61.868,
+            "errors": {
+              "hit": 12,
+              "third_absent": 1,
+              "second_absent": 1
+            },
+            "tiers": {
+              "本命": 9,
+              "穴": 2,
+              "抑え": 1
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-07",
+              8,
+              8,
+              3630
+            ],
+            "n": 14,
+            "hit": 12,
+            "stake": 18200,
+            "returned": 11260,
+            "hit_pct": 85.714,
+            "roi_pct": 61.868,
+            "errors": {
+              "hit": 12,
+              "second_absent": 1,
+              "third_absent": 1
+            },
+            "tiers": {
+              "本命": 9,
+              "抑え": 2,
+              "穴": 1
+            }
+          }
+        }
+      },
+      "skip": {
+        "site": {
+          "n": 104,
+          "hit": 64,
+          "stake": 135200,
+          "returned": 111270,
+          "hit_pct": 61.538,
+          "roi_pct": 82.3,
+          "errors": {
+            "hit": 64,
+            "second_absent": 16,
+            "head_absent": 13,
+            "third_absent": 11
+          },
+          "tiers": {
+            "本命": 22,
+            "穴": 16,
+            "抑え": 26
+          }
+        },
+        "challenger": {
+          "n": 104,
+          "hit": 65,
+          "stake": 135200,
+          "returned": 109360,
+          "hit_pct": 62.5,
+          "roi_pct": 80.888,
+          "errors": {
+            "hit": 65,
+            "second_absent": 16,
+            "head_absent": 10,
+            "third_absent": 13
+          },
+          "tiers": {
+            "本命": 26,
+            "抑え": 26,
+            "穴": 13
+          }
+        },
+        "both": 59,
+        "site_only": 5,
+        "challenger_only": 6,
+        "neither": 34,
+        "mcnemar_p": 1.0,
+        "common_max": {
+          "removed": [
+            "2026-12-08",
+            14,
+            11,
+            4610
+          ],
+          "site": {
+            "n": 103,
+            "hit": 63,
+            "stake": 133900,
+            "returned": 106660,
+            "hit_pct": 61.165,
+            "roi_pct": 79.656,
+            "errors": {
+              "hit": 63,
+              "second_absent": 16,
+              "head_absent": 13,
+              "third_absent": 11
+            },
+            "tiers": {
+              "本命": 22,
+              "穴": 15,
+              "抑え": 26
+            }
+          },
+          "challenger": {
+            "n": 103,
+            "hit": 65,
+            "stake": 133900,
+            "returned": 109360,
+            "hit_pct": 63.107,
+            "roi_pct": 81.673,
+            "errors": {
+              "hit": 65,
+              "second_absent": 16,
+              "head_absent": 10,
+              "third_absent": 12
+            },
+            "tiers": {
+              "本命": 26,
+              "抑え": 26,
+              "穴": 13
+            }
+          }
+        },
+        "own_max": {
+          "site": {
+            "removed": [
+              "2026-12-08",
+              14,
+              11,
+              4610
+            ],
+            "n": 103,
+            "hit": 63,
+            "stake": 133900,
+            "returned": 106660,
+            "hit_pct": 61.165,
+            "roi_pct": 79.656,
+            "errors": {
+              "hit": 63,
+              "second_absent": 16,
+              "head_absent": 13,
+              "third_absent": 11
+            },
+            "tiers": {
+              "本命": 22,
+              "穴": 15,
+              "抑え": 26
+            }
+          },
+          "challenger": {
+            "removed": [
+              "2026-12-08",
+              19,
+              8,
+              4540
+            ],
+            "n": 103,
+            "hit": 64,
+            "stake": 133900,
+            "returned": 104820,
+            "hit_pct": 62.136,
+            "roi_pct": 78.282,
+            "errors": {
+              "hit": 64,
+              "second_absent": 16,
+              "head_absent": 10,
+              "third_absent": 13
+            },
+            "tiers": {
+              "本命": 26,
+              "抑え": 26,
+              "穴": 12
+            }
+          }
+        }
+      }
+    }
+  },
+  "daily": [
+    {
+      "day": "2026-12-07",
+      "state": "all",
+      "method": "site",
+      "n": 96,
+      "hit": 64,
+      "hit_pct": 66.667,
+      "roi_pct": 87.171,
+      "stake": 124800,
+      "returned": 108790
+    },
+    {
+      "day": "2026-12-07",
+      "state": "all",
+      "method": "challenger",
+      "n": 96,
+      "hit": 66,
+      "hit_pct": 68.75,
+      "roi_pct": 87.284,
+      "stake": 124800,
+      "returned": 108930
+    },
+    {
+      "day": "2026-12-07",
+      "state": "bet",
+      "method": "site",
+      "n": 17,
+      "hit": 14,
+      "hit_pct": 82.353,
+      "roi_pct": 87.104,
+      "stake": 22100,
+      "returned": 19250
+    },
+    {
+      "day": "2026-12-07",
+      "state": "bet",
+      "method": "challenger",
+      "n": 17,
+      "hit": 15,
+      "hit_pct": 88.235,
+      "roi_pct": 103.529,
+      "stake": 22100,
+      "returned": 22880
+    },
+    {
+      "day": "2026-12-07",
+      "state": "skip",
+      "method": "site",
+      "n": 79,
+      "hit": 50,
+      "hit_pct": 63.291,
+      "roi_pct": 87.186,
+      "stake": 102700,
+      "returned": 89540
+    },
+    {
+      "day": "2026-12-07",
+      "state": "skip",
+      "method": "challenger",
+      "n": 79,
+      "hit": 51,
+      "hit_pct": 64.557,
+      "roi_pct": 83.788,
+      "stake": 102700,
+      "returned": 86050
+    },
+    {
+      "day": "2026-12-08",
+      "state": "all",
+      "method": "site",
+      "n": 99,
+      "hit": 58,
+      "hit_pct": 58.586,
+      "roi_pct": 82.269,
+      "stake": 128700,
+      "returned": 105880
+    },
+    {
+      "day": "2026-12-08",
+      "state": "all",
+      "method": "challenger",
+      "n": 99,
+      "hit": 59,
+      "hit_pct": 59.596,
+      "roi_pct": 79.293,
+      "stake": 128700,
+      "returned": 102050
+    },
+    {
+      "day": "2026-12-08",
+      "state": "bet",
+      "method": "site",
+      "n": 7,
+      "hit": 6,
+      "hit_pct": 85.714,
+      "roi_pct": 100.33,
+      "stake": 9100,
+      "returned": 9130
+    },
+    {
+      "day": "2026-12-08",
+      "state": "bet",
+      "method": "challenger",
+      "n": 7,
+      "hit": 5,
+      "hit_pct": 71.429,
+      "roi_pct": 29.89,
+      "stake": 9100,
+      "returned": 2720
+    },
+    {
+      "day": "2026-12-08",
+      "state": "skip",
+      "method": "site",
+      "n": 92,
+      "hit": 52,
+      "hit_pct": 56.522,
+      "roi_pct": 80.895,
+      "stake": 119600,
+      "returned": 96750
+    },
+    {
+      "day": "2026-12-08",
+      "state": "skip",
+      "method": "challenger",
+      "n": 92,
+      "hit": 54,
+      "hit_pct": 58.696,
+      "roi_pct": 83.052,
+      "stake": 119600,
+      "returned": 99330
+    }
+  ]
+}
