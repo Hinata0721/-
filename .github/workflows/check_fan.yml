@@ -1,0 +1,33 @@
+# （2026-12-08）公式のレーサー期別成績（ファン手帳）の場所と形を確かめる（手動のみ）。間は3秒以上、1件ずつ
+name: check-fan
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "ファイル名（例 fan2504）", required: true, default: "fan2504"}
+permissions: {}
+jobs:
+  check:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: 確認
+        continue-on-error: true
+        env: {R: "${{ inputs.name }}"}
+        run: |
+          [[ "$R" =~ ^fan[0-9]{4}$ ]] || { echo bad; exit 1; }
+          pip install -q lhafile
+          mkdir -p checks; { echo "checked_at_utc: $(date -u +%FT%TZ)"; (cd src/scripts && python3 check_fan.py $R); } > checks/fan_check.txt 2>&1; cat checks/fan_check.txt
+      - name: 結果をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add checks/fan_check.txt
+          git commit -m "check fan $(date -u +%FT%TZ)" || echo "no change"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done

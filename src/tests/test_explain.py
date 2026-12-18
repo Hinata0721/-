@@ -45,19 +45,38 @@ def fake_race(P, state, skip_kind=None, wind=2, flags=(), near=True, model="main
 print("== 作り物のデータ")
 ex = fake_race([.8, .08, .06, .03, .02, .01], "bet")
 check("予想あり：結論が「予想します」", "予想します" in ex["head"], ex["head"])
+check("予想あり：結論に自信度と基準", "自信度）が" in ex["head"] and "基準" in ex["head"], ex["head"])
 check("予想あり：本命は確率トップの艇", ex["axis"]["lane"] == 1)
 check("予想あり：決め手が出る（寄与が正の項目だけ）", ex["axis"]["plus"] and "1号艇の枠" in ex["axis"]["plus"][0], str(ex["axis"]))
 check("予想あり：不安材料は寄与が負の項目", ex["axis"]["minus"] and "モーター" in ex["axis"]["minus"][0], str(ex["axis"]["minus"]))
 check("予想あり：相手に本命を含めない", all(p["lane"] != 1 for p in ex["partners"]))
 ex = fake_race([.35, .3, .15, .1, .06, .04], "skip", "conf")
-check("見送り（点数）：結論に「届きません」と必要な見込み", "届きません" in ex["head"] and "目安" in ex["head"], ex["head"])
-check("見送り（点数）：条件の表で点数が×", any(c["label"] == "レース選びの点数" and c["ok"] is False for c in ex["checks"]))
+if CFG.get("select") == "select2":
+    check("見送り（点数）：結論に「届きません」と必要な見込み", "届きません" in ex["head"] and "目安" in ex["head"], ex["head"])
+    check("見送り（点数）：条件の表で点数が×", any(c["label"] == "レース選びの点数" and c["ok"] is False for c in ex["checks"]))
+else:   # 2026-12-04〜 混ぜた形：自信度（13点の確率の合計）で判定
+    check("見送り（自信度）：結論に「届きません」", "自信度が" in ex["head"] and "届きません" in ex["head"], ex["head"])
+    check("見送り（自信度）：条件の表で自信度が×", any(c["label"] == "自信度" and c["ok"] is False for c in ex["checks"]))
 ex = fake_race([.8, .08, .06, .03, .02, .01], "skip", "conf", wind=6, flags=["風速6m（基準4m超）"])
 check("見送り（風）：結論に風速", "風速が6m" in ex["head"], ex["head"])
 ex = fake_race([.5, .2, .1, .1, .05, .05], "skip", "fetchfail", model="noex")
 check("取得失敗：結論が取得失敗", "読み込めなかった" in ex["head"] and ex["checks"][0]["note"].startswith("失敗"), ex["head"])
 ex = fake_race([.5, .2, .1, .1, .05, .05], "skip", "noex", model="noex")
 check("展示前：結論が展示前", "展示がまだ出ていない" in ex["head"] and ex["checks"][0]["value"] == "3/6艇", ex["head"])
+
+print("== 決まり手の集計（作り物）")
+_kb = pd.DataFrame([dict(date=pd.Timestamp("2026-01-0%d" % d), jcd=1, rno=r, toban=4000 + l, course=l, finish=((l + r + d) % 6) + 1)
+                    for d in range(1, 4) for r in range(1, 5) for l in range(1, 7)])
+_kr = pd.DataFrame([dict(date=pd.Timestamp("2026-01-0%d" % d), jcd=1, rno=r, kimarite="差し" if r % 2 else "まくり") for d in range(1, 4) for r in range(1, 5)])
+KS = E.kimarite_stats(_kr, _kb, [4001, 4002, 4005])
+check("決まり手：出走数", KS[(4002, 2)]["n"] == 12, str(KS.get((4002, 2))))
+check("決まり手：1着の数と決まり手の合計が合う", all(v["w"] == sum(v["k"].values()) for v in KS.values()))
+check("決まり手：文", "2コースで過去12走" in E.kim_text(KS, 4002, 2), E.kim_text(KS, 4002, 2))
+check("決まり手：記録なし", "記録なし" in E.kim_text(KS, 4003, 3))
+C_ = combo_probs(np.array([[.6, .15, .1, .08, .05, .02]]), CFG["a"], CFG["b"])[0]
+q2 = E.cond2(C_, 1); q3 = E.cond3(C_, 1, 2)
+check("条件付き：2着の確率の合計が1・1号艇は0", abs(q2.sum() - 1) < 1e-9 and q2[0] == 0)
+check("条件付き：3着の確率の合計が1", abs(q3.sum() - 1) < 1e-9 and q3[0] == 0 and q3[1] == 0)
 
 print("== 展開予想（作り物）")
 EXST = {1: dict(course=1, st=.12, raw=".12"), 2: dict(course=2, st=.09, raw=".09"), 3: dict(course=3, st=-.01, raw="F.01"),
@@ -69,7 +88,14 @@ check("展開：4つの段がそろう", [s["k"] for s in tk.get("steps", [])] =
 check("展開：枠なり・展示ST最速（Fを除く）", "枠なり" in txt and "2号艇の.09が最速" in txt, tk["steps"][0]["text"])
 check("展開：展示のFを書く", "展示でフライング：3号艇" in txt)
 check("展開：F持ちは出走表のFから", "4号艇（F1）" in txt)
-check("展開：逃げが本線", "1号艇の逃げが本線" in txt, tk["steps"][1]["text"])
+check("展開：逃げが本線", "1コースから逃げ切るのが本線" in txt, tk["steps"][1]["text"])
+check("展開：1号艇が1着のときの2着を条件付きの確率で", "1号艇が1着のとき、2着は" in txt, tk["steps"][2]["text"])
+check("展開：崩れるならの艇", "崩れるなら" in txt, tk["steps"][1]["text"])
+pl = ex.get("plan") or {}
+check("13点の理由：選び方・自信度・1着別", len(pl.get("lines", [])) >= 3 and "上から" in pl["lines"][0] and "1着別" in pl["lines"][2], str(pl or ex.get("plan_error")))
+check("13点の理由：1着別の点数の合計＝点数", sum(b["n"] for b in pl.get("by_first", [])) == 12)
+dt_ = ex.get("data") or []
+check("データ比較：6艇", len(dt_) == 6 and dt_[0]["cls"] == "A1", str(ex.get("data_error")))
 check("展開：場の決まり手", "逃げ50%" in txt)
 check("展開：値の抜けがない", all(w not in txt for w in ("None", "nan", "{", "}")), txt)
 check("展開：着順の確率の合計が1", all(abs(sum(r[k] for r in tk["table"]) - 1) < 1e-3 for k in ("p1", "p2", "p3")))
@@ -111,6 +137,14 @@ if HAVE_LGB and os.environ.get("EXPLAIN_LIVE", "1") == "1":
                 check(f"{tag} 見送りの結論に満たさなかった条件", bool(bad) and "ですが" in x.get("head", "") or "絞り切れず" in x.get("head", ""), x.get("head"))
             if r.get("model") == "main":
                 check(f"{tag} 本命の決め手が出ている", bool(x.get("axis", {}).get("plus")), str(x.get("axis")))
+                if CFG.get("engine") == "mix" and r.get("engine", "mix") == "mix":
+                    check(f"{tag} 決め手は本番の混ぜた形の中身から", x.get("why_src") == "mix" and bool(x.get("models")), str(x.get("why_src")))
+                check(f"{tag} 13点の理由・データ比較・展開がそろう", bool(x.get("plan")) and len(x.get("data") or []) == 6 and bool(x.get("tenkai")),
+                      str((x.get("plan_error"), x.get("data_error"), x.get("tenkai_error"))))
+                if x.get("plan"):
+                    check(f"{tag} 13点の合計の確率＝自信度", abs(x["plan"]["total"] - r["conf"]) < 2e-3, f"{x['plan']['total']} vs {r['conf']}")
+                tx_ = json.dumps(x, ensure_ascii=False)
+                check(f"{tag} 値の抜けがない", all(w_ not in tx_ for w_ in ("None", "nan", "NaN")), "")
                 if r.get("select2") and x.get("score"):
                     check(f"{tag} 点数の分解が判定の点数と一致", abs(x["score"]["value"] - r["select2"]["score"]) < 2e-3, f"{x['score']['value']} vs {r['select2']['score']}")
             print("  ", tag, x.get("head"))
@@ -123,6 +157,13 @@ if HAVE_LGB and os.environ.get("EXPLAIN_LIVE", "1") == "1":
     Xr = pd.DataFrame(np.random.default_rng(0).normal(size=(30, len(fs))), columns=fs).abs()
     raw = m.predict(Xr, raw_score=True); sh = m.predict(Xr, pred_contrib=True)
     check("寄与の合計＝モデルの出力（30例）", np.allclose(sh.sum(1), raw, atol=1e-6), str(np.abs(sh.sum(1) - raw).max()))
+    # 混ぜた形の LightGBM：寄与の合計＝そのモデルの出力（決め手が本番のモデルの中身そのものであることの確認）
+    if CFG.get("engine") == "mix":
+        import mixmodel as MX
+        MM = MX.load(); g0 = MM["gb"][0]; fx0 = g0["fx"]
+        Xm = pd.DataFrame(np.random.default_rng(1).normal(size=(30, len(fx0))), columns=fx0).abs()
+        raw = g0["win"].predict(Xm, raw_score=True); sh = g0["win"].predict(Xm, pred_contrib=True)
+        check("混ぜた形：寄与の合計＝モデルの出力（30例）", np.allclose(np.asarray(sh).sum(1), raw, atol=1e-6), str(np.abs(np.asarray(sh).sum(1) - raw).max()))
     print("SAMPLE_JSON_BEGIN"); print(json.dumps(sample, ensure_ascii=False, default=float)); print("SAMPLE_JSON_END")
 
 print("失敗", len(FAILS), FAILS)

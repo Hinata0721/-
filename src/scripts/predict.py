@@ -283,6 +283,8 @@ def run(day=None, now=None):
     results = []
     preds = {}
     contribs = {}
+    mixx = {}        # 理由の表示用：混ぜた形の中の LightGBM の寄与と、2つのモデルの1着確率（予想・判定・金額には使わない）
+    kim_st = None    # 理由の表示用：選手のコース別の1着と決まり手
     old_preds = {}   # 混ぜた形が本番のとき：今までのモデル（LightGBM＋Plackett-Luce）の予想。裏で並べて記録する（2026-12-04）
     engines = {}     # レースごとに本番の予想に使った形（mix／lgb）
     rec_tr = None    # 3連単の改良形の並行記録（rec_v3）用の、今節の機力・進入の傾向
@@ -294,6 +296,11 @@ def run(day=None, now=None):
         dts = pd.Timestamp(day)
         kr, kb, br, bb = kr[kr.date < dts], kb[kb.date < dts], br[br.date < dts], bb[bb.date < dts]  # history strictly before the day
         kb_hist, bb_hist = kb, bb   # 混ぜた形の強さの点数（レーティング）用：その日より前の全レース
+        try:   # 理由の表示用（explain.py）：今日の選手のコース別の出走数と1着の決まり手。予想には使わない
+            kim_st = _EX.kimarite_stats(kr, kb, pd.to_numeric(bb_today.toban, errors="coerce").dropna().astype(int).unique().tolist())
+            _t("理由用の決まり手")
+        except Exception as e_:
+            print("WARN kimarite_stats", e_, flush=True)
         try:
             import rec_v3 as _R3
             _bi_today = {tuple(int(v) for v in k_.split("-")): v_.get("info") for k_, v_ in STATE["bi"].items() if v_.get("info")}
@@ -342,6 +349,18 @@ def run(day=None, now=None):
                         dfm_ = _MX.flags(_MX.add_rating_feats(part, rst))
                         Pm, Cm = _MX.predict(dfm_, _MIXM)
                         eng_ = "mix"
+                        # 理由の表示用（explain.py）：本番の確率を出したモデルの中身。失敗しても予想は続ける（ここでは確率は変えない）
+                        try:
+                            _pp = _MX.predict(dfm_, _MIXM, parts=True)[2]
+                            _fx = list(_MIXM["gb"][0]["fx"])
+                            _shs = [np.asarray(g_["win"].predict(dfm_[_fx], pred_contrib=True)) for g_ in _MIXM["gb"] if list(g_["fx"]) == _fx]
+                            _msh = np.mean(_shs, 0).reshape(-1, 6, len(_fx) + 1)
+                            for _n in range(len(dfm_) // 6):
+                                _gg = dfm_.iloc[_n * 6:(_n + 1) * 6]
+                                mixx[(int(_gg.jcd.iloc[0]), int(_gg.rno.iloc[0]))] = dict(sh=_msh[_n], fs=_fx, g=_gg, nn=_pp["Wn"][_n], gbm=_pp["Wg"][_n])
+                            _t("理由用の寄与（混ぜた形）")
+                        except Exception as e_:
+                            print("WARN mix contrib", e_, flush=True)
                         # ⑧ PCで作った2つの形の並行記録（表示・購入・本番の判定には使わない。2026-12-07 ユーザーの依頼「両方記録して」。lab/README.md）
                         # ① 3連単・買い目の数をレースごとに変える形 ② 単勝1点＋2連複2点以内。モデルは12/6までで学習し2週間固定。オッズは使わない
                         try:
@@ -796,6 +815,33 @@ def run(day=None, now=None):
                 item["mix13"] = _MX.record(_pc, _pr, w.get("wind"), PERMS, hard, pkind)
             except Exception as e:
                 item["mix13"] = dict(error=str(e)[:120])
+        # ⑪ 着差補正つき13点の並行記録（表示・購入・本番の判定には使わない。2026-12-12 ユーザーの依頼「記録して」。src/scripts/margin13.py）
+        # 本番の混ぜた形の120通り（CS）を、2日前までの公式成績から作った過去の着差で補正した上位13点。線・金額・見送りは本番と同じ
+        if item.get("engine13") == "mix13" and pkind == "main":
+            try:
+                import margin13 as _MG
+                _bm = bb_today[(bb_today.jcd.astype(int) == key[0]) & (bb_today.rno.astype(int) == key[1])]
+                _ro = {int(r_.lane): (int(r_.toban), int(r_.motor)) for r_ in _bm.itertuples()}
+                item["margin13"] = _MG.record(CS, str(day), key[0], _ro, w.get("wind"), PERMS, hard, pkind)
+            except Exception as e:
+                item["margin13"] = dict(error=str(e)[:120])
+        # ⑫ Trio20（ChatGPT の独立モデル）の並行記録（表示・購入・本番の判定には使わない。2026-12-12 ユーザーの依頼「Trio20も記録して」。src/scripts/trio20.py）
+        # 本番の確率は使わない。直前情報（展示・ST・進入・チルト・風・波）と番組表・2日前までの成績から120通りの確率、上位13点、線0.7399、金額は確率の5乗に比例（3,600円）
+        if pkind == "main" and info:
+            try:
+                import trio20 as _T20
+                item["trio20"], _t20p = _T20.record_with_probs(day, key[0], key[1], info)
+            except Exception as e:
+                item["trio20"] = dict(error=str(e)[:120]); _t20p = None
+            # ⑬ 本番×Trio20 の20R版（13点）の並行記録（表示・購入・本番の判定には使わない。2026-12-14 ユーザーの選択「まず横で記録」。src/scripts/pool20.py）
+            # 本番の120通りと Trio20 の120通りを半々で混ぜ、線0.73898・確率の6乗。Trio20 が無い時は本番と同じ判定。120通りは snapshots/pool20_p120/ に残す
+            try:
+                import pool20 as _PL
+                _T = _PL.t20_in_perms(_t20p, PERMS) if _t20p is not None else None
+                item["pool20"] = _PL.record(CS, _T, thr_use, item.get("engine13") == "mix13", hard, pkind, w.get("wind"), PERMS)
+                _PL.save_p120(day, key[0], key[1], now.isoformat(timespec="seconds"), CS, _T)
+            except Exception as e:
+                item["pool20"] = dict(error=str(e)[:120])
         if key in lab_out and pkind == "main":
             try:
                 lo_ = lab_out[key]
@@ -843,8 +889,13 @@ def run(day=None, now=None):
         # 予想・見送りの理由（判断に使った数字だけから作る。explain.py）
         try:
             sh_, fs_e = contribs.get(key, (None, FEATS))
-            item["explain"] = _EX.build(item, P, C, preds[key][2], sh_, fs_e, [t["combo"] for t in tickets], pkind, S2CFG, CFG,
-                                        near_min=NEAR_MIN, venue=item["venue"], rl=rl)
+            # 理由は買い目を選んだ確率（CS：混ぜた形に今節・展示・スタートの補正をかけたもの）で書く。1着確率もその確率から
+            _CSx = np.asarray(CS, float); _P1 = _EX._marg(_CSx)[0] if item.get("engine13") == "mix13" else P
+            _mx = mixx.get(key) if engines.get(key) == "mix" else None
+            if _mx is not None: _mx = dict(_mx, base=P, corrected=item.get("engine13") == "mix13")
+            item["explain"] = _EX.build(item, _P1, _CSx, preds[key][2], sh_, fs_e, [t["combo"] for t in tickets], pkind, S2CFG, CFG,
+                                        near_min=NEAR_MIN, venue=item["venue"], rl=rl,
+                                        mixx=_mx, kim=kim_st)
         except Exception as e_:
             print("WARN explain", key, e_)
         results.append(item)
@@ -881,7 +932,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), prod=r.get("prod"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), prod=r.get("prod"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),

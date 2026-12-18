@@ -30,6 +30,9 @@ python3 src/scripts/live_lab.py || echo "WARN live_lab failed (続行)"  # PCで
 python3 src/scripts/live_ana40.py || echo "WARN live_ana40 failed (続行)"  # 40倍狙い3点の並行記録。表示・購入には使わない（2026-12-07〜）
 python3 src/scripts/live_chain.py || echo "WARN live_chain failed (続行)"  # 3連単の連鎖モデル（13点・20点）の並行記録。表示・購入には使わない（2026-12-08〜）
 python3 src/scripts/live_mix13.py || echo "WARN live_mix13 failed (続行)"  # 連鎖＋改良形を混ぜた形（13点）の並行記録。表示・購入には使わない（2026-12-08〜）
+python3 src/scripts/live_margin13.py || echo "WARN live_margin13 failed (続行)"  # 着差補正つき13点の並行記録。表示・購入には使わない（2026-12-12〜）
+python3 src/scripts/live_trio20.py || echo "WARN live_trio20 failed (続行)"  # Trio20（ChatGPTの独立モデル）13点の並行記録。表示・購入には使わない（2026-12-12〜）
+python3 src/scripts/live_pool20.py || echo "WARN live_pool20 failed (続行)"  # 本番×Trio20 の20R版13点の並行記録。表示・購入には使わない（2026-12-14〜）
 python3 src/scripts/live_trial.py || echo "WARN live_trial failed (続行)"  # 回収重視の試し記録（大きいレースの1点・毎日の2点。おすすめではない。2026-12-06〜）
 python3 src/scripts/miss_analysis.py || echo "WARN miss_analysis failed (続行)"
 python3 src/scripts/build_site.py || { echo "ERROR build_site"; exit 1; }
@@ -40,7 +43,18 @@ timeout 160m python3 src/scripts/nightly_retrain.py || echo "WARN nightly_retrai
 # Chrome が無いなど測れないときは警告だけで通す。結果は ops/page_weight.json
 if command -v node >/dev/null 2>&1; then
   PW=0; timeout 5m node src/scripts/check_page_weight.mjs site || PW=$?
-  if [ "$PW" = 3 ]; then echo "ERROR page_weight（重すぎるので公開しません。ops/page_weight.json を見てください）"; exit 1; fi
+  # 重さ（ページ・メモリ・日ごとのファイルの大きさ）だけで止まりそうなときは、公開を止めずに自動で軽くして作り直す（2026-12-13。
+  # 12/13 0時半〜11時半、ページが4MBを超えて公開が止まり、前の予想が出たままになったため）。PAGE_SLIM の中身は build_site.py
+  size_only() { python3 -c 'import json,sys; f=json.load(open("ops/page_weight.json")).get("fails") or []; sys.exit(0 if f and all(any(k in x for k in ("htmlMB","heapMB","dayFileMB")) for x in f) else 1)'; }
+  for SLIM in 1 2; do
+    [ "$PW" = 3 ] && size_only || break
+    echo "WARN page_weight: 重いので軽くして作り直します（PAGE_SLIM=$SLIM）"
+    PAGE_SLIM=$SLIM python3 src/scripts/build_site.py || { echo "ERROR build_site (PAGE_SLIM=$SLIM)"; exit 1; }
+    PW=0; timeout 5m node src/scripts/check_page_weight.mjs site || PW=$?
+  done
+  # それでも重さだけが上限を超えるなら、前の予想が残るより良いので、警告を出して公開する（表示の崩れ・JSのエラーのときは止める）
+  if [ "$PW" = 3 ] && size_only; then echo "WARN page_weight: 軽くしても重さの上限を超えましたが、公開は止めません（ops/page_weight.json）"; PW=0; fi
+  if [ "$PW" = 3 ]; then echo "ERROR page_weight（表示の崩れ・エラーがあるので公開しません。ops/page_weight.json を見てください）"; exit 1; fi
   [ "$PW" = 0 ] || echo "WARN page_weight: チェックが最後まで動かなかったので通します（終了コード $PW）"
 else
   echo "WARN page_weight: node が無いので重さチェックを飛ばします"

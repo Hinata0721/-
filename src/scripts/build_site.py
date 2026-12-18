@@ -49,7 +49,17 @@ def with_csp(html):
     meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="strict-origin-when-cross-origin">' % csp
     return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta, 1)
 
-HIST_INLINE_DAYS = 2  # 履歴の行をページに埋め込む日数（新しい日から）。それより前は site/hist/日付.json
+# 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
+PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20", "pool20",
+             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries")
+# 履歴の行はページに埋め込まない（2026-12-13 ユーザーの指示「絶対今後こんなのダメ」。重さで公開が止まった対策）。
+# 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。
+# これでページの重さは「その日のレース数」だけで決まり、日がたっても増えない
+HIST_INLINE_DAYS = 0
+# 非常用の軽量化（refresh.sh が重さチェックで止まりそうなときだけ PAGE_SLIM=1/2 で作り直す。ふだんは 0）
+#  1: 今日のレースの「データの取得状況」の表と、レースごとの場の特性（場の欄にも同じものがある）を外す
+#  2: さらに、見送りのレースの理由・展開の文を外す（おすすめのレースはそのまま）
+PAGE_SLIM = int(os.environ.get("PAGE_SLIM") or 0)
 
 def pred_details(races):
     """履歴に出す行（おすすめ・見送りの参考予想それぞれ新しい50件）について、予想を出した時点の全文を work/pred_detail/日付.json から取り出す。
@@ -116,15 +126,30 @@ def main():
     ana_owner = {}
     for r in ((live or {}).get("races") or []):
         a_ = r.pop("ana", None)
+        r.pop("ana15", None)  # 穴専用15点は 2026-12-13 ユーザーの依頼「穴の専用モデルは消して」で外した（古い記録が残っていてもページに出さない）
         if a_ and r.get("state") == "skip": ana_owner[f"{r['jcd']}-{r['rno']}"] = a_
+    for r in ((live or {}).get("races") or []):
+        for k in PAGE_DROP: r.pop(k, None)
+        if PAGE_SLIM >= 1:
+            r.pop("datacheck", None); r.pop("venue_traits", None)
+        if PAGE_SLIM >= 2 and r.get("state") != "bet":
+            r.pop("explain", None)
     out["live"] = live
+    try:  # 今日のレース分の重さの内訳（ログ用）
+        _ks = {}
+        for r in ((live or {}).get("races") or []):
+            for k, v in r.items(): _ks[k] = _ks.get(k, 0) + len(json.dumps(v, ensure_ascii=False, default=str).encode())
+        print("page_size live", round(len(json.dumps(live, ensure_ascii=False, default=str).encode()) / 1e6, 2), "MB",
+              {k: round(v / 1e6, 3) for k, v in sorted(_ks.items(), key=lambda kv: -kv[1])[:12]})
+    except Exception as e:
+        print("WARN page_size live", e)
     rec = json.load(open(f"{W}/live_record.json")) if os.path.exists(f"{W}/live_record.json") else dict(races=[], summary=None)
+    det_out = pred_details(rec.get("races") or [])
     # 履歴の全レースはページに埋め込まない（2026-12-06。日ごとに増え続け、1年で百数十MBになって iPhone の Safari が落ちる・公開の上限も超えるため）。
     # ページには「日ごとの件数（index）」と新しい HIST_INLINE_DAYS 日分の行だけを入れ、それより前の日の行は hist/日付.json に分けて、日の欄を開いたときに読む。
     # 行の中身・件数の数え方は変えない（ページ側の数え方と同じ：結果あり＝result が空でない、的中＝result が combos に入っている）
-    # 会員向け履歴はページ埋め込み・日別ファイルで同じ行を使う。持ち主限定の参考買い目は両方から除く。
-    races_all = [{k: v for k, v in row.items() if k != "ana"} for row in (rec.get("races") or [])]
-    det_out = pred_details(races_all)
+    races_all = rec.get("races") or []
+    for x in races_all: x.pop("ana15", None)  # 穴専用15点（2026-12-13 に外した）の古い記録はページ・履歴のファイルに入れない
     by_day = {}
     for x in races_all:
         by_day.setdefault(x.get("day"), []).append(x)
@@ -136,11 +161,18 @@ def main():
         if not day: continue
         hist_days[day] = dict(b=_cnt([x for x in xs if x.get("state") == "bet"]),
                               s=_cnt([x for x in xs if x.get("state") == "skip" and x.get("combos")]))
-    inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:])
+    inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:]) if HIST_INLINE_DAYS > 0 else set()  # [-0:] は全部になるので 0 は空に
     # 回収重視の試し記録（trial）は持ち主だけが見る（2026-12-06 ユーザーの選択）。ページには入れず site/owner/trial.json に分ける。
     # site/owner/ の下は鍵つきのサイト（worker）が持ち主にしか返さない
     rec_page = {k: v for k, v in rec.items() if k not in ("races", "trial")}
-    rec_page["races"] = [x for x in races_all if x.get("day") in inline]
+    # ページ（と hist/日付.json）には、画面が読まない並行記録の項目を入れない（2026-12-13 ユーザーの選択「軽くして」）。
+    # 4MB の上限を超えて公開が止まったため。記録そのもの（work/live_record.json）・予想・成績の数え方は変えない
+    # 持ち主限定の参考買い目は日別履歴にも入れない。通常の13点と持ち主向けの出力はそのまま。
+    rows_page = [{k: v for k, v in x.items() if k != "ana" and k not in PAGE_DROP} for x in races_all]
+    by_day_page = {}
+    for x in rows_page:
+        by_day_page.setdefault(x.get("day"), []).append(x)
+    rec_page["races"] = [x for x in rows_page if x.get("day") in inline]
     rec_page["days"] = hist_days
     out["live_record"] = rec_page
     out["video"] = json.load(open(f"{W}/live_video.json")) if os.path.exists(f"{W}/live_video.json") else None
@@ -149,8 +181,13 @@ def main():
         out["versions"].append(dict(version=cfg["version"], date=cfg["_switched"],
                                     note="3連単13点の確率を、今の確率に改良形と連鎖の補正をかけて混ぜた形に変更。金額は確率の5乗に比例し、1レースの合計を予算（3,600円）に収める。基準は1日約18Rになる線。2026年1〜10月18日の検証で的中81.8%・回収88.3%（変更前は的中80.6%・回収85.1%）"))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
+    out["slim"] = PAGE_SLIM
     out["built"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
-    data = json.dumps(out, ensure_ascii=False, default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
+    try:  # ページの重さの内訳（ログ用）
+        print("page_size", {k: round(len(json.dumps(v, ensure_ascii=False, default=str).encode()) / 1e6, 2) for k, v in out.items()})
+    except Exception as e:
+        print("WARN page_size", e)
+    data = json.dumps(out, ensure_ascii=False, separators=(",", ":"), default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
     # ページに埋め込むデータの中の < > & と行区切り文字を \\uXXXX にする（公式サイト由来の文字列で <script> が閉じられたり、HTMLとして読まれたりしないように）
     data = (data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
                 .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
@@ -176,7 +213,7 @@ def main():
     # 履歴の日ごとの行（ページに埋め込まない古い日の分も含めて全日）。履歴で日の欄を開いたとき・「予想を見る」のリンクから来たときに読む（2026-12-06）
     if os.path.isdir(ROOT + "/site/hist"): _sh.rmtree(ROOT + "/site/hist")
     os.makedirs(ROOT + "/site/hist", exist_ok=True)
-    for day, xs in by_day.items():
+    for day, xs in by_day_page.items():
         if not day: continue
         json.dump(xs, open(f"{ROOT}/site/hist/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"),
                   default=lambda o: None if o is None else (float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))

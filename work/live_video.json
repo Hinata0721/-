@@ -1,14 +1,21 @@
 {
- "day": "2026-12-08",
- "fetched_epoch": 1796721349.331007,
- "fetched": "18:15",
+ "day": "2026-12-18",
+ "fetched_epoch": 1797559256.94447,
+ "fetched": "11:00",
  "source": "https://boatcast.jp/assets/data/live.json",
  "venues": {
-  "蒲郡": {
-   "page": "https://boatcast.jp/live/020506.html",
-   "title": "蒲郡G1 オールジャパン竹島特別 開設71周年記念競走 3日目 1〜12R",
-   "start": "14:00",
-   "youtube_id": "zfqaHK3M9QE",
+  "芦屋": {
+   "page": "https://boatcast.jp/live/020522.html",
+   "title": "芦屋一般 ルーキーシリーズ第25戦スカパー！・JLCカップ 初日 1〜12R",
+   "start": "08:10",
+   "youtube_id": "wwNBe8Krnao",
+   "page_ok": true
+  },
+  "大村": {
+   "page": "https://boatcast.jp/live/020648.html",
+   "title": "大村SG 第41回グランプリ/グランプリシリーズ 4日目 1〜12R",
+   "start": "13:40",
+   "youtube_id": "dJLkl4hzfYk",
    "page_ok": true
   }
  },
