@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T08:48:57.742Z",
+ "checked": "2026-12-19T08:56:20.813Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,61 +23,61 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3331,
+   "elements": 3324,
    "heightPx": 2134,
    "boxPx": 2090,
+   "drawn": true,
+   "heapMB": 2.57,
+   "errs": []
+  },
+  {
+   "page": "index.html#races",
+   "elements": 3324,
+   "heightPx": 3188,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 2.57,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 3203,
+   "heightPx": 1934,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 2.55,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 3324,
+   "heightPx": 10466,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 2.54,
+   "errs": []
+  },
+  {
+   "page": "index.html#video",
+   "elements": 3324,
+   "heightPx": 1400,
+   "boxPx": 0,
    "drawn": true,
    "heapMB": 2.56,
    "errs": []
   },
   {
-   "page": "index.html#races",
-   "elements": 3331,
-   "heightPx": 3227,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 2.59,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 3210,
-   "heightPx": 1973,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 2.58,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 3331,
-   "heightPx": 10466,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 2.58,
-   "errs": []
-  },
-  {
-   "page": "index.html#video",
-   "elements": 3331,
-   "heightPx": 1400,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 2.58,
-   "errs": []
-  },
-  {
    "page": "index.html#settings",
-   "elements": 3331,
+   "elements": 3324,
    "heightPx": 1047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.58,
+   "heapMB": 2.56,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3331,
+   "elements": 3324,
    "heightPx": 13261,
    "boxPx": 4112,
    "drawn": true,
@@ -86,11 +86,11 @@
   },
   {
    "page": "index.html#guide",
-   "elements": 3331,
+   "elements": 3324,
    "heightPx": 3871,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.58,
+   "heapMB": 2.56,
    "errs": []
   },
   {
