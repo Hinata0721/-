@@ -2402,14 +2402,14 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 106,
-  "pages": 1210,
-  "ok_first": 1078,
+  "runs": 107,
+  "pages": 1213,
+  "ok_first": 1081,
   "ok_after_retry": 0,
   "failed": 132,
   "by_kind": {
    "racelist": {
-    "pages": 151,
+    "pages": 152,
     "failed": 25,
     "retried_ok": 0
    },
@@ -2419,7 +2419,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 499,
+    "pages": 501,
     "failed": 103,
     "retried_ok": 0
    },
@@ -2784,7 +2784,7 @@
    "大村6R": "17:08（締切17:20）",
    "蒲郡6R": "17:08（締切17:31）"
   },
-  "requests": 1141,
+  "requests": 1144,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 69,
