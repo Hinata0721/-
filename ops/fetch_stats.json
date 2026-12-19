@@ -2402,11 +2402,11 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 103,
-  "pages": 1187,
+  "runs": 104,
+  "pages": 1191,
   "ok_first": 1066,
   "ok_after_retry": 0,
-  "failed": 121,
+  "failed": 125,
   "by_kind": {
    "racelist": {
     "pages": 149,
@@ -2419,8 +2419,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 486,
-    "failed": 93,
+    "pages": 490,
+    "failed": 97,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2707,6 +2707,14 @@
    ],
    "児島12R": [
     "15:43 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "大村6R": [
+    "17:01 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:01 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡6R": [
+    "17:01 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:01 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2761,12 +2769,14 @@
    "尼崎12R": "15:43（締切16:03）",
    "蒲郡3R": "15:43（締切16:06）",
    "津12R": "15:43（締切16:09）",
-   "下関3R": "15:43（締切16:13）"
+   "下関3R": "15:43（締切16:13）",
+   "大村6R": "17:01（締切17:20）",
+   "蒲郡6R": "17:01（締切17:31）"
   },
-  "requests": 1122,
+  "requests": 1125,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 65,
-  "refused_runs": 14
+  "held": 66,
+  "refused_runs": 15
  }
 }
