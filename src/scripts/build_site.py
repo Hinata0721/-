@@ -167,7 +167,8 @@ def main():
     rec_page = {k: v for k, v in rec.items() if k not in ("races", "trial")}
     # ページ（と hist/日付.json）には、画面が読まない並行記録の項目を入れない（2026-12-13 ユーザーの選択「軽くして」）。
     # 4MB の上限を超えて公開が止まったため。記録そのもの（work/live_record.json）・予想・成績の数え方は変えない
-    rows_page = [{k: v for k, v in x.items() if k not in PAGE_DROP} for x in races_all]
+    # 持ち主限定の参考買い目は日別履歴にも入れない。通常の13点と持ち主向けの出力はそのまま。
+    rows_page = [{k: v for k, v in x.items() if k != "ana" and k not in PAGE_DROP} for x in races_all]
     by_day_page = {}
     for x in rows_page:
         by_day_page.setdefault(x.get("day"), []).append(x)
