@@ -2402,15 +2402,15 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 116,
-  "pages": 1264,
+  "runs": 117,
+  "pages": 1271,
   "ok_first": 1125,
   "ok_after_retry": 0,
-  "failed": 139,
+  "failed": 146,
   "by_kind": {
    "racelist": {
-    "pages": 157,
-    "failed": 26,
+    "pages": 158,
+    "failed": 27,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2419,8 +2419,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 524,
-    "failed": 109,
+    "pages": 530,
+    "failed": 115,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2733,14 +2733,21 @@
    ],
    "大村8R": [
     "17:54 beforeinfo 公式サイトがHTTP 403を返した",
-    "17:54 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "17:54 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "18:18 beforeinfo 公式サイトがHTTP 403を返した",
+    "18:18 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "蒲郡8R": [
     "18:12 beforeinfo 公式サイトがHTTP 403を返した",
-    "18:12 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "18:12 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "18:18 beforeinfo 公式サイトがHTTP 403を返した",
+    "18:18 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "下関8R": [
-    "18:12 racelist 公式サイトがHTTP 403を返した"
+    "18:12 racelist 公式サイトがHTTP 403を返した",
+    "18:18 beforeinfo 公式サイトがHTTP 403を返した",
+    "18:18 racelist 公式サイトがHTTP 403を返した",
+    "18:18 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2800,12 +2807,13 @@
    "蒲郡6R": "17:08（締切17:31）",
    "下関7R": "17:54（締切18:11）",
    "大村8R": "17:54（締切18:22）",
-   "蒲郡8R": "18:12（締切18:32）"
+   "蒲郡8R": "18:18（締切18:32）",
+   "下関8R": "18:18（締切18:43）"
   },
-  "requests": 1193,
+  "requests": 1197,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 71,
-  "refused_runs": 18
+  "held": 74,
+  "refused_runs": 19
  }
 }
