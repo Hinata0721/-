@@ -2402,44 +2402,44 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 38,
-  "pages": 160,
-  "ok_first": 122,
+  "runs": 39,
+  "pages": 199,
+  "ok_first": 161,
   "ok_after_retry": 0,
   "failed": 38,
   "by_kind": {
    "racelist": {
-    "pages": 24,
+    "pages": 30,
     "failed": 7,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 10,
+    "pages": 13,
     "failed": 4,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 76,
+    "pages": 86,
     "failed": 27,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 14,
+    "pages": 19,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 12,
+    "pages": 17,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 12,
+    "pages": 17,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 12,
+    "pages": 17,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2545,9 +2545,9 @@
    "尼崎1R": "10:11（締切10:35）",
    "三国5R": "10:11（締切10:38）"
   },
-  "requests": 142,
-  "peak_per_min": 12,
-  "max_requests_in_run": 12,
+  "requests": 181,
+  "peak_per_min": 19,
+  "max_requests_in_run": 39,
   "held": 18,
   "refused_runs": 5
  }
