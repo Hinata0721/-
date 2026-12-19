@@ -2402,15 +2402,15 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 74,
-  "pages": 831,
+  "runs": 75,
+  "pages": 839,
   "ok_first": 754,
   "ok_after_retry": 0,
-  "failed": 77,
+  "failed": 85,
   "by_kind": {
    "racelist": {
-    "pages": 105,
-    "failed": 15,
+    "pages": 106,
+    "failed": 16,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2419,8 +2419,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 338,
-    "failed": 58,
+    "pages": 345,
+    "failed": 65,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2617,6 +2617,30 @@
    ],
    "三国11R": [
     "13:31 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "鳴門12R": [
+    "14:06 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "尼崎9R": [
+    "14:06 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "芦屋12R": [
+    "14:06 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "宮島10R": [
+    "14:06 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "津9R": [
+    "14:06 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国12R": [
+    "14:06 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "戸田9R": [
+    "14:06 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "児島9R": [
+    "14:06 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2655,12 +2679,16 @@
    "宮島9R": "13:31（締切13:50）",
    "三国11R": "13:31（締切13:52）",
    "戸田8R": "13:31（締切13:56）",
-   "津8R": "13:31（締切14:00）"
+   "津8R": "13:31（締切14:00）",
+   "宮島10R": "14:06（締切14:23）",
+   "戸田9R": "14:06（締切14:25）",
+   "三国12R": "14:06（締切14:27）",
+   "津9R": "14:06（締切14:30）"
   },
-  "requests": 790,
+  "requests": 794,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
-  "held": 41,
-  "refused_runs": 9
+  "held": 45,
+  "refused_runs": 10
  }
 }
