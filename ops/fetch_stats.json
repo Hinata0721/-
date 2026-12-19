@@ -2402,9 +2402,9 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 96,
-  "pages": 1146,
-  "ok_first": 1025,
+  "runs": 97,
+  "pages": 1148,
+  "ok_first": 1027,
   "ok_after_retry": 0,
   "failed": 121,
   "by_kind": {
@@ -2419,7 +2419,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 469,
+    "pages": 471,
     "failed": 93,
     "retried_ok": 0
    },
@@ -2763,7 +2763,7 @@
    "津12R": "15:43（締切16:09）",
    "下関3R": "15:43（締切16:13）"
   },
-  "requests": 1081,
+  "requests": 1083,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 65,
