@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/50082649453"
   }
  ],
- "last_success": "2026-12-19 12:53",
+ "last_success": "2026-12-19 12:59",
  "runs": [
-  {
-   "at": "2026-12-16 18:31",
-   "started": "2026-12-16 18:29:01",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/49764263966"
-  },
   {
    "at": "2026-12-16 18:39",
    "started": "2026-12-16 18:36:47",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/50439932114"
+  },
+  {
+   "at": "2026-12-19 12:59",
+   "started": "2026-12-19 12:56:29",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/50440401725"
   }
  ],
  "fetch_today": {
   "day": "2026-12-19",
-  "runs": 63,
-  "pages": 637,
+  "runs": 64,
+  "pages": 656,
   "failed": 68,
   "ok_after_retry": 0,
   "races_with_failure": 40,
@@ -3768,7 +3768,7 @@
    "三国7R",
    "尼崎4R"
   ],
-  "requests": 601,
+  "requests": 620,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "refused_runs": 8,
