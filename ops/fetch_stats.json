@@ -2402,11 +2402,11 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 27,
-  "pages": 68,
+  "runs": 28,
+  "pages": 72,
   "ok_first": 58,
   "ok_after_retry": 0,
-  "failed": 10,
+  "failed": 14,
   "by_kind": {
    "racelist": {
     "pages": 9,
@@ -2419,8 +2419,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 32,
-    "failed": 10,
+    "pages": 36,
+    "failed": 14,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2464,6 +2464,18 @@
    ],
    "芦屋2R": [
     "08:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "三国2R": [
+    "09:15 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "鳴門3R": [
+    "09:15 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "芦屋3R": [
+    "09:15 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "三国3R": [
+    "09:15 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2471,12 +2483,15 @@
    "芦屋1R": "08:23（締切08:43）",
    "三国1R": "08:41（締切08:51）",
    "鳴門2R": "08:41（締切09:01）",
-   "芦屋2R": "08:41（締切09:09）"
+   "芦屋2R": "08:41（締切09:09）",
+   "鳴門3R": "09:15（締切09:27）",
+   "芦屋3R": "09:15（締切09:35）",
+   "三国3R": "09:15（締切09:43）"
   },
-  "requests": 66,
+  "requests": 70,
   "peak_per_min": 12,
   "max_requests_in_run": 12,
   "held": 2,
-  "refused_runs": 2
+  "refused_runs": 3
  }
 }
