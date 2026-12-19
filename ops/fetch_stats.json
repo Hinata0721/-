@@ -2402,14 +2402,14 @@
   "refused_runs": 20
  },
  "2026-12-19": {
-  "runs": 111,
-  "pages": 1235,
-  "ok_first": 1103,
+  "runs": 112,
+  "pages": 1244,
+  "ok_first": 1112,
   "ok_after_retry": 0,
   "failed": 132,
   "by_kind": {
    "racelist": {
-    "pages": 154,
+    "pages": 155,
     "failed": 25,
     "retried_ok": 0
    },
@@ -2419,27 +2419,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 511,
+    "pages": 514,
     "failed": 103,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 185,
+    "pages": 187,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 123,
+    "pages": 124,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 123,
+    "pages": 124,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 123,
+    "pages": 124,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2784,7 +2784,7 @@
    "大村6R": "17:08（締切17:20）",
    "蒲郡6R": "17:08（締切17:31）"
   },
-  "requests": 1166,
+  "requests": 1175,
   "peak_per_min": 19,
   "max_requests_in_run": 39,
   "held": 69,
