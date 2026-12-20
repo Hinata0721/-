@@ -2529,9 +2529,9 @@
   "refused_runs": 21
  },
  "2026-12-20": {
-  "runs": 27,
-  "pages": 70,
-  "ok_first": 63,
+  "runs": 28,
+  "pages": 79,
+  "ok_first": 72,
   "ok_after_retry": 0,
   "failed": 7,
   "by_kind": {
@@ -2546,27 +2546,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 30,
+    "pages": 34,
     "failed": 4,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 7,
+    "pages": 9,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 6,
+    "pages": 7,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 6,
+    "pages": 7,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 6,
+    "pages": 7,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2597,7 +2597,7 @@
    "芦屋1R": "08:34（締切08:51）",
    "鳴門2R": "08:34（締切09:01）"
   },
-  "requests": 69,
+  "requests": 78,
   "peak_per_min": 13,
   "max_requests_in_run": 13,
   "held": 1,
