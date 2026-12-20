@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T07:22:54.143Z",
+ "checked": "2026-12-20T07:27:07.904Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,70 +23,70 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 2634,
+   "elements": 2633,
    "heightPx": 1106,
    "boxPx": 0,
-   "drawn": true,
-   "heapMB": 2.67,
-   "errs": []
-  },
-  {
-   "page": "index.html#races",
-   "elements": 2634,
-   "heightPx": 3805,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 2.73,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 2448,
-   "heightPx": 1952,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 2.7,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 2634,
-   "heightPx": 10466,
-   "boxPx": 6086,
    "drawn": true,
    "heapMB": 2.64,
    "errs": []
   },
   {
+   "page": "index.html#races",
+   "elements": 2633,
+   "heightPx": 3805,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 2.72,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 2454,
+   "heightPx": 2011,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 2.62,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 2633,
+   "heightPx": 10466,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 2.66,
+   "errs": []
+  },
+  {
    "page": "index.html#video",
-   "elements": 2634,
+   "elements": 2633,
    "heightPx": 1421,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.65,
+   "heapMB": 2.64,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 2634,
+   "elements": 2633,
    "heightPx": 1047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.67,
+   "heapMB": 2.64,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 2634,
-   "heightPx": 13087,
-   "boxPx": 4075,
+   "elements": 2633,
+   "heightPx": 13046,
+   "boxPx": 4034,
    "drawn": true,
-   "heapMB": 2.68,
+   "heapMB": 2.64,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 2634,
+   "elements": 2633,
    "heightPx": 3871,
    "boxPx": 0,
    "drawn": true,
