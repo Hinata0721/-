@@ -2529,11 +2529,11 @@
   "refused_runs": 21
  },
  "2026-12-20": {
-  "runs": 137,
-  "pages": 1570,
+  "runs": 138,
+  "pages": 1576,
   "ok_first": 1413,
   "ok_after_retry": 0,
-  "failed": 157,
+  "failed": 163,
   "by_kind": {
    "racelist": {
     "pages": 202,
@@ -2546,8 +2546,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 629,
-    "failed": 121,
+    "pages": 635,
+    "failed": 127,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2939,11 +2939,19 @@
    ],
    "下関12R": [
     "20:20 beforeinfo 公式サイトがHTTP 403を返した",
-    "20:20 beforeinfo 公式サイトがHTTP 403を返した"
+    "20:20 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:26 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:26 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "大村12R": [
     "20:20 beforeinfo 公式サイトがHTTP 403を返した",
-    "20:20 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "20:20 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "20:26 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:26 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "蒲郡12R": [
+    "20:26 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:26 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -3034,12 +3042,12 @@
    "浜名湖11R": "15:04（締切15:33）",
    "下関9R": "18:47（締切19:09）",
    "下関10R": "19:15（締切19:39）",
-   "下関12R": "20:20（締切20:35）"
+   "下関12R": "20:26（締切20:35）"
   },
-  "requests": 1478,
+  "requests": 1482,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
-  "held": 92,
-  "refused_runs": 18
+  "held": 94,
+  "refused_runs": 19
  }
 }
