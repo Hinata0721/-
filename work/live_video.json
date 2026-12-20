@@ -1,8 +1,23 @@
 {
- "day": "2026-12-20",
- "fetched_epoch": 1797777330.222457,
- "fetched": "23:35",
+ "day": "2026-12-21",
+ "fetched_epoch": 1797779332.265344,
+ "fetched": "00:08",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "芦屋": {
+   "page": "https://boatcast.jp/live/020525.html",
+   "title": "芦屋一般 ルーキーシリーズ第25戦スカパー！・JLCカップ 4日目 1〜12R",
+   "start": "08:10",
+   "youtube_id": "cza-oIVlOoc",
+   "page_ok": true
+  },
+  "若松": {
+   "page": "https://boatcast.jp/live/020540.html",
+   "title": "若松一般 MNBR若松6th「わかまちゅーぶ」カップ 初日 1〜12R",
+   "start": "17:00",
+   "youtube_id": "2_ohXgq1eYA",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
