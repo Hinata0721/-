@@ -2529,15 +2529,15 @@
   "refused_runs": 21
  },
  "2026-12-20": {
-  "runs": 119,
-  "pages": 1476,
+  "runs": 120,
+  "pages": 1479,
   "ok_first": 1328,
   "ok_after_retry": 0,
-  "failed": 148,
+  "failed": 151,
   "by_kind": {
    "racelist": {
-    "pages": 192,
-    "failed": 33,
+    "pages": 193,
+    "failed": 34,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2546,8 +2546,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 590,
-    "failed": 113,
+    "pages": 592,
+    "failed": 115,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2925,6 +2925,13 @@
    ],
    "児島11R": [
     "15:04 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "下関9R": [
+    "18:47 beforeinfo 公式サイトがHTTP 403を返した",
+    "18:47 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "大村10R": [
+    "18:47 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -3012,12 +3019,13 @@
    "戸田11R": "15:04（締切15:24）",
    "大村2R": "15:04（締切15:25）",
    "尼崎11R": "15:04（締切15:31）",
-   "浜名湖11R": "15:04（締切15:33）"
+   "浜名湖11R": "15:04（締切15:33）",
+   "下関9R": "18:47（締切19:09）"
   },
-  "requests": 1386,
+  "requests": 1388,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
-  "held": 90,
-  "refused_runs": 15
+  "held": 91,
+  "refused_runs": 16
  }
 }
