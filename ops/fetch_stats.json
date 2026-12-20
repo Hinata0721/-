@@ -2529,9 +2529,9 @@
   "refused_runs": 21
  },
  "2026-12-20": {
-  "runs": 112,
-  "pages": 1438,
-  "ok_first": 1290,
+  "runs": 113,
+  "pages": 1446,
+  "ok_first": 1298,
   "ok_after_retry": 0,
   "failed": 148,
   "by_kind": {
@@ -2546,27 +2546,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 575,
+    "pages": 578,
     "failed": 113,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 205,
+    "pages": 207,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 151,
+    "pages": 152,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 151,
+    "pages": 152,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 151,
+    "pages": 152,
     "failed": 0,
     "retried_ok": 0
    }
@@ -3014,7 +3014,7 @@
    "尼崎11R": "15:04（締切15:31）",
    "浜名湖11R": "15:04（締切15:33）"
   },
-  "requests": 1348,
+  "requests": 1356,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 90,
