@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T04:19:07.115Z",
+ "checked": "2026-12-20T04:26:04.422Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,74 +23,74 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3646,
-   "heightPx": 2134,
+   "elements": 4455,
+   "heightPx": 3504,
    "boxPx": 2132,
    "drawn": true,
-   "heapMB": 3.5,
+   "heapMB": 3.61,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3646,
-   "heightPx": 8213,
+   "elements": 4455,
+   "heightPx": 8056,
    "boxPx": 262,
+   "drawn": true,
+   "heapMB": 3.61,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 3881,
+   "heightPx": 2855,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 3.24,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 4455,
+   "heightPx": 10466,
+   "boxPx": 6086,
    "drawn": true,
    "heapMB": 3.59,
    "errs": []
   },
   {
-   "page": "index.html#races/skip",
-   "elements": 3051,
-   "heightPx": 2835,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 3.45,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 3646,
-   "heightPx": 10466,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 3.49,
-   "errs": []
-  },
-  {
    "page": "index.html#video",
-   "elements": 3646,
-   "heightPx": 2980,
+   "elements": 4455,
+   "heightPx": 3086,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.47,
+   "heapMB": 3.6,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 3646,
+   "elements": 4455,
    "heightPx": 1047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.49,
+   "heapMB": 3.59,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3638,
-   "heightPx": 10819,
-   "boxPx": 3257,
+   "elements": 4455,
+   "heightPx": 11224,
+   "boxPx": 3494,
    "drawn": true,
-   "heapMB": 3.96,
+   "heapMB": 3.59,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3638,
+   "elements": 3677,
    "heightPx": 3871,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.46,
+   "heapMB": 4.05,
    "errs": []
   },
   {
