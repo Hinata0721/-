@@ -2529,44 +2529,44 @@
   "refused_runs": 21
  },
  "2026-12-20": {
-  "runs": 74,
-  "pages": 989,
-  "ok_first": 853,
+  "runs": 75,
+  "pages": 1024,
+  "ok_first": 888,
   "ok_after_retry": 0,
   "failed": 136,
   "by_kind": {
    "racelist": {
-    "pages": 140,
+    "pages": 144,
     "failed": 30,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 13,
+    "pages": 14,
     "failed": 2,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 400,
+    "pages": 409,
     "failed": 104,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 130,
+    "pages": 136,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 102,
+    "pages": 107,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 102,
+    "pages": 107,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 102,
+    "pages": 107,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2973,7 +2973,7 @@
    "びわこ10R": "14:18（締切14:45）",
    "宮島11R": "14:18（締切14:48）"
   },
-  "requests": 907,
+  "requests": 942,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 82,
