@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T00:31:46.593Z",
+ "checked": "2026-12-20T00:37:03.359Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,48 +20,48 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 2.59MB > 目安 2.5MB"
+  "index.html: htmlMB 2.57MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3634,
-   "heightPx": 1225,
+   "elements": 3644,
+   "heightPx": 1142,
    "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.95,
-   "errs": []
-  },
-  {
-   "page": "index.html#races",
-   "elements": 3634,
-   "heightPx": 12846,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.79,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 2503,
-   "heightPx": 2847,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.42,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 3634,
-   "heightPx": 10466,
-   "boxPx": 6086,
    "drawn": true,
    "heapMB": 4.94,
    "errs": []
   },
   {
+   "page": "index.html#races",
+   "elements": 3644,
+   "heightPx": 12787,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 4.78,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 2513,
+   "heightPx": 2788,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 5.36,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 3644,
+   "heightPx": 10466,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 4.93,
+   "errs": []
+  },
+  {
    "page": "index.html#video",
-   "elements": 3634,
+   "elements": 3644,
    "heightPx": 3014,
    "boxPx": 0,
    "drawn": true,
@@ -70,25 +70,25 @@
   },
   {
    "page": "index.html#settings",
-   "elements": 3634,
+   "elements": 3644,
    "heightPx": 1047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.94,
+   "heapMB": 4.93,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3634,
-   "heightPx": 12327,
+   "elements": 3644,
+   "heightPx": 12474,
    "boxPx": 4350,
    "drawn": true,
-   "heapMB": 4.95,
+   "heapMB": 4.93,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3634,
+   "elements": 3644,
    "heightPx": 3871,
    "boxPx": 0,
    "drawn": true,
