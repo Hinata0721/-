@@ -50,7 +50,7 @@ def with_csp(html):
     return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta, 1)
 
 # 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
-PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20", "pool20",
+PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20", "pool20", "allin25",
              "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error")
 # 履歴の行はページに埋め込まない（2026-12-13 ユーザーの指示「絶対今後こんなのダメ」。重さで公開が止まった対策）。
 # 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。

@@ -878,6 +878,35 @@ def run(day=None, now=None):
                 _PL.save_p120(day, key[0], key[1], now.isoformat(timespec="seconds"), CS_mix, _T)
             except Exception as e:
                 item["pool20"] = dict(error=str(e)[:120])
+            # ⑭ 全部入り13点の25R線の並行記録（表示・購入・本番の判定には使わない。2026-12-20 ユーザーの返事「25R線を記録して」。src/scripts/allin25.py）
+            # 本番が20R版になっても土台は混ぜた形 v2.2 の120通り（CS_mix・thr_mix）。連鎖・改良形・土台・Trio20・Margin13の120通りを重み付きに合わせ、線0.73709・確率の6乗・風の見送りなし。Trio20が無い時は本番の確率で線0.75268
+            try:
+                import allin25 as _AL
+                _ok_al = item.get("engine13") == "mix13"
+                _T_al = None; _q_al = None
+                try:
+                    import pool20 as _PL2
+                    _T_al = _PL2.t20_in_perms(_t20p, PERMS) if _t20p is not None else None
+                except Exception:
+                    _T_al = None
+                if _ok_al and _T_al is not None and rec_tr is not None and chain_hs is not None:
+                    _bt_al = bb_today[(bb_today.jcd.astype(int) == key[0]) & (bb_today.rno.astype(int) == key[1])]
+                    _tob_al = {int(l_): int(t_) for l_, t_ in zip(_bt_al.lane, pd.to_numeric(_bt_al.toban, errors="coerce")) if pd.notna(t_)}
+                    _ex_al = _CH.boat_extra(bi.get(key), _tob_al, chain_hs)
+                    _pc_al = _CH.probs(C, rows, w.get("wind"), rec_tr, _ex_al, key[0], key[1], PERMS)
+                    _pr_al = _R3.probs(C, rows, w.get("wind"), rec_tr, key[0], key[1], PERMS)
+                    _m13_al = None
+                    try:
+                        import margin13 as _MG2
+                        _ro_al = {int(r_.lane): (int(r_.toban), int(r_.motor)) for r_ in _bt_al.itertuples()}
+                        _m13_al = _MG2.probs(CS_mix, _MG2.features(str(day), key[0], _ro_al), PERMS)
+                    except Exception:
+                        _m13_al = None
+                    _q_al = _AL.combine(_pc_al, _pr_al, C, _T_al, _m13_al, CS_mix)
+                item["allin25"] = _AL.record(_q_al, CS_mix, thr_mix, _ok_al, hard, pkind, PERMS)
+                _AL.save_p120(day, key[0], key[1], now.isoformat(timespec="seconds"), _q_al)
+            except Exception as e:
+                item["allin25"] = dict(error=str(e)[:120])
         if key in lab_out and pkind == "main":
             try:
                 lo_ = lab_out[key]
@@ -968,7 +997,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), prod=r.get("prod"), prod22=r.get("prod22"), engine20=r.get("engine20"), stake_mode=r.get("stake_mode"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), allin25=r.get("allin25"), prod=r.get("prod"), prod22=r.get("prod22"), engine20=r.get("engine20"), stake_mode=r.get("stake_mode"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
