@@ -2529,14 +2529,14 @@
   "refused_runs": 21
  },
  "2026-12-20": {
-  "runs": 99,
-  "pages": 1363,
-  "ok_first": 1215,
+  "runs": 100,
+  "pages": 1366,
+  "ok_first": 1218,
   "ok_after_retry": 0,
   "failed": 148,
   "by_kind": {
    "racelist": {
-    "pages": 181,
+    "pages": 182,
     "failed": 33,
     "retried_ok": 0
    },
@@ -2546,7 +2546,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 543,
+    "pages": 545,
     "failed": 113,
     "retried_ok": 0
    },
@@ -3014,7 +3014,7 @@
    "尼崎11R": "15:04（締切15:31）",
    "浜名湖11R": "15:04（締切15:33）"
   },
-  "requests": 1273,
+  "requests": 1276,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 90,
