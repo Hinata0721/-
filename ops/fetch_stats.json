@@ -2548,14 +2548,14 @@
   "refused_runs": 19
  },
  "2026-12-21": {
-  "runs": 112,
-  "pages": 1130,
-  "ok_first": 1035,
+  "runs": 113,
+  "pages": 1134,
+  "ok_first": 1039,
   "ok_after_retry": 0,
   "failed": 95,
   "by_kind": {
    "racelist": {
-    "pages": 145,
+    "pages": 146,
     "failed": 14,
     "retried_ok": 0
    },
@@ -2565,7 +2565,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 450,
+    "pages": 453,
     "failed": 81,
     "retried_ok": 0
    },
@@ -2869,7 +2869,7 @@
    "若松6R": "19:37（締切19:56）",
    "蒲郡11R": "19:37（締切20:03）"
   },
-  "requests": 1089,
+  "requests": 1093,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "held": 41,
