@@ -2548,9 +2548,9 @@
   "refused_runs": 19
  },
  "2026-12-21": {
-  "runs": 96,
-  "pages": 1000,
-  "ok_first": 925,
+  "runs": 97,
+  "pages": 1004,
+  "ok_first": 929,
   "ok_after_retry": 0,
   "failed": 75,
   "by_kind": {
@@ -2565,12 +2565,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 392,
+    "pages": 395,
     "failed": 65,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 150,
+    "pages": 151,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2826,7 +2826,7 @@
    "若松2R": "17:47（締切18:08）",
    "下関7R": "17:47（締切18:17）"
   },
-  "requests": 967,
+  "requests": 971,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "held": 33,
