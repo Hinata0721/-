@@ -2548,15 +2548,15 @@
   "refused_runs": 19
  },
  "2026-12-21": {
-  "runs": 123,
-  "pages": 1195,
+  "runs": 124,
+  "pages": 1196,
   "ok_first": 1096,
   "ok_after_retry": 0,
-  "failed": 99,
+  "failed": 100,
   "by_kind": {
    "racelist": {
-    "pages": 150,
-    "failed": 14,
+    "pages": 151,
+    "failed": 15,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2829,6 +2829,9 @@
    ],
    "蒲郡12R": [
     "20:02 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "若松9R": [
+    "20:56 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2882,10 +2885,10 @@
    "若松7R": "20:02（締切20:25）",
    "蒲郡12R": "20:02（締切20:31）"
   },
-  "requests": 1154,
+  "requests": 1155,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "held": 41,
-  "refused_runs": 15
+  "refused_runs": 16
  }
 }
