@@ -1,16 +1,16 @@
-2026-12-21 00:01 step=予想の更新（refresh.sh）
-https://github.com/Hinata0721/-/actions/runs/50640876747
+2026-12-22 00:04 step=予想の更新（refresh.sh）
+https://github.com/Hinata0721/-/actions/runs/50829068120
 
-refresh start 2026-12-21 00:01:37
-livelog: live_log の 825 行を日ごとのファイル（snapshots/live_log/）へ移した
-livelog: odds_history の 213 行を日ごとのファイル（snapshots/odds_history/）へ移した
-{"K261220": "fail", "B261221": "fail"}
+refresh start 2026-12-22 00:04:05
+livelog: live_log の 905 行を日ごとのファイル（snapshots/live_log/）へ移した
+livelog: odds_history の 233 行を日ごとのファイル（snapshots/odds_history/）へ移した
+{"K261221": "fail", "B261222": "fail"}
 parse: 変更なし（前回の解析結果を使う）
 Traceback (most recent call last):
-  File "/home/runner/work/-/-/src/scripts/predict.py", line 927, in <module>
+  File "/home/runner/work/-/-/src/scripts/predict.py", line 963, in <module>
     out = run()
           ^^^^^
-  File "/home/runner/work/-/-/src/scripts/predict.py", line 166, in run
+  File "/home/runner/work/-/-/src/scripts/predict.py", line 167, in run
     races_b, boats_b = get_b(day)
                        ^^^^^^^^^^
   File "/home/runner/work/-/-/src/scripts/predict.py", line 84, in get_b
@@ -25,5 +25,5 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/lhafile/lhafile.py", line 159, in __init__
     self.fp = open(file, modeDict[mode])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/-/-/raw/B/b261221.lzh'
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/-/-/raw/B/b261222.lzh'
 ERROR predict
