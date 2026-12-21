@@ -51,7 +51,7 @@ def with_csp(html):
 
 # 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
 PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20", "pool20",
-             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries")
+             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error")
 # 履歴の行はページに埋め込まない（2026-12-13 ユーザーの指示「絶対今後こんなのダメ」。重さで公開が止まった対策）。
 # 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。
 # これでページの重さは「その日のレース数」だけで決まり、日がたっても増えない
@@ -179,6 +179,9 @@ def main():
     if cfg.get("_switched") and not any(v.get("version") == cfg.get("version") for v in out["versions"]):
         out["versions"].append(dict(version=cfg["version"], date=cfg["_switched"],
                                     note="3連単13点の確率を、今の確率に改良形と連鎖の補正をかけて混ぜた形に変更。金額は確率の5乗に比例し、1レースの合計を予算（3,600円）に収める。基準は1日約18Rになる線。2026年1〜10月18日の検証で的中81.8%・回収88.3%（変更前は的中80.6%・回収85.1%）"))
+    if cfg.get("_switched2") and not any(v.get("version") == cfg.get("version") for v in out["versions"]):
+        out["versions"].append(dict(version=cfg["version"], date=cfg["_switched2"],
+                                    note="3連単13点の確率を、今までの混ぜた形と別の独立したモデル（Trio20）の確率を半々で混ぜた形に変更（20R版）。基準は1日約20Rになる線、金額は確率の6乗に比例し1レース3,600円。Trio20が出せないレースは今までの形のまま。2026年1〜10月18日の検証で1日20.0R・的中81.8%・回収88.9%（変更前は17.99R・81.7%・88.2%）。12月15〜20日の実記録では1日21.8R・的中91.6%・回収94.7%（本番は19.2R・90.4%・88.0%）"))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
     out["slim"] = PAGE_SLIM
     out["built"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
