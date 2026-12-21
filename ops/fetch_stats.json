@@ -2548,14 +2548,14 @@
   "refused_runs": 19
  },
  "2026-12-21": {
-  "runs": 84,
-  "pages": 897,
-  "ok_first": 841,
+  "runs": 85,
+  "pages": 900,
+  "ok_first": 844,
   "ok_after_retry": 0,
   "failed": 56,
   "by_kind": {
    "racelist": {
-    "pages": 115,
+    "pages": 116,
     "failed": 7,
     "retried_ok": 0
    },
@@ -2565,7 +2565,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 347,
+    "pages": 349,
     "failed": 49,
     "retried_ok": 0
    },
@@ -2784,7 +2784,7 @@
    "桐生5R": "16:49（締切17:09）",
    "下関5R": "16:49（締切17:17）"
   },
-  "requests": 872,
+  "requests": 875,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "held": 25,
