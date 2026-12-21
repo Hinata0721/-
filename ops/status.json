@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/50640876747"
   }
  ],
- "last_success": "2026-12-21 14:17",
+ "last_success": "2026-12-21 14:24",
  "runs": [
-  {
-   "at": "2026-12-18 16:36",
-   "started": "2026-12-18 16:34:04",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/50249151621"
-  },
   {
    "at": "2026-12-18 16:42",
    "started": "2026-12-18 16:39:31",
@@ -3753,19 +3746,26 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/50733723610"
+  },
+  {
+   "at": "2026-12-21 14:24",
+   "started": "2026-12-21 14:21:19",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/50734552037"
   }
  ],
  "fetch_today": {
   "day": "2026-12-21",
-  "runs": 59,
-  "pages": 598,
+  "runs": 60,
+  "pages": 609,
   "failed": 33,
   "ok_after_retry": 0,
   "races_with_failure": 27,
   "races_shown_as_fetchfail": 20,
   "races_fetchfail_at_deadline": 0,
   "fetchfail_at_deadline": [],
-  "requests": 584,
+  "requests": 595,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "refused_runs": 5,
