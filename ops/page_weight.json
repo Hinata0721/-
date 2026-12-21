@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T02:58:22.233Z",
+ "checked": "2026-12-21T03:03:48.621Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,62 +23,62 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3416,
+   "elements": 3410,
    "heightPx": 1208,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.3,
+   "heapMB": 4.28,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3416,
-   "heightPx": 9703,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.34,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 2664,
-   "heightPx": 2925,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.56,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 3416,
-   "heightPx": 10567,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 4.32,
-   "errs": []
-  },
-  {
-   "page": "index.html#video",
-   "elements": 3416,
-   "heightPx": 2752,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 4.3,
-   "errs": []
-  },
-  {
-   "page": "index.html#settings",
-   "elements": 3416,
-   "heightPx": 1149,
+   "elements": 3410,
+   "heightPx": 9585,
    "boxPx": 0,
    "drawn": true,
    "heapMB": 4.31,
    "errs": []
   },
   {
+   "page": "index.html#races/skip",
+   "elements": 2665,
+   "heightPx": 2866,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 4.21,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 3410,
+   "heightPx": 10567,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 4.28,
+   "errs": []
+  },
+  {
+   "page": "index.html#video",
+   "elements": 3410,
+   "heightPx": 2752,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 4.29,
+   "errs": []
+  },
+  {
+   "page": "index.html#settings",
+   "elements": 3410,
+   "heightPx": 1149,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 4.28,
+   "errs": []
+  },
+  {
    "page": "index.html#history",
-   "elements": 3416,
-   "heightPx": 13315,
+   "elements": 3410,
+   "heightPx": 13401,
    "boxPx": 4439,
    "drawn": true,
    "heapMB": 4.3,
@@ -86,11 +86,11 @@
   },
   {
    "page": "index.html#guide",
-   "elements": 3416,
+   "elements": 3410,
    "heightPx": 3972,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.33,
+   "heapMB": 4.28,
    "errs": []
   },
   {
