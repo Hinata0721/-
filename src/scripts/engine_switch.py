@@ -18,4 +18,11 @@ def apply(cfg, day=None):
     cfg["prod_before"] = {k: cfg.get(k) for k in sw["set"]}
     cfg.update(sw["set"])
     cfg["_switched"] = str(sw["from"])
+    # 2つ目の切り替え（2026-12-21 ユーザーの決定「切り替えて」：12月22日から本番を20R版に）。上書き前の値は "prod_before2" に残す。
+    # 戻すとき：engine_config.json から "switch2" を消す（次の更新から v2.2 の混ぜた形に戻る）
+    sw2 = cfg.get("switch2")
+    if sw2 and day >= str(sw2["from"]):
+        cfg["prod_before2"] = {k: cfg.get(k) for k in sw2["set"]}
+        cfg.update(sw2["set"])
+        cfg["_switched2"] = str(sw2["from"])
     return cfg

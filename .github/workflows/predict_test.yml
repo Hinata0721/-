@@ -46,4 +46,9 @@ jobs:
           x = [r for r in rs if r.get("model") == "noex"][:1]
           if x: print(json.dumps({k: x[0][k] for k in ("venue", "rno", "skip_reason", "tickets") if k in x[0]}, ensure_ascii=False)[:1500])
           print([ (c["item"], c["ok"], c["note"][:40]) for c in (x[0]["datacheck"] if x else [])])
+          from collections import Counter as _C
+          print("engine20", _C((r.get("engine20"), r["state"]) for r in rs if r.get("model") == "main"))
+          for r in [r for r in rs if r.get("model") == "main"][:8]:
+              print("R", r["venue"], r["rno"], r["state"], r.get("engine20"), r.get("stake_mode"), round(r.get("conf") or 0, 4), sum(r.get("stakes") or []), (r.get("stakes") or [])[:3], [t["combo"] for t in r.get("tickets") or []][:3], json.dumps(r.get("pool20"), ensure_ascii=False)[:160], json.dumps({k: v for k, v in (r.get("prod22") or {}).items() if k in ("conf", "thr", "go")}))
+          print("ok pool20 match", sum(1 for r in rs if r.get("engine20") == "pool20" and r.get("pool20", {}).get("go") is not None and False))
           PY

@@ -114,11 +114,12 @@ def stake_amounts(tix, mode, budget):
     """買い目ごとの金額（100円単位・最低100円）。prob5fit＝確率の5乗・合計を予算に収める（2026-12-09〜）／prob2＝確率の2乗に比例（2026-12-04〜）／inv_odds＝払戻をそろえる（オッズが欠けたら確率比例）
     ／prob＝確率比例／equal＝均等。サイトの stakes()（template.html）と同じ計算"""
     allodds = all(t.get("odds") for t in tix)
-    if mode == "prob5fit":
-        # 2026-12-09〜：確率の5乗に比例。全部に100円を配り、残りを5乗の重みで100円単位に分ける（端数は大きい順）。合計はちょうど予算
+    if mode in ("prob5fit", "prob6fit"):
+        # 2026-12-09〜：確率の5乗に比例（2026-12-22〜 20R版は6乗）。全部に100円を配り、残りを5乗（6乗）の重みで100円単位に分ける（端数は大きい順）。合計はちょうど予算
         n = len(tix); rest = int(budget // 100) - n
         if rest <= 0: return [100] * n
-        w = [t["prob"] ** 5 for t in tix]; tot = sum(w) or 1.0
+        kx = 6 if mode == "prob6fit" else 5
+        w = [t["prob"] ** kx for t in tix]; tot = sum(w) or 1.0
         x = [rest * v / tot for v in w]; b = [math.floor(v) for v in x]
         left = rest - sum(b); rem = sorted(range(n), key=lambda i: (-round(x[i] - b[i], 9), i))
         for i in rem[:left]: b[i] += 1
@@ -610,7 +611,31 @@ def run(day=None, now=None):
                 print("WARN mix13 本番", key, e_)
         elif CFG.get("engine13") == "mix13":
             thr_use = float((CFG.get("prod_before") or {}).get("thr") or CFG["thr"])
-        order = np.argsort(-CS)[:N]
+        # 2026-12-22〜 本番は20R版（engine_config の switch2 の prod20。2026-12-21 ユーザーの決定「切り替えて」。src/scripts/pool20.py・work/pool20.json）：
+        # 上の混ぜた形の120通り CS と Trio20 の120通りを幾何平均（半々）で混ぜた確率で13点・自信度・判定。線は pool20.json の thr（0.73898）、金額は確率の6乗・3,600円。
+        # Trio20 が出せない（展示・風・出走表の欠け・エラー）か、混ぜた形が使えなかったレースは今までの本番（v2.2：混ぜた形・線0.7546・5乗）のまま。
+        # 切り替え前の本番（v2.2）の判定は item["prod22"] に横で記録。戻すとき：engine_config.json の "switch2" を消す
+        CS_mix, thr_mix = CS, thr_use; stake_mode = CFG.get("stake", "inv_odds"); _t20p = None; _t20done = False
+        if CFG.get("prod20") and pkind == "main":
+            item["engine20"] = "fallback"
+            if info:
+                try:
+                    import trio20 as _T20
+                    item["trio20"], _t20p = _T20.record_with_probs(day, key[0], key[1], info)
+                except Exception as e:
+                    item["trio20"] = dict(error=str(e)[:120]); _t20p = None
+                _t20done = True
+            if item.get("engine13") == "mix13" and _t20p is not None:
+                try:
+                    import pool20 as _PL
+                    _m20 = _PL.model()
+                    CS = np.asarray(_PL.mix(CS_mix, _PL.t20_in_perms(_t20p, PERMS), float(_m20["a"])), float)
+                    thr_use = float(_m20["thr"]); stake_mode = "prob%dfit" % int(_m20["k"]); item["engine20"] = "pool20"
+                except Exception as e_:
+                    CS, thr_use, stake_mode = CS_mix, thr_mix, CFG.get("stake", "inv_odds")
+                    item["engine20_error"] = str(e_)[:120]; print("WARN pool20 本番", key, e_)
+        item["stake_mode"] = stake_mode
+        order = np.argsort(-CS, kind="stable")[:N] if item.get("engine20") == "pool20" else np.argsort(-CS)[:N]
         conf = float(CS[order].sum())
         st = info.get("st", {}) if info else {}
         parts = {l: info["boats"][l].get("parts", "") for l in info["boats"]} if info else {}
@@ -718,7 +743,17 @@ def run(day=None, now=None):
                             odds=odds.get("%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]))) for ci in ana_o]
         # 金額（2026-12-04 から 13点・確率の2乗に比例・100円単位・最低100円。engine_config の stake／budget に従う）。
         # サイトの表示（template.html の stakes）と同じ計算。記録（live_log）にも残して、ライブの回収率を実際の金額で数える
-        item["stakes"] = stake_amounts(tickets, CFG.get("stake", "inv_odds"), float(CFG.get("budget", 2400)))
+        item["stakes"] = stake_amounts(tickets, stake_mode, float(CFG.get("budget", 2400)))
+        # 2026-12-22〜：20R版に切り替える前の本番（v2.2：混ぜた形 CS_mix・線 thr_mix・確率の5乗・3,600円）の判定を横で記録する。悪ければ戻せるように
+        if CFG.get("prod20") and pkind == "main":
+            try:
+                op_ = np.argsort(-CS_mix)[:N]; cfp_ = float(np.asarray(CS_mix)[op_].sum())
+                item["prod22"] = dict(conf=round(cfp_, 5), thr=round(float(thr_mix), 5),
+                                      combos=["%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]) for ci in op_],
+                                      stake=stake_amounts([dict(prob=float(CS_mix[ci])) for ci in op_], CFG.get("stake", "prob5fit"), float(CFG.get("budget", 3600))),
+                                      go=bool(cfp_ >= float(thr_mix) and not hard))
+            except Exception as e:
+                item["prod22"] = dict(error=str(e)[:120])
         # 切り替え後（2026-12-09〜）：切り替える前の本番（今の確率 C・基準 prod_before の thr・確率の2乗・3,600円）の判定を横で記録する。悪ければ戻せるように
         if CFG.get("_switched") and pkind == "main":
             try:
@@ -822,24 +857,25 @@ def run(day=None, now=None):
                 import margin13 as _MG
                 _bm = bb_today[(bb_today.jcd.astype(int) == key[0]) & (bb_today.rno.astype(int) == key[1])]
                 _ro = {int(r_.lane): (int(r_.toban), int(r_.motor)) for r_ in _bm.itertuples()}
-                item["margin13"] = _MG.record(CS, str(day), key[0], _ro, w.get("wind"), PERMS, hard, pkind)
+                item["margin13"] = _MG.record(CS_mix, str(day), key[0], _ro, w.get("wind"), PERMS, hard, pkind)
             except Exception as e:
                 item["margin13"] = dict(error=str(e)[:120])
         # ⑫ Trio20（ChatGPT の独立モデル）の並行記録（表示・購入・本番の判定には使わない。2026-12-12 ユーザーの依頼「Trio20も記録して」。src/scripts/trio20.py）
         # 本番の確率は使わない。直前情報（展示・ST・進入・チルト・風・波）と番組表・2日前までの成績から120通りの確率、上位13点、線0.7399、金額は確率の5乗に比例（3,600円）
         if pkind == "main" and info:
-            try:
-                import trio20 as _T20
-                item["trio20"], _t20p = _T20.record_with_probs(day, key[0], key[1], info)
-            except Exception as e:
-                item["trio20"] = dict(error=str(e)[:120]); _t20p = None
+            if not _t20done:   # 20R版が本番の時は判定の前に計算済み（同じ値を使い回す）
+                try:
+                    import trio20 as _T20
+                    item["trio20"], _t20p = _T20.record_with_probs(day, key[0], key[1], info)
+                except Exception as e:
+                    item["trio20"] = dict(error=str(e)[:120]); _t20p = None
             # ⑬ 本番×Trio20 の20R版（13点）の並行記録（表示・購入・本番の判定には使わない。2026-12-14 ユーザーの選択「まず横で記録」。src/scripts/pool20.py）
             # 本番の120通りと Trio20 の120通りを半々で混ぜ、線0.73898・確率の6乗。Trio20 が無い時は本番と同じ判定。120通りは snapshots/pool20_p120/ に残す
             try:
                 import pool20 as _PL
                 _T = _PL.t20_in_perms(_t20p, PERMS) if _t20p is not None else None
-                item["pool20"] = _PL.record(CS, _T, thr_use, item.get("engine13") == "mix13", hard, pkind, w.get("wind"), PERMS)
-                _PL.save_p120(day, key[0], key[1], now.isoformat(timespec="seconds"), CS, _T)
+                item["pool20"] = _PL.record(CS_mix, _T, thr_mix, item.get("engine13") == "mix13", hard, pkind, w.get("wind"), PERMS)
+                _PL.save_p120(day, key[0], key[1], now.isoformat(timespec="seconds"), CS_mix, _T)
             except Exception as e:
                 item["pool20"] = dict(error=str(e)[:120])
         if key in lab_out and pkind == "main":
@@ -932,7 +968,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), prod=r.get("prod"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), prod=r.get("prod"), prod22=r.get("prod22"), engine20=r.get("engine20"), stake_mode=r.get("stake_mode"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
@@ -944,7 +980,7 @@ if __name__ == "__main__":
         DD = f"{W}/pred_detail"; os.makedirs(DD, exist_ok=True)
         fd = f"{DD}/{out['day']}.json"
         dm = json.load(open(fd, encoding="utf-8")) if os.path.exists(fd) else {}
-        keep = ("state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets", "explain")
+        keep = ("state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets", "explain", "engine20", "stake_mode")
         for r in out["races"]:
             if r["state"] in ("bet", "skip") and not (r.get("model") == "noex" and not r.get("near")):
                 dm[f"{r['jcd']}-{r['rno']}"] = dict(at=out["generated"], **{k: r.get(k) for k in keep})
