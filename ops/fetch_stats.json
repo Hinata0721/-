@@ -2548,11 +2548,11 @@
   "refused_runs": 19
  },
  "2026-12-21": {
-  "runs": 138,
-  "pages": 1226,
+  "runs": 139,
+  "pages": 1228,
   "ok_first": 1124,
   "ok_after_retry": 0,
-  "failed": 102,
+  "failed": 104,
   "by_kind": {
    "racelist": {
     "pages": 155,
@@ -2565,8 +2565,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 491,
-    "failed": 87,
+    "pages": 493,
+    "failed": 89,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2836,6 +2836,10 @@
    "若松11R": [
     "21:53 beforeinfo 公式サイトがHTTP 403を返した",
     "21:53 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "若松12R": [
+    "22:21 beforeinfo 公式サイトがHTTP 403を返した",
+    "22:21 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2888,12 +2892,13 @@
    "下関11R": "20:02（締切20:17）",
    "若松7R": "20:02（締切20:25）",
    "蒲郡12R": "20:02（締切20:31）",
-   "若松11R": "21:53（締切22:22）"
+   "若松11R": "21:53（締切22:22）",
+   "若松12R": "22:21（締切22:50）"
   },
-  "requests": 1185,
+  "requests": 1187,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "held": 41,
-  "refused_runs": 17
+  "refused_runs": 18
  }
 }
