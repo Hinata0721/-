@@ -2548,24 +2548,24 @@
   "refused_runs": 19
  },
  "2026-12-21": {
-  "runs": 64,
-  "pages": 666,
-  "ok_first": 633,
+  "runs": 65,
+  "pages": 675,
+  "ok_first": 642,
   "ok_after_retry": 0,
   "failed": 33,
   "by_kind": {
    "racelist": {
-    "pages": 88,
+    "pages": 90,
     "failed": 4,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 10,
+    "pages": 11,
     "failed": 0,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 253,
+    "pages": 259,
     "failed": 29,
     "retried_ok": 0
    },
@@ -2701,7 +2701,7 @@
    "戸田6R": "12:32（締切13:00）",
    "津6R": "12:32（締切13:02）"
   },
-  "requests": 652,
+  "requests": 661,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "held": 14,
