@@ -2548,11 +2548,11 @@
   "refused_runs": 19
  },
  "2026-12-21": {
-  "runs": 82,
-  "pages": 885,
+  "runs": 83,
+  "pages": 889,
   "ok_first": 833,
   "ok_after_retry": 0,
-  "failed": 52,
+  "failed": 56,
   "by_kind": {
    "racelist": {
     "pages": 114,
@@ -2565,8 +2565,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 340,
-    "failed": 45,
+    "pages": 344,
+    "failed": 49,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2734,6 +2734,18 @@
    ],
    "児島12R": [
     "15:47 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "下関4R": [
+    "16:49 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡5R": [
+    "16:49 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "桐生5R": [
+    "16:49 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関5R": [
+    "16:49 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2767,12 +2779,15 @@
    "尼崎12R": "15:47（締切16:03）",
    "蒲郡3R": "15:47（締切16:06）",
    "津12R": "15:47（締切16:09）",
-   "桐生3R": "15:47（締切16:14）"
+   "桐生3R": "15:47（締切16:14）",
+   "蒲郡5R": "16:49（締切17:01）",
+   "桐生5R": "16:49（締切17:09）",
+   "下関5R": "16:49（締切17:17）"
   },
-  "requests": 860,
+  "requests": 864,
   "peak_per_min": 20,
   "max_requests_in_run": 38,
   "held": 25,
-  "refused_runs": 7
+  "refused_runs": 8
  }
 }
