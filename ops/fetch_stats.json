@@ -2518,9 +2518,9 @@
   "refused_runs": 19
  },
  "2026-12-22": {
-  "runs": 101,
-  "pages": 981,
-  "ok_first": 914,
+  "runs": 102,
+  "pages": 990,
+  "ok_first": 923,
   "ok_after_retry": 0,
   "failed": 67,
   "by_kind": {
@@ -2535,27 +2535,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 422,
+    "pages": 426,
     "failed": 52,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 133,
+    "pages": 135,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 94,
+    "pages": 95,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 94,
+    "pages": 95,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 94,
+    "pages": 95,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2767,7 +2767,7 @@
    "桐生5R": "16:57（締切17:17）",
    "蒲郡6R": "16:57（締切17:27）"
   },
-  "requests": 946,
+  "requests": 955,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 35,
