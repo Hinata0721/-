@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/50829068120"
   }
  ],
- "last_success": "2026-12-22 15:19",
+ "last_success": "2026-12-22 15:25",
  "runs": [
-  {
-   "at": "2026-12-19 16:31",
-   "started": "2026-12-19 16:28:38",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/50459933747"
-  },
   {
    "at": "2026-12-19 16:36",
    "started": "2026-12-19 16:33:52",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/50988504684"
+  },
+  {
+   "at": "2026-12-22 15:25",
+   "started": "2026-12-22 15:22:33",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/50989598464"
   }
  ],
  "fetch_today": {
   "day": "2026-12-22",
-  "runs": 80,
-  "pages": 770,
+  "runs": 81,
+  "pages": 782,
   "failed": 60,
   "ok_after_retry": 0,
   "races_with_failure": 45,
@@ -3769,7 +3769,7 @@
    "唐津7R",
    "浜名湖8R"
   ],
-  "requests": 738,
+  "requests": 750,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "refused_runs": 7,
