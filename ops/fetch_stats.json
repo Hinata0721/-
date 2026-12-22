@@ -2518,11 +2518,11 @@
   "refused_runs": 19
  },
  "2026-12-22": {
-  "runs": 137,
-  "pages": 1236,
+  "runs": 138,
+  "pages": 1238,
   "ok_first": 1149,
   "ok_after_retry": 0,
-  "failed": 87,
+  "failed": 89,
   "by_kind": {
    "racelist": {
     "pages": 158,
@@ -2535,8 +2535,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 529,
-    "failed": 70,
+    "pages": 531,
+    "failed": 72,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2766,7 +2766,9 @@
     "20:41 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "若松9R": [
-    "20:54 racelist 公式サイトがHTTP 403を返した"
+    "20:54 racelist 公式サイトがHTTP 403を返した",
+    "21:12 beforeinfo 公式サイトがHTTP 403を返した",
+    "21:12 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2817,12 +2819,13 @@
    "下関10R": "19:11（締切19:39）",
    "下関12R": "20:23（締切20:38）",
    "桐生12R": "20:23（締切20:45）",
-   "若松8R": "20:41（締切21:00）"
+   "若松8R": "20:41（締切21:00）",
+   "若松9R": "21:12（締切21:27）"
   },
-  "requests": 1196,
+  "requests": 1198,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 40,
-  "refused_runs": 13
+  "refused_runs": 14
  }
 }
