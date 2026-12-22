@@ -1505,10 +1505,10 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
      eve: {day: '2026-12-14', key: 'gp-eve-2026', el: 'gpeve', src: 'videos/gp_eve.mp4?v=1', poster: 'videos/gp_eve.jpg?v=1',
            k: 'GRAND PRIX', t: '開幕前夜', s: '明日 12月15日、大村で開幕', len: '約45秒', label: 'グランプリ開幕前夜の動画',
            menu: '前夜の動画を試す', menuSub: '12月14日に、みんなの画面に1回だけ出る動画'}},
-    {id: 'qc', name: 'クイーンズクライマックス', venue: '住之江', jcd: 12, start: '2026-12-26', end: '2026-12-31', pre: 5, band: 'qc', mark: 'QC', th: '第15回',
+    {id: 'qc', name: 'クイーンズクライマックス', venue: '住之江', jcd: 12, start: '2026-12-26', end: '2026-12-31', trial: '2026-12-28', pre: 5, band: 'qc', mark: 'QC', th: '第15回',   // 12/26・27はシリーズ戦だけ、12/28〜30が女王決定戦のトライアル、12/31が優勝戦（大会の特設サイトで確認、2026-12-22）
      time: '薄暮', players: ['遠藤エミ', '川野芽唯', '守屋美穂', '田口節子', '鎌倉涼', '西橋奈未', '三浦永理', '平山智加', '小野生奈', '高憧四季', '小芦るり華', '渡邉優美'], memo: {in1: 57.9, all: 55.0, span: '2025年12月〜2026年11月・当サイト集計'},
      eve: {day: '2026-12-25', key: 'qc-eve-2026', el: 'qceve', src: 'videos/qc_eve.mp4?v=2', poster: 'videos/qc_eve.jpg?v=1',
-           deco: '<svg class="tia" viewBox="0 0 64 34" aria-hidden="true"><path d="M5 28 9 11l10 9 13-17 13 17 10-9 4 17z"/><circle cx="9" cy="10" r="2.6"/><circle cx="32" cy="3.4" r="3.2"/><circle cx="55" cy="10" r="2.6"/><path class="g" d="M32 13l2.4 4.6-2.4 4.6-2.4-4.6z"/><rect x="5" y="28" width="54" height="4" rx="2"/></svg>', k: 'QUEENS CLIMAX', t: '女王決定戦', s: 'あす 12月26日、住之江で開幕', len: '約40秒', label: 'クイーンズクライマックス開幕前夜の動画',
+           deco: '<svg class="tia" viewBox="0 0 64 34" aria-hidden="true"><path d="M5 28 9 11l10 9 13-17 13 17 10-9 4 17z"/><circle cx="9" cy="10" r="2.6"/><circle cx="32" cy="3.4" r="3.2"/><circle cx="55" cy="10" r="2.6"/><path class="g" d="M32 13l2.4 4.6-2.4 4.6-2.4-4.6z"/><rect x="5" y="28" width="54" height="4" rx="2"/></svg>', k: 'QUEENS CLIMAX', t: '女王決定戦', s: 'あす 12月26日、住之江で開幕（女王決定戦のトライアルは28日から）', len: '約40秒', label: 'クイーンズクライマックス開幕前夜の動画',
            menu: 'QCの前夜の動画を試す', menuSub: '12月25日に、みんなの画面に1回だけ出る動画'}},
     // 2027年の予定（公式「令和8年度・令和9年度 SG競走及びプレミアムG1競走等の開催地決定」で確認、2026-12-05）。
     // band: null の大会は専用デザインがまだ無いので、本番では何も出さない（使い回しで出さない）。
@@ -1542,9 +1542,12 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkNew(); });
     },
     qc: (e, s) => {
       // 女王決定戦の帯：ティアラ＋タイトル、日程、（開幕前）出場12人 /（期間中）今日の住之江のおすすめと住之江メモ
-      const title = s.on ? (s.left === 0 ? '今日は女王の優勝戦' : '女王決定戦、開催中') : 'もうすぐ女王決定戦';
-      const sub = s.on ? `${e.venue}・${s.nth}日目／全${s.days}日${e.time ? '・' + e.time : ''}` : `${md(e.start)}開幕・${e.venue}${e.time ? `（${e.time}）` : ''}`;
-      const cnt = s.on ? (s.left === 0 ? '<b>今日</b>優勝戦' : `優勝戦まで<b>${s.left}</b>日`) : `開幕まで<b>${s.toOpen}</b>日`;
+      // 2026-12-22 直し：12/26・27はシリーズ戦だけ（女王決定戦はまだ）、12/28〜30がトライアル、12/31が優勝戦。開幕前の帯もシリーズ戦の開幕とトライアルの初日を分けて書く
+      const tr = e.trial || e.start, series = s.on && t < tr, tn = dd(tr, t) + 1, trd = dd(tr, e.end);
+      const title = s.on ? (s.left === 0 ? '今日は女王の優勝戦' : series ? 'シリーズ戦、開催中' : '女王決定戦トライアル、開催中') : 'もうすぐクイーンズクライマックス';
+      const sub = s.on ? (series ? `${e.venue}・シリーズ戦${s.nth}日目・女王決定戦のトライアルは${md(tr)}から` : s.left === 0 ? `${e.venue}・${s.nth}日目／全${s.days}日${e.time ? '・' + e.time : ''}` : `${e.venue}・トライアル${tn}戦目／全${trd}戦・${md(e.end)}が優勝戦`)
+                       : `${md(e.start)}シリーズ戦開幕・${md(tr)}からトライアル・${e.venue}${e.time ? `（${e.time}）` : ''}`;
+      const cnt = s.on ? (s.left === 0 ? '<b>今日</b>優勝戦' : series ? `トライアルまで<b>${dd(t, tr)}</b>日` : `優勝戦まで<b>${s.left}</b>日`) : `開幕まで<b>${s.toOpen}</b>日`;
       let body = '';
       if (!s.on) {
         body = `<div class="qp"><span class="ql">出場する12人</span><ol>${e.players.map((n, i) => `<li><i>${i + 1}</i>${esc(n)}</li>`).join('')}</ol></div>`;

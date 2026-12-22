@@ -46,4 +46,13 @@ jobs:
           x = [r for r in rs if r.get("model") == "noex"][:1]
           if x: print(json.dumps({k: x[0][k] for k in ("venue", "rno", "skip_reason", "tickets") if k in x[0]}, ensure_ascii=False)[:1500])
           print([ (c["item"], c["ok"], c["note"][:40]) for c in (x[0]["datacheck"] if x else [])])
+          rm_ = [r for r in rs if r.get("model") == "main"]
+          print("MAIN", len(rm_), "pool20", sum(r.get("engine20") == "pool20" for r in rm_))
+          for r in rm_[:12]:
+              ex = r.get("explain") or {}
+              ck = [c for c in ex.get("checks") or [] if c.get("label") == "自信度"]
+              pl = (ex.get("plan") or {}).get("lines") or []
+              print("X", r["venue"], r["rno"], r["state"], r.get("engine20"), r.get("thr_used"), r.get("stake_mode"), round(r.get("conf") or 0, 4), sum(r.get("stakes") or []), json.dumps(ck, ensure_ascii=False), (ex.get("head") or "")[:90], [l for l in pl if "基準" in l or "乗" in l or "Trio20" in l])
+              p20 = r.get("pool20") or {}
+              print("  same_as_shadow", r["state"] == ("bet" if p20.get("go") else "skip"), abs((r.get("conf") or 0) - (p20.get("conf") or 0)) < 1e-4)
           PY
