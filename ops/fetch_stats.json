@@ -2518,11 +2518,11 @@
   "refused_runs": 19
  },
  "2026-12-22": {
-  "runs": 129,
-  "pages": 1205,
+  "runs": 130,
+  "pages": 1209,
   "ok_first": 1127,
   "ok_after_retry": 0,
-  "failed": 78,
+  "failed": 82,
   "by_kind": {
    "racelist": {
     "pages": 155,
@@ -2535,8 +2535,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 514,
-    "failed": 62,
+    "pages": 518,
+    "failed": 66,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2746,6 +2746,18 @@
    "下関10R": [
     "19:11 beforeinfo 公式サイトがHTTP 403を返した",
     "19:11 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松7R": [
+    "20:23 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡12R": [
+    "20:23 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関12R": [
+    "20:23 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "桐生12R": [
+    "20:23 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2793,12 +2805,14 @@
    "若松4R": "18:36（締切19:03）",
    "蒲郡10R": "19:11（締切19:23）",
    "若松5R": "19:11（締切19:30）",
-   "下関10R": "19:11（締切19:39）"
+   "下関10R": "19:11（締切19:39）",
+   "下関12R": "20:23（締切20:38）",
+   "桐生12R": "20:23（締切20:45）"
   },
-  "requests": 1166,
+  "requests": 1170,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 39,
-  "refused_runs": 10
+  "refused_runs": 11
  }
 }
