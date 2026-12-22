@@ -236,7 +236,7 @@ def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, 
             thr = float(s2cfg["thr"])
             rows_d.append(dict(label="レース選びの点数", value=f"{score:.2f}", rule=f"基準 {thr:.2f} 以上", ok=score >= thr))
         else:
-            thr = float(cfg["thr"])
+            thr = float(item.get("thr_used") or cfg["thr"])   # 2026-12-22〜 実際に判定に使った線（20R版 0.73898／Trio20 が無いレースは v2.2 の線）
             rows_d.append(dict(label="自信度", value=_pct(item.get("conf"), 1), rule=f"基準 {_pct(thr, 1)} 以上", ok=(item.get("conf") or 0) >= thr))
         mw = cfg.get("max_wind")
         if mw is not None and w.get("wind") is not None:
@@ -368,7 +368,7 @@ def kim_text(kim, toban, course):
     return f"{course}コースで過去{d['n']}走・1着{d['w']}回（" + "・".join(f"{k}{n}" for k, n in ks) + "）"
 
 
-STAKE_TXT = {"prob5fit": "確率の5乗に比例", "prob2": "確率の2乗に比例", "prob": "確率に比例", "inv_odds": "払戻がそろうように", "equal": "均等"}
+STAKE_TXT = {"prob6fit": "確率の6乗に比例", "prob5fit": "確率の5乗に比例", "prob2": "確率の2乗に比例", "prob": "確率に比例", "inv_odds": "払戻がそろうように", "equal": "均等"}
 
 
 def plan(item, P, C, combos, cfg, kind):
@@ -381,8 +381,9 @@ def plan(item, P, C, combos, cfg, kind):
     lines = []
     bet = item.get("state") == "bet"
     lines.append(f"モデルが出した3連単120通りの確率を高い順に並べ、上から{n}点を選んでいます（点数は毎回{n}点）。"
-                 + ("確率は、2つのAIを混ぜた確率に、展示・今節の機力・スタート・進入の傾向の補正をかけたものです。" if item.get("engine13") == "mix13" else ""))
-    thr = cfg.get("thr")
+                 + ("確率は、2つのAIを混ぜた確率に、展示・今節の機力・スタート・進入の傾向の補正をかけたものです。" if item.get("engine13") == "mix13" else "")
+                 + ("さらに別の独立したモデル（Trio20）の確率と半々で混ぜています。" if item.get("engine20") == "pool20" else ""))
+    thr = item.get("thr_used") or cfg.get("thr")
     if thr is not None:
         lines.append(f"{n}点のどれかが来る確率は合わせて{_pct(tot, 1)}（これが自信度）。" +
                      (f"おすすめにする基準{_pct(float(thr), 1)}を超えました。" if bet else
@@ -399,7 +400,7 @@ def plan(item, P, C, combos, cfg, kind):
     if rest:
         lines.append(f"入れなかった目で一番確率が高いのは{rest[0][0]}（{_pct(rest[0][1], 1)}）。")
     if bet:
-        st = STAKE_TXT.get(cfg.get("stake"), None)
+        st = STAKE_TXT.get(item.get("stake_mode") or cfg.get("stake"), None)
         if st:
             lines.append(f"金額は確率の高い目ほど厚くしています（{st}・1Rの合計{int(float(cfg.get('budget', 0))):,}円が目安）。")
     return dict(lines=lines, by_first=[dict(lane=f, n=k, p=round(float(p_), 4)) for f, (k, p_) in bf], total=round(float(tot), 4))

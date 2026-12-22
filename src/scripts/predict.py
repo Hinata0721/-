@@ -634,7 +634,7 @@ def run(day=None, now=None):
                 except Exception as e_:
                     CS, thr_use, stake_mode = CS_mix, thr_mix, CFG.get("stake", "inv_odds")
                     item["engine20_error"] = str(e_)[:120]; print("WARN pool20 本番", key, e_)
-        item["stake_mode"] = stake_mode
+        item["stake_mode"] = stake_mode; item["thr_used"] = round(float(thr_use), 6)   # 理由欄（explain.py）が実際の線と金額の決め方を書くため（2026-12-22）
         order = np.argsort(-CS, kind="stable")[:N] if item.get("engine20") == "pool20" else np.argsort(-CS)[:N]
         conf = float(CS[order].sum())
         st = info.get("st", {}) if info else {}
