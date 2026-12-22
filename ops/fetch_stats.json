@@ -2518,14 +2518,14 @@
   "refused_runs": 19
  },
  "2026-12-22": {
-  "runs": 88,
-  "pages": 884,
-  "ok_first": 824,
+  "runs": 89,
+  "pages": 891,
+  "ok_first": 831,
   "ok_after_retry": 0,
   "failed": 60,
   "by_kind": {
    "racelist": {
-    "pages": 120,
+    "pages": 121,
     "failed": 14,
     "retried_ok": 0
    },
@@ -2535,12 +2535,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 380,
+    "pages": 384,
     "failed": 46,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 118,
+    "pages": 120,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2751,7 +2751,7 @@
    "芦屋12R": "14:00（締切14:28）",
    "津9R": "14:00（締切14:30）"
   },
-  "requests": 852,
+  "requests": 859,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 32,
