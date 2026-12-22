@@ -2518,14 +2518,14 @@
   "refused_runs": 19
  },
  "2026-12-22": {
-  "runs": 135,
-  "pages": 1233,
-  "ok_first": 1146,
+  "runs": 136,
+  "pages": 1235,
+  "ok_first": 1148,
   "ok_after_retry": 0,
   "failed": 87,
   "by_kind": {
    "racelist": {
-    "pages": 157,
+    "pages": 158,
     "failed": 17,
     "retried_ok": 0
    },
@@ -2535,7 +2535,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 527,
+    "pages": 528,
     "failed": 70,
     "retried_ok": 0
    },
@@ -2819,7 +2819,7 @@
    "桐生12R": "20:23（締切20:45）",
    "若松8R": "20:41（締切21:00）"
   },
-  "requests": 1193,
+  "requests": 1195,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 40,
