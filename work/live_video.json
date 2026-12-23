@@ -1,8 +1,16 @@
 {
- "day": "2026-12-23",
- "fetched_epoch": 1798036726.478754,
- "fetched": "23:38",
+ "day": "2026-12-24",
+ "fetched_epoch": 1798038143.688024,
+ "fetched": "00:02",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "若松": {
+   "page": "https://boatcast.jp/live/020543.html",
+   "title": "若松一般 MNBR若松6th「わかまちゅーぶ」カップ 最終日 1〜12R",
+   "start": "17:00",
+   "youtube_id": "AbVZqWWNQU8",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
