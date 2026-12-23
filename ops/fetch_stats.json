@@ -2447,14 +2447,14 @@
   "refused_runs": 14
  },
  "2026-12-23": {
-  "runs": 125,
-  "pages": 1427,
-  "ok_first": 1287,
+  "runs": 126,
+  "pages": 1430,
+  "ok_first": 1290,
   "ok_after_retry": 0,
   "failed": 140,
   "by_kind": {
    "racelist": {
-    "pages": 193,
+    "pages": 194,
     "failed": 29,
     "retried_ok": 0
    },
@@ -2464,12 +2464,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 568,
+    "pages": 569,
     "failed": 108,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 196,
+    "pages": 197,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2893,7 +2893,7 @@
    "下関12R": "20:09（締切20:31）",
    "丸亀12R": "20:09（締切20:38）"
   },
-  "requests": 1356,
+  "requests": 1359,
   "peak_per_min": 19,
   "max_requests_in_run": 40,
   "held": 71,
