@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T11:45:40.261Z",
+ "checked": "2026-12-23T11:51:48.855Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,7 +23,7 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3295,
+   "elements": 3304,
    "heightPx": 2279,
    "boxPx": 2111,
    "drawn": true,
@@ -32,43 +32,43 @@
   },
   {
    "page": "index.html#races",
-   "elements": 3295,
+   "elements": 3304,
    "heightPx": 2350,
    "boxPx": 262,
-   "drawn": true,
-   "heapMB": 2.5,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 3259,
-   "heightPx": 1838,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 2.52,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 3295,
-   "heightPx": 10736,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 2.52,
-   "errs": []
-  },
-  {
-   "page": "index.html#video",
-   "elements": 3295,
-   "heightPx": 1223,
-   "boxPx": 0,
    "drawn": true,
    "heapMB": 2.51,
    "errs": []
   },
   {
+   "page": "index.html#races/skip",
+   "elements": 3268,
+   "heightPx": 1838,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 2.47,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 3304,
+   "heightPx": 10736,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 2.5,
+   "errs": []
+  },
+  {
+   "page": "index.html#video",
+   "elements": 3304,
+   "heightPx": 1223,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 2.45,
+   "errs": []
+  },
+  {
    "page": "index.html#settings",
-   "elements": 3295,
+   "elements": 3304,
    "heightPx": 1193,
    "boxPx": 0,
    "drawn": true,
@@ -77,20 +77,20 @@
   },
   {
    "page": "index.html#history",
-   "elements": 3295,
-   "heightPx": 14268,
-   "boxPx": 4501,
+   "elements": 3304,
+   "heightPx": 14354,
+   "boxPx": 4587,
    "drawn": true,
    "heapMB": 2.5,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3295,
+   "elements": 3304,
    "heightPx": 4016,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.52,
+   "heapMB": 2.5,
    "errs": []
   },
   {
