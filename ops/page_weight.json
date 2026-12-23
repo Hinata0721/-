@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T23:47:54.194Z",
+ "checked": "2026-12-23T23:53:37.809Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,79 +20,79 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 2.69MB > 目安 2.5MB"
+  "index.html: htmlMB 2.67MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3913,
-   "heightPx": 2315,
-   "boxPx": 2153,
+   "elements": 3158,
+   "heightPx": 1251,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.5,
+   "heapMB": 4.24,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3913,
-   "heightPx": 13678,
-   "boxPx": 262,
+   "elements": 3158,
+   "heightPx": 13347,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.08,
+   "heapMB": 5.46,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 2738,
-   "heightPx": 3256,
-   "boxPx": 262,
+   "elements": 1990,
+   "heightPx": 2985,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 5.32,
+   "heapMB": 4.78,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 3913,
+   "elements": 3158,
    "heightPx": 10736,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 4.5,
+   "heapMB": 4.2,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 3913,
+   "elements": 3158,
    "heightPx": 3053,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.49,
+   "heapMB": 4.2,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 3913,
+   "elements": 3158,
    "heightPx": 1193,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.47,
+   "heapMB": 4.19,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3913,
-   "heightPx": 9107,
+   "elements": 3158,
+   "heightPx": 9172,
    "boxPx": 2644,
    "drawn": true,
-   "heapMB": 4.5,
+   "heapMB": 4.2,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3913,
+   "elements": 3158,
    "heightPx": 4016,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 4.49,
+   "heapMB": 4.22,
    "errs": []
   },
   {
