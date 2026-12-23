@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T12:37:25.246Z",
+ "checked": "2026-12-23T12:43:16.876Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -27,13 +27,13 @@
    "heightPx": 1203,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.29,
+   "heapMB": 2.32,
    "errs": []
   },
   {
    "page": "index.html#races",
    "elements": 2542,
-   "heightPx": 1981,
+   "heightPx": 1879,
    "boxPx": 0,
    "drawn": true,
    "heapMB": 2.29,
@@ -41,11 +41,11 @@
   },
   {
    "page": "index.html#races/skip",
-   "elements": 2513,
-   "heightPx": 1528,
+   "elements": 2521,
+   "heightPx": 1519,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.29,
+   "heapMB": 2.28,
    "errs": []
   },
   {
@@ -54,7 +54,7 @@
    "heightPx": 10736,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 2.27,
+   "heapMB": 2.32,
    "errs": []
   },
   {
@@ -72,7 +72,7 @@
    "heightPx": 1193,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.29,
+   "heapMB": 2.32,
    "errs": []
   },
   {
@@ -90,7 +90,7 @@
    "heightPx": 4016,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.27,
+   "heapMB": 2.29,
    "errs": []
   },
   {
