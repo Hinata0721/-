@@ -2447,9 +2447,9 @@
   "refused_runs": 14
  },
  "2026-12-23": {
-  "runs": 126,
-  "pages": 1430,
-  "ok_first": 1290,
+  "runs": 127,
+  "pages": 1431,
+  "ok_first": 1291,
   "ok_after_retry": 0,
   "failed": 140,
   "by_kind": {
@@ -2464,7 +2464,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 569,
+    "pages": 570,
     "failed": 108,
     "retried_ok": 0
    },
@@ -2893,7 +2893,7 @@
    "下関12R": "20:09（締切20:31）",
    "丸亀12R": "20:09（締切20:38）"
   },
-  "requests": 1359,
+  "requests": 1360,
   "peak_per_min": 19,
   "max_requests_in_run": 40,
   "held": 71,
