@@ -634,8 +634,43 @@ def run(day=None, now=None):
                 except Exception as e_:
                     CS, thr_use, stake_mode = CS_mix, thr_mix, CFG.get("stake", "inv_odds")
                     item["engine20_error"] = str(e_)[:120]; print("WARN pool20 本番", key, e_)
+        # 2026-12-25〜 本番は全部入り13点の25R線（engine_config の switch3 の prod25。2026-12-24 ユーザーの決定「切り替えよう」。src/scripts/allin25.py・work/allin25.json）：
+        # 連鎖・改良形・土台（今の確率 C）・Trio20・Margin13の120通りを重み付きに合わせた確率で13点・自信度・判定。線は allin25.json の thr（0.73709）、金額は確率の6乗・3,600円、風4m超の見送りなし。
+        # Trio20 が出せないレースは v2.2 の混ぜた形の確率（CS_mix）で線 thr_fb（0.75268）・5乗・風の見送りなし（並行記録 allin25 の no_t20 と同じ）。
+        # 全部入りの計算でエラーが出たレースは上の20R版の判定のまま、混ぜた形が使えないレースは今までどおり。20R版の判定は item["pool20"] に横で記録。戻すとき：engine_config.json の "switch3" を消す
+        if CFG.get("prod25") and pkind == "main" and item.get("engine13") == "mix13":
+            item["engine25"] = "fallback"
+            try:
+                import allin25 as _AL25
+                _m25 = _AL25.model()
+                _T25 = None
+                if _t20p is not None:
+                    import pool20 as _PL25
+                    _T25 = _PL25.t20_in_perms(_t20p, PERMS)
+                if _T25 is not None:
+                    if rec_tr is None or chain_hs is None: raise RuntimeError("補正の材料（今節の成績）が読めません")
+                    _rw25 = {int(r_.lane): r_ for _, r_ in g.iterrows()}
+                    _bt25 = bb_today[(bb_today.jcd.astype(int) == key[0]) & (bb_today.rno.astype(int) == key[1])]
+                    _tob25 = {int(l_): int(t_) for l_, t_ in zip(_bt25.lane, pd.to_numeric(_bt25.toban, errors="coerce")) if pd.notna(t_)}
+                    _ex25 = _CH.boat_extra(bi.get(key), _tob25, chain_hs)
+                    _pc25 = _CH.probs(C, _rw25, w.get("wind"), rec_tr, _ex25, key[0], key[1], PERMS)
+                    _pr25 = _R3.probs(C, _rw25, w.get("wind"), rec_tr, key[0], key[1], PERMS)
+                    _mq25 = None
+                    try:
+                        import margin13 as _MG25
+                        _ro25 = {int(r_.lane): (int(r_.toban), int(r_.motor)) for r_ in _bt25.itertuples()}
+                        _mq25 = _MG25.probs(CS_mix, _MG25.features(str(day), key[0], _ro25), PERMS)
+                    except Exception as e_m:
+                        item["engine25_m13"] = str(e_m)[:80]   # Margin13 が無い時は傾きなしで合わせる
+                    CS = np.asarray(_AL25.combine(_pc25, _pr25, C, _T25, _mq25, CS_mix), float)
+                    thr_use = float(_m25["thr"]); stake_mode = "prob%dfit" % int(_m25["k"]); item["engine25"] = "allin25"
+                else:
+                    CS = np.asarray(CS_mix, float) / float(np.sum(CS_mix))
+                    thr_use = float(_m25["thr_fb"]); stake_mode = "prob%dfit" % int(_m25["k_fb"]); item["engine25"] = "no_t20"
+            except Exception as e_:
+                item["engine25"] = "fallback"; item["engine25_error"] = str(e_)[:120]; print("WARN allin25 本番", key, e_)
         item["stake_mode"] = stake_mode; item["thr_used"] = round(float(thr_use), 6)   # 理由欄（explain.py）が実際の線と金額の決め方を書くため（2026-12-22）
-        order = np.argsort(-CS, kind="stable")[:N] if item.get("engine20") == "pool20" else np.argsort(-CS)[:N]
+        order = np.argsort(-CS, kind="stable")[:N] if (item.get("engine20") == "pool20" or item.get("engine25") in ("allin25", "no_t20")) else np.argsort(-CS)[:N]
         conf = float(CS[order].sum())
         st = info.get("st", {}) if info else {}
         parts = {l: info["boats"][l].get("parts", "") for l in info["boats"]} if info else {}
@@ -660,6 +695,9 @@ def run(day=None, now=None):
         item["model"] = pkind; item["near"] = key in near_set; item["engine"] = eng
         # 見送りにする条件（検証と同じ）：データ不足・風速・場のライブ成績。軸艇の枠なり・部品交換は表示だけ
         hard = [f for f in flags if f.startswith("データ不足") or f.startswith("風速") or f.startswith("この場のライブ回収率")]
+        # 2026-12-25〜 25R線（全部入り）で判定したレースは風4m超でも見送りにしない（検証と同じ）。風速は注意書き（info_flags）として表示だけ。
+        # 20R版・v2.2 の横の記録（pool20・prod22 など）は今までどおり風の見送りを入れた hard で判定するため、本番の判定だけ hard_p を使う
+        hard_p = [f for f in hard if not f.startswith("風速")] if item.get("engine25") in ("allin25", "no_t20") else hard
         # 単勝のおすすめ（別枠・2026-12-03〜）：展示ありのモデルで1着確率が最も高い艇が0.75以上なら単勝1点。3連単の判定とは独立
         # 過去の検証：2025年7〜12月 19.7R/日・的中81.0%・回収94.0%、2026年1〜11月 20.6R/日・81.8%・95.0%（公式の単勝払戻）
         _tb = int(np.argmax(P_old)); _tp = float(P_old[_tb])   # 単勝は今までのモデルの確率で（基準0.75はそのモデルで決めたため）
@@ -688,13 +726,13 @@ def run(day=None, now=None):
         elif eng == "mix":
             # 2026-12-04 からの本番：混ぜた形の自信度（上位N点の確率の合計。N は engine_config、12/4 夕方から13点）が、検証期間（2025-07〜12）で的中80%になる線以上なら「おすすめ」
             thm = thr_use
-            item["info_flags"] = [f for f in flags if f not in hard]
-            go = conf >= thm and not hard
+            item["info_flags"] = [f for f in flags if f not in hard_p]
+            go = conf >= thm and not hard_p
             item["state"] = "bet" if go else "skip"
             if not go:
-                reasons = [f for f in hard if f.startswith("データ不足")]
+                reasons = [f for f in hard_p if f.startswith("データ不足")]
                 if conf < thm: reasons.append(f"自信度 {conf*100:.1f}% が基準 {thm*100:.1f}% 未満")
-                reasons += [f for f in hard if not f.startswith("データ不足")]
+                reasons += [f for f in hard_p if not f.startswith("データ不足")]
                 item["skip_reason"] = reasons
                 item["skip_kind"] = "data" if missing else "conf"
         elif (CFG.get("select") == "select2" or CFG.get("engine") == "mix") and S2CFG:
@@ -997,7 +1035,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), allin25=r.get("allin25"), prod=r.get("prod"), prod22=r.get("prod22"), engine20=r.get("engine20"), stake_mode=r.get("stake_mode"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), allin25=r.get("allin25"), prod=r.get("prod"), prod22=r.get("prod22"), engine20=r.get("engine20"), engine25=r.get("engine25"), stake_mode=r.get("stake_mode"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
@@ -1009,7 +1047,7 @@ if __name__ == "__main__":
         DD = f"{W}/pred_detail"; os.makedirs(DD, exist_ok=True)
         fd = f"{DD}/{out['day']}.json"
         dm = json.load(open(fd, encoding="utf-8")) if os.path.exists(fd) else {}
-        keep = ("state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets", "explain", "engine20", "stake_mode")
+        keep = ("state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets", "explain", "engine20", "engine25", "stake_mode")
         for r in out["races"]:
             if r["state"] in ("bet", "skip") and not (r.get("model") == "noex" and not r.get("near")):
                 dm[f"{r['jcd']}-{r['rno']}"] = dict(at=out["generated"], **{k: r.get(k) for k in keep})

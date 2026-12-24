@@ -25,4 +25,11 @@ def apply(cfg, day=None):
         cfg["prod_before2"] = {k: cfg.get(k) for k in sw2["set"]}
         cfg.update(sw2["set"])
         cfg["_switched2"] = str(sw2["from"])
+    # 3つ目の切り替え（2026-12-24 ユーザーの決定「切り替えよう」：12月25日から本番を全部入り13点の25R線に）。上書き前の値は "prod_before3" に残す。
+    # 戻すとき：engine_config.json から "switch3" を消す（次の更新から20R版に戻る）
+    sw3 = cfg.get("switch3")
+    if sw3 and day >= str(sw3["from"]):
+        cfg["prod_before3"] = {k: cfg.get(k) for k in sw3["set"]}
+        cfg.update(sw3["set"])
+        cfg["_switched3"] = str(sw3["from"])
     return cfg

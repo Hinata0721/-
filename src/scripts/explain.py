@@ -240,7 +240,10 @@ def build(item, P, C, g, contrib, feats, combos, kind, s2cfg, cfg, near_min=35, 
             rows_d.append(dict(label="自信度", value=_pct(item.get("conf"), 1), rule=f"基準 {_pct(thr, 1)} 以上", ok=(item.get("conf") or 0) >= thr))
         mw = cfg.get("max_wind")
         if mw is not None and w.get("wind") is not None:
-            rows_d.append(dict(label="風速", value=f"{w.get('wind')}m", rule=f"基準 {mw}m 以下", ok=(w.get("wind") or 0) <= mw))
+            if item.get("engine25") in ("allin25", "no_t20"):   # 2026-12-25〜 25R線は風が強くても見送りにしない（自信度だけで判断）
+                rows_d.append(dict(label="風速", value=f"{w.get('wind')}m", rule="見送りの条件にしない（自信度で判断）", ok=True))
+            else:
+                rows_d.append(dict(label="風速", value=f"{w.get('wind')}m", rule=f"基準 {mw}m 以下", ok=(w.get("wind") or 0) <= mw))
         for f in item.get("flags") or []:
             if f.startswith("この場のライブ回収率"):
                 rows_d.append(dict(label="この場のライブ成績", value=f.split("（")[0].replace("この場のライブ回収率 ", "回収率 "), rule="90%以上（50R以上の場）", ok=False))
@@ -382,7 +385,9 @@ def plan(item, P, C, combos, cfg, kind):
     bet = item.get("state") == "bet"
     lines.append(f"モデルが出した3連単120通りの確率を高い順に並べ、上から{n}点を選んでいます（点数は毎回{n}点）。"
                  + ("確率は、2つのAIを混ぜた確率に、展示・今節の機力・スタート・進入の傾向の補正をかけたものです。" if item.get("engine13") == "mix13" else "")
-                 + ("さらに別の独立したモデル（Trio20）の確率と半々で混ぜています。" if item.get("engine20") == "pool20" else ""))
+                 + ("さらに別の独立したモデル（Trio20）と過去の着差の補正（Margin13）も加え、5つの予想を2025年のデータで決めた重みで合わせています。" if item.get("engine25") == "allin25"
+                    else "" if item.get("engine25") == "no_t20" else
+                    "さらに別の独立したモデル（Trio20）の確率と半々で混ぜています。" if item.get("engine20") == "pool20" else ""))
     thr = item.get("thr_used") or cfg.get("thr")
     if thr is not None:
         lines.append(f"{n}点のどれかが来る確率は合わせて{_pct(tot, 1)}（これが自信度）。" +

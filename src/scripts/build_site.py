@@ -51,7 +51,7 @@ def with_csp(html):
 
 # 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
 PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20", "pool20", "allin25",
-             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error")
+             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error", "engine25_error", "engine25_m13")
 # 履歴の行はページに埋め込まない（2026-12-13 ユーザーの指示「絶対今後こんなのダメ」。重さで公開が止まった対策）。
 # 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。
 # これでページの重さは「その日のレース数」だけで決まり、日がたっても増えない
@@ -176,12 +176,18 @@ def main():
     out["live_record"] = rec_page
     out["video"] = json.load(open(f"{W}/live_video.json")) if os.path.exists(f"{W}/live_video.json") else None
     out["versions"] = json.load(open(f"{W}/versions.json"))
-    if cfg.get("_switched") and not any(v.get("version") == cfg.get("version") for v in out["versions"]):
-        out["versions"].append(dict(version=cfg["version"], date=cfg["_switched"],
+    _v = str(((cfg.get("switch") or {}).get("set") or {}).get("version") or cfg.get("version"))   # 2026-12-24 直し：切り替えごとの版の番号で載せる（今の版の番号で前の切り替えの説明が載らないように）
+    if cfg.get("_switched") and not any(v.get("version") == _v for v in out["versions"]):
+        out["versions"].append(dict(version=_v, date=cfg["_switched"],
                                     note="3連単13点の確率を、今の確率に改良形と連鎖の補正をかけて混ぜた形に変更。金額は確率の5乗に比例し、1レースの合計を予算（3,600円）に収める。基準は1日約18Rになる線。2026年1〜10月18日の検証で的中81.8%・回収88.3%（変更前は的中80.6%・回収85.1%）"))
-    if cfg.get("_switched2") and not any(v.get("version") == cfg.get("version") for v in out["versions"]):
-        out["versions"].append(dict(version=cfg["version"], date=cfg["_switched2"],
+    _v = str(((cfg.get("switch2") or {}).get("set") or {}).get("version") or cfg.get("version"))   # 2026-12-24 直し：切り替えごとの版の番号で載せる（今の版の番号で前の切り替えの説明が載らないように）
+    if cfg.get("_switched2") and not any(v.get("version") == _v for v in out["versions"]):
+        out["versions"].append(dict(version=_v, date=cfg["_switched2"],
                                     note="3連単13点の確率を、今までの混ぜた形と別の独立したモデル（Trio20）の確率を半々で混ぜた形に変更（20R版）。基準は1日約20Rになる線、金額は確率の6乗に比例し1レース3,600円。Trio20が出せないレースは今までの形のまま。2026年1〜10月18日の検証で1日20.0R・的中81.8%・回収88.9%（変更前は17.99R・81.7%・88.2%）。12月15〜20日の実記録では1日21.8R・的中91.6%・回収94.7%（本番は19.2R・90.4%・88.0%）"))
+    _v = str(((cfg.get("switch3") or {}).get("set") or {}).get("version") or cfg.get("version"))   # 2026-12-24 直し：切り替えごとの版の番号で載せる（今の版の番号で前の切り替えの説明が載らないように）
+    if cfg.get("_switched3") and not any(v.get("version") == _v for v in out["versions"]):
+        out["versions"].append(dict(version=_v, date=cfg["_switched3"],
+                                    note="3連単13点の確率を、5つの予想（連鎖・改良形・土台の2つのモデル・Trio20・過去の着差の補正 Margin13）を2025年のデータで決めた重みで合わせた形に変更（全部入りの25R線）。基準は1日約25Rになる線で、風が強いレースも自信度で判断。金額は確率の6乗に比例し1レース3,600円。Trio20が出せないレースは今までの混ぜた形で基準75.3%・5乗。2026年1〜10月18日の検証で1日25.7R・的中81.0%・回収88.4%（同じ期間の20R版は20.2R・81.8%・89.0%）。12月22〜23日の実記録では65R・的中92.3%・回収108.9%（本番の20R版は50R・92.0%・107.4%）"))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
     out["slim"] = PAGE_SLIM
     out["built"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
