@@ -2486,15 +2486,15 @@
   "refused_runs": 18
  },
  "2026-12-25": {
-  "runs": 21,
-  "pages": 47,
+  "runs": 22,
+  "pages": 52,
   "ok_first": 39,
   "ok_after_retry": 0,
-  "failed": 8,
+  "failed": 13,
   "by_kind": {
    "racelist": {
-    "pages": 7,
-    "failed": 1,
+    "pages": 8,
+    "failed": 2,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2503,8 +2503,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 20,
-    "failed": 6,
+    "pages": 24,
+    "failed": 10,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2544,17 +2544,30 @@
    ],
    "三国（得点率）": [
     "08:21 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "徳山2R": [
+    "08:52 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:52 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国2R": [
+    "08:52 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:52 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "唐津3R": [
+    "08:52 racelist 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
    "唐津1R": "08:21（締切08:35）",
    "徳山1R": "08:21（締切08:43）",
-   "三国1R": "08:21（締切08:51）"
+   "三国1R": "08:21（締切08:51）",
+   "徳山2R": "08:52（締切09:09）",
+   "三国2R": "08:52（締切09:17）"
   },
-  "requests": 43,
+  "requests": 46,
   "peak_per_min": 10,
   "max_requests_in_run": 10,
-  "held": 4,
-  "refused_runs": 1
+  "held": 6,
+  "refused_runs": 2
  }
 }
