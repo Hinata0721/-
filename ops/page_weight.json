@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T09:26:03.592Z",
+ "checked": "2026-12-24T09:31:50.105Z",
  "status": "ok",
  "note": null,
  "limit": {
@@ -23,74 +23,74 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3484,
-   "heightPx": 2315,
-   "boxPx": 2111,
+   "elements": 3510,
+   "heightPx": 2279,
+   "boxPx": 2153,
    "drawn": true,
-   "heapMB": 3.34,
+   "heapMB": 3.33,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3484,
-   "heightPx": 4151,
+   "elements": 3510,
+   "heightPx": 4092,
    "boxPx": 262,
    "drawn": true,
-   "heapMB": 3.5,
+   "heapMB": 3.51,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 3291,
+   "elements": 3324,
    "heightPx": 2239,
    "boxPx": 262,
    "drawn": true,
-   "heapMB": 3.44,
+   "heapMB": 3.43,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 3484,
+   "elements": 3510,
    "heightPx": 10736,
    "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 3.33,
+   "errs": []
+  },
+  {
+   "page": "index.html#video",
+   "elements": 3510,
+   "heightPx": 1847,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 3.33,
+   "errs": []
+  },
+  {
+   "page": "index.html#settings",
+   "elements": 3510,
+   "heightPx": 1193,
+   "boxPx": 0,
    "drawn": true,
    "heapMB": 3.3,
    "errs": []
   },
   {
-   "page": "index.html#video",
-   "elements": 3484,
-   "heightPx": 1847,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 3.34,
-   "errs": []
-  },
-  {
-   "page": "index.html#settings",
-   "elements": 3484,
-   "heightPx": 1193,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 3.31,
-   "errs": []
-  },
-  {
    "page": "index.html#history",
-   "elements": 3484,
-   "heightPx": 14037,
-   "boxPx": 4162,
+   "elements": 3510,
+   "heightPx": 14270,
+   "boxPx": 4334,
    "drawn": true,
-   "heapMB": 3.35,
+   "heapMB": 3.33,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3484,
+   "elements": 3510,
    "heightPx": 4067,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.34,
+   "heapMB": 3.29,
    "errs": []
   },
   {
