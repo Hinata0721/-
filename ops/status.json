@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/50829068120"
   }
  ],
- "last_success": "2026-12-24 17:40",
+ "last_success": "2026-12-24 17:46",
  "runs": [
-  {
-   "at": "2026-12-21 16:45",
-   "started": "2026-12-21 16:43:27",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/50753623710"
-  },
   {
    "at": "2026-12-21 16:51",
    "started": "2026-12-21 16:48:51",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/51547064514"
+  },
+  {
+   "at": "2026-12-24 17:46",
+   "started": "2026-12-24 17:43:19",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/51548116669"
   }
  ],
  "fetch_today": {
   "day": "2026-12-24",
-  "runs": 100,
-  "pages": 1193,
+  "runs": 101,
+  "pages": 1201,
   "failed": 102,
   "ok_after_retry": 0,
   "races_with_failure": 72,
@@ -3773,7 +3773,7 @@
    "浜名湖2R",
    "浜名湖4R"
   ],
-  "requests": 1142,
+  "requests": 1150,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
   "refused_runs": 13,
