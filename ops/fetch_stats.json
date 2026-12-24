@@ -2535,15 +2535,15 @@
   "refused_runs": 20
  },
  "2026-12-24": {
-  "runs": 85,
-  "pages": 1041,
+  "runs": 86,
+  "pages": 1046,
   "ok_first": 956,
   "ok_after_retry": 0,
-  "failed": 85,
+  "failed": 90,
   "by_kind": {
    "racelist": {
-    "pages": 146,
-    "failed": 26,
+    "pages": 147,
+    "failed": 27,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2552,8 +2552,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 403,
-    "failed": 58,
+    "pages": 407,
+    "failed": 62,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2782,6 +2782,21 @@
    ],
    "びわこ12R": [
     "15:13 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "津12R": [
+    "16:01 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀3R": [
+    "16:01 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "桐生3R": [
+    "16:01 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "大村3R": [
+    "16:01 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関4R": [
+    "16:01 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2825,12 +2840,15 @@
    "尼崎11R": "15:13（締切15:28）",
    "浜名湖11R": "15:13（締切15:30）",
    "津11R": "15:13（締切15:34）",
-   "下関2R": "15:13（締切15:42）"
+   "下関2R": "15:13（締切15:42）",
+   "丸亀3R": "16:01（締切16:11）",
+   "桐生3R": "16:01（締切16:18）",
+   "大村3R": "16:01（締切16:26）"
   },
-  "requests": 995,
+  "requests": 999,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
-  "held": 46,
-  "refused_runs": 10
+  "held": 47,
+  "refused_runs": 11
  }
 }
