@@ -2535,11 +2535,11 @@
   "refused_runs": 20
  },
  "2026-12-24": {
-  "runs": 132,
-  "pages": 1477,
+  "runs": 133,
+  "pages": 1481,
   "ok_first": 1357,
   "ok_after_retry": 0,
-  "failed": 120,
+  "failed": 124,
   "by_kind": {
    "racelist": {
     "pages": 197,
@@ -2552,8 +2552,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 582,
-    "failed": 87,
+    "pages": 586,
+    "failed": 91,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2858,7 +2858,13 @@
    ],
    "若松8R": [
     "20:41 beforeinfo 公式サイトがHTTP 403を返した",
-    "20:41 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "20:41 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "20:59 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:59 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "若松9R": [
+    "20:59 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:59 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2917,12 +2923,13 @@
    "大村8R": "18:16（締切18:46）",
    "桐生10R": "19:22（締切19:42）",
    "大村10R": "19:22（締切19:49）",
-   "若松8R": "20:41（締切21:00）"
+   "若松8R": "20:41（締切21:00）",
+   "若松9R": "20:59（締切21:27）"
   },
-  "requests": 1419,
+  "requests": 1422,
   "peak_per_min": 19,
   "max_requests_in_run": 36,
-  "held": 58,
-  "refused_runs": 16
+  "held": 59,
+  "refused_runs": 17
  }
 }
