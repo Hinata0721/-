@@ -2707,11 +2707,11 @@
   "refused_runs": 23
  },
  "2026-12-26": {
-  "runs": 18,
-  "pages": 19,
+  "runs": 19,
+  "pages": 23,
   "ok_first": 15,
   "ok_after_retry": 0,
-  "failed": 4,
+  "failed": 8,
   "by_kind": {
    "racelist": {
     "pages": 3,
@@ -2724,8 +2724,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 10,
-    "failed": 4,
+    "pages": 14,
+    "failed": 8,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2756,17 +2756,24 @@
    ],
    "三国1R": [
     "08:23 beforeinfo 公式サイトがHTTP 403を返した",
-    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "08:23 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "08:36 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:36 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "徳山2R": [
+    "08:36 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:36 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
    "徳山1R": "08:23（締切08:35）",
-   "三国1R": "08:23（締切08:47）"
+   "三国1R": "08:36（締切08:47）",
+   "徳山2R": "08:36（締切09:01）"
   },
-  "requests": 18,
+  "requests": 21,
   "peak_per_min": 7,
   "max_requests_in_run": 7,
-  "held": 1,
-  "refused_runs": 1
+  "held": 2,
+  "refused_runs": 2
  }
 }
