@@ -1,9 +1,7 @@
-2026-12-26 00:00 step=予想の更新（refresh.sh）
-https://github.com/Hinata0721/-/actions/runs/51803434300
+2026-12-26 00:05 step=予想の更新（refresh.sh）
+https://github.com/Hinata0721/-/actions/runs/51804098828
 
-refresh start 2026-12-26 00:00:02
-livelog: live_log の 868 行を日ごとのファイル（snapshots/live_log/）へ移した
-livelog: odds_history の 228 行を日ごとのファイル（snapshots/odds_history/）へ移した
+refresh start 2026-12-26 00:05:16
 {"K261225": "fail", "B261226": "fail"}
 parse: 変更なし（前回の解析結果を使う）
 Traceback (most recent call last):
