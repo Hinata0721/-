@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/50829068120"
   }
  ],
- "last_success": "2026-12-25 18:39",
+ "last_success": "2026-12-25 18:47",
  "runs": [
-  {
-   "at": "2026-12-22 16:53",
-   "started": "2026-12-22 16:50:47",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/51004197910"
-  },
   {
    "at": "2026-12-22 16:59",
    "started": "2026-12-22 16:56:36",
@@ -3753,22 +3746,30 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/51764025509"
+  },
+  {
+   "at": "2026-12-25 18:47",
+   "started": "2026-12-25 18:43:04",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/51764864732"
   }
  ],
  "fetch_today": {
   "day": "2026-12-25",
-  "runs": 106,
-  "pages": 1477,
-  "failed": 228,
+  "runs": 107,
+  "pages": 1484,
+  "failed": 235,
   "ok_after_retry": 0,
-  "races_with_failure": 118,
-  "races_shown_as_fetchfail": 91,
-  "races_fetchfail_at_deadline": 12,
+  "races_with_failure": 122,
+  "races_shown_as_fetchfail": 94,
+  "races_fetchfail_at_deadline": 13,
   "fetchfail_at_deadline": [
    "びわこ4R",
    "三国4R",
    "唐津5R",
    "唐津8R",
+   "大村8R",
    "宮島1R",
    "尼崎4R",
    "常滑1R",
@@ -3778,11 +3779,11 @@
    "浜名湖4R",
    "福岡3R"
   ],
-  "requests": 1328,
+  "requests": 1332,
   "peak_per_min": 20,
   "max_requests_in_run": 53,
-  "refused_runs": 20,
-  "held": 149
+  "refused_runs": 21,
+  "held": 152
  },
  "last_failure": "2026-12-22 00:04"
 }
