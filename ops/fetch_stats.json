@@ -2707,9 +2707,9 @@
   "refused_runs": 23
  },
  "2026-12-26": {
-  "runs": 20,
-  "pages": 26,
-  "ok_first": 18,
+  "runs": 21,
+  "pages": 28,
+  "ok_first": 20,
   "ok_after_retry": 0,
   "failed": 8,
   "by_kind": {
@@ -2724,7 +2724,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 16,
+    "pages": 18,
     "failed": 8,
     "retried_ok": 0
    },
@@ -2770,7 +2770,7 @@
    "三国1R": "08:36（締切08:47）",
    "徳山2R": "08:36（締切09:01）"
   },
-  "requests": 24,
+  "requests": 26,
   "peak_per_min": 7,
   "max_requests_in_run": 7,
   "held": 2,
