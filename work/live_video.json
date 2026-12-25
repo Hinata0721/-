@@ -1,8 +1,16 @@
 {
- "day": "2026-12-25",
- "fetched_epoch": 1798209526.362974,
- "fetched": "23:38",
+ "day": "2026-12-26",
+ "fetched_epoch": 1798211541.472949,
+ "fetched": "00:12",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "住之江": {
+   "page": "https://boatcast.jp/live/020637.html",
+   "title": "住之江プレミアムG1 第15回クイーンズクライマックス/G3QCシリーズ 初日 1〜12R",
+   "start": "11:22",
+   "youtube_id": "B05p-3GVTWI",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
