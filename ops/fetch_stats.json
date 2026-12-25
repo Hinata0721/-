@@ -2486,9 +2486,9 @@
   "refused_runs": 18
  },
  "2026-12-25": {
-  "runs": 111,
-  "pages": 1521,
-  "ok_first": 1281,
+  "runs": 112,
+  "pages": 1523,
+  "ok_first": 1283,
   "ok_after_retry": 0,
   "failed": 240,
   "by_kind": {
@@ -2503,7 +2503,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 603,
+    "pages": 605,
     "failed": 164,
     "retried_ok": 0
    },
@@ -3119,7 +3119,7 @@
    "蒲郡10R": "19:05（締切19:24）",
    "下関10R": "19:05（締切19:32）"
   },
-  "requests": 1368,
+  "requests": 1370,
   "peak_per_min": 20,
   "max_requests_in_run": 53,
   "held": 153,
