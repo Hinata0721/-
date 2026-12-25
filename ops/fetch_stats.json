@@ -2486,14 +2486,14 @@
   "refused_runs": 18
  },
  "2026-12-25": {
-  "runs": 116,
-  "pages": 1553,
-  "ok_first": 1308,
+  "runs": 117,
+  "pages": 1556,
+  "ok_first": 1311,
   "ok_after_retry": 0,
   "failed": 245,
   "by_kind": {
    "racelist": {
-    "pages": 240,
+    "pages": 241,
     "failed": 64,
     "retried_ok": 0
    },
@@ -2503,7 +2503,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 621,
+    "pages": 623,
     "failed": 168,
     "retried_ok": 0
    },
@@ -3136,7 +3136,7 @@
    "下関11R": "19:40（締切20:04）",
    "丸亀11R": "19:40（締切20:10）"
   },
-  "requests": 1399,
+  "requests": 1402,
   "peak_per_min": 20,
   "max_requests_in_run": 53,
   "held": 154,
