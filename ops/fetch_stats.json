@@ -2707,14 +2707,14 @@
   "refused_runs": 23
  },
  "2026-12-26": {
-  "runs": 70,
-  "pages": 849,
-  "ok_first": 790,
+  "runs": 71,
+  "pages": 879,
+  "ok_first": 820,
   "ok_after_retry": 0,
   "failed": 59,
   "by_kind": {
    "racelist": {
-    "pages": 126,
+    "pages": 130,
     "failed": 15,
     "retried_ok": 0
    },
@@ -2724,27 +2724,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 348,
+    "pages": 357,
     "failed": 42,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 105,
+    "pages": 110,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 85,
+    "pages": 89,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 85,
+    "pages": 89,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 85,
+    "pages": 89,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2900,7 +2900,7 @@
    "三国10R": "12:47（締切13:13）",
    "多摩川7R": "12:47（締切13:16）"
   },
-  "requests": 816,
+  "requests": 846,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 33,
