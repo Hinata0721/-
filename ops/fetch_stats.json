@@ -2707,25 +2707,25 @@
   "refused_runs": 23
  },
  "2026-12-26": {
-  "runs": 31,
-  "pages": 71,
+  "runs": 32,
+  "pages": 78,
   "ok_first": 63,
   "ok_after_retry": 0,
-  "failed": 8,
+  "failed": 15,
   "by_kind": {
    "racelist": {
-    "pages": 11,
-    "failed": 0,
+    "pages": 13,
+    "failed": 2,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 4,
-    "failed": 0,
+    "pages": 5,
+    "failed": 1,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 40,
-    "failed": 8,
+    "pages": 44,
+    "failed": 12,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2763,17 +2763,42 @@
    "徳山2R": [
     "08:36 beforeinfo 公式サイトがHTTP 403を返した",
     "08:36 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国4R": [
+    "09:59 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "宮島1R": [
+    "09:59 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "常滑1R": [
+    "09:59 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "徳山5R": [
+    "09:59 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "多摩川1R": [
+    "09:59 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国5R": [
+    "09:59 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "多摩川（得点率）": [
+    "09:59 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
    "徳山1R": "08:23（締切08:35）",
    "三国1R": "08:36（締切08:47）",
-   "徳山2R": "08:36（締切09:01）"
+   "徳山2R": "08:36（締切09:01）",
+   "三国4R": "09:59（締切10:05）",
+   "宮島1R": "09:59（締切10:14）",
+   "常滑1R": "09:59（締切10:17）",
+   "徳山5R": "09:59（締切10:21）"
   },
-  "requests": 69,
+  "requests": 73,
   "peak_per_min": 8,
   "max_requests_in_run": 8,
-  "held": 2,
-  "refused_runs": 2
+  "held": 5,
+  "refused_runs": 3
  }
 }
