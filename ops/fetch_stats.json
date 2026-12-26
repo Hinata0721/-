@@ -2707,25 +2707,25 @@
   "refused_runs": 23
  },
  "2026-12-26": {
-  "runs": 32,
-  "pages": 78,
+  "runs": 33,
+  "pages": 87,
   "ok_first": 63,
   "ok_after_retry": 0,
-  "failed": 15,
+  "failed": 24,
   "by_kind": {
    "racelist": {
-    "pages": 13,
-    "failed": 2,
+    "pages": 16,
+    "failed": 5,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 5,
-    "failed": 1,
+    "pages": 6,
+    "failed": 2,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 44,
-    "failed": 12,
+    "pages": 49,
+    "failed": 17,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2768,22 +2768,33 @@
     "09:59 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "宮島1R": [
-    "09:59 beforeinfo 公式サイトがHTTP 403を返した"
+    "09:59 beforeinfo 公式サイトがHTTP 403を返した",
+    "10:06 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "常滑1R": [
-    "09:59 beforeinfo 公式サイトがHTTP 403を返した"
+    "09:59 beforeinfo 公式サイトがHTTP 403を返した",
+    "10:06 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "徳山5R": [
-    "09:59 beforeinfo 公式サイトがHTTP 403を返した"
+    "09:59 beforeinfo 公式サイトがHTTP 403を返した",
+    "10:06 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "多摩川1R": [
-    "09:59 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "09:59 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "10:06 beforeinfo 公式サイトがHTTP 403を返した",
+    "10:06 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "三国5R": [
-    "09:59 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "09:59 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "10:06 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "10:06 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "多摩川（得点率）": [
-    "09:59 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "09:59 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "10:06 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "宮島2R": [
+    "10:06 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2791,14 +2802,16 @@
    "三国1R": "08:36（締切08:47）",
    "徳山2R": "08:36（締切09:01）",
    "三国4R": "09:59（締切10:05）",
-   "宮島1R": "09:59（締切10:14）",
-   "常滑1R": "09:59（締切10:17）",
-   "徳山5R": "09:59（締切10:21）"
+   "宮島1R": "10:06（締切10:14）",
+   "常滑1R": "10:06（締切10:17）",
+   "徳山5R": "10:06（締切10:21）",
+   "多摩川1R": "10:06（締切10:30）",
+   "三国5R": "10:06（締切10:33）"
   },
-  "requests": 73,
+  "requests": 77,
   "peak_per_min": 8,
   "max_requests_in_run": 8,
-  "held": 5,
-  "refused_runs": 3
+  "held": 10,
+  "refused_runs": 4
  }
 }
