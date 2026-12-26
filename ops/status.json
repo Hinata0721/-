@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/51804098828"
   }
  ],
- "last_success": "2026-12-26 10:08",
+ "last_success": "2026-12-26 10:16",
  "runs": [
-  {
-   "at": "2026-12-23 08:19",
-   "started": "2026-12-23 08:17:23",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/51195763923"
-  },
   {
    "at": "2026-12-23 08:24",
    "started": "2026-12-23 08:23:01",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/51875018351"
+  },
+  {
+   "at": "2026-12-26 10:16",
+   "started": "2026-12-26 10:12:03",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/51875755006"
   }
  ],
  "fetch_today": {
   "day": "2026-12-26",
-  "runs": 33,
-  "pages": 87,
+  "runs": 34,
+  "pages": 115,
   "failed": 24,
   "ok_after_retry": 0,
   "races_with_failure": 11,
@@ -3767,9 +3767,9 @@
   "fetchfail_at_deadline": [
    "三国4R"
   ],
-  "requests": 77,
-  "peak_per_min": 8,
-  "max_requests_in_run": 8,
+  "requests": 105,
+  "peak_per_min": 19,
+  "max_requests_in_run": 28,
   "refused_runs": 4,
   "held": 10
  },
