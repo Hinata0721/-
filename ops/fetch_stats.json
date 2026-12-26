@@ -2707,11 +2707,11 @@
   "refused_runs": 23
  },
  "2026-12-26": {
-  "runs": 122,
-  "pages": 1265,
+  "runs": 123,
+  "pages": 1267,
   "ok_first": 1201,
   "ok_after_retry": 0,
-  "failed": 64,
+  "failed": 66,
   "by_kind": {
    "racelist": {
     "pages": 172,
@@ -2724,8 +2724,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 530,
-    "failed": 46,
+    "pages": 532,
+    "failed": 48,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2883,6 +2883,10 @@
    "丸亀5R": [
     "16:41 beforeinfo 公式サイトがHTTP 403を返した",
     "16:41 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "大村12R": [
+    "20:38 beforeinfo 公式サイトがHTTP 403を返した",
+    "20:38 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2915,12 +2919,13 @@
    "大村4R": "16:41（締切16:52）",
    "蒲郡5R": "16:41（締切17:01）",
    "住之江11R": "16:41（締切17:05）",
-   "丸亀5R": "16:41（締切17:10）"
+   "丸亀5R": "16:41（締切17:10）",
+   "大村12R": "20:38（締切20:45）"
   },
-  "requests": 1231,
+  "requests": 1233,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
   "held": 34,
-  "refused_runs": 8
+  "refused_runs": 9
  }
 }
