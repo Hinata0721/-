@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/51804098828"
   }
  ],
- "last_success": "2026-12-26 12:43",
+ "last_success": "2026-12-26 12:50",
  "runs": [
-  {
-   "at": "2026-12-23 10:17",
-   "started": "2026-12-23 10:13:35",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/51216178012"
-  },
   {
    "at": "2026-12-23 10:25",
    "started": "2026-12-23 10:21:01",
@@ -3753,16 +3746,23 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/51891623789"
+  },
+  {
+   "at": "2026-12-26 12:50",
+   "started": "2026-12-26 12:46:24",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/51892329692"
   }
  ],
  "fetch_today": {
   "day": "2026-12-26",
-  "runs": 52,
-  "pages": 492,
-  "failed": 49,
+  "runs": 53,
+  "pages": 502,
+  "failed": 59,
   "ok_after_retry": 0,
-  "races_with_failure": 22,
-  "races_shown_as_fetchfail": 18,
+  "races_with_failure": 31,
+  "races_shown_as_fetchfail": 26,
   "races_fetchfail_at_deadline": 4,
   "fetchfail_at_deadline": [
    "三国4R",
@@ -3770,11 +3770,11 @@
    "宮島3R",
    "尼崎2R"
   ],
-  "requests": 465,
+  "requests": 469,
   "peak_per_min": 19,
   "max_requests_in_run": 46,
-  "refused_runs": 6,
-  "held": 27
+  "refused_runs": 7,
+  "held": 33
  },
  "last_failure": "2026-12-26 00:05"
 }
