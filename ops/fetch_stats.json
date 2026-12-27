@@ -2407,14 +2407,14 @@
   "refused_runs": 9
  },
  "2026-12-27": {
-  "runs": 92,
-  "pages": 1355,
-  "ok_first": 1288,
+  "runs": 93,
+  "pages": 1378,
+  "ok_first": 1311,
   "ok_after_retry": 0,
   "failed": 67,
   "by_kind": {
    "racelist": {
-    "pages": 175,
+    "pages": 179,
     "failed": 17,
     "retried_ok": 0
    },
@@ -2424,27 +2424,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 510,
+    "pages": 517,
     "failed": 49,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 194,
+    "pages": 197,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 153,
+    "pages": 156,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 153,
+    "pages": 156,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 153,
+    "pages": 156,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2668,7 +2668,7 @@
    "蒲郡6R": "17:05（締切17:27）",
    "丸亀6R": "17:05（締切17:32）"
   },
-  "requests": 1315,
+  "requests": 1338,
   "peak_per_min": 19,
   "max_requests_in_run": 48,
   "held": 40,
