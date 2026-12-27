@@ -2407,15 +2407,15 @@
   "refused_runs": 9
  },
  "2026-12-27": {
-  "runs": 91,
-  "pages": 1348,
+  "runs": 92,
+  "pages": 1355,
   "ok_first": 1288,
   "ok_after_retry": 0,
-  "failed": 60,
+  "failed": 67,
   "by_kind": {
    "racelist": {
-    "pages": 173,
-    "failed": 15,
+    "pages": 175,
+    "failed": 17,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2424,8 +2424,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 505,
-    "failed": 44,
+    "pages": 510,
+    "failed": 49,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2603,6 +2603,27 @@
    "大村4R": [
     "16:20 beforeinfo 公式サイトがHTTP 403を返した",
     "16:20 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "丸亀5R": [
+    "17:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "大村5R": [
+    "17:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "若松5R": [
+    "17:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡6R": [
+    "17:05 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀6R": [
+    "17:05 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "桐生6R": [
+    "17:05 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "住之江12R": [
+    "17:05 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2641,12 +2662,16 @@
    "蒲郡4R": "16:20（締切16:35）",
    "丸亀4R": "16:20（締切16:40）",
    "桐生4R": "16:20（締切16:45）",
-   "大村4R": "16:20（締切16:50）"
+   "大村4R": "16:20（締切16:50）",
+   "大村5R": "17:05（締切17:16）",
+   "若松5R": "17:05（締切17:22）",
+   "蒲郡6R": "17:05（締切17:27）",
+   "丸亀6R": "17:05（締切17:32）"
   },
-  "requests": 1311,
+  "requests": 1315,
   "peak_per_min": 19,
   "max_requests_in_run": 48,
-  "held": 37,
-  "refused_runs": 6
+  "held": 40,
+  "refused_runs": 7
  }
 }
