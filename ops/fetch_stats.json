@@ -2407,11 +2407,11 @@
   "refused_runs": 9
  },
  "2026-12-27": {
-  "runs": 30,
-  "pages": 64,
+  "runs": 31,
+  "pages": 68,
   "ok_first": 64,
   "ok_after_retry": 0,
-  "failed": 0,
+  "failed": 4,
   "by_kind": {
    "racelist": {
     "pages": 8,
@@ -2424,8 +2424,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 29,
-    "failed": 0,
+    "pages": 33,
+    "failed": 4,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2449,11 +2449,24 @@
     "retried_ok": 0
    }
   },
-  "failed_races": {},
-  "fetchfail_judged": {},
-  "requests": 64,
+  "failed_races": {
+   "徳山4R": [
+    "09:41 beforeinfo 公式サイトがHTTP 403を返した",
+    "09:41 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "三国4R": [
+    "09:41 beforeinfo 公式サイトがHTTP 403を返した",
+    "09:41 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ]
+  },
+  "fetchfail_judged": {
+   "徳山4R": "09:41（締切09:53）",
+   "三国4R": "09:41（締切10:05）"
+  },
+  "requests": 67,
   "peak_per_min": 7,
   "max_requests_in_run": 7,
-  "held": 0
+  "held": 1,
+  "refused_runs": 1
  }
 }
