@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T02:15:45.013Z",
+ "checked": "2026-12-27T02:24:04.049Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,79 +20,79 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 2.72MB > 目安 2.5MB"
+  "index.html: htmlMB 2.68MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 4322,
+   "elements": 4316,
    "heightPx": 2278,
-   "boxPx": 2173,
+   "boxPx": 2111,
    "drawn": true,
-   "heapMB": 7.41,
+   "heapMB": 7.32,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 4322,
-   "heightPx": 13469,
+   "elements": 4316,
+   "heightPx": 13305,
    "boxPx": 262,
-   "drawn": true,
-   "heapMB": 7.39,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 3179,
-   "heightPx": 3420,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 7.18,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 4322,
-   "heightPx": 10734,
-   "boxPx": 6086,
    "drawn": true,
    "heapMB": 7.31,
    "errs": []
   },
   {
+   "page": "index.html#races/skip",
+   "elements": 3194,
+   "heightPx": 3434,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 7.06,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 4316,
+   "heightPx": 10734,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 7.24,
+   "errs": []
+  },
+  {
    "page": "index.html#video",
-   "elements": 4322,
+   "elements": 4316,
    "heightPx": 3374,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.4,
+   "heapMB": 7.31,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 4322,
+   "elements": 4316,
    "heightPx": 1217,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.4,
+   "heapMB": 7.33,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 4322,
-   "heightPx": 12164,
-   "boxPx": 3748,
+   "elements": 4316,
+   "heightPx": 12245,
+   "boxPx": 3769,
    "drawn": true,
-   "heapMB": 7.39,
+   "heapMB": 7.33,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 4322,
+   "elements": 4316,
    "heightPx": 4066,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.38,
+   "heapMB": 7.36,
    "errs": []
   },
   {
