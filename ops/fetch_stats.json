@@ -2407,14 +2407,14 @@
   "refused_runs": 9
  },
  "2026-12-27": {
-  "runs": 75,
-  "pages": 1023,
-  "ok_first": 984,
+  "runs": 76,
+  "pages": 1071,
+  "ok_first": 1032,
   "ok_after_retry": 0,
   "failed": 39,
   "by_kind": {
    "racelist": {
-    "pages": 133,
+    "pages": 138,
     "failed": 9,
     "retried_ok": 0
    },
@@ -2424,27 +2424,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 390,
+    "pages": 401,
     "failed": 29,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 141,
+    "pages": 149,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 114,
+    "pages": 122,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 114,
+    "pages": 122,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 114,
+    "pages": 122,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2581,9 +2581,9 @@
    "戸田11R": "14:55（締切15:23）",
    "桐生1R": "14:55（締切15:25）"
   },
-  "requests": 999,
+  "requests": 1047,
   "peak_per_min": 19,
-  "max_requests_in_run": 43,
+  "max_requests_in_run": 48,
   "held": 24,
   "refused_runs": 4
  }
