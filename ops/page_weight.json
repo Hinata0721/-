@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T00:31:51.655Z",
+ "checked": "2026-12-27T00:37:38.368Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -25,52 +25,52 @@
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 4149,
+   "elements": 4171,
    "heightPx": 2278,
    "boxPx": 2153,
+   "drawn": true,
+   "heapMB": 7.28,
+   "errs": []
+  },
+  {
+   "page": "index.html#races",
+   "elements": 4171,
+   "heightPx": 14831,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 7.81,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 2851,
+   "heightPx": 3239,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 7.57,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 4171,
+   "heightPx": 10734,
+   "boxPx": 6086,
    "drawn": true,
    "heapMB": 7.24,
    "errs": []
   },
   {
-   "page": "index.html#races",
-   "elements": 4149,
-   "heightPx": 14831,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 7.79,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 2829,
-   "heightPx": 3239,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 7.56,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 4149,
-   "heightPx": 10734,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 7.27,
-   "errs": []
-  },
-  {
    "page": "index.html#video",
-   "elements": 4149,
+   "elements": 4171,
    "heightPx": 3374,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.79,
+   "heapMB": 7.26,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 4149,
+   "elements": 4171,
    "heightPx": 1217,
    "boxPx": 0,
    "drawn": true,
@@ -79,16 +79,16 @@
   },
   {
    "page": "index.html#history",
-   "elements": 4149,
-   "heightPx": 10381,
+   "elements": 4171,
+   "heightPx": 10528,
    "boxPx": 3107,
    "drawn": true,
-   "heapMB": 7.27,
+   "heapMB": 7.25,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 4149,
+   "elements": 4171,
    "heightPx": 4066,
    "boxPx": 0,
    "drawn": true,
