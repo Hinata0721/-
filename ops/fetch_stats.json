@@ -2362,14 +2362,14 @@
   "refused_runs": 10
  },
  "2026-12-28": {
-  "runs": 17,
-  "pages": 16,
-  "ok_first": 16,
+  "runs": 18,
+  "pages": 19,
+  "ok_first": 19,
   "ok_after_retry": 0,
   "failed": 0,
   "by_kind": {
    "racelist": {
-    "pages": 3,
+    "pages": 4,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2379,7 +2379,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 6,
+    "pages": 8,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2406,7 +2406,7 @@
   },
   "failed_races": {},
   "fetchfail_judged": {},
-  "requests": 16,
+  "requests": 19,
   "peak_per_min": 9,
   "max_requests_in_run": 9,
   "held": 0
