@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T02:24:04.049Z",
+ "checked": "2026-12-27T02:31:59.200Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,79 +20,79 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 2.68MB > 目安 2.5MB"
+  "index.html: htmlMB 2.62MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 4316,
-   "heightPx": 2278,
-   "boxPx": 2111,
+   "elements": 3552,
+   "heightPx": 1250,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.32,
+   "heapMB": 7.04,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 4316,
-   "heightPx": 13305,
-   "boxPx": 262,
+   "elements": 3552,
+   "heightPx": 12839,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.31,
+   "heapMB": 7.02,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 3194,
-   "heightPx": 3434,
-   "boxPx": 262,
+   "elements": 2451,
+   "heightPx": 3145,
+   "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.06,
+   "heapMB": 6.81,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 4316,
+   "elements": 3552,
    "heightPx": 10734,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 7.24,
+   "heapMB": 7.03,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 4316,
+   "elements": 3552,
    "heightPx": 3374,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.31,
+   "heapMB": 7.02,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 4316,
+   "elements": 3552,
    "heightPx": 1217,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.33,
+   "heapMB": 7.04,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 4316,
-   "heightPx": 12245,
-   "boxPx": 3769,
+   "elements": 3552,
+   "heightPx": 12437,
+   "boxPx": 3876,
    "drawn": true,
-   "heapMB": 7.33,
+   "heapMB": 7.03,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 4316,
+   "elements": 3552,
    "heightPx": 4066,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.36,
+   "heapMB": 7.04,
    "errs": []
   },
   {
