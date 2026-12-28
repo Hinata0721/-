@@ -2280,33 +2280,61 @@
   "refused_runs": 8
  },
  "2026-12-29": {
-  "runs": 15,
-  "pages": 7,
+  "runs": 16,
+  "pages": 17,
   "ok_first": 7,
   "ok_after_retry": 0,
-  "failed": 0,
+  "failed": 10,
   "by_kind": {
    "racelist": {
-    "pages": 2,
-    "failed": 0,
+    "pages": 4,
+    "failed": 2,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 2,
-    "failed": 0,
+    "pages": 4,
+    "failed": 2,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 3,
-    "failed": 0,
+    "pages": 9,
+    "failed": 6,
     "retried_ok": 0
    }
   },
-  "failed_races": {},
-  "fetchfail_judged": {},
-  "requests": 7,
+  "failed_races": {
+   "鳴門1R": [
+    "08:21 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:21 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "唐津1R": [
+    "08:21 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:21 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋1R": [
+    "08:21 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:21 racelist 公式サイトがHTTP 403を返した",
+    "08:21 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋（得点率）": [
+    "08:21 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国1R": [
+    "08:21 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "三国（得点率）": [
+    "08:21 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ]
+  },
+  "fetchfail_judged": {
+   "鳴門1R": "08:21（締切08:35）",
+   "唐津1R": "08:21（締切08:43）",
+   "芦屋1R": "08:21（締切08:51）"
+  },
+  "requests": 11,
   "peak_per_min": 3,
-  "max_requests_in_run": 3,
-  "held": 0
+  "max_requests_in_run": 4,
+  "held": 6,
+  "refused_runs": 1
  }
 }
