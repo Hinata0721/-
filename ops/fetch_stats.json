@@ -2362,15 +2362,15 @@
   "refused_runs": 10
  },
  "2026-12-28": {
-  "runs": 95,
-  "pages": 1320,
+  "runs": 96,
+  "pages": 1328,
   "ok_first": 1283,
   "ok_after_retry": 0,
-  "failed": 37,
+  "failed": 45,
   "by_kind": {
    "racelist": {
-    "pages": 166,
-    "failed": 11,
+    "pages": 169,
+    "failed": 14,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2379,8 +2379,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 509,
-    "failed": 26,
+    "pages": 514,
+    "failed": 31,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2489,20 +2489,30 @@
     "13:06 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "桐生6R": [
-    "17:22 beforeinfo 公式サイトがHTTP 403を返した"
+    "17:22 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:29 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "住之江12R": [
-    "17:22 beforeinfo 公式サイトがHTTP 403を返した"
+    "17:22 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:29 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "大村6R": [
-    "17:22 beforeinfo 公式サイトがHTTP 403を返した"
+    "17:22 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:29 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "若松6R": [
     "17:22 beforeinfo 公式サイトがHTTP 403を返した",
-    "17:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "17:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "17:29 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:29 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "蒲郡7R": [
-    "17:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "17:22 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "17:29 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "17:29 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "桐生7R": [
+    "17:29 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2524,15 +2534,16 @@
    "鳴門11R": "13:06（締切13:31）",
    "江戸川7R": "13:06（締切13:35）",
    "平和島7R": "13:06（締切13:35）",
-   "桐生6R": "17:22（締切17:37）",
-   "住之江12R": "17:22（締切17:40）",
-   "大村6R": "17:22（締切17:44）",
-   "若松6R": "17:22（締切17:51）"
+   "桐生6R": "17:29（締切17:37）",
+   "住之江12R": "17:29（締切17:40）",
+   "大村6R": "17:29（締切17:44）",
+   "若松6R": "17:29（締切17:51）",
+   "蒲郡7R": "17:29（締切17:57）"
   },
-  "requests": 1298,
+  "requests": 1302,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
-  "held": 22,
-  "refused_runs": 4
+  "held": 26,
+  "refused_runs": 5
  }
 }
