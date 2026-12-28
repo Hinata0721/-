@@ -2362,14 +2362,14 @@
   "refused_runs": 10
  },
  "2026-12-28": {
-  "runs": 112,
-  "pages": 1488,
-  "ok_first": 1424,
+  "runs": 113,
+  "pages": 1495,
+  "ok_first": 1431,
   "ok_after_retry": 0,
   "failed": 64,
   "by_kind": {
    "racelist": {
-    "pages": 189,
+    "pages": 190,
     "failed": 17,
     "retried_ok": 0
    },
@@ -2379,27 +2379,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 577,
+    "pages": 579,
     "failed": 47,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 215,
+    "pages": 216,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 164,
+    "pages": 165,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 164,
+    "pages": 165,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 164,
+    "pages": 165,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2584,7 +2584,7 @@
    "若松9R": "19:00（締切19:16）",
    "蒲郡10R": "19:00（締切19:24）"
   },
-  "requests": 1455,
+  "requests": 1462,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 33,
