@@ -2280,14 +2280,14 @@
   "refused_runs": 8
  },
  "2026-12-29": {
-  "runs": 20,
-  "pages": 60,
-  "ok_first": 50,
+  "runs": 21,
+  "pages": 64,
+  "ok_first": 54,
   "ok_after_retry": 0,
   "failed": 10,
   "by_kind": {
    "racelist": {
-    "pages": 10,
+    "pages": 11,
     "failed": 2,
     "retried_ok": 0
    },
@@ -2297,7 +2297,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 24,
+    "pages": 27,
     "failed": 6,
     "retried_ok": 0
    },
@@ -2351,7 +2351,7 @@
    "唐津1R": "08:21（締切08:43）",
    "芦屋1R": "08:21（締切08:51）"
   },
-  "requests": 54,
+  "requests": 58,
   "peak_per_min": 13,
   "max_requests_in_run": 13,
   "held": 6,
