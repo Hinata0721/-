@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/52321226809"
   }
  ],
- "last_success": "2026-12-29 15:58",
+ "last_success": "2026-12-29 16:07",
  "runs": [
-  {
-   "at": "2026-12-26 11:30",
-   "started": "2026-12-26 11:26:11",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/51883774418"
-  },
   {
    "at": "2026-12-26 11:37",
    "started": "2026-12-26 11:33:45",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/52468174456"
+  },
+  {
+   "at": "2026-12-29 16:07",
+   "started": "2026-12-29 16:01:33",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/52469166937"
   }
  ],
  "fetch_today": {
   "day": "2026-12-29",
-  "runs": 64,
-  "pages": 1119,
+  "runs": 65,
+  "pages": 1164,
   "failed": 74,
   "ok_after_retry": 0,
   "races_with_failure": 58,
@@ -3768,7 +3768,7 @@
    "平和島7R",
    "鳴門5R"
   ],
-  "requests": 1069,
+  "requests": 1114,
   "peak_per_min": 19,
   "max_requests_in_run": 61,
   "refused_runs": 6,
