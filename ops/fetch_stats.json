@@ -2280,9 +2280,9 @@
   "refused_runs": 8
  },
  "2026-12-29": {
-  "runs": 97,
-  "pages": 1537,
-  "ok_first": 1444,
+  "runs": 98,
+  "pages": 1541,
+  "ok_first": 1448,
   "ok_after_retry": 0,
   "failed": 93,
   "by_kind": {
@@ -2297,12 +2297,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 564,
+    "pages": 567,
     "failed": 62,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 211,
+    "pages": 212,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2611,7 +2611,7 @@
    "若松9R": "18:53（締切19:16）",
    "蒲郡10R": "18:53（締切19:23）"
   },
-  "requests": 1480,
+  "requests": 1484,
   "peak_per_min": 19,
   "max_requests_in_run": 61,
   "held": 57,
