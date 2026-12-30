@@ -1,8 +1,23 @@
 {
- "day": "2026-12-30",
- "fetched_epoch": 1798641711.671607,
- "fetched": "23:41",
+ "day": "2026-12-31",
+ "fetched_epoch": 1798643465.47135,
+ "fetched": "00:11",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "住之江": {
+   "page": "https://boatcast.jp/live/020642.html",
+   "title": "住之江プレミアムG1 第15回クイーンズクライマックス/G3QCシリーズ 最終日 1〜12R",
+   "start": "10:50",
+   "youtube_id": "o_1WxH-sf0U",
+   "page_ok": true
+  },
+  "大村": {
+   "page": "https://boatcast.jp/live/020845.html",
+   "title": "大村一般 MNボートレースin大村11 新春特選レース 初日 1〜12R",
+   "start": "17:00",
+   "youtube_id": "vawkRNlZzlI",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
