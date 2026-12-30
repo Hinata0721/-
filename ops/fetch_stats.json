@@ -2160,14 +2160,14 @@
   "refused_runs": 9
  },
  "2026-12-30": {
-  "runs": 51,
-  "pages": 580,
-  "ok_first": 562,
+  "runs": 52,
+  "pages": 602,
+  "ok_first": 584,
   "ok_after_retry": 0,
   "failed": 18,
   "by_kind": {
    "racelist": {
-    "pages": 80,
+    "pages": 83,
     "failed": 5,
     "retried_ok": 0
    },
@@ -2177,27 +2177,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 223,
+    "pages": 233,
     "failed": 12,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 75,
+    "pages": 78,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 63,
+    "pages": 65,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 63,
+    "pages": 65,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 63,
+    "pages": 65,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2266,7 +2266,7 @@
    "浜名湖5R": "12:11（締切12:36）",
    "平和島5R": "12:11（締切12:40）"
   },
-  "requests": 568,
+  "requests": 590,
   "peak_per_min": 19,
   "max_requests_in_run": 49,
   "held": 12,
