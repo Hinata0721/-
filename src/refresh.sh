@@ -61,4 +61,8 @@ if command -v node >/dev/null 2>&1; then
 else
   echo "WARN page_weight: node が無いので重さチェックを飛ばします"
 fi
+# シミュレーション入りの新モデル（sim56）の並行記録（2026-12-31〜 ユーザーの返事「まず記録」）。表示・購入・本番の判定には使わない。
+# サイトを作り終えた後に別に動かし、失敗しても100秒で時間切れになっても、予想とサイトの公開はそのまま進む。やめるとき：この3行を消す
+timeout -k 5 100 python3 src/scripts/sim56.py || echo "WARN sim56 failed (続行)"
+timeout -k 5 30 python3 src/scripts/sim56_tally.py || echo "WARN sim56_tally failed (続行)"
 echo "refresh done $(TZ=Asia/Tokyo date '+%F %T')"
