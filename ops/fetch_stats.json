@@ -2006,52 +2006,67 @@
   "refused_runs": 7
  },
  "2026-12-31": {
-  "runs": 15,
-  "pages": 11,
+  "runs": 16,
+  "pages": 21,
   "ok_first": 5,
   "ok_after_retry": 0,
-  "failed": 6,
+  "failed": 16,
   "by_kind": {
    "racelist": {
-    "pages": 3,
-    "failed": 1,
+    "pages": 5,
+    "failed": 3,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 3,
-    "failed": 1,
+    "pages": 5,
+    "failed": 3,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 5,
-    "failed": 4,
+    "pages": 11,
+    "failed": 10,
     "retried_ok": 0
    }
   },
   "failed_races": {
    "鳴門1R": [
     "08:13 beforeinfo 公式サイトがHTTP 403を返した",
-    "08:13 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "08:13 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "08:20 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:20 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "唐津1R": [
     "08:13 beforeinfo 公式サイトがHTTP 403を返した",
-    "08:13 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "08:13 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "08:20 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:20 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "徳山1R": [
-    "08:13 racelist 公式サイトがHTTP 403を返した"
+    "08:13 racelist 公式サイトがHTTP 403を返した",
+    "08:20 beforeinfo 公式サイトがHTTP 403を返した",
+    "08:20 racelist 公式サイトがHTTP 403を返した",
+    "08:20 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "徳山（得点率）": [
-    "08:13 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "08:13 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "08:20 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋（得点率）": [
+    "08:20 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "芦屋1R": [
+    "08:20 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
-   "鳴門1R": "08:13（締切08:35）",
-   "唐津1R": "08:13（締切08:41）"
+   "鳴門1R": "08:20（締切08:35）",
+   "唐津1R": "08:20（締切08:41）",
+   "徳山1R": "08:20（締切08:47）"
   },
-  "requests": 8,
+  "requests": 12,
   "peak_per_min": 3,
-  "max_requests_in_run": 3,
-  "held": 3,
-  "refused_runs": 1
+  "max_requests_in_run": 4,
+  "held": 9,
+  "refused_runs": 2
  }
 }
