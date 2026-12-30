@@ -2160,15 +2160,15 @@
   "refused_runs": 9
  },
  "2026-12-30": {
-  "runs": 84,
-  "pages": 1325,
+  "runs": 85,
+  "pages": 1331,
   "ok_first": 1283,
   "ok_after_retry": 0,
-  "failed": 42,
+  "failed": 48,
   "by_kind": {
    "racelist": {
-    "pages": 171,
-    "failed": 10,
+    "pages": 172,
+    "failed": 11,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2177,8 +2177,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 498,
-    "failed": 31,
+    "pages": 503,
+    "failed": 36,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2316,6 +2316,22 @@
    ],
    "多摩川9R": [
     "13:37 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "桐生4R": [
+    "16:45 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関5R": [
+    "16:45 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "住之江11R": [
+    "16:45 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀5R": [
+    "16:45 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "桐生5R": [
+    "16:45 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "16:45 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2345,12 +2361,16 @@
    "戸田8R": "13:37（締切13:55）",
    "浜名湖8R": "13:37（締切14:00）",
    "江戸川8R": "13:37（締切14:02）",
-   "平和島8R": "13:37（締切14:05）"
+   "平和島8R": "13:37（締切14:05）",
+   "下関5R": "16:45（締切17:01）",
+   "住之江11R": "16:45（締切17:06）",
+   "丸亀5R": "16:45（締切17:08）",
+   "桐生5R": "16:45（締切17:15）"
   },
-  "requests": 1297,
+  "requests": 1301,
   "peak_per_min": 19,
   "max_requests_in_run": 49,
-  "held": 28,
-  "refused_runs": 4
+  "held": 30,
+  "refused_runs": 5
  }
 }
