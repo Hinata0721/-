@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-31T11:56+09:00",
- "days": 0,
- "races": 0,
- "pending": 8,
+ "updated": "2026-12-31T12:06+09:00",
+ "days": 1,
+ "races": 4,
+ "pending": 9,
  "prod": {
   "races": 0,
   "hits": 0,
@@ -13,19 +13,19 @@
   "hit": null,
   "roi": null,
   "roi_flat": null,
-  "per_day": null
+  "per_day": 0.0
  },
  "30R": {
-  "races": 0,
-  "hits": 0,
-  "inv": 0.0,
-  "ret": 0.0,
-  "inv_flat": 0.0,
-  "ret_flat": 0.0,
-  "hit": null,
-  "roi": null,
-  "roi_flat": null,
-  "per_day": null
+  "races": 2,
+  "hits": 1,
+  "inv": 7200.0,
+  "ret": 2700.0,
+  "inv_flat": 2600.0,
+  "ret_flat": 1350.0,
+  "hit": 0.5,
+  "roi": 0.375,
+  "roi_flat": 0.5192307692307693,
+  "per_day": 2.0
  },
  "19R": {
   "races": 0,
@@ -37,7 +37,7 @@
   "hit": null,
   "roi": null,
   "roi_flat": null,
-  "per_day": null
+  "per_day": 0.0
  },
  "13R": {
   "races": 0,
@@ -49,8 +49,59 @@
   "hit": null,
   "roi": null,
   "roi_flat": null,
-  "per_day": null
+  "per_day": 0.0
  },
- "by_day": {},
+ "by_day": {
+  "2026-12-31": {
+   "prod": {
+    "races": 0,
+    "hits": 0,
+    "inv": 0.0,
+    "ret": 0.0,
+    "inv_flat": 0.0,
+    "ret_flat": 0.0,
+    "hit": null,
+    "roi": null,
+    "roi_flat": null,
+    "per_day": 0.0
+   },
+   "30R": {
+    "races": 2,
+    "hits": 1,
+    "inv": 7200.0,
+    "ret": 2700.0,
+    "inv_flat": 2600.0,
+    "ret_flat": 1350.0,
+    "hit": 0.5,
+    "roi": 0.375,
+    "roi_flat": 0.5192307692307693,
+    "per_day": 2.0
+   },
+   "19R": {
+    "races": 0,
+    "hits": 0,
+    "inv": 0.0,
+    "ret": 0.0,
+    "inv_flat": 0.0,
+    "ret_flat": 0.0,
+    "hit": null,
+    "roi": null,
+    "roi_flat": null,
+    "per_day": 0.0
+   },
+   "13R": {
+    "races": 0,
+    "hits": 0,
+    "inv": 0.0,
+    "ret": 0.0,
+    "inv_flat": 0.0,
+    "ret_flat": 0.0,
+    "hit": null,
+    "roi": null,
+    "roi_flat": null,
+    "per_day": 0.0
+   }
+  }
+ },
  "note": "どれも13点・1R 3,600円。sim56 が記録できたレースだけで、今の本番と3つの線を数える。お金は使わない記録"
 }
