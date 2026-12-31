@@ -2006,14 +2006,14 @@
   "refused_runs": 7
  },
  "2026-12-31": {
-  "runs": 121,
-  "pages": 1799,
-  "ok_first": 1680,
+  "runs": 122,
+  "pages": 1801,
+  "ok_first": 1682,
   "ok_after_retry": 0,
   "failed": 119,
   "by_kind": {
    "racelist": {
-    "pages": 239,
+    "pages": 240,
     "failed": 25,
     "retried_ok": 0
    },
@@ -2023,7 +2023,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 662,
+    "pages": 663,
     "failed": 90,
     "retried_ok": 0
    },
@@ -2416,7 +2416,7 @@
    "大村8R": "20:35（締切20:53）",
    "大村9R": "20:59（締切21:16）"
   },
-  "requests": 1732,
+  "requests": 1734,
   "peak_per_min": 20,
   "max_requests_in_run": 47,
   "held": 67,
