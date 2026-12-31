@@ -35,7 +35,7 @@ def record(S6, day, U, ok, D, B, K, at, t0, draws, limit, replay=False, recent=N
         k = (s["jcd"], s["rno"]); B0, bat, src = S6.base25(day, k)
         if B0 is None: continue
         X, H = M.probs(U[n:n + 1], D["jcd"][i:i + 1], D["rid"][i:i + 1], [D["day"] * 10000 + k[0] * 100 + k[1]], rt.get(D, i), draws); q, o, conf, stk, go = S6.judge(M, X[0], H[0], B0, thr); assert sum(stk) == 3600 and min(stk) >= 100 and np.isfinite(q).all()
-        out.append(dict(day=day, jcd=k[0], rno=k[1], at=s["at"], deadline=s.get("deadline"), rec=at, v=M.rc["version"], conf=round(conf, 5), go=go, combos=[S6.COMBO[c] for c in o], stake=stk, base=src, base_at=bat, recent=rt.through, draws=draws, q=[round(float(v), 5) for v in q]))
+        out.append(dict(day=day, jcd=k[0], rno=k[1], at=s["at"], deadline=s.get("deadline"), rec=at, v=M.rc["version"], conf=round(conf, 5), go=go, combos=[S6.COMBO[c] for c in o], stake=stk, stake2=S6.even(q, o, H[0]), base=src, base_at=bat, recent=rt.through, draws=draws, q=[round(float(v), 5) for v in q]))
     if not replay and out:
         os.makedirs(OUT, exist_ok=True)
         with open(f"{OUT}/{day}.jsonl", "a", encoding="utf-8") as f: f.writelines(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n" for x in out)

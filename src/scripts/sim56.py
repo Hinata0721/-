@@ -97,6 +97,16 @@ def base25(day, k):
     return None, None, None
 BASE = {}
 
+def alloc_even(p, h, s=1.5, k=1.3):
+    """もう1つの金額の配り方（同じ13点・3,600円・各100円以上）。割の良い目に寄せつつ、どの目が来ても戻りの差が大きくなりすぎないようにする。
+    戻り額の目安 = A − B/割の良さ。s, k は 2024-07〜2025-12 だけで決めた（平均の回収は同じで、大負けの日が減る）。記録だけに使う"""
+    p = np.maximum(np.asarray(p, float), 1e-12); h = np.maximum(np.asarray(h, float), 1e-7); e = (p / h) ** s; x = h * np.maximum(1 - (p * e).sum() / p.sum() / (k * e), 0)
+    if x.sum() <= 0: x = h
+    x = 36 * x / x.sum()
+    for _ in range(31): v = np.maximum(x - 1, 0); x = 1 + v * 23 / max(v.sum(), 1e-9)
+    u = np.floor(x + 1e-9); r = int(36 - u.sum()); u[np.argsort(-np.round(x - u, 9), kind="stable")[:r]] += 1
+    return [int(v) * 100 for v in u]
+
 def alloc(p, h, a, b):
     lw = a * np.log(np.maximum(p, 1e-12)) + b * (np.log(np.maximum(p, 1e-12)) - np.log(np.maximum(h, 1e-7))); w = np.exp(lw - lw.max()); x = 23 * w / w.sum(); u = np.floor(x); r = int(23 - u.sum()); u[np.argsort(-np.round(x - u, 9), kind="stable")[:r]] += 1
     return [int(v) for v in (u + 1) * 100]
@@ -194,6 +204,11 @@ def judge(M, X, H, B0, thr):
     w = M.rc["w"]; L = w[0] * np.log(np.clip(B0, 3e-6, 1)) + w[1] * X; L = L - L.max(); q = np.exp(L); q /= q.sum(); o = np.argsort(-q, kind="stable")[:13]; conf = float(q[o].sum())
     return q, o, conf, alloc(q[o], H[o], M.rc["a"], M.rc["b"]), {k: bool(conf >= v) for k, v in thr.items()}
 
+def even(q, o, H):
+    """記録だけのもう1つの配り方。失敗しても元の記録は残す"""
+    try: u = alloc_even(q[o], H[o]); return u if sum(u) == 3600 and min(u) >= 100 else None
+    except Exception as e: print("WARN sim56 even", type(e).__name__, str(e)[:100]); return None
+
 def run(now=None, day=None, state=None, model=None, replay=False):
     t0 = time.time(); now = now or dt.datetime.now(JST); day = day or str(now.date()); fn = f"{OUT}/{day}.jsonl"; done = set()
     if os.path.exists(fn) and not replay:
@@ -220,7 +235,7 @@ def run(now=None, day=None, state=None, model=None, replay=False):
         k = (s["jcd"], s["rno"]); r = dict(day=day, jcd=k[0], rno=k[1], at=s["at"], deadline=s.get("deadline"), rec=at); B0, bat, src = base25(day, k)
         if B0 is None: out.append(dict(r, skip="本番25R線の確率が無い")); continue
         key = [D["day"] * 10000 + k[0] * 100 + k[1]]; X, H = M.probs(U[n:n + 1], D["jcd"][i:i + 1], D["rid"][i:i + 1], key, DRAWS); q, o, conf, stk, go = judge(M, X[0], H[0], B0, thr); assert sum(stk) == 3600 and min(stk) >= 100 and np.isfinite(q).all()
-        out.append(dict(r, v=M.rc["version"], conf=round(conf, 5), go=go, combos=[COMBO[c] for c in o], stake=stk, base=src, base_at=bat, stale=stale, draws=DRAWS, q=[round(float(v), 5) for v in q]))
+        out.append(dict(r, v=M.rc["version"], conf=round(conf, 5), go=go, combos=[COMBO[c] for c in o], stake=stk, stake2=even(q, o, H[0]), base=src, base_at=bat, stale=stale, draws=DRAWS, q=[round(float(v), 5) for v in q]))
     if not replay:
         os.makedirs(OUT, exist_ok=True)
         with open(fn, "a", encoding="utf-8") as f: f.writelines(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n" for x in out)

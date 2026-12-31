@@ -9,6 +9,8 @@ def main():
     rg = np.random.default_rng(0)
     for _ in range(300):   # 金額：13点・合計3,600円・100円単位・最低100円
         p = np.sort(rg.dirichlet(np.ones(13) * .5))[::-1] * .8; s = S.alloc(p, rg.dirichlet(np.ones(13)) * .8, 3, 6); assert len(s) == 13 and sum(s) == 3600 and min(s) >= 100 and all(v % 100 == 0 for v in s)
+    for _ in range(300):   # もう1つの配り方も同じ約束
+        p = np.sort(rg.dirichlet(np.ones(13) * .5))[::-1] * .8; s = S.alloc_even(p, rg.dirichlet(np.ones(13)) * .8); assert len(s) == 13 and sum(s) == 3600 and min(s) >= 100 and all(v % 100 == 0 for v in s)
     U = np.zeros((2, 6, 398), np.float16); j = np.array([1, 24]); t = np.full((2, 6), 4444); a = S.NT.sim_lp(M.nets["t2"], U, j, t, [1, 2], 500); b = S.NT.sim_lp(M.nets["t2"], U, j, t, [1, 2], 500)
     assert (a == b).all() and np.allclose(np.exp(a).sum(1), 1, atol=1e-6)   # 同じレースは何回計算しても同じ・確率の合計1
     assert S.sub_of("カタメン1予") == "カタメン1予選" and S.sub_of("静波まつり選") == "静波まつり選抜" and S.sub_of("予選     進入固定") == "予選" and S.sub_of("一般特選") == "一般特選"
