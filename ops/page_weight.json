@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T00:52:51.896Z",
+ "checked": "2026-12-31T00:59:34.948Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,79 +20,79 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 3.24MB > 目安 2.5MB"
+  "index.html: htmlMB 3.23MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 3810,
-   "heightPx": 1231,
-   "boxPx": 0,
+   "elements": 4594,
+   "heightPx": 2259,
+   "boxPx": 2153,
    "drawn": true,
-   "heapMB": 7.6,
+   "heapMB": 7.71,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 3810,
-   "heightPx": 15726,
-   "boxPx": 0,
+   "elements": 4594,
+   "heightPx": 15807,
+   "boxPx": 262,
    "drawn": true,
-   "heapMB": 7.33,
+   "heapMB": 7.44,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 2377,
-   "heightPx": 3156,
-   "boxPx": 0,
+   "elements": 3168,
+   "heightPx": 3296,
+   "boxPx": 262,
    "drawn": true,
-   "heapMB": 8.06,
+   "heapMB": 8.17,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 3810,
+   "elements": 4594,
    "heightPx": 10715,
    "boxPx": 6086,
    "drawn": true,
-   "heapMB": 7.61,
+   "heapMB": 7.73,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 3810,
+   "elements": 4594,
    "heightPx": 3700,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.61,
+   "heapMB": 7.72,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 3810,
+   "elements": 4594,
    "heightPx": 1198,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.61,
+   "heapMB": 7.72,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 3810,
-   "heightPx": 12053,
-   "boxPx": 3611,
+   "elements": 4594,
+   "heightPx": 12402,
+   "boxPx": 3818,
    "drawn": true,
-   "heapMB": 7.61,
+   "heapMB": 7.73,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 3810,
+   "elements": 4594,
    "heightPx": 4047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 8,
+   "heapMB": 7.72,
    "errs": []
   },
   {
