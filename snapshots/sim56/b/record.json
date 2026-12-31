@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:50+09:00",
+ "updated": "2026-12-31T22:55+09:00",
  "days": 1,
  "races": 151,
  "pending": 0,
@@ -51,6 +51,42 @@
   "roi_flat": 0.6716346153846153,
   "per_day": 16.0
  },
+ "30R_2": {
+  "races": 0,
+  "hits": 0,
+  "inv": 0.0,
+  "ret": 0.0,
+  "inv_flat": 0.0,
+  "ret_flat": 0.0,
+  "hit": null,
+  "roi": null,
+  "roi_flat": null,
+  "per_day": 0.0
+ },
+ "19R_2": {
+  "races": 0,
+  "hits": 0,
+  "inv": 0.0,
+  "ret": 0.0,
+  "inv_flat": 0.0,
+  "ret_flat": 0.0,
+  "hit": null,
+  "roi": null,
+  "roi_flat": null,
+  "per_day": 0.0
+ },
+ "13R_2": {
+  "races": 0,
+  "hits": 0,
+  "inv": 0.0,
+  "ret": 0.0,
+  "inv_flat": 0.0,
+  "ret_flat": 0.0,
+  "hit": null,
+  "roi": null,
+  "roi_flat": null,
+  "per_day": 0.0
+ },
  "by_day": {
   "2026-12-31": {
    "prod": {
@@ -100,6 +136,42 @@
     "roi": 0.5118055555555555,
     "roi_flat": 0.6716346153846153,
     "per_day": 16.0
+   },
+   "30R_2": {
+    "races": 0,
+    "hits": 0,
+    "inv": 0.0,
+    "ret": 0.0,
+    "inv_flat": 0.0,
+    "ret_flat": 0.0,
+    "hit": null,
+    "roi": null,
+    "roi_flat": null,
+    "per_day": 0.0
+   },
+   "19R_2": {
+    "races": 0,
+    "hits": 0,
+    "inv": 0.0,
+    "ret": 0.0,
+    "inv_flat": 0.0,
+    "ret_flat": 0.0,
+    "hit": null,
+    "roi": null,
+    "roi_flat": null,
+    "per_day": 0.0
+   },
+   "13R_2": {
+    "races": 0,
+    "hits": 0,
+    "inv": 0.0,
+    "ret": 0.0,
+    "inv_flat": 0.0,
+    "ret_flat": 0.0,
+    "hit": null,
+    "roi": null,
+    "roi_flat": null,
+    "per_day": 0.0
    }
   }
  },
