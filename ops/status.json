@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/52776186358"
   }
  ],
- "last_success": "2026-12-31 19:36",
+ "last_success": "2026-12-31 19:43",
  "runs": [
-  {
-   "at": "2026-12-28 13:49",
-   "started": "2026-12-28 13:46:07",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/52226540588"
-  },
   {
    "at": "2026-12-28 13:55",
    "started": "2026-12-28 13:51:53",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/52948654348"
+  },
+  {
+   "at": "2026-12-31 19:43",
+   "started": "2026-12-31 19:39:47",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/52949682187"
   }
  ],
  "fetch_today": {
   "day": "2026-12-31",
-  "runs": 105,
-  "pages": 1692,
+  "runs": 106,
+  "pages": 1700,
   "failed": 113,
   "ok_after_retry": 0,
   "races_with_failure": 86,
@@ -3770,7 +3770,7 @@
    "平和島8R",
    "津4R"
   ],
-  "requests": 1626,
+  "requests": 1634,
   "peak_per_min": 20,
   "max_requests_in_run": 47,
   "refused_runs": 12,
