@@ -2006,14 +2006,14 @@
   "refused_runs": 7
  },
  "2026-12-31": {
-  "runs": 79,
-  "pages": 1405,
-  "ok_first": 1317,
+  "runs": 80,
+  "pages": 1409,
+  "ok_first": 1321,
   "ok_after_retry": 0,
   "failed": 88,
   "by_kind": {
    "racelist": {
-    "pages": 192,
+    "pages": 193,
     "failed": 20,
     "retried_ok": 0
    },
@@ -2023,7 +2023,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 506,
+    "pages": 509,
     "failed": 64,
     "retried_ok": 0
    },
@@ -2333,7 +2333,7 @@
    "住之江10R": "16:01（締切16:24）",
    "若松3R": "16:01（締切16:29）"
   },
-  "requests": 1348,
+  "requests": 1352,
   "peak_per_min": 20,
   "max_requests_in_run": 47,
   "held": 57,
