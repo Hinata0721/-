@@ -2006,14 +2006,14 @@
   "refused_runs": 7
  },
  "2026-12-31": {
-  "runs": 52,
-  "pages": 779,
-  "ok_first": 733,
+  "runs": 53,
+  "pages": 807,
+  "ok_first": 761,
   "ok_after_retry": 0,
   "failed": 46,
   "by_kind": {
    "racelist": {
-    "pages": 110,
+    "pages": 113,
     "failed": 10,
     "retried_ok": 0
    },
@@ -2023,27 +2023,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 285,
+    "pages": 294,
     "failed": 32,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 106,
+    "pages": 110,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 87,
+    "pages": 91,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 87,
+    "pages": 91,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 87,
+    "pages": 91,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2185,7 +2185,7 @@
    "多摩川5R": "11:52（締切12:19）",
    "浜名湖5R": "11:52（締切12:22）"
   },
-  "requests": 748,
+  "requests": 776,
   "peak_per_min": 20,
   "max_requests_in_run": 47,
   "held": 31,
