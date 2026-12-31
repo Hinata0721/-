@@ -2006,9 +2006,9 @@
   "refused_runs": 7
  },
  "2026-12-31": {
-  "runs": 115,
-  "pages": 1786,
-  "ok_first": 1669,
+  "runs": 116,
+  "pages": 1787,
+  "ok_first": 1670,
   "ok_after_retry": 0,
   "failed": 117,
   "by_kind": {
@@ -2023,7 +2023,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 654,
+    "pages": 655,
     "failed": 88,
     "retried_ok": 0
    },
@@ -2411,7 +2411,7 @@
    "若松12R": "20:35（締切20:45）",
    "大村8R": "20:35（締切20:53）"
   },
-  "requests": 1719,
+  "requests": 1720,
   "peak_per_min": 20,
   "max_requests_in_run": 47,
   "held": 67,
