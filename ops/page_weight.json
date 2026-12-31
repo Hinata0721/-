@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-31T03:16:12.383Z",
- "status": "warn",
+ "checked": "2026-12-31T03:23:08.481Z",
+ "status": "ok",
  "note": null,
  "limit": {
   "htmlMB": 5,
@@ -19,80 +19,78 @@
   "heapMB": 40
  },
  "fails": [],
- "warns": [
-  "index.html: htmlMB 2.55MB > 目安 2.5MB"
- ],
+ "warns": [],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 4308,
-   "heightPx": 2294,
+   "elements": 5073,
+   "heightPx": 3747,
    "boxPx": 2132,
+   "drawn": true,
+   "heapMB": 7.01,
+   "errs": []
+  },
+  {
+   "page": "index.html#races",
+   "elements": 5073,
+   "heightPx": 12273,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 7,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 4069,
+   "heightPx": 3370,
+   "boxPx": 262,
+   "drawn": true,
+   "heapMB": 6.98,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 5073,
+   "heightPx": 10715,
+   "boxPx": 6086,
+   "drawn": true,
+   "heapMB": 7.15,
+   "errs": []
+  },
+  {
+   "page": "index.html#video",
+   "elements": 5073,
+   "heightPx": 3700,
+   "boxPx": 0,
    "drawn": true,
    "heapMB": 7.16,
    "errs": []
   },
   {
-   "page": "index.html#races",
-   "elements": 4308,
-   "heightPx": 12544,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 7.15,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 3283,
-   "heightPx": 3464,
-   "boxPx": 262,
-   "drawn": true,
-   "heapMB": 6.99,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 4300,
-   "heightPx": 10715,
-   "boxPx": 6086,
-   "drawn": true,
-   "heapMB": 7.14,
-   "errs": []
-  },
-  {
-   "page": "index.html#video",
-   "elements": 4300,
-   "heightPx": 3700,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 7.15,
-   "errs": []
-  },
-  {
    "page": "index.html#settings",
-   "elements": 4300,
+   "elements": 5073,
    "heightPx": 1198,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.17,
+   "heapMB": 7.18,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 4300,
-   "heightPx": 12834,
-   "boxPx": 3790,
+   "elements": 5073,
+   "heightPx": 13001,
+   "boxPx": 3897,
    "drawn": true,
    "heapMB": 7.19,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 4300,
+   "elements": 5073,
    "heightPx": 4047,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.17,
+   "heapMB": 7.15,
    "errs": []
   },
   {
