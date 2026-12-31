@@ -2006,15 +2006,15 @@
   "refused_runs": 7
  },
  "2026-12-31": {
-  "runs": 97,
-  "pages": 1603,
+  "runs": 98,
+  "pages": 1608,
   "ok_first": 1510,
   "ok_after_retry": 0,
-  "failed": 93,
+  "failed": 98,
   "by_kind": {
    "racelist": {
-    "pages": 215,
-    "failed": 21,
+    "pages": 216,
+    "failed": 22,
     "retried_ok": 0
    },
    "pointrank": {
@@ -2023,8 +2023,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 582,
-    "failed": 68,
+    "pages": 586,
+    "failed": 72,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2291,6 +2291,19 @@
    ],
    "若松7R": [
     "17:43 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松8R": [
+    "18:42 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀9R": [
+    "18:42 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "大村4R": [
+    "18:42 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "桐生9R": [
+    "18:42 beforeinfo 公式サイトがHTTP 403を返した",
+    "18:42 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2350,12 +2363,15 @@
    "下関7R": "17:43（締切17:52）",
    "丸亀7R": "17:43（締切17:58）",
    "桐生7R": "17:43（締切18:03）",
-   "大村2R": "17:43（締切18:08）"
+   "大村2R": "17:43（締切18:08）",
+   "丸亀9R": "18:42（締切18:58）",
+   "大村4R": "18:42（締切19:03）",
+   "桐生9R": "18:42（締切19:11）"
   },
-  "requests": 1545,
+  "requests": 1549,
   "peak_per_min": 20,
   "max_requests_in_run": 47,
-  "held": 58,
-  "refused_runs": 9
+  "held": 59,
+  "refused_runs": 10
  }
 }
