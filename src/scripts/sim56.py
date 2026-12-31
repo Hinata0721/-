@@ -225,6 +225,9 @@ def run(now=None, day=None, state=None, model=None, replay=False):
         os.makedirs(OUT, exist_ok=True)
         with open(fn, "a", encoding="utf-8") as f: f.writelines(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n" for x in out)
     print(f"sim56 記録 {sum('conf' in x for x in out)}R・見送り {sum('skip' in x for x in out)}R・{time.time() - t0:.1f}秒・前日の成績の遅れ {stale}日", flush=True)
+    if not replay and ok and os.path.exists(f"{W}/b/recipe.json"):   # 年越し版も同じ入力で横に記録（失敗しても上の記録はもう書き終わっている）
+        try: import sim56b; sim56b.record(sys.modules[__name__], day, U, ok, D, B, K, at, t0, DRAWS // 2, LIMIT + 10)
+        except Exception as e: print("WARN sim56b", type(e).__name__, str(e)[:200], flush=True)
     return (out, U, ok, D) if replay else out
 
 if __name__ == "__main__":

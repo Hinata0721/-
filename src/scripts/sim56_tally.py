@@ -1,12 +1,13 @@
 """シミュレーション入りの新モデル（sim56）の横の記録と、今の本番を、同じレース・同じ期間で比べる（2026-12-31〜。表示・購入・本番の判定には使わない）。
 - sim56：snapshots/sim56/日付.jsonl の、各レースの締切前の最後の行。30R・19R・13R の3つの線
 - 本番：work/live_record.json の同じレース（state が bet、実際の金額）。live_record.json は読むだけで書き換えない
-出力：snapshots/sim56/record.json"""
+- 年越し版（sim56-2）は snapshots/sim56/b/ に同じ形で
+出力：snapshots/sim56/record.json, snapshots/sim56/b/record.json"""
 import datetime as dt, glob, json, os
 from live_rec_v3 import acc, add, fin
-ROOT = os.environ.get("YOSO_ROOT", os.getcwd()); D = f"{ROOT}/snapshots/sim56"
+ROOT = os.environ.get("YOSO_ROOT", os.getcwd())
 
-def main():
+def main(D):
     last = {}
     for fn in sorted(glob.glob(f"{D}/????-??-??.jsonl")):
         for l in open(fn, encoding="utf-8"):
@@ -26,7 +27,8 @@ def main():
     n = len(days); out = dict(updated=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"), days=n, races=len(last) - pend, pending=pend, **{k: fin(v, n) for k, v in A.items()}, by_day={d: {k: fin(v, 1) for k, v in b.items()} for d, b in by.items()},
                note="どれも13点・1R 3,600円。sim56 が記録できたレースだけで、今の本番と3つの線を数える。お金は使わない記録")
     os.makedirs(D, exist_ok=True); tmp = f"{D}/record.json.tmp"; json.dump(out, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float); os.replace(tmp, f"{D}/record.json")
-    print("sim56 まとめ", {k: (out[k]["races"], out[k]["hit"], out[k]["roi"]) for k in A}, "結果待ち", pend)
+    print("sim56 まとめ", D[-8:], {k: (out[k]["races"], out[k]["hit"], out[k]["roi"]) for k in A}, "結果待ち", pend)
 
 if __name__ == "__main__":
-    main()
+    main(f"{ROOT}/snapshots/sim56")
+    if os.path.isdir(f"{ROOT}/snapshots/sim56/b"): main(f"{ROOT}/snapshots/sim56/b")   # 年越し版
