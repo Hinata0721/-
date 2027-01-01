@@ -1,0 +1,134 @@
+{
+ "max": 500,
+ "par": 2,
+ "raw": true,
+ "cases": [
+  {
+   "id": "g0",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "body": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "日本語で、やさしい話し言葉で、3文までで答えてください。"
+     },
+     {
+      "role": "user",
+      "content": "ボートレースって、なんで1号艇が有利なん？"
+     }
+    ],
+    "max_completion_tokens": 600,
+    "temperature": 0.3,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   }
+  },
+  {
+   "id": "g1",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "body": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "日本語で、やさしい話し言葉で、3文までで答えてください。"
+     },
+     {
+      "role": "user",
+      "content": "ボートレースって、なんで1号艇が有利なん？"
+     }
+    ],
+    "max_completion_tokens": 1200,
+    "temperature": 0.3,
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    }
+   }
+  },
+  {
+   "id": "m0",
+   "model": "@cf/openai/gpt-oss-120b",
+   "body": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "日本語で、やさしい話し言葉で、3文までで答えてください。"
+     },
+     {
+      "role": "user",
+      "content": "ボートレースって、なんで1号艇が有利なん？"
+     }
+    ],
+    "max_completion_tokens": 1000,
+    "temperature": 0.3
+   }
+  },
+  {
+   "id": "m1",
+   "model": "@cf/zai-org/glm-4.7-flash",
+   "body": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "日本語で、やさしい話し言葉で、3文までで答えてください。"
+     },
+     {
+      "role": "user",
+      "content": "ボートレースって、なんで1号艇が有利なん？"
+     }
+    ],
+    "max_completion_tokens": 1000,
+    "temperature": 0.3
+   }
+  },
+  {
+   "id": "m2",
+   "model": "@cf/zai-org/glm-5.3-flash",
+   "body": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "日本語で、やさしい話し言葉で、3文までで答えてください。"
+     },
+     {
+      "role": "user",
+      "content": "ボートレースって、なんで1号艇が有利なん？"
+     }
+    ],
+    "max_completion_tokens": 1000,
+    "temperature": 0.3
+   }
+  },
+  {
+   "id": "m3",
+   "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+   "body": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "日本語で、やさしい話し言葉で、3文までで答えてください。"
+     },
+     {
+      "role": "user",
+      "content": "ボートレースって、なんで1号艇が有利なん？"
+     }
+    ],
+    "max_completion_tokens": 1000,
+    "temperature": 0.3
+   }
+  },
+  {
+   "id": "paid",
+   "model": "@cf/zai-org/glm-5.2",
+   "body": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "hi"
+     }
+    ],
+    "max_completion_tokens": 4
+   }
+  }
+ ]
+}
