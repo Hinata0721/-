@@ -11,6 +11,14 @@ export async function videoPart(req, env, path) {
     if (!v) {
       const r = await env.ASSETS.fetch(new Request(new URL(path, req.url)));
       if (r.status !== 200 || !/^video\//.test(r.headers.get("content-type") || "")) return null;
+      // 頭の少しだけ（動画があるかの確かめや、再生の最初の問い合わせ）なら、全部は読まずにそこで止める。何人も同時に開いた時の重さを減らす
+      const total = Number(r.headers.get("content-length")), a0 = Number(m[1]), end = m[1] && m[2] ? Number(m[2]) : Infinity;
+      if (total > 0 && a0 <= end && end < 65536 && end < total) {
+        const out = new Uint8Array(end + 1), rd = r.body.getReader(); let got = 0;
+        while (got <= end) { const { done, value } = await rd.read(); if (done) return null; const c = value.subarray(0, end + 1 - got); out.set(c, got); got += c.byteLength; }
+        rd.cancel().catch(() => {});
+        return new Response(out.subarray(a0), { status: 206, headers: { "content-type": r.headers.get("content-type"), "accept-ranges": "bytes", "content-range": `bytes ${a0}-${end}/${total}`, "content-length": String(end + 1 - a0) } });
+      }
       v = { type: r.headers.get("content-type"), b: new Uint8Array(await r.arrayBuffer()) };
       keep.set(path, v); while (keep.size > 2) keep.delete(keep.keys().next().value);
     }

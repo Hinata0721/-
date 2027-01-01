@@ -31,3 +31,9 @@ test("それ以外は今までどおり", async () => {
   assert.equal((await go("/videos/none.mp4", "bytes=0-1")).status, 404); mode = "throw"; assert.equal((await go("/videos/b.mp4", "bytes=0-1")).status, 200); mode = "ok";
 });
 test("鍵の無い人には返さない", async () => { const r = await go("/videos/a.mp4", "bytes=0-1", null); assert.equal(r.status, 401); assert.ok((await r.arrayBuffer()).byteLength < 200); });
+test("頭の少しだけなら、全部を読まずに返す", async () => {
+  const big = new Uint8Array(3e6).map((_, i) => i % 249); let read = 0; const keepFetch = env.ASSETS.fetch;
+  env.ASSETS.fetch = async () => { let o = 0; return new Response(new ReadableStream({ pull(c) { if (o >= big.length) return c.close(); c.enqueue(big.slice(o, o += 65536)); read += 65536; } }, { highWaterMark: 0 }), { headers: { "content-type": "video/mp4", "content-length": String(big.length) } }); };
+  for (const [q, a, z] of [["bytes=0-1", 0, 1], ["bytes=10-4999", 10, 4999], ["bytes=0-65535", 0, 65535]]) { const r = await go("/videos/big.mp4", q); assert.equal(r.status, 206); assert.equal(r.headers.get("content-range"), `bytes ${a}-${z}/${big.length}`); assert.deepEqual(new Uint8Array(await r.arrayBuffer()), big.slice(a, z + 1)); }
+  assert.ok(read <= 65536 * 6, String(read)); const r = await go("/videos/big.mp4", "bytes=100000-199999"); assert.deepEqual(new Uint8Array(await r.arrayBuffer()), big.slice(100000, 200000)); env.ASSETS.fetch = keepFetch;
+});
