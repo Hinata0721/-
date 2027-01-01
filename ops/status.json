@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/52986671034"
   }
  ],
- "last_success": "2027-01-01 23:55",
+ "last_success": "2027-01-02 00:04",
  "runs": [
-  {
-   "at": "2026-12-29 19:43",
-   "started": "2026-12-29 19:40:25",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/52503031870"
-  },
   {
    "at": "2026-12-29 19:49",
    "started": "2026-12-29 19:46:07",
@@ -3753,34 +3746,30 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/53154693044"
+  },
+  {
+   "at": "2027-01-02 00:04",
+   "started": "2027-01-01 23:58:56",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/53155305553"
   }
  ],
  "fetch_today": {
-  "day": "2027-01-01",
-  "runs": 150,
-  "pages": 1382,
-  "failed": 105,
+  "day": "2027-01-02",
+  "runs": 1,
+  "pages": 0,
+  "failed": 0,
   "ok_after_retry": 0,
-  "races_with_failure": 73,
-  "races_shown_as_fetchfail": 58,
-  "races_fetchfail_at_deadline": 10,
-  "fetchfail_at_deadline": [
-   "三国10R",
-   "丸亀10R",
-   "丸亀4R",
-   "児島6R",
-   "宮島9R",
-   "常滑9R",
-   "徳山7R",
-   "津11R",
-   "津7R",
-   "蒲郡6R"
-  ],
-  "requests": 1329,
-  "peak_per_min": 19,
-  "max_requests_in_run": 33,
-  "refused_runs": 14,
-  "held": 53
+  "races_with_failure": 0,
+  "races_shown_as_fetchfail": 0,
+  "races_fetchfail_at_deadline": 0,
+  "fetchfail_at_deadline": [],
+  "requests": 0,
+  "peak_per_min": 0,
+  "max_requests_in_run": 0,
+  "refused_runs": 0,
+  "held": 0
  },
  "last_failure": "2027-01-01 00:03"
 }
