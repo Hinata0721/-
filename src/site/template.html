@@ -355,7 +355,7 @@ main.wrap{padding-top:0}
 .tsl li b{min-width:7em}
 .gh2{font-size:13px;color:var(--sub);margin:10px 2px 0}
 #v-today .actions{margin:10px 0 18px}
-.paybar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;padding:9px max(16px,calc((100% - 620px) / 2)) calc(9px + env(safe-area-inset-bottom))}
+.paybar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;padding:9px max(16px,calc((100% - 620px) / 2)) calc(9px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
 .paybar[hidden]{display:none}.paybar.kbd{display:none}#vpprobe{position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none}
 .paybar:before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230b72c4'/></svg>") center/100% 100% no-repeat;transform:scaleY(-1)}
 .paybar span{display:block;font-size:12px;font-weight:700;opacity:.92}.paybar b{font:900 18px/1.25 "Noto Sans JP",sans-serif;white-space:nowrap}
@@ -474,7 +474,7 @@ footer p{margin:0 0 4px}
 .sheet .grip{position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line3)}
 .sheet .shh div{flex:1;min-width:0}.sheet .shh small{display:block;font-size:12px;font-weight:700;color:var(--sub)}.sheet .shh h3{margin:0;font:900 20px/1.3 "Noto Sans JP",sans-serif;color:var(--ink)}
 .sheet .shx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--line);color:var(--ink2);font-size:22px;line-height:44px;cursor:pointer}
-.sheet .shb{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 10px calc(16px + env(safe-area-inset-bottom))}
+.sheet .shb{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 10px calc(16px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
 .sheet .shb .tc{margin-bottom:8px}
 html:has(body.sheet-open),body.sheet-open{overflow:hidden}
 body.sheet-open .paybar{display:none}
@@ -537,13 +537,13 @@ h2.sec{border-left:0;padding-left:0}
 .paybar{position:relative;left:auto;right:auto;bottom:auto;background:var(--pay);color:var(--payink);padding:9px max(16px,calc((100% - 620px) / 2))}
 .paybar:before{display:none}
 .paybar .hit b{color:var(--payhi)}.paybar .hit small{color:var(--paylo)}
-.bnav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);border-top:1px solid var(--navline);padding:4px max(6px,calc((100% - 620px) / 2)) calc(4px + env(safe-area-inset-bottom))}
+.bnav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);border-top:1px solid var(--navline);padding:4px max(6px,calc((100% - 620px) / 2)) calc(4px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
 .bnav a,.bnav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;color:var(--navink);font:700 12px/1.2 "Noto Sans JP",sans-serif;-webkit-tap-highlight-color:transparent}
 .bnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .bnav [aria-current]{color:var(--navon)}
 .bnav a:focus-visible,.bnav button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:10px}
-body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-body.has-pay{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(64px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
+body.has-pay{padding-bottom:calc(132px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
 footer{padding-bottom:24px}
 /* 上の帯：名前と、右に今日の成績。下にページの中の切り替え */
 .appbar{padding:10px 0 0}.appbar .wrap{padding-bottom:10px}
@@ -658,7 +658,7 @@ body:has(#mye[open]){overflow:hidden}
 .myc{display:flex;align-items:center;gap:10px;min-height:48px;padding-left:12px;cursor:pointer}.myc input{position:absolute;opacity:0;width:24px;height:24px}.myc i{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--sub);background:#fff;display:grid;place-items:center}.myc :checked+i{background:var(--blue);border-color:var(--blue)}.myc :checked+i:after{content:"✓";color:#fff;font:900 15px/1 sans-serif}.myc :focus-visible+i{outline:3px solid var(--ink);outline-offset:2px}.myt .off .cmb{opacity:.35}
 .myt li>button{width:44px;height:44px;border:0;background:none;color:var(--blue);font:700 24px/1 sans-serif;cursor:pointer}.myt [type=number],#mye-f{width:100%;min-height:40px;border:1px solid var(--line3);border-radius:6px;background:#fff;color:var(--ink);font:700 18px var(--fn);text-align:right;padding:0 8px}#mye-f{width:140px}
 #mye .qa{margin:0 12px 8px}.mya{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.mya span{display:block;font-size:13px}.mya select{min-height:44px;width:64px;font-size:18px;font-weight:700}.mya .btn{margin:0;min-height:44px}.mya p{width:100%;margin:0;color:var(--red)}
-.myb{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line2)}.myb p{grid-column:1/3;display:flex;gap:8px;align-items:baseline;margin:0;font-size:14px}.myb p b{font:900 20px var(--fn);margin-right:8px}.myb .btn{margin:0;min-height:50px;justify-content:center}
+.myb{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom),var(--hb,0px)));background:var(--card);border-top:1px solid var(--line2)}.myb p{grid-column:1/3;display:flex;gap:8px;align-items:baseline;margin:0;font-size:14px}.myb p b{font:900 20px var(--fn);margin-right:8px}.myb .btn{margin:0;min-height:50px;justify-content:center}
 #bk-my,#bk-site{max-width:620px;margin:0 auto}
 @media(min-width:1000px){#mye{margin:auto;border-radius:18px}#mytoast{bottom:calc(100% + 12px)}#bk-my,#bk-site{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#bk-my>*,#bk-site>*{grid-column:1}.my0{grid-column:1/3!important}.bkd{grid-column:2!important;grid-row:1/9;margin-top:0}#bk-my:has(.my0) .bkd{grid-row:2/9}}
 .calg button{display:grid!important;grid-template-rows:14px 20px 15px;align-content:start;justify-items:center;padding:3px 0 2px!important;min-height:58px!important;height:auto!important;aspect-ratio:auto!important}.calg button em{position:static!important;justify-self:start;margin-left:5px;line-height:14px}.calg button b{line-height:20px;margin:0}.calg button span{line-height:15px}.calg i.n,.calg i.e{min-height:58px}.calg button.n{align-content:start}
@@ -776,7 +776,7 @@ body[data-v=today] main.wrap{padding-left:0;padding-right:0;max-width:none}#v-to
 .nd{margin:0;text-align:center;font-size:30px}.nd2{margin:-12px 0 0;text-align:center;font:700 13.5px/1.6 "Zen Kaku Gothic New";-webkit-text-stroke:0}
 .tkp .od{display:flex;justify-content:space-between;font-size:17px;border-top:1px dashed #23232b;padding-top:8px;line-height:1.5}.tkp .od span+span{text-align:right}.tkp .od b{font-weight:400;font-size:20px}.tkp .pay{top:424px;border-top:2px solid #23232b;padding-top:10px;min-height:20px}.tkp .pay small{display:block;font:900 15px/1 "Zen Kaku Gothic New";-webkit-text-stroke:0}.tkp .pay h2{font:400 52px/1 DotGothic16,"Noto Sans JP";-webkit-text-stroke:1.5px;margin:5px 0 0;letter-spacing:-.05em;white-space:nowrap}.tkp .pay h2 i{font-style:normal;font-size:26px;margin-left:6px}
 .tkp .sm{top:507px;font-size:15px;line-height:1.5;border-top:1px dashed #23232b;padding-top:5px}.tkp .sm div{display:flex;justify-content:space-between;white-space:nowrap}.tkp .ft{left:0;right:0;bottom:0;height:52px;font:900 15px/1.35 "Zen Kaku Gothic New";-webkit-text-stroke:0;display:flex;align-items:center;justify-content:center}.tkp .si{background:#3b22d8;color:#fff}.tkp .me{background:#d8ff3e;color:#1d1650}.tkp .re{background:#23232b;color:#fff}.stamp{position:absolute;right:16px;top:392px;width:112px;height:112px;opacity:0;pointer-events:none;z-index:3}.stamp text{font-family:"Zen Kaku Gothic New"}
-.cf{position:fixed;left:0;top:0;z-index:5;pointer-events:none}.cf i{position:absolute;left:0;top:0;width:30px;height:11px;opacity:0}.tkb{position:absolute;left:28px;right:28px;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:6}.tkb :is(a,button){display:grid;place-items:center;min-height:54px;border:0;background:#fff;color:#1d1650;font:900 16px "Zen Kaku Gothic New";text-decoration:none;transform:skewX(-8deg);cursor:pointer}.tkb .ok{background:#d8ff3e}body:has(#tkd[open]){overflow:hidden}
+.cf{position:fixed;left:0;top:0;z-index:5;pointer-events:none}.cf i{position:absolute;left:0;top:0;width:30px;height:11px;opacity:0}.tkb{position:absolute;left:28px;right:28px;bottom:calc(18px + max(env(safe-area-inset-bottom),var(--hb,0px)));display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:6}.tkb :is(a,button){display:grid;place-items:center;min-height:54px;border:0;background:#fff;color:#1d1650;font:900 16px "Zen Kaku Gothic New";text-decoration:none;transform:skewX(-8deg);cursor:pointer}.tkb .ok{background:#d8ff3e}body:has(#tkd[open]){overflow:hidden}
 tr[data-tk]{cursor:pointer}.hp.tkgo{display:block;border:0;background:none;padding:0 18px 0 0;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;width:100%}.hp.tkgo:after{content:"";position:absolute;right:3px;top:14px;width:9px;height:9px;border:solid #3b22d8;border-width:3px 3px 0 0;transform:rotate(45deg)}
 .hg table.list td{padding:8px 4px 3px}.hg table.list tr.hw>td{padding:0 4px 9px}.list tr.hw p.rw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 62px)}.list tr.hon+tr p.rw,.list tr.hw.hon p.rw{white-space:normal}.hg tr[data-tk]:active{background:#eeeaff}
 @media(max-width:374px){.bug h3{font-size:29px!important}.bug h3 em{font-size:42px!important}.tks .tl{grid-template-columns:24px 110px 1fr 1fr}#v-today .tks .tl .cmb .b{width:31px}#v-today .tks .tc .t{grid-template-columns:minmax(0,1fr) 82px}#v-today .tks .pc,#v-today .tks .o2{font-size:19px}#v-today .tks .s{padding-right:10px}#dock .pbb{min-width:112px}.wl2 small{font-size:12px}}
@@ -856,13 +856,13 @@ body.gp .paybar .hit b{color:#f8e3a0}
 #welcome .wl-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 8px 16px;min-height:60px}
 #welcome .wl-bar b{font:900 15px "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.02em}
 #welcome .wl-skip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffffaa;background:#00285a55;color:#fff;font:900 15px "Noto Sans JP",sans-serif;cursor:pointer}
-#welcome .wl-vid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 max(10px,env(safe-area-inset-bottom))}
+#welcome .wl-vid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 max(10px,max(env(safe-area-inset-bottom),var(--hb,0px)))}
 #welcome video{width:100%;max-width:480px;height:calc(100vh - 140px);height:calc(100dvh - 140px);object-fit:contain;background:#06325a;border-radius:0}
 #welcome .wl-after{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 16px 0}
 #welcome .wl-after button{min-height:52px;padding:0 20px;border-radius:999px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
 #welcome .wl-after .again{background:#00285a55;color:#fff;border:2px solid #ffffffaa}
 #welcome .wl-after .next{background:#fff;color:#0b5c9e;border:0}
-#welcome .wl-step{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 20px max(24px,env(safe-area-inset-bottom))}
+#welcome .wl-step{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 20px max(24px,max(env(safe-area-inset-bottom),var(--hb,0px)))}
 #welcome .wl-in{width:100%;max-width:440px}
 #welcome .wl-k{font:900 13px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.3em;color:#ffe08a}
 #welcome .wl-t{font:900 38px/1.15 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:12px 0 8px}
@@ -896,7 +896,7 @@ body.gp .paybar .hit b{color:#f8e3a0}
 #gpeve .ev-note{font-size:12.5px;color:#b9c8e2}
 #gpeve .ev-later{margin-top:18px;background:transparent;border:0;color:#cfdcf2;font:700 14px "Noto Sans JP",sans-serif;text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
 #gpeve .ev-x{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid #ffffff66;background:#0009;color:#fff;font-size:22px;line-height:1;cursor:pointer}
-#gpeve .ev-end{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:10px;justify-content:center}
+#gpeve .ev-end{position:absolute;left:0;right:0;bottom:max(24px,max(env(safe-area-inset-bottom),var(--hb,0px)));z-index:2;display:flex;gap:10px;justify-content:center}
 #gpeve .ev-end button{min-height:52px;padding:0 20px;border-radius:999px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
 #gpeve .ev-end .again{background:#0009;color:#fff;border:2px solid #ffffff88}
 #gpeve .ev-end .go{background:linear-gradient(120deg,#c99a3c,#f3d77f);color:#132a44;border:0}
@@ -947,7 +947,7 @@ body.qc .rh h3[data-qc]:after,body.qc .race>header h3[data-qc]:after,body.qc .ve
 #qceve .ev-note{font-size:12.5px}
 #qceve .ev-later{margin-top:18px;background:transparent;border:0;font:700 14px "Noto Sans JP",sans-serif;text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
 #qceve .ev-x{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2;width:48px;height:48px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
-#qceve .ev-end{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:10px;justify-content:center}
+#qceve .ev-end{position:absolute;left:0;right:0;bottom:max(24px,max(env(safe-area-inset-bottom),var(--hb,0px)));z-index:2;display:flex;gap:10px;justify-content:center}
 #qceve .ev-end button{min-height:52px;padding:0 20px;border-radius:999px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
 #qceve [hidden]{display:none!important}
 
@@ -994,6 +994,9 @@ body.qc .paybar .hit b{color:#fbd9cc}
 #qceve .ev-x{border:2px solid #ffffff66;background:#0009;color:#fff}
 #qceve .ev-end .again{background:#0009;color:#fff;border:2px solid #ffffff88}
 #qceve .ev-end .go{background:linear-gradient(120deg,#e0a796,#fbe3d9);color:#4a0c2a;border:0}
+/* 下の並び：6つとも同じ幅。本物のiPhoneは字が太く広く出るので余裕を見て、左右にも余白を残す（2027-01-02） */
+@media(max-width:999px){#dock .bnav.bnav:has(#ai-open:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr));padding-left:max(8px,calc((100% - 620px) / 2));padding-right:max(8px,calc((100% - 620px) / 2))}#dock .bnav.bnav :is(a,button){min-width:0;min-height:52px;border-radius:6px;touch-action:manipulation}#dock .bnav.bnav :is(a,button):active,#dock .bnav.bnav [aria-current]{background:#ffffff1c}#dock .bnav.bnav:has(#ai-open) span{font-size:clamp(12px,3.2vw,14.5px);letter-spacing:-.02em}}
+@media(max-width:374px){#dock .bnav.bnav:has(#ai-open){padding-left:3px!important;padding-right:3px!important}#dock .bnav.bnav:has(#ai-open) span{letter-spacing:-.05em}.nxt a{gap:7px}.nxt a :is(span,small,i){white-space:nowrap}.nxt a span{font-size:15px}.nxt small{font-size:12.5px}.nxt .tcd{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1434,13 +1437,19 @@ let TSEL = null; try { TSEL = sessionStorage.getItem('tsel'); } catch (e) {}
 const justClosed = r => r.state === 'bet' && L.day === todayStr() && TSEL === `r-${r.jcd}-${r.rno}` && jstNow() >= at(r.deadline) && jstNow() - at(r.deadline) < 15 * 60000;
 function pickBet(){ const cs = [...document.querySelectorAll('#v-today .race.rc')]; if (!cs.length) return;
   const id = TSEL && cs.some(c => c.id === TSEL) ? TSEL : cs[0].id; cs.forEach(c => c.classList.toggle('cur', c.id === id)); miniBar(); TSEL = id; try { sessionStorage.setItem('tsel', id); } catch (e) {} }
+function nobW(){ return innerWidth >= 1000 ? innerWidth - 196 : innerWidth; }
+/* ホーム画面から開いた iPhone は、画面のいちばん下（ホームへ戻る線と丸い角の所）まで並びが来て押しにくい。
+   そこだけ空ける（2027-01-02）。safe-area が 0 のまま、上の時計の分しか空いていない時だけ働く */
+function homeBar(){ const s = Math.max(screen.width, screen.height), on = navigator.standalone === true && innerHeight > innerWidth && innerWidth < 500 && s >= 812 && s - innerHeight < 72;
+  document.documentElement.style.setProperty('--hb', on ? '22px' : '0px'); }
+homeBar(); addEventListener('resize', homeBar);
 function renderToday(){
   const el = document.getElementById('v-today'), {races, open} = openRaces();
   const bets = races.filter(r => r.state === 'bet' && (!isClosed(r) || justClosed(r))).sort((a, b) => a.deadline.localeCompare(b.deadline));
   const wait = races.filter(r => (r.state === 'waiting' || r.skip_kind === 'noex' || r.skip_kind === 'fetchfail') && !isClosed(r)).sort((a, b) => a.deadline.localeCompare(b.deadline));
   let h = `<h2 class="vh">今日のおすすめ</h2><p class="age" role="status"></p>`;
   h += bets.length ? bets.map((r, i) => betHTML(r, bets[(i + 1) % bets.length], bets.length)).join('')
-    : `<div class="rhc feed nol nob" style="height:250px"><div class="fw"><div class="sea0"><svg viewBox="0 0 390 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${seaHTML(390, 250, 50)}${boatHTML(0, 306, 118, 17, .8, 260)}</svg></div></div><div class="bug"><h3>${wait.length ? '次の判定まち' : '今日はおしまい'}</h3></div>${wait.length ? `<div class="clk"><i class="tcd" data-dl="${esc(wait[0].deadline)}"></i><span>${esc(wait[0].venue)}${esc(wait[0].rno)}R</span></div>` : ''}<div class="msg"><h4>いまのおすすめはありません</h4><p>${open.length ? (wait.length ? `判定待ちが${wait.length}R。条件を満たしたら、締切の前にここに出ます。` : '開催中のレースは、すべて見送りか締切済みです。') : '今日のレースはすべて締切済みです。'}</p></div></div>
+    : `<div class="rhc feed nol nob" style="height:306px"><div class="fw"><div class="sea0"><svg viewBox="0 0 ${nobW()} 306" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${seaHTML(nobW(), 306, Math.round(nobW() / 7))}${boatHTML(0, nobW() > 700 ? nobW() * .62 : nobW() - 96, 141, 17, 1, 260)}</svg></div></div><div class="bug"><h3>${wait.length ? '次の判定まち' : '今日はおしまい'}</h3></div>${wait.length ? `<div class="clk"><i class="tcd" data-dl="${esc(wait[0].deadline)}"></i><span>${esc(wait[0].venue)}${esc(wait[0].rno)}R</span></div>` : ''}<div class="msg"><h4>いまのおすすめはありません</h4><p>${open.length ? (wait.length ? `判定待ちが${wait.length}R。条件を満たしたら、締切の前にここに出ます。` : '開催中のレースは、すべて見送りか締切済みです。') : '今日のレースはすべて締切済みです。'}</p></div></div>
       ${wait.length ? `<div class="nxt"><ul>${wait.slice(0, 5).map(r => `<li><a href="#races"><span>${esc(r.venue)} ${esc(r.rno)}R</span><small>締切 ${esc(r.deadline)}</small><i class="tcd" data-dl="${esc(r.deadline)}"></i></a></li>`).join('')}</ul></div>` : ''}
       <div class="actions">${wait.length ? '<a class="btn solid" href="#races">判定待ちを全部見る</a>' : ''}<a class="btn" href="#record/site">${tdL()}の結果を見る</a></div>`;
   h += tanshoHTML(races);
