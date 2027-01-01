@@ -68,12 +68,15 @@ export function audit(ans, mat, pk, asked) {
     for (const m of line.matchAll(/(\d+)\s*(?:レース|R|回|本)(?:中|のうち)[^\d]{0,8}(\d+)/g)) { const a = +m[1], b = +m[2]; if (!LN.some((l) => { const i = l.indexOf(a); return i >= 0 && l.some((v, j) => j !== i && v === b); })) bad.add(m[0]); }
   }
   // 「的中2レース」「外れ1レース」の数は、材料の同じ言い方と合っているか。場の名前が1つだけ出る文なら、その場の行と合わせる
-  const RN = Object.keys(pk || {}).sort((a, b) => b.length - a.length), PAIR = (s) => [...RN.reduce((t, k) => t.split(k).join("そのレース"), s).matchAll(/(的中|外れ)(?:した|たの|が|は|の|で|も|数)*\s*(\d+)\s*(?:レース|R|回|本|件)|(\d+)\s*(?:レース|R|回|本|件)(?:が|は|で|を|も|だけ|とも|すべて|全部)*(的中|外れ|当た|はずれ)/g)].map((m) => (m[1] || (/外|はずれ/.test(m[4]) ? "外れ" : "的中")) + +(m[2] || m[3]));
+  const RN = Object.keys(pk || {}).sort((a, b) => b.length - a.length), PAIR = (s) => [...RN.reduce((t, k) => t.split(k).join("そのレース"), s).matchAll(/(的中|外れ)(?:した|たの|が|は|の|で|も|数)*\s*(\d+)\s*(?:レース|R|回|本|件)|(\d+)\s*(?:レース|回|本|件)(?:が|は|で|を|も|だけ|とも|すべて|全部)*(的中|外れ|当た|はずれ)/g)].map((m) => (m[1] || (/外|はずれ/.test(m[4]) ? "外れ" : "的中")) + +(m[2] || m[3]));
   const PS = new Set(PAIR(src)), SL = src.split("\n"), VN = [...new Set(Object.keys(pk || {}).map((k) => k.replace(/\d+R$/, "")))];
   for (const line of A.split(/\n|。/)) {
     const P = PAIR(line); if (!P.length) continue; const vs = VN.filter((v) => A.includes(v)), v1 = vs.length === 1 ? new Set(PAIR(SL.filter((l) => l.startsWith(vs[0] + ":")).join("\n"))) : null;
     for (const x of P) if (!(v1 && v1.size && !/全体|サイト|合わせて|これまで/.test(line) ? v1 : PS).has(x)) bad.add(x.replace(/(\d+)/, "$1レース"));
   }
+  // 「◯円の損・マイナス」は、材料で収支がマイナスになっている額だけ（払戻や使った額を、損と言いかえない）
+  const MN = [...src.matchAll(/(?:収支|マイナス)\s*-?\s*([\d,]+)円/g)].map((m) => +m[1].replace(/,/g, ""));
+  for (const m of A.matchAll(/([\d,]+)円(?:ほど|くらい|ぐらい)?の?(?:損|マイナス|赤字|負け)/g)) { const v = +m[1].replace(/,/g, ""); if (!MN.some((x) => Math.abs(x - v) <= Math.max(1, x * 0.01))) bad.add(m[0]); }
   const near = (n) => S.some((x) => {
     if (x.u && n.u && x.u !== n.u && !(/^(レース|R|回|本|件|走)$/.test(x.u) && /^(レース|R|回|本|件|走)$/.test(n.u))) return false;
     if (x.v === n.v) return true;
