@@ -849,6 +849,30 @@ body.gp .paybar{background:linear-gradient(120deg,#0a2650,#0f3a74)}
 body.gp .paybar:before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M0 10 C 50 22 100 0 150 10 S 250 22 300 10 S 380 2 400 10 V24 H0Z' fill='%230a2650'/></svg>") center/100% 100% no-repeat}
 body.gp .paybar .hit b{color:#f8e3a0}
 </style>
+<style id="opeve-css">
+/* 大型アップデートの紹介（2027-01-02）：サイトを開いた時に、その端末で1回だけ出す */
+#opeve{position:fixed;inset:0;z-index:100;background:#0d93d2;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"Noto Sans JP",sans-serif}
+#opeve [hidden]{display:none!important}
+#opeve .op-art{position:absolute;inset:0;width:100%;height:100%}
+#opeve video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b7fb8}
+#opeve{outline:0}#opeve.end{background:#0b7fb8}#opeve.end .op-art{display:none}#opeve.end video{height:calc(100% - 94px - max(env(safe-area-inset-bottom),var(--hb,0px)))}
+#opeve .ev-start{position:relative;width:100%;max-width:520px;align-self:flex-start;padding:max(11vh,76px) 0 0;text-align:left}
+#opeve .op-t{display:table;margin:0;padding:6px 34px 9px 24px;background:#3a20d6;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);font:900 clamp(28px,10.4vw,52px)/1.16 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-style:italic;letter-spacing:-.02em;white-space:nowrap}
+#opeve .op-u{display:table;margin:8px 0 0;padding:7px 30px 8px 24px;background:#d8ff3e;color:#1d1650;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%);font:900 clamp(20px,6vw,28px)/1.2 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-style:italic}
+#opeve .op-s{display:table;margin:8px 0 0;padding:6px 24px 6px 24px;background:#fff;color:#1d1650;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);font-size:15px;font-weight:700;line-height:1.5}
+#opeve .ev-play{display:flex;align-items:center;justify-content:center;gap:10px;margin:30px 24px 0;width:calc(100% - 48px);max-width:340px;min-height:66px;border:0;background:#d8ff3e;color:#1d1650;transform:skewX(-10deg);font:900 21px "Noto Sans JP",sans-serif;box-shadow:0 7px 0 #1d165033;cursor:pointer}
+#opeve .ev-play>*{transform:skewX(10deg)}#opeve .ev-play i{font-style:normal}
+#opeve .op-r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 24px 0;max-width:340px}
+#opeve .ev-note{font-size:14px;font-weight:700;text-shadow:0 1px 3px #0a5f91}
+#opeve .ev-later{min-height:46px;padding:0 18px;border:2px solid #fff;border-radius:4px;background:#1d1650;color:#fff;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+#opeve .ev-x{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2;width:48px;height:48px;border:0;border-radius:4px;background:#1d1650;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#opeve .ev-end{position:absolute;left:12px;right:12px;bottom:max(24px,max(env(safe-area-inset-bottom),var(--hb,0px)));z-index:2;display:flex;gap:10px;justify-content:center}
+#opeve .ev-end button{min-height:56px;padding:0 20px;border-radius:4px;font:900 16px "Noto Sans JP",sans-serif;cursor:pointer}
+#opeve .again{background:#1d1650;color:#fff;border:2px solid #fff}#opeve .go{background:#d8ff3e;color:#1d1650;border:0}
+#opeve button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.opg{display:flex;width:100%;align-items:center;gap:12px;min-height:60px;margin:0 0 16px;padding:10px 16px;border:0;border-radius:6px;background:#3a20d6;color:#fff;font:700 16px/1.4 "Noto Sans JP",sans-serif;text-align:left;cursor:pointer}.opg i{font-style:normal;color:#d8ff3e;font-size:20px}.opg small{display:block;font-size:13px;font-weight:400;color:#e6e3ff}
+@media(max-height:620px){#opeve .ev-start{padding-top:58px}#opeve .ev-play{margin-top:18px;min-height:58px}}
+</style>
 <style id="welcome-css">
 /* 初めての人への案内（許可されて利用規約に同意した直後に1回だけ）：①基本の使い方の動画 ②ホーム画面に追加（2026-12-06） */
 #welcome{position:fixed;inset:0;z-index:100;background:linear-gradient(165deg,#0b68ad,#0e78c7 55%,#3aa6e8);color:#fff;font-family:"Noto Sans JP",sans-serif;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
@@ -1437,6 +1461,7 @@ let TSEL = null; try { TSEL = sessionStorage.getItem('tsel'); } catch (e) {}
 const justClosed = r => r.state === 'bet' && L.day === todayStr() && TSEL === `r-${r.jcd}-${r.rno}` && jstNow() >= at(r.deadline) && jstNow() - at(r.deadline) < 15 * 60000;
 function pickBet(){ const cs = [...document.querySelectorAll('#v-today .race.rc')]; if (!cs.length) return;
   const id = TSEL && cs.some(c => c.id === TSEL) ? TSEL : cs[0].id; cs.forEach(c => c.classList.toggle('cur', c.id === id)); miniBar(); TSEL = id; try { sessionStorage.setItem('tsel', id); } catch (e) {} }
+window.opArt = (W, H) => { const n = [0, 1, 2, 3, 4, 5], g = Math.min(W, 620) / 6.2, x0 = (W - g * 5) / 2 - 6; return seaHTML(W, H, 70) + n.map(i => boatHTML(i, x0 + g * i, H - 150 + i * 13, 17, Math.min(1.15, g / 62), 240)).join(''); };
 function nobW(){ return innerWidth >= 1000 ? innerWidth - 196 : innerWidth; }
 /* ホーム画面から開いた iPhone は、画面のいちばん下（ホームへ戻る線と丸い角の所）まで並びが来て押しにくい。
    そこだけ空ける（2027-01-02）。safe-area が 0 のまま、上の時計の分しか空いていない時だけ働く */
@@ -2419,6 +2444,51 @@ ${isAndroid && !test ? HOME_AND : isIOS && !test ? HOME_IOS : HOME_IOS + HOME_AN
   });
   const ve = BIG.find(x => x.eve && x.eve.day === t);
   if (ve && !seen(ve.eve) && !wl) open(ve.eve, false); // 初めての人の案内を出した回は、前夜の動画は次に開いたときに
+  /* 大型アップデートの紹介（2027-01-02）。1/2 の朝5時から 1/9 まで、その端末で最初に開いたときに1回だけ、いちばん最初に出す。
+     先に動画が本当に読めるかを確かめて、読めなければ何も出さない（サイトはふつうに開く）。見直すのはメニューと「使い方」から（1/31 まで）。
+     出さない回：初めての人の案内を出した回、通知などから決まったレースを開いた回、おすすめの締切が12分以内にある回（次に開いたときに回す） */
+  const OP = {from: Date.parse('2027-01-02T05:00:00+09:00'), auto: Date.parse('2027-01-10T00:00:00+09:00'), menu: Date.parse('2027-02-01T00:00:00+09:00'),
+    key: 'up-2027', src: 'videos/update2027.mp4?v=1', poster: 'videos/update2027.jpg?v=1'};
+  const opOpen = () => {
+    if (document.querySelector('.ev-ov')) return;
+    const back = document.activeElement, d = document.createElement('div');
+    d.id = 'opeve'; d.className = 'ev-ov'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', '大型アップデートの紹介');
+    let art = ''; try { const W = Math.min(innerWidth, 1600), H = innerHeight; art = `<svg class="op-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${window.opArt(W, H)}</svg>`; } catch (x) {}
+    d.innerHTML = `${art}<button class="ev-x" type="button" aria-label="閉じる">✕</button>
+<video playsinline preload="metadata" poster="${OP.poster}" hidden><source src="${OP.src}" type="video/mp4"></video>
+<div class="ev-start"><p class="op-t">大型アップデート</p><p class="op-u">しましたよ！</p><p class="op-s">新しくなった所を、動画で紹介します</p>
+<button class="ev-play" type="button"><i>▶</i><span>動画を見る</span></button><div class="op-r"><span class="ev-note">音が出ます</span><button class="ev-later" type="button">あとで</button></div></div>
+<div class="ev-end" hidden><button class="again" type="button">もう一度見る</button><button class="go" type="button">サイトへ</button></div>`;
+    document.body.appendChild(d);
+    const q = c => d.querySelector(c), vd = q('video'), st = q('.ev-start'), en = q('.ev-end');
+    const close = s => { if (s !== false) markSeen(OP); vd.pause(); d.remove(); document.documentElement.style.overflow = ''; if (back && back.focus) back.focus(); };
+    const play = () => { d.classList.remove('end'); st.hidden = true; en.hidden = true; vd.hidden = false; vd.muted = false; markSeen(OP);
+      const p = vd.play(); if (p) p.catch(() => { if (!d.isConnected) return; vd.hidden = true; st.hidden = false; }); };
+    document.documentElement.style.overflow = 'hidden';
+    q('.ev-x').onclick = q('.ev-later').onclick = q('.go').onclick = close; q('.ev-play').onclick = play;
+    q('.again').onclick = () => { vd.currentTime = 0; play(); };
+    vd.addEventListener('loadedmetadata', () => { const n = Math.round(vd.duration); if (n > 0 && n < 600) q('.ev-note').textContent = `${n >= 60 ? Math.floor(n / 60) + '分' : ''}${n % 60 ? n % 60 + '秒' : ''}・音が出ます`; });
+    vd.addEventListener('ended', () => { en.hidden = false; d.classList.add('end'); });
+    vd.addEventListener('click', () => { if (vd.paused) vd.play().catch(() => {}); else vd.pause(); });
+    const bad = () => close(!vd.hidden); vd.querySelector('source').addEventListener('error', bad); vd.addEventListener('error', bad); // 途中で読めなくなったら、閉じてサイトへ
+    d.addEventListener('keydown', x => { if (x.key === 'Escape') close();
+      if (x.key === 'Tab') { const b = [...d.querySelectorAll('button')].filter(e => e.offsetParent), i = b.indexOf(document.activeElement); x.preventDefault(); b[(i + (x.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } });
+    d.tabIndex = -1; d.focus({preventScroll: true});
+  };
+  try { const now = Date.now();
+    if (now < OP.menu) {
+      const first = location.hash, c = new AbortController(), to = setTimeout(() => c.abort(), 6000);
+      fetch(OP.src, {headers: {Range: 'bytes=0-1'}, credentials: 'same-origin', signal: c.signal}).then(r => {
+        const ok = r.ok && /^video\//.test(r.headers.get('content-type') || ''); clearTimeout(to); c.abort(); if (!ok) return;
+        const g = document.querySelector('#drawer a[href="#guide"]'), h = document.getElementById('guide-title');
+        if (g) { const a = document.createElement('a'); a.href = '#'; a.id = 'op-try'; a.innerHTML = '<span>大型アップデートの紹介<small>新しくなった所の動画</small></span>';
+          a.onclick = ev => { ev.preventDefault(); const b = document.querySelector('#drawer .close'); if (b) b.click(); opOpen(); }; g.before(a); }
+        if (h) { const b = document.createElement('button'); b.type = 'button'; b.className = 'opg'; b.innerHTML = '<i>▶</i><span>大型アップデートの紹介<small>新しくなった所の動画（音が出ます）</small></span>'; b.onclick = () => opOpen(); h.after(b); }
+        const soon = races().some(r => { if (r.state !== 'bet') return false; const m = (Date.parse(`${t}T${r.deadline}:00+09:00`) - Date.now()) / 6e4; return m > 0 && m <= 12; });
+        const drw = document.getElementById('drawer');
+        if (now >= OP.from && now < OP.auto && !wl && !soon && !seen(OP) && (!first || first === '#today') && location.hash === first && (!drw || drw.hidden) && !document.querySelector('.ev-ov,dialog[open]')) opOpen();
+      }).catch(() => clearTimeout(to));
+    } } catch (x) {}
 })();
 </script>
 </body>

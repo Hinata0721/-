@@ -8,6 +8,7 @@ import { randBytes, b64u, json } from "./util.js";
 import { SW_JS } from "./push.js";
 import { handleAI } from "./ai.js";
 import { inMaint, maintPage, plainLook } from "./maint.js";
+import { videoPart } from "./video.js";
 import { SESSION_COOKIE, REFRESH_SEC, IDLE_SEC, TERMS_VER, keyFrom, sign, verify, readCookie, setCookie, nowSec, fresh } from "./session.js";
 
 export { AuthStore };
@@ -138,7 +139,7 @@ export default {
     if (ownerOnly && !admin) return secure(new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } }), extra);
     // 「AIに話す」の、その場で考えて答えるAI（2027-01-02。まず持ち主だけ）。上の持ち主の確認を通った時だけここに来る
     if (path === "/owner/ai/chat") return secure(await handleAI(req, env, s, p.c), extra);
-    let res = await env.ASSETS.fetch(req);
+    let res = (await videoPart(req, env, path)) || await env.ASSETS.fetch(req);
     // 持ち主にだけ「管理」を出す。3本線メニューの一番上に入れる（右下に浮かせると画面下の合計欄の数字に重なるため。2026-12-04）
     // メニューのないページだけ、これまでどおり右下に小さく出す
     // 全員のメニューの一番下に「通知の設定」を足す（2026-12-04）
