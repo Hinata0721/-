@@ -1774,14 +1774,14 @@
   "refused_runs": 15
  },
  "2027-01-01": {
-  "runs": 77,
-  "pages": 955,
-  "ok_first": 891,
+  "runs": 78,
+  "pages": 970,
+  "ok_first": 906,
   "ok_after_retry": 0,
   "failed": 64,
   "by_kind": {
    "racelist": {
-    "pages": 147,
+    "pages": 148,
     "failed": 15,
     "retried_ok": 0
    },
@@ -1791,27 +1791,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 447,
+    "pages": 453,
     "failed": 48,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 103,
+    "pages": 105,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 81,
+    "pages": 83,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 81,
+    "pages": 83,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 81,
+    "pages": 83,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2014,7 +2014,7 @@
    "若松2R": "15:31（締切15:51）",
    "児島11R": "15:31（締切15:54）"
   },
-  "requests": 915,
+  "requests": 930,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 40,
