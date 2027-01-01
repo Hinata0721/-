@@ -1774,24 +1774,24 @@
   "refused_runs": 15
  },
  "2027-01-01": {
-  "runs": 67,
-  "pages": 809,
-  "ok_first": 753,
+  "runs": 68,
+  "pages": 817,
+  "ok_first": 761,
   "ok_after_retry": 0,
   "failed": 56,
   "by_kind": {
    "racelist": {
-    "pages": 126,
+    "pages": 128,
     "failed": 14,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 11,
+    "pages": 13,
     "failed": 1,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 378,
+    "pages": 382,
     "failed": 41,
     "retried_ok": 0
    },
@@ -1983,7 +1983,7 @@
    "三国12R": "13:54（締切14:21）",
    "津9R": "13:54（締切14:23）"
   },
-  "requests": 773,
+  "requests": 781,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 36,
