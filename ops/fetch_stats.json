@@ -1774,25 +1774,25 @@
   "refused_runs": 15
  },
  "2027-01-01": {
-  "runs": 88,
-  "pages": 1058,
+  "runs": 89,
+  "pages": 1067,
   "ok_first": 984,
   "ok_after_retry": 0,
-  "failed": 74,
+  "failed": 83,
   "by_kind": {
    "racelist": {
-    "pages": 159,
-    "failed": 16,
+    "pages": 162,
+    "failed": 19,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 16,
-    "failed": 2,
+    "pages": 17,
+    "failed": 3,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 496,
-    "failed": 56,
+    "pages": 501,
+    "failed": 61,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1988,20 +1988,33 @@
     "16:43 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "蒲郡6R": [
-    "17:11 beforeinfo 公式サイトがHTTP 403を返した"
+    "17:11 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:19 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "下関6R": [
-    "17:11 beforeinfo 公式サイトがHTTP 403を返した"
+    "17:11 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:19 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "丸亀6R": [
-    "17:11 beforeinfo 公式サイトがHTTP 403を返した"
+    "17:11 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:19 beforeinfo 公式サイトがHTTP 403を返した"
    ],
    "大村1R": [
     "17:11 beforeinfo 公式サイトがHTTP 403を返した",
-    "17:11 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "17:11 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "17:19 beforeinfo 公式サイトがHTTP 403を返した",
+    "17:19 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ],
    "大村（得点率）": [
-    "17:11 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+    "17:11 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "17:19 pointrank 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "若松6R": [
+    "17:19 beforeinfo 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた",
+    "17:19 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "蒲郡7R": [
+    "17:19 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2045,15 +2058,16 @@
    "蒲郡5R": "16:43（締切17:01）",
    "下関5R": "16:43（締切17:06）",
    "丸亀5R": "16:43（締切17:11）",
-   "蒲郡6R": "17:11（締切17:25）",
-   "下関6R": "17:11（締切17:31）",
-   "丸亀6R": "17:11（締切17:36）",
-   "大村1R": "17:11（締切17:41）"
+   "蒲郡6R": "17:19（締切17:25）",
+   "下関6R": "17:19（締切17:31）",
+   "丸亀6R": "17:19（締切17:36）",
+   "大村1R": "17:19（締切17:41）",
+   "若松6R": "17:19（締切17:47）"
   },
-  "requests": 1016,
+  "requests": 1020,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
-  "held": 42,
-  "refused_runs": 8
+  "held": 47,
+  "refused_runs": 9
  }
 }
