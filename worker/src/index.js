@@ -6,6 +6,7 @@ import { AuthStore } from "./store.js";
 import { loginPage, agreePage, pageCSP } from "./ui.js";
 import { randBytes, b64u, json } from "./util.js";
 import { SW_JS } from "./push.js";
+import { inMaint, maintPage, plainLook } from "./maint.js";
 import { SESSION_COOKIE, REFRESH_SEC, IDLE_SEC, TERMS_VER, keyFrom, sign, verify, readCookie, setCookie, nowSec, fresh } from "./session.js";
 
 export { AuthStore };
@@ -36,6 +37,14 @@ function where(req) {
   return [cf.country, cf.city].filter(Boolean).join(" ");
 }
 
+function maintRes() {
+  const nonce = b64u(randBytes(16));
+  return secure(new Response(maintPage(nonce), {
+    status: 503,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "retry-after": "3600", "content-security-policy": pageCSP(nonce) },
+  }));
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -64,10 +73,14 @@ export default {
       const h = new Headers(req.headers);
       h.set("x-ip", req.headers.get("cf-connecting-ip") || "?");
       h.set("x-where", where(req));
-      const res = await s.fetch(new Request(req, { headers: h }));
+      let res = await s.fetch(new Request(req, { headers: h }));
+      // メンテナンス中は、鍵まわりの画面も今までの見た目のまま出す（新しい見た目を先に見せない）。働きは変えない。管理ページは持ち主だけなのでそのまま
+      if (inMaint() && !path.startsWith("/_auth/a/") && (res.headers.get("content-type") || "").includes("text/html")) res = new Response(plainLook(await res.text()), res);
       return secure(res);
     }
 
+    // メンテナンス中は、だれでも開ける規約のページも決まった画面にする（新しい見た目と、変わる中身の説明が入っているため）
+    if (inMaint() && path.startsWith("/terms")) return maintRes();
     if (PUBLIC.has(path)) return secure(await env.ASSETS.fetch(req), { "cache-control": "public, max-age=300" });
 
     // ---- ここから先は鍵が要る ----
@@ -90,6 +103,13 @@ export default {
       if (ok) cookie = setCookie(SESSION_COOKIE, await sign(key, "s", { ...p, l: now, g: agreed ? TERMS_VER : 0 }), IDLE_SEC);
     }
 
+    // メンテナンス中は、持ち主（署名付き Cookie の役割が "o" で、上の照合も通った端末）だけが中を見られる。ほかの人には決まった画面だけを返す。
+    // ログインしていない持ち主は /?kanri で今までどおりの Face ID の画面へ。会員がそこから入っても、この画面に戻るだけ
+    if (inMaint() && !(ok && p.r === "o") && !(!ok && isDoc && url.searchParams.has("kanri"))) {
+      if (!isDoc) return secure(json({ error: "maint" }, 401), { "cache-control": "no-store" });
+      return maintRes();
+    }
+
     if (ok && !agreed) {
       // 許可されたあと、最初に開いたとき（と規約を改定したあと）は、同意の画面だけを出す
       const extra = cookie ? { "set-cookie": cookie } : {};
@@ -105,7 +125,7 @@ export default {
       if (!isDoc) return secure(json({ error: "login" }, 401));
       const st = await s.status();
       const nonce = b64u(randBytes(16));
-      return secure(new Response(loginPage(nonce, st), {
+      return secure(new Response(inMaint() ? plainLook(loginPage(nonce, st)) : loginPage(nonce, st), {
         status: 401,
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": pageCSP(nonce) },
       }));
