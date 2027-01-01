@@ -1914,14 +1914,14 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 31,
-  "pages": 70,
-  "ok_first": 64,
+  "runs": 32,
+  "pages": 77,
+  "ok_first": 71,
   "ok_after_retry": 0,
   "failed": 6,
   "by_kind": {
    "racelist": {
-    "pages": 10,
+    "pages": 11,
     "failed": 1,
     "retried_ok": 0
    },
@@ -1931,12 +1931,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 31,
+    "pages": 36,
     "failed": 4,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 8,
+    "pages": 9,
     "failed": 0,
     "retried_ok": 0
    },
@@ -1976,7 +1976,7 @@
    "徳山1R": "08:11（締切08:35）",
    "鳴門1R": "08:11（締切08:40）"
   },
-  "requests": 67,
+  "requests": 74,
   "peak_per_min": 11,
   "max_requests_in_run": 11,
   "held": 3,
