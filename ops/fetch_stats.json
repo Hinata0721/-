@@ -1774,11 +1774,11 @@
   "refused_runs": 15
  },
  "2027-01-01": {
-  "runs": 83,
-  "pages": 1017,
+  "runs": 84,
+  "pages": 1021,
   "ok_first": 953,
   "ok_after_retry": 0,
-  "failed": 64,
+  "failed": 68,
   "by_kind": {
    "racelist": {
     "pages": 154,
@@ -1791,8 +1791,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 475,
-    "failed": 48,
+    "pages": 479,
+    "failed": 52,
     "retried_ok": 0
    },
    "odds3t": {
@@ -1974,6 +1974,18 @@
    ],
    "浜名湖12R": [
     "15:31 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "丸亀4R": [
+    "16:43 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡5R": [
+    "16:43 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関5R": [
+    "16:43 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀5R": [
+    "16:43 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2012,12 +2024,16 @@
    "下関2R": "15:31（締切15:46）",
    "丸亀2R": "15:31（締切15:49）",
    "若松2R": "15:31（締切15:51）",
-   "児島11R": "15:31（締切15:54）"
+   "児島11R": "15:31（締切15:54）",
+   "丸亀4R": "16:43（締切16:45）",
+   "蒲郡5R": "16:43（締切17:01）",
+   "下関5R": "16:43（締切17:06）",
+   "丸亀5R": "16:43（締切17:11）"
   },
-  "requests": 977,
+  "requests": 981,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 40,
-  "refused_runs": 6
+  "refused_runs": 7
  }
 }
