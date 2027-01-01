@@ -216,7 +216,9 @@ jobs:
           SF="$RUNNER_TEMP/cf-secrets.json"
           trap 'rm -f "$SF"' EXIT
           if [ -n "$OWNER_SETUP_CODE" ]; then jq -n --arg c "$OWNER_SETUP_CODE" '{OWNER_SETUP_CODE:$c}' > "$SF"; else echo '{}' > "$SF"; fi
-          npx wrangler deploy --message "gh-actions run $RUN_ID ${SHA:0:12}" --secrets-file "$SF" 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+          dep() { npx wrangler deploy --message "gh-actions run $RUN_ID ${SHA:0:12}" --secrets-file "$SF" 2>&1 | tee "$RUNNER_TEMP/deploy.log"; }
+          # AI を使う設定が原因で公開できない時も、サイトの更新は止めない（2027-01-02）：AI の行だけ外して、もう一度公開する。その間「AIに話す」は前からある答え方になる
+          dep || { echo "::warning::公開に失敗したので、AI の設定を外してやり直します"; sed -i '/^  "ai": { "binding": "AI" },$/d' wrangler.jsonc; dep; }
       - name: 書き換えの見張り
         if: env.HAS_CF == 'true' && steps.cf.outcome == 'success'
         continue-on-error: true

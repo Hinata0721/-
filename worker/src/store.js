@@ -81,6 +81,12 @@ export class AuthStore extends DurableObject {
   }
 
   // 回数の上限（窓の中で limit 回まで）。超えたら false
+  // 考えて答えるAIの、その日（世界標準時）に使った量。足すと上限を超える時は足さずに -1。質問や答えは残さない
+  aiUse(day, add, max) {
+    const a = this.get("ai_use"), n = a && a.d === day ? a.n : 0;
+    if (add > 0 && n + add > max) return -1;
+    const v = Math.max(0, n + add); this.set("ai_use", { d: day, n: v }); return v;
+  }
   hit(key, limit, windowMs) {
     const now = Date.now();
     this.sql.exec("DELETE FROM rl WHERE reset<?", now); // 期限の過ぎた数え（IPアドレスを含む）は残さない
