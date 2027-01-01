@@ -51,7 +51,7 @@ def with_csp(html):
 
 # 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
 PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20", "pool20", "allin25",
-             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error", "engine25_error", "engine25_m13")
+             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error", "engine25_error", "engine25_m13", "engine56_error")
 # 履歴の行はページに埋め込まない（2026-12-13 ユーザーの指示「絶対今後こんなのダメ」。重さで公開が止まった対策）。
 # 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。
 # これでページの重さは「その日のレース数」だけで決まり、日がたっても増えない
@@ -188,6 +188,9 @@ def main():
     if cfg.get("_switched3") and not any(v.get("version") == _v for v in out["versions"]):
         out["versions"].append(dict(version=_v, date=cfg["_switched3"],
                                     note="3連単13点の確率を、5つの予想（連鎖・改良形・土台の2つのモデル・Trio20・過去の着差の補正 Margin13）を2025年のデータで決めた重みで合わせた形に変更（全部入りの25R線）。基準は1日約25Rになる線で、風が強いレースも自信度で判断。金額は確率の6乗に比例し1レース3,600円。Trio20が出せないレースは今までの混ぜた形で基準75.3%・5乗。2026年1〜10月18日の検証で1日25.7R・的中81.0%・回収88.4%（同じ期間の20R版は20.2R・81.8%・89.0%）。12月22〜23日の実記録では65R・的中92.3%・回収108.9%（本番の20R版は50R・92.0%・107.4%）"))
+    _s4 = cfg.get("switch4") or {}; _v = str((_s4.get("set") or {}).get("version") or cfg.get("version"))
+    if cfg.get("_switched4") and not any(v.get("version") == _v for v in out["versions"]):
+        out["versions"].append(dict(version=_v, date=cfg["_switched4"], note=_s4.get("version_note") or ""))
     out["filter_study"] = json.load(open(f"{W}/filter_study.json")) if os.path.exists(f"{W}/filter_study.json") else None
     out["slim"] = PAGE_SLIM
     out["built"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")

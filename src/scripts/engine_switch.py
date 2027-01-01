@@ -32,4 +32,11 @@ def apply(cfg, day=None):
         cfg["prod_before3"] = {k: cfg.get(k) for k in sw3["set"]}
         cfg.update(sw3["set"])
         cfg["_switched3"] = str(sw3["from"])
+    # 4つ目の切り替え（新モデル sim56。ユーザーの公開のOKを受けて入れる）。上書き前の値は "prod_before4" に残す。
+    # 戻すとき：engine_config.json から "switch4" を消す（次の更新から25R線に戻る）
+    sw4 = cfg.get("switch4")
+    if sw4 and day >= str(sw4["from"]):
+        cfg["prod_before4"] = {k: cfg.get(k) for k in sw4["set"]}
+        cfg.update(sw4["set"])
+        cfg["_switched4"] = str(sw4["from"])
     return cfg

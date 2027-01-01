@@ -491,6 +491,9 @@ def run(day=None, now=None):
         return jma_cache[jcd]
     vstat = json.load(open(f"{W}/venue_static.json"))
 
+    _P56 = None   # 新モデル（sim56_prod）。必要になった時に1回だけ準備する
+    from itertools import permutations as _pm56
+    _P56S = list(_pm56(range(6), 3))   # 新モデルの120通りの並び（PERMS と同じはず。違えば使わない）
     for _, x in br_today.sort_values(["deadline", "jcd"]).iterrows():
         key = (int(x.jcd), int(x.rno))
         boats = bb_today[(bb_today.jcd == x.jcd) & (bb_today.rno == x.rno)].sort_values("lane")
@@ -669,8 +672,26 @@ def run(day=None, now=None):
                     thr_use = float(_m25["thr_fb"]); stake_mode = "prob%dfit" % int(_m25["k_fb"]); item["engine25"] = "no_t20"
             except Exception as e_:
                 item["engine25"] = "fallback"; item["engine25_error"] = str(e_)[:120]; print("WARN allin25 本番", key, e_)
+        # 2027-01-02〜 本番は新モデル（engine_config の switch4 の prod56。src/scripts/sim56_prod.py・work/sim56/）：
+        # 上の25R線の120通り CS に、進入→スタート→着順を何千回も引いた流れのシミュレーションの確率を重み付きで合わせた確率で13点・自信度・判定。金額は新モデルが決めた配り方（stake_mode="given"＝item["stakes"] をそのまま使う）。
+        # 新モデルが使えないレース（入力の欠け・エラー・時間切れ）は上の25R線の判定のまま（engine56="fallback"）。25R線の判定は今までどおり item["allin25"] に横で記録。戻すとき：engine_config.json の "switch4" を消す
+        _r56 = None
+        if CFG.get("prod56") and pkind == "main" and item.get("engine25") in ("allin25", "no_t20"):
+            item["engine56"] = "fallback"
+            try:
+                if _P56 is None:
+                    import sim56_prod as _S56
+                    if [tuple(int(v) for v in p_) for p_ in PERMS] != _P56S: raise RuntimeError("120通りの並びが違う")
+                    _P56 = _S56.Prod(str(day), dict(CFG["prod56"], _keys={k_ for k_, v_ in preds.items() if v_[3] == "main"})); _t(f"新モデルの準備 {len(_P56.by)}R（{_P56.ver}）")
+                if isinstance(_P56, Exception): raise _P56
+                _r56 = _P56.race(key, CS)
+                CS = np.asarray(_r56["q"], float); thr_use = float(_r56["thr"]); stake_mode = "given"; item["engine56"] = _r56["engine"]
+            except Exception as e_:
+                if _P56 is None: _P56 = e_   # 準備で失敗したら、この回は全部25R線（レースごとにやり直さない）
+                _r56 = None; item["engine56_error"] = str(e_)[:120]; print("WARN sim56 本番", key, type(e_).__name__, str(e_)[:160])
         item["stake_mode"] = stake_mode; item["thr_used"] = round(float(thr_use), 6)   # 理由欄（explain.py）が実際の線と金額の決め方を書くため（2026-12-22）
         order = np.argsort(-CS, kind="stable")[:N] if (item.get("engine20") == "pool20" or item.get("engine25") in ("allin25", "no_t20")) else np.argsort(-CS)[:N]
+        if _r56 is not None: order = np.array(_r56["order"], int)   # 金額と同じ並び
         conf = float(CS[order].sum())
         st = info.get("st", {}) if info else {}
         parts = {l: info["boats"][l].get("parts", "") for l in info["boats"]} if info else {}
@@ -698,6 +719,8 @@ def run(day=None, now=None):
         # 2026-12-25〜 25R線（全部入り）で判定したレースは風4m超でも見送りにしない（検証と同じ）。風速は注意書き（info_flags）として表示だけ。
         # 20R版・v2.2 の横の記録（pool20・prod22 など）は今までどおり風の見送りを入れた hard で判定するため、本番の判定だけ hard_p を使う
         hard_p = [f for f in hard if not f.startswith("風速")] if item.get("engine25") in ("allin25", "no_t20") else hard
+        # 2027-01-02〜 新モデルに切り替えた後は「この場のライブ回収率が90%未満なら全部見送り」も本番の判定に使わない（過去の検証にも横の記録にも入っていない条件で、50Rたまった場から順に丸ごと止まるため。表示だけ残す）
+        if CFG.get("prod56") and item.get("engine56"): hard_p = [f for f in hard_p if not f.startswith("この場のライブ回収率")]
         # 単勝のおすすめ（別枠・2026-12-03〜）：展示ありのモデルで1着確率が最も高い艇が0.75以上なら単勝1点。3連単の判定とは独立
         # 過去の検証：2025年7〜12月 19.7R/日・的中81.0%・回収94.0%、2026年1〜11月 20.6R/日・81.8%・95.0%（公式の単勝払戻）
         _tb = int(np.argmax(P_old)); _tp = float(P_old[_tb])   # 単勝は今までのモデルの確率で（基準0.75はそのモデルで決めたため）
@@ -781,7 +804,7 @@ def run(day=None, now=None):
                             odds=odds.get("%d-%d-%d" % tuple(int(v) + 1 for v in PERMS[ci]))) for ci in ana_o]
         # 金額（2026-12-04 から 13点・確率の2乗に比例・100円単位・最低100円。engine_config の stake／budget に従う）。
         # サイトの表示（template.html の stakes）と同じ計算。記録（live_log）にも残して、ライブの回収率を実際の金額で数える
-        item["stakes"] = stake_amounts(tickets, stake_mode, float(CFG.get("budget", 2400)))
+        item["stakes"] = list(_r56["stake"]) if _r56 is not None else stake_amounts(tickets, stake_mode, float(CFG.get("budget", 2400)))
         # 2026-12-22〜：20R版に切り替える前の本番（v2.2：混ぜた形 CS_mix・線 thr_mix・確率の5乗・3,600円）の判定を横で記録する。悪ければ戻せるように
         if CFG.get("prod20") and pkind == "main":
             try:
@@ -1035,7 +1058,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(dict(day=out["day"], jcd=r["jcd"], rno=r["rno"], venue=r["venue"], state=r["state"],
                                         conf=r.get("conf"), combos=[t["combo"] for t in r.get("tickets", [])],
                                         probs=[round(t["prob"], 5) for t in r.get("tickets", [])], deadline=r.get("deadline"),
-                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), allin25=r.get("allin25"), prod=r.get("prod"), prod22=r.get("prod22"), engine20=r.get("engine20"), engine25=r.get("engine25"), stake_mode=r.get("stake_mode"), engine13=r.get("engine13"),
+                                        skip_kind=r.get("skip_kind"), skip_reason=r.get("skip_reason"), pick=r.get("pick"), grade=r.get("grade"), shadow=r.get("shadow"), select2=r.get("select2"), old=r.get("old"), prev12=r.get("prev12"), stakes=r.get("stakes"), engine=r.get("engine"), market15=r.get("market15"), tansho=r.get("tansho"), rec_v3=r.get("rec_v3"), lab=r.get("lab"), ana40=r.get("ana40"), chain=r.get("chain"), mix13=r.get("mix13"), margin13=r.get("margin13"), trio20=r.get("trio20"), pool20=r.get("pool20"), allin25=r.get("allin25"), prod=r.get("prod"), prod22=r.get("prod22"), engine20=r.get("engine20"), engine25=r.get("engine25"), engine56=r.get("engine56"), engine56_error=r.get("engine56_error"), stake_mode=r.get("stake_mode"), engine13=r.get("engine13"),
                                         win_probs=[round(float(v), 4) for v in r.get("win_probs") or []] or None, ana=[t["combo"] for t in r.get("ana") or []] or None,
                                         wx=dict(wind=(r.get("weather") or {}).get("wind"), wave=(r.get("weather") or {}).get("wave")),
                                         ex_st=r.get("ex_st"),
@@ -1047,7 +1070,7 @@ if __name__ == "__main__":
         DD = f"{W}/pred_detail"; os.makedirs(DD, exist_ok=True)
         fd = f"{DD}/{out['day']}.json"
         dm = json.load(open(fd, encoding="utf-8")) if os.path.exists(fd) else {}
-        keep = ("state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets", "explain", "engine20", "engine25", "stake_mode")
+        keep = ("state", "skip_kind", "skip_reason", "conf", "select2", "value", "odds_fetched", "deadline", "pick", "grade", "model", "tickets", "explain", "engine20", "engine25", "engine56", "stake_mode", "stakes")
         for r in out["races"]:
             if r["state"] in ("bet", "skip") and not (r.get("model") == "noex" and not r.get("near")):
                 dm[f"{r['jcd']}-{r['rno']}"] = dict(at=out["generated"], **{k: r.get(k) for k in keep})
