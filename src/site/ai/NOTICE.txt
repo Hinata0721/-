@@ -1,0 +1,11 @@
+「AIに話す」で使っている、ほかの人が作った部品
+
+1. 近さの表（near.bin）
+   chiVe（Works Applications Enterprise Co., Ltd.）の単語の表から作りました。Apache License 2.0
+   GiNZA の配布物 ja_ginza 5.3.0 に入っている表を使い、サイトの質問の種類ごとの数字に作り変えています（元の表のままではありません）。
+   言葉の区切りに SudachiPy・SudachiDict（Apache License 2.0）、言葉の選び出しと出やすさの数字に wordfreq 3.1.1（Robyn Speer）のデータを使いました。
+   wordfreq のデータは CC BY-SA 4.0 なので、near.bin は CC BY-SA 4.0 で扱います: https://creativecommons.org/licenses/by-sa/4.0/
+2. 画像の文字を読む部品（worker.min.js / tesseract-core-simd-lstm.wasm.js / jpn.traineddata.gz）
+   Tesseract.js、Tesseract OCR、tessdata。Apache License 2.0（変更なし）
+
+Apache License 2.0 の全文: https://www.apache.org/licenses/LICENSE-2.0

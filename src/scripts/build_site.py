@@ -43,7 +43,7 @@ def with_csp(html):
     if not hs or "Content-Security-Policy" in html:
         return html
     sha = " ".join("'sha256-%s'" % base64.b64encode(hashlib.sha256(h.encode("utf-8")).digest()).decode() for h in hs)
-    csp = ("default-src 'self'; script-src %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    csp = ("default-src 'self'; script-src 'self' %s; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
            "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; "
            "object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests") % sha
     meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="strict-origin-when-cross-origin">' % csp
@@ -224,6 +224,16 @@ def main():
                 .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
     tpl = open(ROOT + "/src/site/template.html", encoding="utf-8").read()
     os.makedirs(ROOT + "/site", exist_ok=True)
+    # 「AIに話す」（2027-01）。部品は押した時だけ読む別のファイル（site/ai/）。部品を写せない時や src/site/ai/OFF がある時は、ボタンを出さずに公開を続ける
+    try:
+        import re as _re, shutil as _sh2
+        _sh2.rmtree(ROOT + "/site/ai", ignore_errors=True)
+        if os.path.exists(ROOT + "/src/site/ai/OFF"): raise RuntimeError("OFF")
+        _sh2.copytree(ROOT + "/src/site/ai", ROOT + "/site/ai")
+        if not os.path.getsize(ROOT + "/site/ai/ai.js"): raise RuntimeError("ai.js が空")
+    except Exception as e:
+        print("「AIに話す」は出しません（サイトの公開は続けます）:", e)
+        tpl = _re.sub(r"<!--AI-->.*?<!--/AI-->", "", tpl, flags=_re.S)
     open(ROOT + "/site/index.html", "w", encoding="utf-8").write(with_csp(tpl.replace("__DATA__", data)))
     json.dump({"built": out["built"]}, open(ROOT + "/site/stamp.json", "w"))
     # 通知用の小さな一覧（鍵つきのサイトが「おすすめが出た」「締切10分前」を知らせるのに読む。予想の中身は変えない。2026-12-04）
