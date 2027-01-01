@@ -51,7 +51,8 @@ def with_csp(html):
 
 # 画面（template.html）が一度も読まない、並行記録・内部用の項目。ページと hist/日付.json の行から外す（2026-12-13）
 PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3", "margin13", "trio20", "pool20", "allin25",
-             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error", "engine25_error", "engine25_m13", "engine56_error")
+             "boat_reasons", "flags", "info_flags", "lab", "near", "engine13_error", "entries", "prod22", "engine20_error", "engine25_error", "engine25_m13", "engine56_error",
+             "tansho")   # 単勝のおすすめ（別枠）は 2027-01-02 ユーザーの「単勝はいらない」で画面から外した（裏の記録は残す）
 # 履歴の行はページに埋め込まない（2026-12-13 ユーザーの指示「絶対今後こんなのダメ」。重さで公開が止まった対策）。
 # 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。
 # これでページの重さは「その日のレース数」だけで決まり、日がたっても増えない
@@ -179,7 +180,7 @@ def main():
     inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:]) if HIST_INLINE_DAYS > 0 else set()  # [-0:] は全部になるので 0 は空に
     # 回収重視の試し記録（trial）は持ち主だけが見る（2026-12-06 ユーザーの選択）。ページには入れず site/owner/trial.json に分ける。
     # site/owner/ の下は鍵つきのサイト（worker）が持ち主にしか返さない
-    rec_page = {k: v for k, v in rec.items() if k not in ("races", "trial")}
+    rec_page = {k: v for k, v in rec.items() if k not in ("races", "trial", "tansho75")}
     # ページ（と hist/日付.json）には、画面が読まない並行記録の項目を入れない（2026-12-13 ユーザーの選択「軽くして」）。
     # 4MB の上限を超えて公開が止まったため。記録そのもの（work/live_record.json）・予想・成績の数え方は変えない
     rows_page = [{k: v for k, v in x.items() if k not in PAGE_DROP} for x in races_all]
