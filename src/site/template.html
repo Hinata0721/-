@@ -1021,37 +1021,110 @@ body.qc .paybar .hit b{color:#fbd9cc}
 /* 下の並び：6つとも同じ幅。本物のiPhoneは字が太く広く出るので余裕を見て、左右にも余白を残す（2027-01-02） */
 @media(max-width:999px){#dock .bnav.bnav:has(#ai-open:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr));padding-left:max(8px,calc((100% - 620px) / 2));padding-right:max(8px,calc((100% - 620px) / 2))}#dock .bnav.bnav :is(a,button){min-width:0;min-height:52px;border-radius:6px;touch-action:manipulation}#dock .bnav.bnav :is(a,button):active,#dock .bnav.bnav [aria-current]{background:#ffffff1c}#dock .bnav.bnav:has(#ai-open) span{font-size:clamp(12px,3.2vw,14.5px);letter-spacing:-.02em}}
 @media(max-width:374px){#dock .bnav.bnav:has(#ai-open){padding-left:3px!important;padding-right:3px!important}#dock .bnav.bnav:has(#ai-open) span{letter-spacing:-.05em}.nxt a{gap:7px}.nxt a :is(span,small,i){white-space:nowrap}.nxt a span{font-size:15px}.nxt small{font-size:12.5px}.nxt .tcd{font-size:17px}}
+/* ===== 2027-01 メニュー（中継のマルチ画面）：下から出る。よく使う物は大きい画面、たまに見る物は小さく、持ち主だけの物は別の段 ===== */
+.drawer.mB{left:0;right:0;top:auto;bottom:calc(58px + max(env(safe-area-inset-bottom),var(--hb,0px)));width:auto;max-height:calc(100dvh - 76px - max(env(safe-area-inset-bottom),var(--hb,0px)));z-index:24;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#efedfa;color:#1d1650;border-top:6px solid #d8ff3e;box-shadow:none}
+.drawer.mB[hidden]{display:none}.drawer.mB:focus{outline:0}.drawer-bg{z-index:23;background:#1d165080}
+.drawer.mB a{border:0;text-decoration:none;box-shadow:none}.drawer.mB a::after{content:none}
+.drawer.mB>header{position:static;flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:center;min-height:50px;padding:0;background:#1d1650;color:#fff;-webkit-mask:none;mask:none}
+.drawer.mB>header b{display:flex;align-items:center;height:50px;padding:0 30px 0 16px;background:#3b22d8;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%);font:900 25px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-style:italic}
+.drawer.mB .close{min-width:52px;min-height:50px;border-radius:0;background:#3b22d8;color:#fff;font-size:20px;cursor:pointer}
+.mnow{margin:0;font-size:14px;font-weight:700;line-height:1.3;text-align:right;color:#fff}
+.mB .mbody{overflow:auto;padding:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mB.drawer .tile{position:relative;display:flex;align-items:flex-end;justify-content:flex-start;gap:0;min-height:104px;padding:0;overflow:hidden;border-radius:4px;background:#3b22d8;color:#fff}
+.tile .tart{position:absolute;inset:0}.tile span{position:relative;display:block;max-width:100%;padding:7px 22px 8px 12px;background:#1d1650;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.tile b{display:block;font:900 20px/1.25 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;color:#fff}.mB.drawer .tile small{display:block;margin:0;font-size:14px;font-weight:700;line-height:1.4;color:#fff}
+.mB.drawer .tv{grid-column:1/3;min-height:116px;background:#0d93d2}.tv .tart{background:#0d93d2 url(menu_live.svg?v=1) 50% 50%/cover}.tv em{position:absolute;right:10px;top:10px;padding:2px 9px;background:#e60012;color:#fff;font:800 17px "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.06em}
+.tg .tart{background:#0d93d2 url(videos/basic.jpg?v=4) 50% 14%/cover}.tg .tart:after{content:"";position:absolute;right:12px;top:10px;width:40px;height:40px;border-radius:50%;background:#d8ff3e url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M15 11l15 9-15 9z' fill='%231d1650'/></svg>")}
+.tile strong{position:absolute;left:11px;top:6px;font:800 34px/1 "Barlow Condensed","Noto Sans JP",sans-serif;color:#d8ff3e;white-space:nowrap}.mB.drawer .tile strong small{display:inline;font-size:16px;color:#d8ff3e}
+.tile .tart svg{width:100%;height:100%;display:block}.tile strong{text-shadow:0 0 5px #3b22d8}.mB.drawer .tile:is(.tq,.tm){min-height:100px}
+.mB.drawer a.tile[aria-current=page]{box-shadow:inset 0 0 0 4px #d8ff3e;background-color:#3b22d8}.mB.drawer .tile[aria-current=page]:before{content:"";position:absolute;inset:0;z-index:2;border:4px solid #d8ff3e;border-radius:4px;pointer-events:none}
+.mB .mh{margin:12px 2px 6px;font:900 15px/1.3 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;color:#1d1650}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mrec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.mB.drawer .mrec a{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:50px;padding:4px 10px;border-radius:4px;background:#fff;color:#1d1650;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;letter-spacing:-.01em}.mB .mrec .ic{color:#3b22d8}.mB.drawer .mrec a[aria-current=page]{background:#d8ff3e}
+.mtxt{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 2px 0}.mB.drawer .mtxt a{display:flex;align-items:center;min-height:44px;margin-bottom:-4px;padding:0;background:none;color:#3b22d8;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.mB.drawer .mtxt small{display:none}.mB.drawer .mtxt a[aria-current=page]{background:none;color:#1d1650;text-decoration-thickness:3px}
+.mown{margin:8px -10px -10px;padding:8px 10px 10px;background:#1d1650}.mB .mown .mh{margin:0 2px 6px;color:#fff}.mown>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mB.drawer .mown a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:4px 6px;border-radius:4px;background:#3a3278;color:#fff;font-size:13.5px;font-weight:700;line-height:1.35;text-align:center}.mB.drawer .mown small{display:none}.mB .mown a span{text-wrap:balance}.mB.drawer .mown a:first-child{background:#3b22d8;font-size:16px;font-weight:900}
+.mB.drawer .mnoti{flex:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:58px;padding:7px 18px;background:#d8ff3e;color:#1d1650;font-size:17px;font-weight:900;line-height:1.4}.mnoti svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;flex:none}.mB.drawer .mnoti small{display:block;margin:0;font-size:13px;font-weight:500;color:#1d1650}
+/* いまメニューの中のページにいる時は、下の「メニュー」を光らせる。上の右には「メニュー」へ戻る札 */
+#dock .bnav.bnav :is(a,button){position:relative}body.menu-open #dock .bnav.bnav [aria-current]{background:none}body.menu-open #dock .bnav.bnav [aria-current] span{color:#e8e5ff;font-weight:700}body:is(.menu-open,.m-here) #dock .bnav.bnav #bn-menu{background:#ffffff1c;border-radius:4px}body:is(.menu-open,.m-here) #dock .bnav.bnav #bn-menu span{color:#d8ff3e;font-weight:900}body.menu-open .paybar{display:none}
+.mback{display:none;align-items:center;gap:6px;align-self:center;min-height:46px;margin:11px 0 0 auto;padding:0 14px 0 26px;border:0;background:#1d1650;color:#fff;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);font:900 16px "Zen Kaku Gothic New","Noto Sans JP",sans-serif;cursor:pointer}.mback:before{content:"";width:9px;height:9px;border:solid #d8ff3e;border-width:0 0 3px 3px;transform:rotate(45deg)}body.in-menu .mback{display:flex}body.in-menu .appbar .tpill{display:none}
+@media(prefers-reduced-motion:no-preference){.drawer.mB:not([hidden]){animation:mup .2s ease-out}@keyframes mup{from{transform:translateY(40px);opacity:.4}}}
+@media(max-width:350px){.drawer.mB>header b{font-size:22px;padding:0 24px 0 12px}.mnow{font-size:13px}.tile b{font-size:18px}.tile span{padding-right:16px}.mB.drawer .tile small{font-size:13px}.mB.drawer .mrec a{font-size:12.5px;gap:5px;padding:4px 7px;letter-spacing:-.04em}.mrec .ic{width:18px;height:18px}.tile strong{font-size:27px;left:9px}.mB.drawer .tile strong small{font-size:14px}.ttl{font-size:24px}}
+@media(min-width:1000px){.drawer.mB{left:196px;right:auto;top:0;bottom:0;width:440px;max-height:none;border-top:0;border-right:6px solid #d8ff3e}.mback{display:none!important}@keyframes mup{from{transform:translateX(-30px);opacity:.4}}}
+/* メニューから開く画面：設定 */
+#v-settings.on{padding-top:0}#v-settings button{cursor:pointer}#v-settings{max-width:620px}
+.sB .brd{margin:0 0 8px;padding:14px;background:#1d1650;color:#fff;border-radius:4px}.sB .brd h3{margin:0;color:#fff;font-size:17px}.brd .bn{margin:0}.brd label{display:flex;align-items:baseline;justify-content:center;gap:6px;color:#d8ff3e}.brd #bud{width:2.3em;border:0;background:none;color:#d8ff3e;text-align:right;font:800 84px/1.1 "Barlow Condensed",sans-serif;padding:0;height:92px;border-bottom:2px dashed #7d74c9;border-radius:0}.brd label span{font-size:26px;font-weight:900}
+.pm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 0}.pm button{min-height:54px;padding:0;border:0;border-radius:4px;background:#3b22d8;color:#fff;font:800 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.sB .prs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sB .prs button{min-height:58px;padding:0;border:2px solid #1d1650;border-radius:4px;background:#fff;color:#1d1650;font-size:14px;font-weight:700;white-space:nowrap}.sB .prs b{font:800 26px "Barlow Condensed",sans-serif;margin-right:2px}.sB .prs [aria-pressed=true]{background:#d8ff3e}
+.sB .pvw{margin:18px 0 0}.sB .pvw h3{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:0 0 8px;font-size:17px}.sB .pvw h3 em{font-style:normal;font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px}.sB .pvw h3 em:before{content:"";width:6px;height:16px;background:var(--c)}.sB .pvw>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sB .pvw p{display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 10px 0 0;min-height:40px;background:#fff;border-left:6px solid #1d1650}.sB .pvw .k1{border-color:#a99bff}.sB .pvw .k2{border-color:#ff9cc4}.sB .pvw p span{display:flex}.sB .pvw i{width:25px;height:40px;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;font-style:normal}.sB .pvw b{font:800 20px "Barlow Condensed","Noto Sans JP",sans-serif;white-space:nowrap}
+.sB .n1{background:#fff;color:#111}.sB .n2{background:#1b1b22;color:#fff}.sB .n3{background:#e60012;color:#fff}.sB .n4{background:#0068b7;color:#fff}.sB .n5{background:#ffe100;color:#111}.sB .n6{background:#00a040;color:#fff}
+#v-settings .sgo{display:flex;align-items:center;justify-content:space-between;min-height:60px;margin:18px 0 0;padding:8px 16px;background:#fff;color:#1d1650;text-decoration:none;font-size:17px;font-weight:900;border-radius:4px;line-height:1.4}#v-settings .sgo::after{content:"";width:10px;height:10px;border:solid #3b22d8;border-width:3px 3px 0 0;transform:rotate(45deg);flex:none}#v-settings .sgo small{display:block;font-size:13px;font-weight:500}
+/* 押すと開く説明（どの画面も同じ形） */
+.sdt{margin:10px 0 0;background:#fff;border:0;border-radius:4px;box-shadow:none}.sdt>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 16px!important;font-size:16px;font-weight:700;line-height:1.4;list-style:none;cursor:pointer}.sdt>summary::-webkit-details-marker{display:none}.sdt>summary::after{content:"＋";color:#3b22d8;font-size:20px;flex:none}.sdt[open]>summary::after{content:"−"}.sdt>p,.sdt>ol,.sdt>div{margin:0;padding:0 16px 14px;font-size:15px;line-height:1.75}
+/* ライブ映像：会場ごとの画面 */
+#v-video>h2:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.lvs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lv{display:flex;flex-direction:column}.lv .lvgo{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:134px;overflow:hidden;border-radius:4px;background:#0d93d2;color:#fff;text-decoration:none}
+.lv .sea{position:absolute;inset:0;background:repeating-linear-gradient(163deg,#0b86c2 0 15px,#1b97d2 15px 17px,#0b86c2 17px 39px,#0a7cb6 39px 42px)}.lv.big{grid-column:1/-1}.lv.big .lvgo{min-height:168px}.lv.big .sea{background:#0d93d2 url(menu_live.svg?v=1) 50% 50%/cover}
+.lv .lt{position:relative;display:flex;align-items:flex-start;justify-content:space-between}.lv .lt b{padding:5px 22px 6px 12px;background:#3b22d8;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);font:900 23px/1.2 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-style:italic;white-space:nowrap}.lv.big .lt b{font-size:31px;padding-right:30px}.lv .lt em{margin:8px 8px 0 0;padding:1px 7px;background:#e60012;color:#fff;font:800 15px/1.3 "Barlow Condensed","Noto Sans JP",sans-serif;font-style:normal;letter-spacing:.05em;white-space:nowrap}.lv .lt em.w{background:#fff;color:#1d1650;letter-spacing:0;font-size:13px;font-weight:700}
+.lv .lb2{position:relative;display:block;padding:7px 10px 8px 12px;background:#1d1650;font-size:14px;font-weight:700;line-height:1.35}.lv .lb2 strong{display:block;font:800 24px/1.1 "Barlow Condensed","Zen Kaku Gothic New",sans-serif;color:#d8ff3e;white-space:nowrap}.lv.big .lb2{align-self:flex-start;padding-right:34px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}.lv.big .lb2 strong{font-size:32px}.lv .tcd{font-variant-numeric:tabular-nums}.lv .tcd.soon{color:#ffb3d1}
+.lv .lvy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:2px;background:#fff;color:#1d1650;font-size:14px;font-weight:700;text-decoration:none;border-radius:0 0 4px 4px}.lv .lvy:before{content:"";width:22px;height:16px;border-radius:4px;background:#e60012 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'><path d='M9 5l5 3-5 3z' fill='%23fff'/></svg>")}
+.lvn{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.5}.lve{padding:20px 16px;background:#1d1650;color:#fff;border-radius:4px}.lve b{display:block;font:900 20px/1.4 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}.lve p{margin:4px 0 0;font-size:15px}
+@media(min-width:700px){.lvs{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.lv.big{grid-column:span 2}}
+/* 得点板（外れの分析・見送り） */
+.sbd{margin:8px 0;padding:12px 14px 14px;background:#1d1650;color:#fff;border-radius:4px}.sbd h3{margin:0 0 6px!important;color:#fff!important;font:900 17px/1.3 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}.sbd .sb3{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px}.sbd .sb3 span{font-size:14px;font-weight:700;line-height:1.3}.sbd .sb3 b{display:block;font:800 42px/1 "Barlow Condensed","Noto Sans JP",sans-serif;color:#d8ff3e;white-space:nowrap}.sbd .sb3 b small{font-size:20px;color:inherit}.sbd .sb3 b.wh{color:#fff}
+.mk{display:flex;height:30px;margin:12px 0 8px;gap:2px}.mk i{min-width:3px;background:var(--c)}.mkl{display:grid;gap:2px;margin:0;padding:0;list-style:none}.mkl li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;margin:0;font-size:15px;font-weight:700;line-height:1.5}.mkl li:before{content:"";width:12px;height:12px;background:var(--c)}.mkl b{font:800 22px "Barlow Condensed","Noto Sans JP",sans-serif}
+.rsn{margin:0;padding:0;list-style:none}.rsn li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:38px;margin:0 0 4px;padding:4px 10px;background:#fff;font-size:15px;font-weight:700;line-height:1.35;isolation:isolate}.rsn li:before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:calc(var(--w)*100%);background:#ffdcea}.rsn b{font:800 21px "Barlow Condensed","Noto Sans JP",sans-serif;white-space:nowrap}.rsn.h li:before{background:#dcd6ff}.rsn.h small{font-size:13px;font-weight:500;color:#403a70;margin-left:6px}
+.h3p{margin:18px 0 6px!important;font:900 18px/1.35 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.cndg{display:grid;gap:6px}.cndg .sdt{margin:0}.cndg .sdt>div{padding:0 10px 10px}.cndg .rsn li{background:#f5f4fd}
+/* しくみ・調整の記録 */
+.vrs{display:grid;gap:6px;margin:0}
+details.vr{margin:0;padding:0;background:#fff;border:0;border-radius:4px;box-shadow:none;overflow:hidden}details.vr>summary{display:grid;grid-template-columns:74px 1fr 30px;align-items:center;min-height:60px;padding:0!important;list-style:none;cursor:pointer;font-weight:700}details.vr>summary::-webkit-details-marker{display:none}details.vr>summary:after{content:"＋";color:#3b22d8;font-size:20px;text-align:center}details.vr[open]>summary:after{content:"−"}
+.vr summary>b{align-self:stretch;display:grid;place-items:center;background:#1d1650;color:#fff;font:800 27px "Barlow Condensed",sans-serif}.vr:first-child summary>b{background:#3b22d8;color:#d8ff3e}.vr summary span{padding:8px 4px 8px 12px;font-size:15px;line-height:1.45}.vr summary small{display:block;font-size:13px;font-weight:700;color:#403a70}.vr summary em{font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vr[open] summary em{display:none}.vr>p{margin:0;padding:12px 14px 14px;font-size:15px;line-height:1.8;border-top:1px solid #e8e6f6}
+.skm{counter-reset:k;display:grid;gap:6px;margin:0;padding:0;list-style:none}.skm>li{counter-increment:k;display:grid;grid-template-columns:46px 1fr;gap:12px;margin:0;padding:0 14px 0 0;background:#fff;border-radius:4px;overflow:hidden;font-size:15px;line-height:1.8}.skm>li:before{content:counter(k);display:grid;place-items:center;background:#3b22d8;color:#d8ff3e;font:800 30px "Barlow Condensed",sans-serif}.skm>li>div{padding:12px 0}
+/* 使い方 */
+.guide-video figcaption{color:#1d1650;font-size:14px!important;line-height:1.55}.guide-video figcaption b{display:inline-block;padding:3px 18px 4px 10px;background:#1d1650;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);font:900 16px/1.35 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}.guide-video video{border-radius:4px}
+.guide-list{counter-reset:g;display:grid;gap:6px;padding:0;list-style:none}.guide-list li{counter-increment:g;position:relative;margin:0;padding:12px 14px 12px 58px;background:#fff;border-radius:4px;font-size:15px;line-height:1.75}.guide-list li:before{content:counter(g);position:absolute;left:0;top:0;bottom:0;width:46px;display:grid;place-items:center;background:#3b22d8;color:#d8ff3e;font:800 30px "Barlow Condensed",sans-serif}
+/* いちばん下 */
+.flinks{display:flex!important;flex-wrap:wrap;gap:6px!important}.flinks a{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;min-height:46px!important;padding:4px 10px;background:#fff;color:#1d1650!important;border-radius:4px;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none!important}
+@media(max-width:374px){.brd #bud{font-size:70px;height:80px}.pm button{font-size:19px}.sB .prs b{font-size:23px}.sB .pvw i{width:22px}.sB .pvw b{font-size:18px}.sB .pvw p{padding-right:6px}.lv .lb2 strong{font-size:20px}.lv .lt b{font-size:20px;padding-right:18px}.sbd .sb3 b{font-size:34px}.lv.big .lb2 strong{font-size:27px}}
+@media(min-width:1000px){.flinks a{flex:0 1 auto;padding:4px 20px}}
+body:is([data-v=settings],[data-v=guide]) .appbar .hsub{display:none}body:is([data-v=settings],[data-v=guide]) .appbar .bt{margin-bottom:13px}#v-guide>h3:first-of-type{margin-top:8px}.appbar .tabs a{min-height:44px}
+/* 設定：色の意味＝へらす（藍）・ふやす（ライム）、本命（紺）・抑え（薄紫）・穴（桃） */
+.sB .brd{position:relative;overflow:hidden;isolation:isolate}.sB .brd:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(163deg,#0000 0 58%,#2c2270 58% 76%,#3a2f92 76%)}.pm .mi{background:#5a41ee}.pm button:not(.mi){background:#d8ff3e;color:#1d1650}
+.sB .prs button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:0 1px;min-height:78px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #b6afe0}.sB .prs [aria-pressed=true]{background:#d8ff3e;box-shadow:inset 0 0 0 3px #1d1650}.prs .cn{flex:0 0 100%;width:44px;height:28px}.cn ellipse{fill:#a99bff;stroke:#1d1650;stroke-width:1.6}.prs [aria-pressed=true] .cn ellipse{fill:#fff}
+.shr{display:flex!important;gap:2px!important;height:26px;margin-bottom:6px}.shr i{width:auto!important;height:26px!important;min-width:6px}.shr .k0,.shl .k0{background:#1d1650}.shr .k1,.shl .k1{background:#a99bff}.shr .k2,.shl .k2{background:#ff9cc4}.shl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px;padding:0;list-style:none}.shl li{margin:0;padding:7px 9px 8px;color:#1d1650;font-size:14px;font-weight:700;line-height:1.3;border-radius:4px;white-space:nowrap}.shl .k0{color:#fff}.shl b{display:block;font:800 24px/1.1 "Barlow Condensed","Noto Sans JP",sans-serif!important}.shl .k0 b{color:#d8ff3e}
+.sB .pvw .shg .k1{background:#f3f0ff}.sB .pvw .shg .k2{background:#ffeef5}#v-settings .sgo{justify-content:flex-start;gap:14px;background:#d8ff3e}#v-settings .sgo:after{margin-left:auto;border-color:#1d1650}.sgo i{display:grid}.sgo .ic{width:26px;height:26px}
+/* 外れの分析：外れ方の円と、理由のまとまりの色 */
+.dn2{display:flex;align-items:center;gap:22px;margin:6px 0 12px}.dnw{position:relative;flex:none;width:144px;height:144px}.dnw svg{width:100%;height:100%;display:block}.dnw p{position:absolute;inset:0;display:grid;place-content:center;margin:0;text-align:center;font-size:14px;font-weight:700;line-height:1.2}.dnw p b{display:block;font:800 42px/1 "Barlow Condensed",sans-serif;color:#fff}.dnw p small{font-size:20px}.dn2 .sb3{grid-template-columns:1fr!important;gap:10px!important}
+.tg0{--t:#ffd3e4;--d:#a8165a}.tg1{--t:#ddd7ff;--d:#3b22d8}.tg2{--t:#c6f0f3;--d:#00707c}.tg3{--t:#e6e3ee;--d:#4c4678}.tgl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.tgl span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border-radius:4px;background:var(--d);color:#fff;font-size:13.5px;font-weight:700}.tgl .ic{width:18px;height:18px}.rsn li[class^=tg]{padding-left:0}.rsn li[class^=tg]:before{background:var(--t);left:38px;width:calc(var(--w)*(100% - 38px))}.rsn li>i{align-self:stretch;flex:none;display:grid;place-items:center;width:38px;margin:-4px 0;background:var(--d);color:#fff}.rsn li>i .ic{width:20px;height:20px}.rsn li>span{flex:1}
+.sdt.ci>summary{padding-left:0!important;justify-content:flex-start}.sdt.ci>summary:after{margin-left:auto}.sdt.ci>summary>i{align-self:stretch;display:grid;place-items:center;width:50px;margin:-8px 4px -8px 0;min-height:52px;background:var(--d);color:#d8ff3e}.ci.c0{--d:#3b22d8;--t:#dcd6ff}.ci.c1{--d:#00707c;--t:#c6f0f3}.ci.c2{--d:#7a3fe0;--t:#e6d8ff}.ci.c3{--d:#b3216b;--t:#ffd9e8}.ci.c4{--d:#1d1650;--t:#dad7ea}.ci .rsn.h li:before{background:var(--t)}
+@media(max-width:374px){.dn2{gap:12px}.dnw{width:120px;height:120px}.dnw p b{font-size:34px}.shl li{padding:6px;font-size:12.5px}.shl b{font-size:20px!important}}
+@media(max-width:350px){.lv:not(.big) .lb2{padding:6px 6px 7px 8px}.lv:not(.big) .lb2 strong{font-size:18px;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
 <header class="appbar">
   <div class="wrap">
-    <div class="bt"><a class="brand" href="#today"><img class="mk" src="icon-192.png" alt="" width="34" height="34">競艇3連単 <i>的中重視</i>予想</a><b class="ttl" id="ttl" aria-hidden="true"></b><a class="tpill" id="tpill" href="#record" hidden></a>
+    <div class="bt"><a class="brand" href="#today"><img class="mk" src="icon-192.png" alt="" width="34" height="34">競艇3連単 <i>的中重視</i>予想</a><b class="ttl" id="ttl" aria-hidden="true"></b><a class="tpill" id="tpill" href="#record" hidden></a><button type="button" class="mback" aria-controls="drawer">メニュー</button>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニュー"><span class="burger" aria-hidden="true"></span></button></div>
     <p class="hsub" id="hsub"></p>
     <nav class="tabs" id="tabs" aria-label="表示の切り替え"></nav>
   </div>
 </header>
 <div class="drawer-bg" id="drawer-bg" hidden></div>
-<nav class="drawer" id="drawer" aria-label="メニュー" hidden>
-  <header><b>メニュー</b><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
-  <div class="dgrp">予想</div>
-  <a href="#today"><span>今日のおすすめ<small>13点の買い目（本命・抑え・穴）</small></span></a>
-  <a href="#races"><span>開催中のレース<small>会場・締切・見送りレースの参考予想</small></span></a>
-  <a href="#video"><span>ライブ映像<small>会場ごとのレースLIVE</small></span></a>
-  <div class="dgrp">成績・記録</div>
-  <a href="#record"><span>成績<small>ライブ実績と過去の検証</small></span></a>
-  <a href="#history"><span>おすすめの履歴<small>予想と結果</small></span></a>
-  <a href="#history/h-skip"><span>見送りレースの記録<small>参考予想と別枠の成績</small></span></a>
-  <a href="#history/h-miss"><span>外れの分析<small>外れた理由と傾向</small></span></a>
-  <a href="#history/h-how"><span>しくみ・調整の記録</span></a>
-  <div class="dgrp">ヘルプ・設定</div>
-  <a href="#guide"><span>使い方<small>説明動画あり</small></span></a>
-  <a href="faq.html"><span>よくある質問</span></a>
-  <a href="#settings"><span>設定<small>1レースの予算</small></span></a>
-  <div class="dgrp">このサイトについて</div>
-  <a href="terms.html"><span>利用規約・ご利用上の注意<small>免責・20歳未満・のめり込み注意</small></span></a>
-  <a href="terms.html#privacy"><span>プライバシーポリシー<small>個人情報は集めていません</small></span></a>
+<nav class="drawer mB" id="drawer" aria-label="メニュー" tabindex="-1" hidden>
+  <header><b>メニュー</b><p class="mnow"></p><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
+  <div class="mbody">
+  <div class="tiles">
+  <a class="tile tv" href="#video"><i class="tart" aria-hidden="true"></i><em>LIVE</em><span><b>ライブ映像</b><small id="mi-live">会場ごとのレースLIVE</small></span></a>
+  <a class="tile tg" href="#guide"><i class="tart" aria-hidden="true"></i><span><b>使い方</b><small>声つきの動画 10本</small></span></a>
+  <a class="tile ts" href="#settings"><i class="tart" aria-hidden="true"><svg viewBox="0 0 180 112" preserveAspectRatio="xMaxYMid slice"><path d="M0 0h180v112H0z" fill="#3b22d8"/><path d="M96 0h84v112H62z" fill="#563cf0"/><path d="M150 0h30v70z" fill="#7a63ff"/><g stroke="#1d1650" stroke-width="7" stroke-linecap="round"><path d="M122 18v78M143 18v78M164 18v78"/></g><g stroke="#d8ff3e" stroke-width="7" stroke-linecap="round"><path d="M122 40v56M143 62v34M164 76v20"/></g><g fill="#fff" stroke="#1d1650" stroke-width="2.5"><rect x="113" y="31" width="18" height="14" rx="3"/><rect x="134" y="55" width="18" height="14" rx="3"/><rect x="155" y="69" width="18" height="14" rx="3"/></g></svg></i><strong id="mi-bud"></strong><span><b>設定</b><small>1レースの予算</small></span></a>
+  <a class="tile tq" href="faq.html"><i class="tart" aria-hidden="true"><svg viewBox="0 0 180 112" preserveAspectRatio="xMaxYMid slice"><path d="M0 0h180v112H0z" fill="#007f8c"/><path d="M110 0h70v112H76z" fill="#0a9aa6"/><path d="M20 12h66a7 7 0 0 1 7 7v28a7 7 0 0 1-7 7H44L30 66V54H20a7 7 0 0 1-7-7V19a7 7 0 0 1 7-7z" fill="#fff" stroke="#1d1650" stroke-width="3" stroke-linejoin="round"/><path d="M28 28h50M28 39h34" stroke="#1d1650" stroke-width="5" stroke-linecap="round"/><path d="M108 22h54a7 7 0 0 1 7 7v40a7 7 0 0 1-7 7h-8v13L139 76h-31a7 7 0 0 1-7-7V29a7 7 0 0 1 7-7z" fill="#d8ff3e" stroke="#1d1650" stroke-width="3" stroke-linejoin="round"/><path d="M126 42a9 9 0 1 1 13 8c-3 1.500-4 3-4 6" fill="none" stroke="#1d1650" stroke-width="6" stroke-linecap="round"/><circle cx="135" cy="65" r="3.800" fill="#1d1650"/></svg></i><span><b>よくある質問</b></span></a>
+  <a class="tile tm" href="#history/h-miss"><i class="tart" aria-hidden="true"><svg viewBox="0 0 180 112" preserveAspectRatio="xMaxYMid slice"><path d="M0 0h180v112H0z" fill="#8a1550"/><path d="M104 0h76v112H70z" fill="#b3216b"/><g id="mi-dn" fill="none" stroke-width="15" transform="rotate(-90 134 46)"><circle cx="134" cy="46" r="31" stroke="#1d1650" stroke-width="21"/><circle cx="134" cy="46" r="31" stroke="#ff8fbb" pathLength="100" stroke-dasharray="64 100"/><circle cx="134" cy="46" r="31" stroke="#a99bff" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-65"/><circle cx="134" cy="46" r="31" stroke="#8fe3ff" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-84"/></g><path d="M16 34l14-14 12 10 20-18" fill="none" stroke="#ffd0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="M50 11h13v13" fill="none" stroke="#ffd0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg></i><span><b>外れの分析</b></span></a>
+  </div>
+  <div class="mrec"><a href="#history/h-skip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4H6z"/><path d="M6 15l3-6h5l4 6"/></svg>見送りレースの記録</a><a href="#history/h-how"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>しくみ・調整の記録</a></div>
+  <div class="mtxt"><a href="terms.html">利用規約・ご利用上の注意</a><a href="terms.html#privacy">プライバシーポリシー</a></div>
+  </div>
 </nav>
 <main class="wrap">
 <div class="gpb" id="gpb" role="note"></div>
@@ -1608,30 +1681,36 @@ function renderVideo(){
   const open = (L.venues || []).filter(v => races.some(r => r.jcd === v.jcd && !isClosed(r)));
   const nextOf = v => races.filter(r => r.jcd === v.jcd && !isClosed(r)).sort((a,b) => a.deadline.localeCompare(b.deadline))[0];
   open.sort((a,b) => nextOf(a).deadline.localeCompare(nextOf(b).deadline));
-  const cards = open.map(v => {
+  const cards = open.map((v, i) => {
     const n = nextOf(v), done = races.filter(r => r.jcd === v.jcd && isClosed(r)).length, f = V.venues?.[v.venue];
     const yt = f && f.youtube_id ? `https://www.youtube.com/watch?v=${encodeURIComponent(f.youtube_id)}` : null;
-    const ymd = (L.day || '').replace(/-/g, '');
+    const ymd = (L.day || '').replace(/-/g, ''), on = done || at(n.deadline) - jstNow() < 40 * 60000;
     const live = `https://race.boatcast.jp/?jo=${String(v.jcd).padStart(2,'0')}&ymd=${ymd}`;
-    return `<div class="ven" style="cursor:default"><span class="vn"><b>${esc(v.venue)}</b><span class="kind ${esc(v.kind)}">${esc(v.kind)}</span></span>
-      <span class="nx">いま ${done}R まで終了・次は <strong>${esc(n.rno)}R</strong>（締切 ${esc(n.deadline)}）</span><span class="cd" data-dl="${esc(n.deadline)}"></span>
-      <span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><a class="btn" href="${live}" target="_blank" rel="noopener">${esc(v.venue)}のレースLIVEを開く</a>${yt ? `<a class="btn" href="${yt}" target="_blank" rel="noopener">YouTube LIVEを開く</a>` : ''}</span>
-      <span class="small">飛び先：BOATCASTのレースLIVE（${esc(v.venue)}・${esc(L.day)}）${yt ? '／YouTube（動画ID ' + esc(f.youtube_id) + '）' : '・この開催のYouTube配信なし'}</span></div>`;
+    return `<div class="lv${i ? '' : ' big'}"><a class="lvgo" href="${live}" target="_blank" rel="noopener" aria-label="${esc(v.venue)}のレースLIVEを開く"><i class="sea" aria-hidden="true"></i><span class="lt"><b>${esc(v.venue)}</b>${on ? '<em>LIVE</em>' : '<em class="w">これから</em>'}</span>
+      <span class="lb2">次 ${esc(n.rno)}R・締切 ${esc(n.deadline)}<strong class="tcd" data-dl="${esc(n.deadline)}">${cdShort(n.deadline)}</strong></span></a>${yt ? `<a class="lvy" href="${yt}" target="_blank" rel="noopener">YouTubeで見る</a>` : ''}</div>`;
   }).join('');
   document.getElementById('v-video').innerHTML = `<h2>ライブ映像（開催中 ${open.length}場）</h2>
-  <div class="note">ボタンを押すと、その会場・今日の日付のレースLIVEページ（BOATCAST公式）が直接開きます。YouTube配信がある開催は、YouTubeの視聴ページにも直接飛べます（動画IDは${esc(V.fetched || '—')}にBOATCASTから取得）。このページ内への埋め込みはしていません。</div>
-  ${open.length ? `<div class="board">${cards}</div>` : '<div class="empty"><b>今開催中の会場はありません</b></div>'}`;
+  ${open.length ? `<p class="lvn">見たい会場を押すと、公式のレースLIVEが開きます。</p><div class="lvs">${cards}</div>
+  <details class="sdt"><summary>開くページについて</summary><p>ボタンを押すと、その会場・今日の日付のレースLIVEページ（BOATCAST公式）が直接開きます。YouTube配信がある開催は、YouTubeの視聴ページにも直接飛べます（動画IDは${esc(V.fetched || '—')}にBOATCASTから取得）。このページ内への埋め込みはしていません。</p></details>` : `<div class="lve"><b>${races.length ? '今日の開催は終わりました' : '今開催中の会場はありません'}</b><p>次の開催が始まると、会場ごとのレースLIVEがここに並びます。</p></div>`}`;
 }
 
 // ----- settings -----
 function renderSettings(){
-  document.getElementById('v-settings').innerHTML = `<h2>設定</h2>
-  <p>買い方は「${C.N}点そのまま」に固定しています。${C.prod56 ? '金額は、当たる確率と、先に見積もった人気を比べて配ります。どの目が来ても戻りの差が大きくなりすぎないようにしています。13点すべて100円以上・1レース3,600円・100円単位です。下の予算を変えると、同じ割合で配り直します。' : C.prod25 ? '金額は、まず全部の買い目に100円ずつ配り、残りをモデルの確率の6乗に比例して100円単位で配分します（Trio20が出せないレースは5乗）。1レースの合計はちょうど下の予算になります。自信のある本命の目に大きく寄せ、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2026年1月〜10月18日・1レース3,600円）では、今の全部入り13点の25R線で1日25.7R・回収88.4%（5乗にすると88.2%）。' : C.prod20 ? '金額は、まず全部の買い目に100円ずつ配り、残りをモデルの確率の6乗に比例して100円単位で配分します（Trio20が出せないレースは5乗）。1レースの合計はちょうど下の予算になります。自信のある本命の目に大きく寄せ、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2026年1月〜10月18日・1レース3,600円）では回収88.9%（5乗では88.6%）。' : C.stake === 'prob5fit' ? '金額は、まず全部の買い目に100円ずつ配り、残りをモデルの確率の5乗に比例して100円単位で配分します。1レースの合計はちょうど下の予算になります。自信のある本命の目に大きく寄せ、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2026年1月〜10月18日・1レース3,600円）では回収88.3%（変更前の確率の2乗の配分・今までの確率では85.1%）。' : C.stake === 'prob2' ? '金額は、モデルの確率の2乗に比例して100円単位で配分します（最低100円）。自信のある買い目ほど多く、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2025年1月〜2026年10月）で、払戻をそろえる配分より回収率が高かった方式です（13点・1レース3,600円で回収85.9%、払戻をそろえる12点は83.0%）。' : '金額は、どの買い目が当たっても払戻がほぼ同じになるよう、オッズの逆数に比例して100円単位で配分します（オッズが取れない時は予測確率に比例）。'}</p>
-  <h3>1レースの予算</h3><p><input id="bud" class="amt" style="width:8em" type="number" inputmode="numeric" min="1300" step="100" value="${budget}"> 円　${[2400,3600,5000].map(v => `<button data-b="${v}">${v.toLocaleString()}円</button>`).join(' ')}</p>
-  <p class="small">各レースの金額欄で個別に変えることもできます。この設定はこの端末のブラウザにだけ保存されます。</p>`;
-  const save = () => { store.set('budget3', budget); renderAll(); };
-  document.getElementById('bud').onchange = e => { budget = Math.max(1300, Number(e.target.value) || C.budget || 3600); save(); };
-  document.querySelectorAll('#v-settings [data-b]').forEach(x => x.onclick = () => { budget = Number(x.dataset.b); save(); });
+  // 見本のレース：これからのおすすめ（無ければ、買い目が出ているレース）で、いまの予算の配り方を見せる
+  const r0 = (L.races || []).filter(r => r.state === 'bet' && !isClosed(r)).sort((a, b) => a.deadline.localeCompare(b.deadline))[0] || (L.races || []).find(r => r.tickets && r.tickets.length);
+  const tk = r0 && r0.tickets && r0.tickets.length ? stakes(r0.tickets, r0) : null, kc = i => i < TIERS[0] ? 0 : i < TIERS[1] ? 1 : 2;
+  document.getElementById('v-settings').innerHTML = `<h2>設定</h2><div class="sB"><div class="brd"><h3>1レースの予算</h3><p class="bn"><label><input id="bud" type="text" inputmode="numeric" maxlength="6" value="${budget.toLocaleString()}" aria-label="1レースの予算（円）"><span>円</span></label></p>
+  <p class="pm"><button type="button" class="mi" data-d="-500">−500</button><button type="button" class="mi" data-d="-100">−100</button><button type="button" data-d="100">+100</button><button type="button" data-d="500">+500</button></p></div>
+  <div class="prs">${[2400, 3600, 5000].map(v => `<button type="button" data-b="${v}" aria-pressed="${v === budget}"><svg class="cn" viewBox="0 0 44 26" aria-hidden="true">${[0, 1, 2].slice(0, [2400, 3600, 5000].indexOf(v) + 1).map(i => `<g transform="translate(${22 + (i - [2400, 3600, 5000].indexOf(v) / 2) * 14} 13)"><ellipse cy="5" rx="9" ry="5"/><ellipse cy="1" rx="9" ry="5"/><ellipse cy="-3" rx="9" ry="5"/></g>`).join('')}</svg><b>${v.toLocaleString()}</b>円</button>`).join('')}</div>
+  ${tk ? `<div class="pvw"><h3>${esc(r0.venue)}${esc(r0.rno)}Rの配り方</h3>${(() => { const g = [[0, 0], [0, 0], [0, 0]]; tk.forEach((t, i) => { const a = g[kc(i)]; a[0]++; a[1] += t.amt; }); const all = g.reduce((a, b) => a + b[1], 0) || 1, w = ['本命', '抑え', '穴'], m = ['◎', '○', '▲'];
+    return `<div class="shr">${g.map((x, i) => x[0] ? `<i class="k${i}" style="flex:${x[1]}"></i>` : '').join('')}</div><ul class="shl">${g.map((x, i) => x[0] ? `<li class="k${i}"><span>${m[i]} ${w[i]} ${x[0]}点</span><b>${x[1].toLocaleString()}円</b></li>` : '').join('')}</ul>`; })()}<div class="shg">${tk.map((t, i) => `<p class="k${kc(i)}"><span>${[...t.combo.replace(/-/g, '')].map(n => `<i class="n${n}">${n}</i>`).join('')}</span><b>${t.amt.toLocaleString()}円</b></p>`).join('')}</div></div>` : ''}
+  <a class="sgo" href="/_auth/notify"><i>${ICS.bell}</i><span>通知の設定<small>おすすめ・締切10分前をスマホに届ける</small></span></a>
+  <details class="sdt"><summary>金額の配り方をくわしく</summary><p>買い方は「${C.N}点そのまま」に固定しています。${C.prod56 ? '金額は、当たる確率と、先に見積もった人気を比べて配ります。どの目が来ても戻りの差が大きくなりすぎないようにしています。13点すべて100円以上・1レース3,600円・100円単位です。下の予算を変えると、同じ割合で配り直します。' : C.prod25 ? '金額は、まず全部の買い目に100円ずつ配り、残りをモデルの確率の6乗に比例して100円単位で配分します（Trio20が出せないレースは5乗）。1レースの合計はちょうど下の予算になります。自信のある本命の目に大きく寄せ、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2026年1月〜10月18日・1レース3,600円）では、今の全部入り13点の25R線で1日25.7R・回収88.4%（5乗にすると88.2%）。' : C.prod20 ? '金額は、まず全部の買い目に100円ずつ配り、残りをモデルの確率の6乗に比例して100円単位で配分します（Trio20が出せないレースは5乗）。1レースの合計はちょうど下の予算になります。自信のある本命の目に大きく寄せ、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2026年1月〜10月18日・1レース3,600円）では回収88.9%（5乗では88.6%）。' : C.stake === 'prob5fit' ? '金額は、まず全部の買い目に100円ずつ配り、残りをモデルの確率の5乗に比例して100円単位で配分します。1レースの合計はちょうど下の予算になります。自信のある本命の目に大きく寄せ、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2026年1月〜10月18日・1レース3,600円）では回収88.3%（変更前の確率の2乗の配分・今までの確率では85.1%）。' : C.stake === 'prob2' ? '金額は、モデルの確率の2乗に比例して100円単位で配分します（最低100円）。自信のある買い目ほど多く、確率の低い買い目は100円になります。オッズを使わないので、買う時点のオッズの動きに左右されません。過去の検証（2025年1月〜2026年10月）で、払戻をそろえる配分より回収率が高かった方式です（13点・1レース3,600円で回収85.9%、払戻をそろえる12点は83.0%）。' : '金額は、どの買い目が当たっても払戻がほぼ同じになるよう、オッズの逆数に比例して100円単位で配分します（オッズが取れない時は予測確率に比例）。'}</p></details>
+  <p class="small">各レースの金額欄で個別に変えることもできます。この設定はこの端末のブラウザにだけ保存されます。</p></div>`;
+  const save = v => { budget = Math.min(100000, Math.max(1300, Math.round((v || C.budget || 3600) / 100) * 100)); store.set('budget3', budget); renderAll(); };
+  document.getElementById('bud').onchange = e => save(Number(String(e.target.value).replace(/[０-９]/g, c => '０１２３４５６７８９'.indexOf(c)).replace(/[^0-9]/g, '')));
+  document.querySelectorAll('#v-settings [data-b]').forEach(x => x.onclick = () => { save(Number(x.dataset.b)); document.querySelector(`#v-settings [data-b="${x.dataset.b}"]`)?.focus({preventScroll: true}); });
+  document.querySelectorAll('#v-settings [data-d]').forEach(x => x.onclick = () => { save(budget + Number(x.dataset.d)); document.querySelector(`#v-settings [data-d="${x.dataset.d}"]`)?.focus({preventScroll: true}); });
 }
 
 // ----- history -----
@@ -1671,15 +1750,21 @@ function resWhy(x, bet){
   }
   return `<span class="ng">外れ</span><span class="rwt">${t}${tail}</span>`;
 }
-function trendHTML(t, label){
+const MKC = ['#ff8fbb', '#a99bff', '#8fe3ff', '#d8ff3e'];
+const ring = (ks, x, y, r) => { const all = ks.reduce((a, b) => a + b, 0) || 1, g = ks.length > 1 ? 1 : 0; let o = 0; return ks.map((v, i) => { const w = v / all * 100, h = `<circle cx="${x}" cy="${y}" r="${r}" stroke="${MKC[i % 4]}" pathLength="100" stroke-dasharray="${Math.max(.5, w - g).toFixed(1)} 100" stroke-dashoffset="${(-o).toFixed(1)}"/>`; o += w; return h; }).join(''); };
+// 外れた理由を4つのまとまりに分けて色を付ける（言葉はそのまま）
+const TGC = [['sw', 'スタート', /スタート|出遅れ|フライング/], ['flag', '展開・決まり手', /決まり手|進入|コースに/], ['boat', '相手の強さの見立て', /号艇をモデル|外枠|人気薄/], ['wind', '水面・そのほか', /./]], tgc = k => TGC.findIndex(x => x[2].test(k));
+const ICS = {"sw": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"13\" r=\"7.500\"/><path d=\"M12 13V8.500M9.500 3h5\"/></svg>", "flag": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 21V4h12l-3 4 3 4H6\"/></svg>", "boat": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 15h18l-2.5 4H6z\"/><path d=\"M6 15l3-6h5l4 6\"/></svg>", "wind": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3\"/></svg>", "bar": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20V11M10 20V4M16 20v-8M21 20H3\"/></svg>", "pin": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.500 7 11 7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.500\"/></svg>", "bell": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 17V11a6 6 0 0 1 12 0v6l2 2H4z\"/><path d=\"M10 21h4\"/></svg>"};
+function trendHTML(t, label, sub){
   if (!t || !t.n) return '';
-  const tb = (title, o) => { const e = Object.entries(o || {}); return e.length ? `<tr class="grp"><th colspan="3" scope="colgroup">${esc(title)}</th></tr>` + e.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${v.n}R${v.ref ? ' <span class="ref">参考</span>' : ''}</td><td class="r">${pct(v.hit)}</td></tr>`).join('') : ''; };
-  const kinds = Object.entries(t.miss_kind || {}).map(([k, v]) => `${esc(k)} ${v}R`).join('・');
-  const tags = Object.entries(t.miss_tags || {}).map(([k, v]) => `<li>${esc(k)}：${v}R</li>`).join('');
-  return `<details class="trend"><summary>外れの傾向（${esc(label)}・結果が出た${t.n}R、外れ${t.misses}R）</summary>
-    <p class="small">外れたレースごとに、公式の競走成績（着順・進入・スタート・決まり手・風・波・人気）と予想時点の記録を照らして理由を自動で付けています。${t.min_n}R未満の区分は「参考」です。予想やおすすめ、学習には使っていません。</p>
-    ${kinds ? `<p>外れ方：${kinds}</p>` : ''}${tags ? `<p>よく出た理由</p><ul class="small">${tags}</ul>` : ''}
-    <div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">レース数</th><th class="r">当たり率</th></tr></thead><tbody>${tb('自信度', t.by_conf)}${tb('風（結果時）', t.by_wind)}${tb('決まり手', t.by_kimarite)}${tb('軸艇', t.by_axis)}${tb('場', t.by_venue)}</tbody></table></div></details>`;
+  const kinds = Object.entries(t.miss_kind || {}), tags = Object.entries(t.miss_tags || {}), mx = Math.max(1, ...tags.map(x => x[1]));
+  const grp = (title, o, ic, n) => { const e = Object.entries(o || {}); return e.length ? `<details class="sdt ci c${n}"><summary><i>${ICS[ic]}</i><span>${esc(title)}ごと</span></summary><div><ol class="rsn h">${e.map(([k, v]) => `<li style="--w:${v.hit || 0}"><span>${esc(k)}<small>${v.n}R${v.ref ? '・参考' : ''}</small></span><b>${pct(v.hit)}</b></li>`).join('')}</ol></div></details>` : ''; };
+  const body = `<div class="sbd"><h3>${esc(label)}</h3><div class="dn2"><div class="dnw"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="19" transform="rotate(-90 60 60)">${ring(kinds.map(x => x[1]), 60, 60, 48)}</g></svg><p>外れ<b>${t.misses}<small>R</small></b></p></div><div class="sb3"><span>結果が出た<b class="wh">${t.n}<small>R</small></b></span><span>当たり率<b>${pct(t.hit).replace('%', '<small>%</small>')}</b></span></div></div>
+    ${kinds.length ? `<ul class="mkl">${kinds.map(([k, v], i) => `<li style="--c:${MKC[i % 4]}"><span>${esc(k)}</span><b>${v}R</b></li>`).join('')}</ul>` : ''}</div>
+    ${tags.length ? `<h3 class="h3p">外れたレースでよく出た理由</h3><p class="tgl">${TGC.map((x, i) => tags.some(([k]) => tgc(k) === i) ? `<span class="tg${i}">${ICS[x[0]]}${x[1]}</span>` : '').join('')}</p><ol class="rsn">${tags.map(([k, v]) => `<li class="tg${tgc(k)}" style="--w:${v / mx}"><i>${ICS[TGC[tgc(k)][0]]}</i><span>${esc(k)}</span><b>${v}R</b></li>`).join('')}</ol>` : ''}
+    <h3 class="h3p">条件ごとの当たり率</h3><div class="cndg">${grp('自信度', t.by_conf, 'bar', 0)}${grp('風（結果時）', t.by_wind, 'wind', 1)}${grp('決まり手', t.by_kimarite, 'flag', 2)}${grp('軸艇', t.by_axis, 'boat', 3)}${grp('場', t.by_venue, 'pin', 4)}</div>
+    ${sub ? '' : `<details class="sdt"><summary>この分析の付け方</summary><p>外れたレースごとに、公式の競走成績（着順・進入・スタート・決まり手・風・波・人気）と予想時点の記録を照らして理由を自動で付けています。${t.min_n}R未満の区分は「参考」です。予想やおすすめ、学習には使っていません。</p></details>`}`;
+  return sub ? `<details class="sdt trend"><summary>${esc(label)}の外れ方（外れ${t.misses}R）</summary><div>${body}</div></details>` : body;
 }
 // 履歴の一覧を「月の欄 → 日の欄 → その日のレース」にまとめる（2026-12-05。日が増えても長くならないように）
 // いちばん新しい月と日だけ開いた状態で出す。開け閉めはこの端末の表示中だけ覚える
@@ -1795,20 +1880,21 @@ function renderHistory(){
     <div class="scroll"><table class="list"><thead><tr><th>買い方</th><th class="r">予想</th><th class="r">1日あたり</th><th class="r">的中率</th><th class="r">回収率</th></tr></thead><tbody>
     ${row('今：13点', pv.current13)}${row('前：12点', pv.prev12)}</tbody></table></div>${pv.races_pending ? `<p class="small">結果待ち ${pv.races_pending}R</p>` : ''}`; })()}
   <div id="h-trial-box">${trialHistHTML()}</div>
-  <h2 class="sec" id="h-skip">見送りレースの参考予想と結果（おすすめとは別枠）</h2>
+  <h2 class="sec" id="h-skip">見送りレースの記録</h2>
   ${(() => { const sp = D.live_record?.summary?.skip_pred, hg = histGroups('skip');
     if (!hg) return '<p>まだ記録はありません。</p>';
-    const mi = sp?.misses ? Object.entries(sp.misses).map(([k,v]) => `${esc(k)} ${v}R`).join('・') : '';
-    return `<p class="small">見送ったレースにも買い目の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。月の欄、日の欄の順に押すと、その日のレースが開きます。各レースの下に、外れた理由・当たった理由を出しています。</p>
-    <p>結果が出た ${sp?.n ?? 0}R：的中 ${sp?.k ?? 0}R（${pct(sp?.hit)}）・回収率 ${pct(sp?.roi_equal)}${sp?.pending ? `・結果待ち ${sp.pending}R` : ''}${mi ? `<br><span class="small">外れ方：${mi}</span>` : ''}</p>
+    return `<div class="sbd"><h3>参考予想（おすすめではありません）</h3><div class="sb3"><span>的中率<b>${pct(sp?.hit).replace('%', '<small>%</small>')}</b></span><span>回収率<b class="wh">${pct(sp?.roi_equal).replace('%', '<small>%</small>')}</b></span><span>結果が出た<b class="wh">${sp?.n ?? 0}<small>R</small></b></span></div>
+    <ul class="mkl" style="margin-top:10px"><li style="--c:#d8ff3e"><span>的中</span><b>${sp?.k ?? 0}R</b></li>${Object.entries(sp?.misses || {}).map(([k, v], i) => `<li style="--c:${MKC[i % 4]}"><span>${esc(k)}</span><b>${v}R</b></li>`).join('')}${sp?.pending ? `<li style="--c:#fff"><span>結果待ち</span><b>${sp.pending}R</b></li>` : ''}</ul></div>
+    <details class="sdt" style="margin-bottom:10px"><summary>この記録について</summary><p>見送ったレースにも買い目の予想を立てて、結果と照らしています。おすすめではないため、上のライブ成績には含めません。均等に100円ずつ買った場合で計算しています。月の欄、日の欄の順に押すと、その日のレースが開きます。各レースの下に、外れた理由・当たった理由を出しています。</p></details>
     ${hg}`; })()}
   <h2 class="sec" id="h-miss">外れの分析</h2>
-  ${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ') || ''}${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想') || ''}${D.live_record?.miss_trends?.bet?.n || D.live_record?.miss_trends?.skip?.n ? '' : '<p>結果が出たレースがたまると、外れた理由と傾向をここにまとめます。</p>'}
+  ${trendHTML(D.live_record?.miss_trends?.bet, 'おすすめ') || ''}${trendHTML(D.live_record?.miss_trends?.skip, '見送りレースの参考予想', !!D.live_record?.miss_trends?.bet?.n) || ''}${D.live_record?.miss_trends?.bet?.n || D.live_record?.miss_trends?.skip?.n ? '' : '<p>結果が出たレースがたまると、外れた理由と傾向をここにまとめます。</p>'}
   <h2 class="sec" id="h-how">調整の記録</h2>
-  <div class="scroll"><table class="list"><thead><tr><th>版</th><th>日付</th><th>内容</th></tr></thead><tbody>${D.versions.slice().reverse().map(v => `<tr><td>v${esc(v.version)}</td><td>${esc(v.date)}</td><td>${esc(v.note)}</td></tr>`).join('')}</tbody></table></div>
-  ${fs ? `<details><summary>見送り条件の検証結果（検証期間）</summary><div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">予想</th><th class="r">的中率</th><th class="r">回収率</th><th>採用</th></tr></thead><tbody>${fs.rows.map(x => `<tr><td>${esc(x.filter)}</td><td class="r">${x.races}R</td><td class="r">${pct(x.hit)}</td><td class="r">${pct(x.roi)}</td><td>${esc(x.adopted || '')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
-  <h3>予想のしくみ</h3>
-  <ol><li>公式データ（番組表・競走成績・直前情報・オッズ）だけを使用。取れない項目は「取得できません」と表示し、推測で埋めません。</li>
+  ${(() => { const one = v => `<details class="vr"><summary><b>v${esc(v.version)}</b><span><small>${esc(String(v.date).replace(/-/g, '/'))}</small><em>${esc(v.note)}</em></span></summary><p>${esc(v.note)}</p></details>`, vs = D.versions.slice().reverse();
+    return `<div class="vrs">${vs.slice(0, 4).map(one).join('')}</div>${vs.length > 4 ? `<details class="sdt"><summary>前の版（${vs.length - 4}）</summary><div style="padding:0 0 6px"><div class="vrs">${vs.slice(4).map(one).join('')}</div></div></details>` : ''}`; })()}
+  ${fs ? `<details class="sdt"><summary>見送り条件の検証結果（検証期間）</summary><div class="scroll"><table class="list"><thead><tr><th>条件</th><th class="r">予想</th><th class="r">的中率</th><th class="r">回収率</th><th>採用</th></tr></thead><tbody>${fs.rows.map(x => `<tr><td>${esc(x.filter)}</td><td class="r">${x.races}R</td><td class="r">${pct(x.hit)}</td><td class="r">${pct(x.roi)}</td><td>${esc(x.adopted || '')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+  <h3 class="h3p">予想のしくみ</h3>
+  <ol class="guide-list"><li>公式データ（番組表・競走成績・直前情報・オッズ）だけを使用。取れない項目は「取得できません」と表示し、推測で埋めません。</li>
   ${C.prod56 && C.model_note ? `<li>${esc(C.model_note)}</li>` : ''}<li>${C.engine13 === 'mix13' ? '3連単120通りの確率は、まず2つのモデル（6艇を同時に見るニューラルネットと、1着・2着・3着を順に当てる LightGBM）を半々で混ぜて出します。それに2通りの補正をかけます。ひとつは選手の強さの差・今節の機力・進入の傾向・枠・風×枠（改良形）、もうひとつはそれに展示・F持ち・直近のST・1着→2着→3着の枠のつながりを足したもの（連鎖）です。この2つを65:35で混ぜた確率の上位13点を買い目にします（2026年12月9日から）。' + (C.prod20 ? (C.prod25 ? '2026年12月25日からは、この2つの補正（連鎖・改良形）と元の2つのモデルの確率に、別の独立したモデル（Trio20：展示・スタート・進入・チルト・風・波と番組表・過去の成績から120通りを出すモデル）と、過去の着差から作った補正（Margin13）を加えた5つを、2025年のデータで決めた重みで合わせた確率の上位13点を買い目にします（全部入りの25R線）。Trio20が出せないレースは、上の混ぜた形だけで判定します。' : '2026年12月22日からは、さらに別の独立したモデル（Trio20：展示・スタート・進入・チルト・風・波と番組表・過去の成績から120通りを出すモデル）の確率と半々（幾何平均）で混ぜた確率の上位13点を買い目にします。Trio20が出せないレースは、上の混ぜた形だけで判定します。') : '') : C.engine === 'mix' ? '3連単120通りの確率を2つのモデルで出し、半々で混ぜています。ひとつは6艇を同時に見るニューラルネット（選手ごとの特徴も覚える）、もうひとつは1着・2着・3着を順に当てる LightGBM。使う項目は勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波に加えて、過去の着順から毎日更新する選手とモーターの強さの点数、レースの格（SG〜G3・優勝戦・準優・進入固定・ナイター）。どちらも30回・9回学び直した平均です。' : '各艇の1着確率を、勝率・当地勝率・級別・モーター／ボート2連率・展示タイム・選手のコース別成績・場のコース別1着率・風・波から計算し、3連単120通りの確率に変換。'}</li>
   <li>${C.prod56 ? `上位${C.N}点の確率の合計（自信度）が ${pct(C.thr56)} 未満、展示・モーター・コース別成績のどれかが欠ける、のどちらかなら見送り（風が強いレースも自信度で判断します）。${esc(C.thr_note || '')}` : C.engine13 === 'mix13' ? `${C.prod25 ? `上位${C.N}点の確率の合計（自信度）が ${pct(C.thr25)} 未満、展示・モーター・コース別成績のどれかが欠ける、のどちらかなら見送り（風が強いレースも自信度で判断します）。${esc(C.thr_note || '')}。` : `上位${C.N}点の確率の合計（自信度）が ${pct(C.prod20 ? C.thr20 : C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。${esc(C.thr_note || '')}。`}` : C.select === 'mix80' ? `上位${C.N}点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。基準は検証期間（2025年7〜12月）で的中率80%になる線です。` : C.select === 'select2' ? '12点の確率の合計（自信度）と確率の形（上位の買い目の確率・1着確率の上位3艇・ばらつき）、2着3着を枠の並びで補正した12点の合計から「12点が当たる見込み」（レース選びの点数）を出し、基準に届かない、展示・モーター・コース別成績のどれかが欠ける、風速5m以上のどれかなら見送り。点数の係数と基準は検証期間（2025年7〜12月）だけで決めています。' : `上位12点の確率の合計（自信度）が ${pct(C.thr)} 未満、展示・モーター・コース別成績のどれかが欠ける、軸艇が枠なりで入らない、軸艇に部品交換、風速5m以上のどれかなら見送り。`}</li>
   <li>締切を過ぎたレースは予想を閉じます。結果は翌日以降、公式の競走成績と自動照合します。</li></ol>
@@ -1896,7 +1982,7 @@ function renderTabs(){
     : v === 'record' ? [['#record', '自分', SEG.record === 'my'], ['#record/site', 'サイト全部', SEG.record === 'site'], ['#record/bt', '過去の検証', SEG.record === 'bt']]
     : v === 'history' ? [['#history', 'おすすめ', SEG.history === 'bet'], ['#history/h-skip', '見送り', SEG.history === 'skip'], ['#history/h-miss', '外れの分析', SEG.history === 'miss'], ['#history/h-how', 'しくみ', SEG.history === 'how']]
     : [];
-  document.getElementById('ttl').textContent = {races: 'レース', record: '成績', history: '履歴', settings: '設定', guide: '使い方', video: 'ライブ'}[v] || '';
+  document.getElementById('ttl').textContent = {races: 'レース', record: '成績', history: '履歴', settings: '設定', guide: '使い方', video: 'ライブ映像'}[v] || '';
   E.className = 'tabs t-' + v; E.hidden = !T.length;
   E.innerHTML = T.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('') || '<span hidden></span>';
   tick();
@@ -1956,12 +2042,13 @@ function show(jump){ const [v, sub] = route(); views.forEach(id => document.getE
   const cur = location.hash || '#today';
   document.querySelectorAll('#bnav a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('#drawer a').forEach(a => { const h = a.getAttribute('href'); if (h === cur || (!sub && h === '#' + v)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.body.classList.toggle('in-menu', ['video', 'settings', 'guide'].includes(v) || (v === 'history' && SEG.history !== 'bet')); document.body.classList.toggle('m-here', ['video', 'settings', 'guide'].includes(v));
   if (v === 'history') { pvRoute(sub); if (jump && openDay(sub)) return; }
   if (!jump) return;
   if (v === 'today') { window.scrollTo(0, 0); return; }
   if (sub && sub.startsWith('p-')) return;
-  const t = sub && document.getElementById(sub);
-  if (t) { if (sub === 'h-miss') document.querySelectorAll('#v-history details.trend').forEach(d => d.open = true); t.scrollIntoView({block: 'start'}); }
+  const t = sub && !['h-skip', 'h-miss', 'h-how'].includes(sub) && document.getElementById(sub);
+  if (t) t.scrollIntoView({block: 'start'});
   else { window.scrollTo(0, 0); (v === 'guide' ? document.getElementById('guide-title') : document.getElementById('v-' + v)).focus({preventScroll: true}); } }
 // ===== 2027-01 自分の記録：買った分だけの収支。この端末の中（localStorage）だけに残し、どこにも送らない =====
 // 1件 = {d:日, j:場番号, n:R, v:場名, dl:締切, at:記録した時刻, t:[[買い目, 金額]…], s:記録した時のおすすめの目, c:結果, y:3連単の払戻(100円), f:自分で入れた戻り}
@@ -2201,9 +2288,17 @@ window.addEventListener('hashchange', () => show(true));
 document.getElementById('tabs').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); show(true); } });
 // 3本線メニュー（右から出る一覧）。Esc・背景・✕・項目で閉じる
 const mBtn = document.getElementById('menu-btn'), drw = document.getElementById('drawer'), dBg = document.getElementById('drawer-bg');
-function menu(open, back){ drw.hidden = dBg.hidden = !open; mBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open);
-  if (open) (drw.querySelector('[aria-current]') || drw.querySelector('a')).focus(); else if (back) mBtn.focus(); }
-mBtn.onclick = () => menu(true); document.getElementById('bn-menu').onclick = () => menu(true); dBg.onclick = () => menu(false, true); drw.querySelector('.close').onclick = () => menu(false, true);
+const mBn = document.getElementById('bn-menu');
+// 開くたびに、次の締切・開催中の場の数・いまの予算を入れる
+function menuInfo(){ const rs = (L.races || []).filter(r => r.deadline && !isClosed(r)).sort((a, b) => a.deadline.localeCompare(b.deadline)), n = rs[0], vs = new Set(rs.map(r => r.jcd)).size;
+  drw.querySelector('.mnow').textContent = n ? `次の締切 ${n.venue}${n.rno}R ${n.deadline}` : '今日のレースは終わりました';
+  const on = n && ((L.races || []).some(r => r.deadline && isClosed(r)) || at(n.deadline) - jstNow() < 40 * 60000); drw.querySelector('.tv em').hidden = !on;
+  document.getElementById('mi-live').textContent = on ? `いま${vs}場が開催中` : vs ? `今日は${vs}場で開催` : '今日の開催は終わりました';
+  document.getElementById('mi-bud').innerHTML = `${budget.toLocaleString()}<small>円</small>`;
+  const ks = Object.values(D.live_record?.miss_trends?.bet?.miss_kind || {}), dn = document.getElementById('mi-dn'); if (dn && ks.length) dn.innerHTML = '<circle cx="134" cy="46" r="31" stroke="#1d1650" stroke-width="21"/>' + ring(ks, 134, 46, 31); }
+function menu(open, back){ if (open) try { menuInfo(); } catch (e) {} drw.hidden = dBg.hidden = !open; mBtn.setAttribute('aria-expanded', String(open)); mBn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open);
+  if (open) { drw.querySelector('.mbody').scrollTop = 0; drw.focus({preventScroll: true}); } else if (back) mBn.focus({preventScroll: true}); }
+mBtn.onclick = () => menu(true); mBn.onclick = () => menu(drw.hidden, true); document.querySelector('.mback').onclick = () => menu(true); dBg.onclick = () => menu(false, true); drw.querySelector('.close').onclick = () => menu(false, true);
 drw.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; menu(false); if (a.getAttribute('href') === location.hash) show(true); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drw.hidden) menu(false, true); });
 let sig = '';
@@ -2226,6 +2321,7 @@ try { let aiL = 0; const aiB = document.getElementById('ai-open'), aiS = aiB && 
   if (window.YAI && window.YAI.open) return window.YAI.open(); if (aiL) return; aiL = 1; const t0 = aiS.textContent, back = t => { aiL = 0; aiB.removeAttribute('aria-busy'); aiS.textContent = t; if (t !== t0) setTimeout(() => { if (!aiL) aiS.textContent = t0; }, 4000); }; aiB.setAttribute('aria-busy', 'true'); aiS.textContent = '読み込み中';
   window.YAI = {get esc(){ return esc; }, get boats(){ return boats; }, get yen(){ return yen; }, get myDel(){ return myDel; }, get L(){ return L; }, get pkOpen(){ return pkOpen; }, get myEdit(){ return myEdit; }, get myLoad(){ return myLoad; }, get todayStr(){ return todayStr; }, get myDraw(){ return myDraw; }, get mySave(){ return mySave; }, get MY(){ return MY; }, get myErr(){ return myErr; }, get myPut(){ return myPut; }, get myOk(){ return myOk; }, get myKey(){ return myKey; }, get myInv(){ return myInv; }, get dayLbl(){ return dayLbl; }, get mode(){ return mode; }, get M(){ return M; }, get C(){ return C; }, get HIDX(){ return HIDX; }, get stakes(){ return stakes; }, get loadDay(){ return loadDay; }, get jstNow(){ return jstNow; }};
   const s = document.createElement('script'); s.src = 'ai/ai.js?v=196d31cc69'; s.onload = () => back(window.YAI.open ? t0 : '開けません'); s.onerror = () => { s.remove(); back('開けません'); }; document.head.append(s); }); } catch (e) {}
+try { if (location.hash === '#ai') { history.replaceState(null, '', '#today'); show(true); document.getElementById('ai-open')?.click(); } } catch (e) {}
 /*AI入口ここまで*/
 }
 </script>
@@ -2486,7 +2582,7 @@ ${isAndroid && !test ? HOME_AND : isIOS && !test ? HOME_IOS : HOME_IOS + HOME_AN
         const ok = r.ok && /^video\//.test(r.headers.get('content-type') || ''); clearTimeout(to); c.abort(); if (!ok) return;
         const g = document.querySelector('#drawer a[href="#guide"]'), h = document.getElementById('guide-title');
         if (g) { const a = document.createElement('a'); a.href = '#'; a.id = 'op-try'; a.innerHTML = '<span>大型アップデートの紹介<small>新しくなった所の動画</small></span>';
-          a.onclick = ev => { ev.preventDefault(); const b = document.querySelector('#drawer .close'); if (b) b.click(); opOpen(); }; g.before(a); }
+          a.onclick = ev => { ev.preventDefault(); const b = document.querySelector('#drawer .close'); if (b) b.click(); opOpen(); }; document.querySelector('#drawer .mtxt').append(a); }
         if (h) { const b = document.createElement('button'); b.type = 'button'; b.className = 'opg'; b.innerHTML = '<i>▶</i><span>大型アップデートの紹介<small>新しくなった所の動画（音が出ます）</small></span>'; b.onclick = () => opOpen(); h.after(b); }
         const soon = races().some(r => { if (r.state !== 'bet') return false; const m = (Date.parse(`${t}T${r.deadline}:00+09:00`) - Date.now()) / 6e4; return m > 0 && m <= 12; });
         const drw = document.getElementById('drawer');

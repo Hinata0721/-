@@ -4,6 +4,7 @@
 // ・しるしが無い・切れた・外された端末なら、ファイルの代わりに Face ID の画面を返す
 import { AuthStore } from "./store.js";
 import { loginPage, agreePage, pageCSP } from "./ui.js";
+import { ownerMenu, notiMenu } from "./menu.js";
 import { randBytes, b64u, json } from "./util.js";
 import { SW_JS } from "./push.js";
 import { handleAI } from "./ai.js";
@@ -140,7 +141,7 @@ export default {
     // 「AIに話す」の、その場で考えて答えるAI（2027-01-02。まず持ち主だけ）。上の持ち主の確認を通った時だけここに来る
     if (path === "/owner/ai/chat") return secure(await handleAI(req, env, s, p.c), extra);
     let res = (await videoPart(req, env, path)) || await env.ASSETS.fetch(req);
-    // 持ち主にだけ「管理」を出す。3本線メニューの一番上に入れる（右下に浮かせると画面下の合計欄の数字に重なるため。2026-12-04）
+    // 持ち主にだけ「管理」を出す。3本線メニューの下の「持ち主だけ」の段に入れる（右下に浮かせると画面下の合計欄の数字に重なるため。2026-12-04）
     // メニューのないページだけ、これまでどおり右下に小さく出す
     // 全員のメニューの一番下に「通知の設定」を足す（2026-12-04）
     if (isDoc && (res.headers.get("content-type") || "").includes("text/html")) {
@@ -149,20 +150,12 @@ export default {
       res = new HTMLRewriter()
         // 考えて答えるAIが使える時だけ、持ち主のページに印を付ける。印が無いページ（会員・AIを外した時）は、前からある答え方のまま
         .on("head", { element(el) { if (admin && env.AI && env.AI_CHAT !== "off") el.append(`<meta name="yai-brain" content="1">`, { html: true }); } })
-        .on("nav#drawer > header", {
-          element(el) {
-            inMenu = true;
-            if (href) el.after(`<div class="dgrp">持ち主だけ</div><a href="${href}"><span>管理ページ<small>申請・使っている人・記録（Face ID で入る）</small></span></a>`, { html: true });
-          },
-        })
-        .on("nav#drawer", {
-          element(el) {
-            el.append(`<div class="dgrp">通知</div><a href="/_auth/notify"><span>通知の設定<small>おすすめ・締切10分前をスマホに届ける</small></span></a>`, { html: true });
-          },
-        })
+        .on("nav#drawer > header", { element() { inMenu = true; } })
+        .on("nav#drawer > .mbody", { element(el) { if (href) el.append(ownerMenu(href), { html: true }); } })
+        .on("nav#drawer", { element(el) { el.append(notiMenu(), { html: true }); } })
         .onDocument({
           end(end) {
-            if (href && !inMenu) end.append(`<a href="${href}" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#fff;color:#0b72c4;border:2px solid #9cc7e4;border-radius:999px;padding:8px 16px;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:none;box-shadow:0 2px 8px #0b72c42e">管理</a>`, { html: true });
+            if (href && !inMenu) end.append(`<a href="${href}" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#3b22d8;color:#fff;border:0;border-radius:4px;padding:8px 16px;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:none;box-shadow:0 2px 8px #1d165040">管理</a>`, { html: true });
           },
         })
         .transform(res);

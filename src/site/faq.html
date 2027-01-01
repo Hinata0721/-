@@ -134,13 +134,13 @@ h2.sec{border-left:0;padding-left:0}
 .paybar{position:relative;left:auto;right:auto;bottom:auto;background:var(--pay);color:var(--payink);padding:9px max(16px,calc((100% - 620px) / 2))}
 .paybar:before{display:none}
 .paybar .hit b{color:var(--payhi)}.paybar .hit small{color:var(--paylo)}
-.bnav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);border-top:1px solid var(--navline);padding:4px max(6px,calc((100% - 620px) / 2)) calc(4px + env(safe-area-inset-bottom))}
+.bnav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);border-top:1px solid var(--navline);padding:4px max(6px,calc((100% - 620px) / 2)) calc(4px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
 .bnav a,.bnav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;color:var(--navink);font:700 12px/1.2 "Noto Sans JP",sans-serif;-webkit-tap-highlight-color:transparent}
 .bnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .bnav [aria-current]{color:var(--navon)}
 .bnav a:focus-visible,.bnav button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:10px}
-body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-body.has-pay{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(64px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
+body.has-pay{padding-bottom:calc(132px + max(env(safe-area-inset-bottom),var(--hb,0px)))}
 footer{padding-bottom:24px}
 /* 上の帯：名前と、右に今日の成績。下にページの中の切り替え */
 .appbar{padding:10px 0 0}.appbar .wrap{padding-bottom:10px}
@@ -255,7 +255,7 @@ body:has(#mye[open]){overflow:hidden}
 .myc{display:flex;align-items:center;gap:10px;min-height:48px;padding-left:12px;cursor:pointer}.myc input{position:absolute;opacity:0;width:24px;height:24px}.myc i{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--sub);background:#fff;display:grid;place-items:center}.myc :checked+i{background:var(--blue);border-color:var(--blue)}.myc :checked+i:after{content:"✓";color:#fff;font:900 15px/1 sans-serif}.myc :focus-visible+i{outline:3px solid var(--ink);outline-offset:2px}.myt .off .cmb{opacity:.35}
 .myt li>button{width:44px;height:44px;border:0;background:none;color:var(--blue);font:700 24px/1 sans-serif;cursor:pointer}.myt [type=number],#mye-f{width:100%;min-height:40px;border:1px solid var(--line3);border-radius:6px;background:#fff;color:var(--ink);font:700 18px var(--fn);text-align:right;padding:0 8px}#mye-f{width:140px}
 #mye .qa{margin:0 12px 8px}.mya{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.mya span{display:block;font-size:13px}.mya select{min-height:44px;width:64px;font-size:18px;font-weight:700}.mya .btn{margin:0;min-height:44px}.mya p{width:100%;margin:0;color:var(--red)}
-.myb{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line2)}.myb p{grid-column:1/3;display:flex;gap:8px;align-items:baseline;margin:0;font-size:14px}.myb p b{font:900 20px var(--fn);margin-right:8px}.myb .btn{margin:0;min-height:50px;justify-content:center}
+.myb{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom),var(--hb,0px)));background:var(--card);border-top:1px solid var(--line2)}.myb p{grid-column:1/3;display:flex;gap:8px;align-items:baseline;margin:0;font-size:14px}.myb p b{font:900 20px var(--fn);margin-right:8px}.myb .btn{margin:0;min-height:50px;justify-content:center}
 #bk-my,#bk-site{max-width:620px;margin:0 auto}
 @media(min-width:1000px){#mye{margin:auto;border-radius:18px}#mytoast{bottom:calc(100% + 12px)}#bk-my,#bk-site{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#bk-my>*,#bk-site>*{grid-column:1}.my0{grid-column:1/3!important}.bkd{grid-column:2!important;grid-row:1/9;margin-top:0}#bk-my:has(.my0) .bkd{grid-row:2/9}}
 .calg button{display:grid!important;grid-template-rows:14px 20px 15px;align-content:start;justify-items:center;padding:3px 0 2px!important;min-height:58px!important;height:auto!important;aspect-ratio:auto!important}.calg button em{position:static!important;justify-self:start;margin-left:5px;line-height:14px}.calg button b{line-height:20px;margin:0}.calg button span{line-height:15px}.calg i.n,.calg i.e{min-height:58px}.calg button.n{align-content:start}
@@ -354,7 +354,7 @@ body[data-v=today] main.wrap{padding-left:0;padding-right:0;max-width:none}#v-to
 .nd{margin:0;text-align:center;font-size:30px}.nd2{margin:-12px 0 0;text-align:center;font:700 13.5px/1.6 "Zen Kaku Gothic New";-webkit-text-stroke:0}
 .tkp .od{display:flex;justify-content:space-between;font-size:17px;border-top:1px dashed #23232b;padding-top:8px;line-height:1.5}.tkp .od span+span{text-align:right}.tkp .od b{font-weight:400;font-size:20px}.tkp .pay{top:424px;border-top:2px solid #23232b;padding-top:10px;min-height:20px}.tkp .pay small{display:block;font:900 15px/1 "Zen Kaku Gothic New";-webkit-text-stroke:0}.tkp .pay h2{font:400 52px/1 DotGothic16,"Noto Sans JP";-webkit-text-stroke:1.5px;margin:5px 0 0;letter-spacing:-.05em;white-space:nowrap}.tkp .pay h2 i{font-style:normal;font-size:26px;margin-left:6px}
 .tkp .sm{top:507px;font-size:15px;line-height:1.5;border-top:1px dashed #23232b;padding-top:5px}.tkp .sm div{display:flex;justify-content:space-between;white-space:nowrap}.tkp .ft{left:0;right:0;bottom:0;height:52px;font:900 15px/1.35 "Zen Kaku Gothic New";-webkit-text-stroke:0;display:flex;align-items:center;justify-content:center}.tkp .si{background:#3b22d8;color:#fff}.tkp .me{background:#d8ff3e;color:#1d1650}.tkp .re{background:#23232b;color:#fff}.stamp{position:absolute;right:16px;top:392px;width:112px;height:112px;opacity:0;pointer-events:none;z-index:3}.stamp text{font-family:"Zen Kaku Gothic New"}
-.cf{position:fixed;left:0;top:0;z-index:5;pointer-events:none}.cf i{position:absolute;left:0;top:0;width:30px;height:11px;opacity:0}.tkb{position:absolute;left:28px;right:28px;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:6}.tkb :is(a,button){display:grid;place-items:center;min-height:54px;border:0;background:#fff;color:#1d1650;font:900 16px "Zen Kaku Gothic New";text-decoration:none;transform:skewX(-8deg);cursor:pointer}.tkb .ok{background:#d8ff3e}body:has(#tkd[open]){overflow:hidden}
+.cf{position:fixed;left:0;top:0;z-index:5;pointer-events:none}.cf i{position:absolute;left:0;top:0;width:30px;height:11px;opacity:0}.tkb{position:absolute;left:28px;right:28px;bottom:calc(18px + max(env(safe-area-inset-bottom),var(--hb,0px)));display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:6}.tkb :is(a,button){display:grid;place-items:center;min-height:54px;border:0;background:#fff;color:#1d1650;font:900 16px "Zen Kaku Gothic New";text-decoration:none;transform:skewX(-8deg);cursor:pointer}.tkb .ok{background:#d8ff3e}body:has(#tkd[open]){overflow:hidden}
 tr[data-tk]{cursor:pointer}.hp.tkgo{display:block;border:0;background:none;padding:0 18px 0 0;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;width:100%}.hp.tkgo:after{content:"";position:absolute;right:3px;top:14px;width:9px;height:9px;border:solid #3b22d8;border-width:3px 3px 0 0;transform:rotate(45deg)}
 .hg table.list td{padding:8px 4px 3px}.hg table.list tr.hw>td{padding:0 4px 9px}.list tr.hw p.rw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 62px)}.list tr.hon+tr p.rw,.list tr.hw.hon p.rw{white-space:normal}.hg tr[data-tk]:active{background:#eeeaff}
 @media(max-width:374px){.bug h3{font-size:29px!important}.bug h3 em{font-size:42px!important}.tks .tl{grid-template-columns:24px 110px 1fr 1fr}#v-today .tks .tl .cmb .b{width:31px}#v-today .tks .tc .t{grid-template-columns:minmax(0,1fr) 82px}#v-today .tks .pc,#v-today .tks .o2{font-size:19px}#v-today .tks .s{padding-right:10px}#dock .pbb{min-width:112px}.wl2 small{font-size:12px}}
@@ -389,47 +389,87 @@ main.wrap details{background:var(--card);border:var(--bd);border-radius:var(--r)
 main.wrap .toc{background:var(--card);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
 .appbar .tabs,.appbar .hsub{display:none!important}.appbar .bt{min-height:74px!important}.pagetitle{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+/* ===== 2027-01 メニュー（中継のマルチ画面）：下から出る。よく使う物は大きい画面、たまに見る物は小さく、持ち主だけの物は別の段 ===== */
+.drawer.mB{left:0;right:0;top:auto;bottom:calc(58px + max(env(safe-area-inset-bottom),var(--hb,0px)));width:auto;max-height:calc(100dvh - 76px - max(env(safe-area-inset-bottom),var(--hb,0px)));z-index:24;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#efedfa;color:#1d1650;border-top:6px solid #d8ff3e;box-shadow:none}
+.drawer.mB[hidden]{display:none}.drawer.mB:focus{outline:0}.drawer-bg{z-index:23;background:#1d165080}
+.drawer.mB a{border:0;text-decoration:none;box-shadow:none}.drawer.mB a::after{content:none}
+.drawer.mB>header{position:static;flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:center;min-height:50px;padding:0;background:#1d1650;color:#fff;-webkit-mask:none;mask:none}
+.drawer.mB>header b{display:flex;align-items:center;height:50px;padding:0 30px 0 16px;background:#3b22d8;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%);font:900 25px/1 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-style:italic}
+.drawer.mB .close{min-width:52px;min-height:50px;border-radius:0;background:#3b22d8;color:#fff;font-size:20px;cursor:pointer}
+.mnow{margin:0;font-size:14px;font-weight:700;line-height:1.3;text-align:right;color:#fff}
+.mB .mbody{overflow:auto;padding:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mB.drawer .tile{position:relative;display:flex;align-items:flex-end;justify-content:flex-start;gap:0;min-height:104px;padding:0;overflow:hidden;border-radius:4px;background:#3b22d8;color:#fff}
+.tile .tart{position:absolute;inset:0}.tile span{position:relative;display:block;max-width:100%;padding:7px 22px 8px 12px;background:#1d1650;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.tile b{display:block;font:900 20px/1.25 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;color:#fff}.mB.drawer .tile small{display:block;margin:0;font-size:14px;font-weight:700;line-height:1.4;color:#fff}
+.mB.drawer .tv{grid-column:1/3;min-height:116px;background:#0d93d2}.tv .tart{background:#0d93d2 url(menu_live.svg?v=1) 50% 50%/cover}.tv em{position:absolute;right:10px;top:10px;padding:2px 9px;background:#e60012;color:#fff;font:800 17px "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.06em}
+.tg .tart{background:#0d93d2 url(videos/basic.jpg?v=4) 50% 14%/cover}.tg .tart:after{content:"";position:absolute;right:12px;top:10px;width:40px;height:40px;border-radius:50%;background:#d8ff3e url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M15 11l15 9-15 9z' fill='%231d1650'/></svg>")}
+.tile strong{position:absolute;left:11px;top:6px;font:800 34px/1 "Barlow Condensed","Noto Sans JP",sans-serif;color:#d8ff3e;white-space:nowrap}.mB.drawer .tile strong small{display:inline;font-size:16px;color:#d8ff3e}
+.tile .tart svg{width:100%;height:100%;display:block}.tile strong{text-shadow:0 0 5px #3b22d8}.mB.drawer .tile:is(.tq,.tm){min-height:100px}
+.mB.drawer a.tile[aria-current=page]{box-shadow:inset 0 0 0 4px #d8ff3e;background-color:#3b22d8}.mB.drawer .tile[aria-current=page]:before{content:"";position:absolute;inset:0;z-index:2;border:4px solid #d8ff3e;border-radius:4px;pointer-events:none}
+.mB .mh{margin:12px 2px 6px;font:900 15px/1.3 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;color:#1d1650}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mrec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.mB.drawer .mrec a{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:50px;padding:4px 10px;border-radius:4px;background:#fff;color:#1d1650;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;letter-spacing:-.01em}.mB .mrec .ic{color:#3b22d8}.mB.drawer .mrec a[aria-current=page]{background:#d8ff3e}
+.mtxt{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 2px 0}.mB.drawer .mtxt a{display:flex;align-items:center;min-height:44px;margin-bottom:-4px;padding:0;background:none;color:#3b22d8;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.mB.drawer .mtxt small{display:none}.mB.drawer .mtxt a[aria-current=page]{background:none;color:#1d1650;text-decoration-thickness:3px}
+.mown{margin:8px -10px -10px;padding:8px 10px 10px;background:#1d1650}.mB .mown .mh{margin:0 2px 6px;color:#fff}.mown>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mB.drawer .mown a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:4px 6px;border-radius:4px;background:#3a3278;color:#fff;font-size:13.5px;font-weight:700;line-height:1.35;text-align:center}.mB.drawer .mown small{display:none}.mB .mown a span{text-wrap:balance}.mB.drawer .mown a:first-child{background:#3b22d8;font-size:16px;font-weight:900}
+.mB.drawer .mnoti{flex:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:58px;padding:7px 18px;background:#d8ff3e;color:#1d1650;font-size:17px;font-weight:900;line-height:1.4}.mnoti svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;flex:none}.mB.drawer .mnoti small{display:block;margin:0;font-size:13px;font-weight:500;color:#1d1650}
+/* いまメニューの中のページにいる時は、下の「メニュー」を光らせる。上の右には「メニュー」へ戻る札 */
+#dock .bnav.bnav :is(a,button){position:relative}body.menu-open #dock .bnav.bnav [aria-current]{background:none}body.menu-open #dock .bnav.bnav [aria-current] span{color:#e8e5ff;font-weight:700}body:is(.menu-open,.m-here) #dock .bnav.bnav #bn-menu{background:#ffffff1c;border-radius:4px}body:is(.menu-open,.m-here) #dock .bnav.bnav #bn-menu span{color:#d8ff3e;font-weight:900}body.menu-open .paybar{display:none}
+.mback{display:none;align-items:center;gap:6px;align-self:center;min-height:46px;margin:11px 0 0 auto;padding:0 14px 0 26px;border:0;background:#1d1650;color:#fff;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);font:900 16px "Zen Kaku Gothic New","Noto Sans JP",sans-serif;cursor:pointer}.mback:before{content:"";width:9px;height:9px;border:solid #d8ff3e;border-width:0 0 3px 3px;transform:rotate(45deg)}body.in-menu .mback{display:flex}body.in-menu .appbar .tpill{display:none}
+@media(prefers-reduced-motion:no-preference){.drawer.mB:not([hidden]){animation:mup .2s ease-out}@keyframes mup{from{transform:translateY(40px);opacity:.4}}}
+@media(max-width:350px){.drawer.mB>header b{font-size:22px;padding:0 24px 0 12px}.mnow{font-size:13px}.tile b{font-size:18px}.tile span{padding-right:16px}.mB.drawer .tile small{font-size:13px}.mB.drawer .mrec a{font-size:12.5px;gap:5px;padding:4px 7px;letter-spacing:-.04em}.mrec .ic{width:18px;height:18px}.tile strong{font-size:27px;left:9px}.mB.drawer .tile strong small{font-size:14px}.ttl{font-size:24px}}
+@media(min-width:1000px){.drawer.mB{left:196px;right:auto;top:0;bottom:0;width:440px;max-height:none;border-top:0;border-right:6px solid #d8ff3e}.mback{display:none!important}@keyframes mup{from{transform:translateX(-30px);opacity:.4}}}
+/* よくある質問・利用規約：メニューと同じ形 */
+.ttl.ttl{font-size:25px}main.wrap h2{display:inline-flex;align-items:center;min-height:42px;margin:26px 0 8px;padding:4px 28px 5px 14px;border:0;background:#1d1650;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%);font:900 20px/1.3 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-style:italic}main.wrap h2+*{clear:both}
+main.wrap .toc{display:flex;flex-wrap:wrap;gap:8px;padding:0;background:none;box-shadow:none}main.wrap .toc a{flex:1 1 auto;min-width:calc(44% - 4px);white-space:nowrap;display:flex;align-items:center;min-height:54px;margin:0;padding:6px 10px;border-radius:4px;background:#3b22d8;color:#fff;letter-spacing:-.03em;font:900 14.5px/1.35 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;text-decoration:none}
+main.wrap details{margin:0 0 6px;padding:0;background:#fff;border:0;border-radius:4px;box-shadow:none;overflow:hidden}main.wrap details>summary{position:relative;display:flex;align-items:center;min-height:60px;padding:10px 44px 10px 58px;list-style:none;font-size:16px;font-weight:700;line-height:1.5}main.wrap summary::-webkit-details-marker{display:none}main.wrap details>summary:before{content:"Q";position:absolute;left:0;top:0;bottom:0;width:46px;display:grid;place-items:center;background:#1d1650;color:#d8ff3e;font:800 27px "Barlow Condensed",sans-serif}main.wrap details[open]>summary:before{background:#3b22d8}main.wrap details>summary:after{content:"＋";position:absolute;right:14px;color:#3b22d8;font-size:20px}main.wrap details[open]>summary:after{content:"−"}main.wrap details>div{padding:12px 16px 14px;font-size:15.5px;line-height:1.8;border-top:1px solid #e8e6f6}
+main.wrap .note{border:0;border-radius:4px;background:#fff;font-size:15px}
+main.wrap .must{border:0;border-radius:4px;background:#1d1650;color:#fff;padding:14px 16px}main.wrap .must b{color:#d8ff3e;font:900 19px/1.4 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}main.wrap .must a{color:#d8ff3e}main.wrap .must li{font-size:15.5px;line-height:1.7}
+main.wrap .arts{display:grid;gap:6px}main.wrap .arts>li{margin:0;padding:0 0 12px;border-radius:4px;box-shadow:none;overflow:hidden}main.wrap .arts>li>b{display:flex;align-items:stretch;min-height:46px;margin:0 0 10px;font-size:16px;line-height:1.5}main.wrap .arts>li>b:before{content:counter(art)!important;flex:none;width:46px;display:grid;place-items:center;margin-right:12px;background:#3b22d8;color:#d8ff3e;font:800 27px "Barlow Condensed",sans-serif}main.wrap .arts>li>b{align-items:center}main.wrap .arts>li>b:before{align-self:stretch}main.wrap .arts>li>:not(b){margin-left:16px;margin-right:16px}main.wrap .arts>li>ul{margin-left:8px}
+main.wrap .help{border:0;border-radius:4px;background:#d8ff3e}main.wrap .help .tel{display:inline-block;font:800 38px/1.25 "Barlow Condensed",sans-serif;color:#1d1650}main.wrap .help .tel a{display:inline-flex;align-items:center;min-height:48px;color:inherit;text-decoration-thickness:3px}main.wrap .help .small{color:#1d1650}main.wrap .cbtn{border-radius:4px;min-height:52px}
+footer.wrap .flinks{display:flex;flex-wrap:wrap;gap:6px}footer.wrap .flinks a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;margin:0;padding:4px 10px;background:#fff;color:#1d1650;border-radius:4px;font-size:14px;font-weight:700;line-height:1.35;text-decoration:none}
+@media(min-width:1000px){main.wrap .toc a{min-width:30%}footer.wrap .flinks a{flex:0 1 auto;padding:4px 20px}}
+.ttl.ttl,.mback.mback{margin-top:13px}.mback.mback{align-self:flex-start;min-height:50px}@media(max-width:374px){main.wrap .toc a{font-size:14px}.ttl.ttl{font-size:22px;padding-right:24px}}
+/* まとまりごとの色と絵（艇の6色とは違う色にする） */
+.c0{--d:#3b22d8;--l:#eeecfc}.c1{--d:#007482;--l:#e0f5f7}.c2{--d:#b3216b;--l:#ffeaf3}.c3{--d:#7a3fe0;--l:#f1e9ff}.c4{--d:#1d1650;--l:#e9e7f3}.c5{--d:#9a4300;--l:#fff0e2}.c6{--d:#4c4678;--l:#eceaf5}
+main.wrap .toc a{gap:8px;background:linear-gradient(105deg,var(--d) 0 72%,color-mix(in srgb,var(--d) 91%,#fff) 72%)}.toc .ic{color:#d8ff3e;width:23px;height:23px}main.wrap h2[class]{gap:9px;background:var(--d)}h2 .ic{color:#d8ff3e}
+main.wrap details>summary:before{background:var(--d)}main.wrap details[open]>summary:before{background:var(--d)}main.wrap details[open]>summary{background:var(--l)}main.wrap details>summary:after{color:var(--d)}main.wrap .arts>li>b{background:var(--l)}main.wrap .arts>li>b:before{background:var(--d)}
+@media(max-width:374px){main.wrap .toc a{gap:6px;padding:6px 7px;letter-spacing:-.02em}.toc .ic{width:20px;height:20px}}
 </style>
 </head>
-<body>
+<body class="in-menu m-here">
 <header class="appbar">
   <div class="wrap">
-    <div class="bt"><b class="ttl" aria-hidden="true">よくある質問</b><a class="brand" href="./#today"><img class="mk" src="icon-192.png" alt="" width="34" height="34">競艇3連単 <i>的中重視</i>予想</a>
+    <div class="bt"><b class="ttl" aria-hidden="true">よくある質問</b><button type="button" class="mback" aria-controls="drawer">メニュー</button><a class="brand" href="./#today"><img class="mk" src="icon-192.png" alt="" width="34" height="34">競艇3連単 <i>的中重視</i>予想</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニュー"><span class="burger" aria-hidden="true"></span></button></div>
     <p class="hsub">よくある質問</p>
     <nav class="tabs" aria-label="表示の切り替え"><a href="./#today">おすすめ</a><a href="./#races">判定待ち</a><a href="./#races">見送り</a><a href="./#history">結果</a></nav>
   </div>
 </header>
 <div class="drawer-bg" id="drawer-bg" hidden></div>
-<nav class="drawer" id="drawer" aria-label="メニュー" hidden>
-  <header><b>メニュー</b><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
-  <div class="dgrp">予想</div>
-  <a href="./#today"><span>今日のおすすめ<small>13点の買い目（本命・抑え・穴）</small></span></a>
-  <a href="./#races"><span>開催中のレース<small>会場・締切・見送りレースの参考予想</small></span></a>
-  <a href="./#video"><span>ライブ映像<small>会場ごとのレースLIVE</small></span></a>
-  <div class="dgrp">成績・記録</div>
-  <a href="./#record"><span>成績<small>ライブ実績と過去の検証</small></span></a>
-  <a href="./#history"><span>おすすめの履歴<small>予想と結果</small></span></a>
-  <a href="./#history/h-skip"><span>見送りレースの記録<small>参考予想と別枠の成績</small></span></a>
-  <a href="./#history/h-miss"><span>外れの分析<small>外れた理由と傾向</small></span></a>
-  <a href="./#history/h-how"><span>しくみ・調整の記録</span></a>
-  <div class="dgrp">ヘルプ・設定</div>
-  <a href="./#guide"><span>使い方<small>説明動画あり</small></span></a>
-  <a href="faq.html" aria-current="page"><span>よくある質問</span></a>
-  <a href="./#settings"><span>設定<small>1レースの予算</small></span></a>
-  <div class="dgrp">このサイトについて</div>
-  <a href="terms.html"><span>利用規約・ご利用上の注意<small>免責・20歳未満・のめり込み注意</small></span></a>
-  <a href="terms.html#privacy"><span>プライバシーポリシー<small>個人情報は集めていません</small></span></a>
+<nav class="drawer mB" id="drawer" aria-label="メニュー" tabindex="-1" hidden>
+  <header><b>メニュー</b><p class="mnow"></p><button class="close" type="button" aria-label="メニューを閉じる">✕</button></header>
+  <div class="mbody">
+  <div class="tiles">
+  <a class="tile tv" href="./#video"><i class="tart" aria-hidden="true"></i><em>LIVE</em><span><b>ライブ映像</b><small id="mi-live">会場ごとのレースLIVE</small></span></a>
+  <a class="tile tg" href="./#guide"><i class="tart" aria-hidden="true"></i><span><b>使い方</b><small>声つきの動画 10本</small></span></a>
+  <a class="tile ts" href="./#settings"><i class="tart" aria-hidden="true"><svg viewBox="0 0 180 112" preserveAspectRatio="xMaxYMid slice"><path d="M0 0h180v112H0z" fill="#3b22d8"/><path d="M96 0h84v112H62z" fill="#563cf0"/><path d="M150 0h30v70z" fill="#7a63ff"/><g stroke="#1d1650" stroke-width="7" stroke-linecap="round"><path d="M122 18v78M143 18v78M164 18v78"/></g><g stroke="#d8ff3e" stroke-width="7" stroke-linecap="round"><path d="M122 40v56M143 62v34M164 76v20"/></g><g fill="#fff" stroke="#1d1650" stroke-width="2.5"><rect x="113" y="31" width="18" height="14" rx="3"/><rect x="134" y="55" width="18" height="14" rx="3"/><rect x="155" y="69" width="18" height="14" rx="3"/></g></svg></i><strong id="mi-bud"></strong><span><b>設定</b><small>1レースの予算</small></span></a>
+  <a class="tile tq" href="faq.html" aria-current="page"><i class="tart" aria-hidden="true"><svg viewBox="0 0 180 112" preserveAspectRatio="xMaxYMid slice"><path d="M0 0h180v112H0z" fill="#007f8c"/><path d="M110 0h70v112H76z" fill="#0a9aa6"/><path d="M20 12h66a7 7 0 0 1 7 7v28a7 7 0 0 1-7 7H44L30 66V54H20a7 7 0 0 1-7-7V19a7 7 0 0 1 7-7z" fill="#fff" stroke="#1d1650" stroke-width="3" stroke-linejoin="round"/><path d="M28 28h50M28 39h34" stroke="#1d1650" stroke-width="5" stroke-linecap="round"/><path d="M108 22h54a7 7 0 0 1 7 7v40a7 7 0 0 1-7 7h-8v13L139 76h-31a7 7 0 0 1-7-7V29a7 7 0 0 1 7-7z" fill="#d8ff3e" stroke="#1d1650" stroke-width="3" stroke-linejoin="round"/><path d="M126 42a9 9 0 1 1 13 8c-3 1.500-4 3-4 6" fill="none" stroke="#1d1650" stroke-width="6" stroke-linecap="round"/><circle cx="135" cy="65" r="3.800" fill="#1d1650"/></svg></i><span><b>よくある質問</b></span></a>
+  <a class="tile tm" href="./#history/h-miss"><i class="tart" aria-hidden="true"><svg viewBox="0 0 180 112" preserveAspectRatio="xMaxYMid slice"><path d="M0 0h180v112H0z" fill="#8a1550"/><path d="M104 0h76v112H70z" fill="#b3216b"/><g id="mi-dn" fill="none" stroke-width="15" transform="rotate(-90 134 46)"><circle cx="134" cy="46" r="31" stroke="#1d1650" stroke-width="21"/><circle cx="134" cy="46" r="31" stroke="#ff8fbb" pathLength="100" stroke-dasharray="64 100"/><circle cx="134" cy="46" r="31" stroke="#a99bff" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-65"/><circle cx="134" cy="46" r="31" stroke="#8fe3ff" pathLength="100" stroke-dasharray="15 100" stroke-dashoffset="-84"/></g><path d="M16 34l14-14 12 10 20-18" fill="none" stroke="#ffd0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="M50 11h13v13" fill="none" stroke="#ffd0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg></i><span><b>外れの分析</b></span></a>
+  </div>
+  <div class="mrec"><a href="./#history/h-skip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4H6z"/><path d="M6 15l3-6h5l4 6"/></svg>見送りレースの記録</a><a href="./#history/h-how"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>しくみ・調整の記録</a></div>
+  <div class="mtxt"><a href="terms.html">利用規約・ご利用上の注意</a><a href="terms.html#privacy">プライバシーポリシー</a></div>
+  </div>
 </nav>
 <main class="wrap">
 <h1 class="pagetitle">よくある質問</h1>
-<nav class="toc" aria-label="質問の分類"><a href="#basic">サイトについて</a><a href="#race">予想と見送り</a><a href="#buy">買い方</a><a href="#numbers">数字の見方</a><a href="#update">更新・しくみ</a><a href="#caution">注意</a></nav>
+<nav class="toc" aria-label="質問の分類"><a class="c0" href="#basic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>サイトについて</a><a class="c1" href="#race"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4H6z"/><path d="M6 15l3-6h5l4 6"/></svg>予想と見送り</a><a class="c2" href="#buy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 2"/></svg>買い方</a><a class="c3" href="#numbers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-8M21 20H3"/></svg>数字の見方</a><a class="c4" href="#update"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 5"/><path d="M20 3v5h-5"/></svg>更新・しくみ</a><a class="c5" href="#caution"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg>注意</a></nav>
 
-<h2 id="basic">サイトについて</h2>
-<details><summary>どんなサイトですか？</summary><div>
+<h2 class="c0" id="basic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>サイトについて</h2>
+<details class="c0"><summary>どんなサイトですか？</summary><div>
 <p>競艇（ボートレース）の3連単を、的中を重視して予想するサイトです。公式のデータ（boatrace.jp と公式ダウンロード）から、3連単の組み合わせごとに当たる確率を推定し、自信の高いレースだけ「予想あり」として13点の買い目を出します。</p>
 </div></details>
-<details><summary>どうやって使えばいいですか？</summary><div>
+<details class="c0"><summary>どうやって使えばいいですか？</summary><div>
 <ul>
 <li>「買い目」のページに、おすすめのレースが締切の早い順に1つずつ出ます。水面の艇を押すと、その艇の1着の見込みと理由が出ます。</li>
 <li>13点のうち、買う分だけを選べます。「＋ 自分の目を足す」で、自分で考えた目も入れられます。</li>
@@ -439,7 +479,7 @@ main.wrap .toc{background:var(--card);border:var(--bd);border-radius:var(--r);bo
 </ul>
 <p>詳しくはメニューの「使い方」にもまとめています。声と字幕つきの短い動画が10本あります。</p>
 </div></details>
-<details><summary>「AIに話す」では何ができますか？</summary><div>
+<details class="c0"><summary>「AIに話す」では何ができますか？</summary><div>
 <ul>
 <li>買ったものを文で書くか、投票の画面のスクショを選ぶと、記録の下書きを作ります。見て「記録する」を押した分だけが、自分のカレンダーに入ります。</li>
 <li>サイトの使い方、収支、次のおすすめ、見送りの理由、言葉の意味、ボートレースのルール、舟券の買い方を聞けます。</li>
@@ -447,12 +487,12 @@ main.wrap .toc{background:var(--card);border:var(--bd);border-radius:var(--r);bo
 </ul>
 <p>書いた文とスクショは、お使いの端末の中だけで読み取ります。運営者にも、ほかの会社にも送りません。読み取りや答えは間違うことがあるので、記録する前に見くらべてください。</p>
 </div></details>
-<details><summary>予想はどうやって出していますか？</summary><div>
+<details class="c0"><summary>予想はどうやって出していますか？</summary><div>
 <p>展示タイム、モーターの成績、選手のコース別成績などから、各艇が何着に来るかの確率を計算し、3連単の組み合わせごとの確率に直します。2027年1月2日からは、そのレースの進入・スタート・1周目の流れを何千回も引いて出した確率も合わせています。確率の高い順に13点を選びます。その13点の確率の合計（自信度）が基準に届くかで、予想を出すか見送るかを決めます。基準は、調整に使った期間（2025年7〜12月）で、1日約28レースになる線です。</p>
 </div></details>
 
-<h2 id="race">予想と見送り</h2>
-<details><summary>「予想あり」と「見送り」の違いは？</summary><div>
+<h2 class="c1" id="race"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4H6z"/><path d="M6 15l3-6h5l4 6"/></svg>予想と見送り</h2>
+<details class="c1"><summary>「予想あり」と「見送り」の違いは？</summary><div>
 <p>「予想あり」は、13点の確率の合計（自信度）が基準に届き、予想に必要なデータもそろったレースです。サイトのおすすめはこちらだけです。</p>
 <p>「見送り」は、次のどれかに当てはまったレースです。見送りの理由はレースごとに表示しています。</p>
 <ul>
@@ -462,7 +502,7 @@ main.wrap .toc{background:var(--card);border:var(--bd);border-radius:var(--r);bo
 </ul>
 <p>的中率を優先しているため、全国のレースの多くは見送りになります。予想ありは、2025年までのデータだけで作った版を2026年1〜11月のレースで試した検証で、1日平均29レースほどでした。開催している場の数で、日によって大きく変わります。</p><p>風が強いレースも、自信度で判断します（2026年12月24日までは、風速5m以上のレースは見送りにしていました）。</p>
 </div></details>
-<details><summary>なぜその予想・見送りになったのかは、どこで見られますか？</summary><div>
+<details class="c1"><summary>なぜその予想・見送りになったのかは、どこで見られますか？</summary><div>
 <p>おすすめのレースは13点の買い目の下の「なぜこの予想？」、見送りのレースは「レース」のページでレースを開いたときの「なぜ見送り？」に出ています。出しているのは、実際の判断に使った数字だけです。</p>
 <ul>
 <li>結論：1着の本命とその確率、買い目全体で当たる見込み、おすすめにならなかった時は何が届かなかったか（見込みのおすすめになる目安など）。</li>
@@ -472,50 +512,50 @@ main.wrap .toc{background:var(--card);border:var(--bd);border-radius:var(--r);bo
 </ul>
 <p>買い目（例：1-4-2）を押すと、その買い目ごとの理由も出ます。</p>
 </div></details>
-<details><summary>見送りのレースに出ている「参考予想」は何ですか？</summary><div>
+<details class="c1"><summary>見送りのレースに出ている「参考予想」は何ですか？</summary><div>
 <p>見送ったレースでも、あとで結果と照らし合わせて改善に使うために、13点の予想を立てて記録しています（2026年12月4日の夕方までは12点）。それを見られるようにしたものです。</p>
 <ul>
 <li>おすすめではありません。金額の配分も出しません。</li>
 <li>成績（ライブ実績）には含めず、別の枠で集計しています。</li>
 </ul>
 </div></details>
-<details><summary>「展示前（参考予想）」「判定待ち」「締切済」とは？</summary><div>
+<details class="c1"><summary>「展示前（参考予想）」「判定待ち」「締切済」とは？</summary><div>
 <p>「展示前（参考予想）」は、展示タイムがまだ出ていないレースです。公式の展示タイムは締切の2〜25分前ごろに出るので、それまでは展示タイムと風・波を使わない予想を参考として出しています。展示が出たら本番の予想で判定し直し、条件を満たせばおすすめになります。展示を使わない予想は、過去の検証で展示が実際に出なかったレースの成績が目標に届いていないため、おすすめにはしていません。</p>
 <p>モーターの2連率が0.00（新モーターでまだ実績がない）艇や、そのコースで走った記録がまだない選手がいても、見送りにはしません。公式の値や過去の記録そのものとして予想に使います（過去の検証で、こうしたレースも的中率80%以上でした）。</p>
 <p>「取得失敗（取り直し中）」は、公式の直前情報のページを読み込めなかったレースです。取れなかったことを理由に見送りにはせず、締切まで約5分ごとに取り直します。取れるまでは展示を使わない予想を参考として出します。</p>
 <p>「判定待ち」は、出走表が取れないなどで予想を計算できていない状態です。「締切済」は舟券の受付が終わったレースです。</p>
 </div></details>
-<details><summary>「★厳選」とは？</summary><div>
+<details class="c1"><summary>「★厳選」とは？</summary><div>
 <p>「予想あり」のうち、過去の検証で成績が特に良かった種類のレースに付く印です。まだ件数が少ないため目安としてご覧ください。買い方は他の予想ありと同じです。</p>
 </div></details>
 
-<h2 id="buy">買い方</h2>
-<details><summary>なぜいつも13点なのですか？</summary><div>
+<h2 class="c2" id="buy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 2"/></svg>買い方</h2>
+<details class="c2"><summary>なぜいつも13点なのですか？</summary><div>
 <p>サイトの予想は「3連単13点」に固定しています（買う点数は、自分で選べます）。確率の高い順に、1〜3番目を「本命」、4〜8番目を「抑え」、9〜13番目を「穴」と表示しています。点数を変えると、ここに出している成績とは別物になります。2026年12月4日の夕方までは12点でした。金額の配分を変えたことで、13点にしても的中率80%のままおすすめのレースを増やせることが過去の検証で分かったため、13点にしました。</p>
 </div></details>
-<details><summary>金額はどう決まっていますか？</summary><div>
+<details class="c2"><summary>金額はどう決まっていますか？</summary><div>
 <p>当たる確率をもとに、100円単位で配分しています（最低100円）。基本は、確率の高い買い目ほど多くなります。買う時点のオッズの動きには左右されません。今の配分のしかたは、メニューの「設定」に書いています。2026年12月4日の夕方までは、どの買い目が当たっても払戻がほぼ同じになる配分（オッズの逆数に比例）でした。1レースの予算は「設定」で変えられ、最初は3,600円です（13点すべてに最低100円を置くため、1,300円より下にはできません）。予算はお使いの端末のブラウザにだけ保存されます。各レースの金額欄で個別に変えることもできます。</p>
 </div></details>
-<details><summary>オッズは最新ですか？</summary><div>
+<details class="c2"><summary>オッズは最新ですか？</summary><div>
 <p>表示しているオッズは、取得した時点の値です。締切までに変わります。取得した時刻は、買い目の下に出ています。買う前に、テレボートなどで今のオッズを確かめてください。</p>
 </div></details>
 
-<h2 id="numbers">数字の見方</h2>
-<details><summary>的中率と回収率は何を表していますか？</summary><div>
+<h2 class="c3" id="numbers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-8M21 20H3"/></svg>数字の見方</h2>
+<details class="c3"><summary>的中率と回収率は何を表していますか？</summary><div>
 <ul>
 <li><b>的中率</b>：「予想あり」のレースのうち、買い目のどれかが当たったレースの割合です。</li>
 <li><b>回収率</b>：払戻の合計を、買った金額の合計で割ったものです。100%を超えればプラスです。</li>
 </ul>
 <p>13点買うので、当たっても払戻が買った金額を下回ること（いわゆるトリガミ）があります。的中率が高くても回収率が100%を下回るのはこのためです。</p>
 </div></details>
-<details><summary>目標の80%と90%は？</summary><div>
+<details class="c3"><summary>目標の80%と90%は？</summary><div>
 <p>このサイトの目標は、的中率80%以上・回収率90%以上です。いまの値と、目標に届いているかどうかは、メニューの「成績」に表示しています。届いていないものは「未達成」と出ます。</p>
 </div></details>
-<details><summary>「最終テスト」「バックテスト」とは？</summary><div>
+<details class="c3"><summary>「最終テスト」「バックテスト」とは？</summary><div>
 <p>過去のレースに対して、今の予想方法をそのまま当てはめたときの成績です。「最終テスト」は、予想方法の調整には使っていない期間で確かめた値で、いちばん信頼できる数字として表示しています。それでも過去の成績なので、これからも同じになるとは限りません。</p>
 <p>「95%区間」は、偶然のぶれを考えたときに本当の的中率がおよそ入りそうな幅です。</p>
 </div></details>
-<details><summary>「ライブ実績」は何を数えていますか？</summary><div>
+<details class="c3"><summary>「ライブ実績」は何を数えていますか？</summary><div>
 <ul>
 <li>このサイトで実際に公開した「予想あり」のレースだけを数えます。見送りや参考予想は含みません。</li>
 <li>締切前の最後の判定を記録として使います。</li>
@@ -525,23 +565,23 @@ main.wrap .toc{background:var(--card);border:var(--bd);border-radius:var(--r);bo
 </ul>
 </div></details>
 
-<h2 id="update">更新・しくみ</h2>
-<details><summary>どのくらいの間隔で更新されますか？</summary><div>
+<h2 class="c4" id="update"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 5"/><path d="M20 3v5h-5"/></svg>更新・しくみ</h2>
+<details class="c4"><summary>どのくらいの間隔で更新されますか？</summary><div>
 <p>その日の最初のレースの締切45分前（公式の番組表の締切予定から決めます。朝8時半ごろ締切のモーニングレースがある日は7時45分ごろ）から24:59まで、およそ5分ごとに自動で更新しています。締切の35分前になったレースから、展示タイムやオッズを取りに行きます。夜中は予想の更新を休み、朝にまた始まります。GitHub 側の都合で数分〜十数分遅れることがあります。最後に予想を計算した時刻は、「レース」のページの上に「最終判定」として出ています。</p>
 </div></details>
-<details><summary>データの取得時刻が古いのはなぜ？</summary><div>
+<details class="c4"><summary>データの取得時刻が古いのはなぜ？</summary><div>
 <p>出走表は前もって取得できますが、展示やオッズは別のタイミングで取得します。更新が遅れると前回公開した内容が残ります。ページを再読み込みすると、公開済みの最新版が表示されます。</p>
 </div></details>
-<details><summary>予想のしくみは変わりますか？</summary><div>
+<details class="c4"><summary>予想のしくみは変わりますか？</summary><div>
 <p>毎晩、新しく終わったレースの公式結果を足して、予想に使っているモデルの1つを学び直し、直近28日のレースで今のモデルと比べます。確率の当てはまりが良くなり、的中率と回収率がどちらも下がらなかった時だけ、翌日から新しいモデルに切り替えます。良くならなければ今のまま使います。</p>
 <p>ほかに月1回、長い期間の過去レースでも今のモデルと比べ直しています。</p>
 </div></details>
-<details><summary>データはどこから取っていますか？</summary><div>
+<details class="c4"><summary>データはどこから取っていますか？</summary><div>
 <p>boatrace.jp と公式ダウンロード（競走成績・番組表）が中心です。一部に公式以外のデータも使っており、レースの「データの取得状況」で「公式」「非公式」を区別して表示しています。</p>
 </div></details>
 
-<h2 id="caution">注意</h2>
-<details open><summary>予想は当たりますか？</summary><div>
+<h2 class="c5" id="caution"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.5"/></svg>注意</h2>
+<details class="c5" open><summary>予想は当たりますか？</summary><div>
 <p>当たることを保証するものではありません。表示している成績は過去のもので、これからの的中や利益を約束するものではありません。舟券の購入はご自身の判断と責任でお願いします。</p>
 <p>20歳未満の方は舟券を購入できません。</p>
 <p>くわしくは<a href="terms.html">利用規約・ご利用上の注意</a>をご覧ください。のめり込みが心配な時の<a href="terms.html#help">相談窓口</a>も載せています。</p>
@@ -550,12 +590,16 @@ main.wrap .toc{background:var(--card);border:var(--bd);border-radius:var(--r);bo
 <div class="note">ここにない質問は、メニューの「使い方」や「しくみ・調整の記録」もご覧ください。</div>
 </main>
 <footer class="wrap"><nav class="flinks" aria-label="サイトについて"><a href="terms.html">利用規約・ご利用上の注意</a><a href="terms.html#privacy">プライバシーポリシー</a><a href="terms.html#contact">お問い合わせ</a></nav><p class="fwarn">20歳未満の方は舟券を購入できません。舟券は無理のない範囲で楽しみましょう。</p><p>3連単 的中重視予想（非公式）・よくある質問</p></footer>
-<div class="dock" id="dock"><nav class="bnav" id="bnav" aria-label="主なページ"><a href="./#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg><span>買い目</span></a><a href="./#races" data-v="races"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4H6z"/><path d="M6 15l3-6h5l4 6"/><path d="M11 9V5"/></svg><span>レース</span></a><a href="./#record" data-v="record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span>成績</span></a><a href="./#history" data-v="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg><span>履歴</span></a><button type="button" id="bn-menu" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button></nav></div>
+<div class="dock" id="dock"><nav class="bnav" id="bnav" aria-label="主なページ"><a href="./#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg><span>買い目</span></a><a href="./#races" data-v="races"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4H6z"/><path d="M6 15l3-6h5l4 6"/><path d="M11 9V5"/></svg><span>レース</span></a><a href="./#ai" id="ai-open"><svg viewBox="0 0 30 25" aria-hidden="true"><path d="M3 2h24v16H16l-6 5v-5H3z"/><path d="M9 8.2h12M9 12.2h7.5" fill="none"/></svg><span>AIに話す</span></a><a href="./#record" data-v="record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span>成績</span></a><a href="./#history" data-v="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg><span>履歴</span></a><button type="button" id="bn-menu" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button></nav></div>
 <script>
-{ // 3本線メニュー（右から出る一覧）。Esc・背景・✕・項目で閉じる
-const b = document.getElementById('menu-btn'), d = document.getElementById('drawer'), g = document.getElementById('drawer-bg');
-const menu = (open, back) => { d.hidden = g.hidden = !open; b.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); if (open) d.querySelector('[aria-current]').focus(); else if (back) b.focus(); };
-b.onclick = () => menu(true); document.getElementById('bn-menu').onclick = () => menu(true); g.onclick = () => menu(false, true); d.querySelector('.close').onclick = () => menu(false, true);
+{ // メニュー（下から出る）。Esc・背景・✕・項目で閉じる
+function homeBar(){ const s = Math.max(screen.width, screen.height), on = navigator.standalone === true && innerHeight > innerWidth && innerWidth < 500 && s >= 812 && s - innerHeight < 72;
+  document.documentElement.style.setProperty('--hb', on ? '22px' : '0px'); }
+homeBar(); addEventListener('resize', homeBar);
+const b = document.getElementById('menu-btn'), n = document.getElementById('bn-menu'), d = document.getElementById('drawer'), g = document.getElementById('drawer-bg');
+const menu = (open, back) => { d.hidden = g.hidden = !open; b.setAttribute('aria-expanded', String(open)); n.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); if (open) { d.querySelector('.mbody').scrollTop = 0; d.focus({preventScroll: true}); } else if (back) n.focus({preventScroll: true}); };
+let y = 3600; try { y = Number(localStorage.getItem('budget3')) || 3600; } catch (e) {} document.getElementById('mi-bud').innerHTML = y.toLocaleString() + '<small>円</small>';
+b.onclick = () => menu(true); n.onclick = () => menu(d.hidden, true); document.querySelector('.mback').onclick = () => menu(true); g.onclick = () => menu(false, true); d.querySelector('.close').onclick = () => menu(false, true);
 d.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) menu(false, true); });
 }

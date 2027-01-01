@@ -79,6 +79,14 @@ input[type=password],input[type=text]{border-color:var(--line3);border-radius:va
 .steps i{background:var(--line3)}.steps i.on{background:var(--blue)}.note,.ck,.kpi,.codes span,.secret{border-radius:var(--rs)}.codes span{border-color:var(--line3)}
 .kpi b{font-family:var(--fn)}.tag.u{background:var(--tint);color:var(--blue)}
 .bar{background:repeating-linear-gradient(163deg,#0b86c2 0 15px,#1b97d2 15px 17px,#0b86c2 17px 39px,#0a7cb6 39px 42px);position:relative;padding-bottom:21px}.bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#fff 0 16.6%,#26223f 0 33.3%,#e60012 0 50%,#0068b7 0 66.6%,#ffe100 0 83.3%,#00a040 0)}.brand,.card h1{font-style:italic}.bar .brand{background:#3b22d8;color:#fff;padding:7px 26px 7px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%);justify-self:start}.bar small{background:#fff;color:#1d1650!important;padding:2px 18px 2px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);justify-self:start}
+/* メニューと同じ形（2027-01-02）：見出しは斜めの帯、押す所は大きく */
+.card{border-radius:4px;padding:0 16px 18px;overflow:hidden;box-shadow:none;border:0}
+.card>h1:first-child,.card>h2:first-child,.card>.steps:first-child+h1{display:flex;align-items:center;min-height:50px;margin:0 -16px 14px;padding:6px 16px;background:#1d1650;color:#fff;font-size:21px;line-height:1.35}.card>h2:first-child{font-size:18px;min-height:46px}
+.card>.steps:first-child{margin:0 -16px;gap:0}.card>.steps:first-child i{height:8px;border-radius:0}.card>:first-child:not(h1,h2,.steps){margin-top:16px}
+.lead{color:#403a70;line-height:1.7}.btn{min-height:56px;font-size:17px;font-weight:900}.btn.small{min-height:44px;font-weight:700}.btn.ghost{color:#3b22d8}
+.ck{align-items:center;min-height:60px;background:#f0effa;border-radius:4px;padding:12px 14px}.ck:has(input:checked){background:#d8ff3e}.ck input{width:26px;height:26px;margin:0;accent-color:#3b22d8}.ck b{font-size:16px;line-height:1.5}.ck small{color:#403a70;font-size:13.5px}
+.note{border-left:0;background:#f0effa;padding:12px 14px;font-size:14.5px}.kpi{background:#1d1650;color:#fff}.kpi b{font:800 34px/1.1 "Barlow Condensed",sans-serif;color:#d8ff3e}.kpi span{color:#fff;font-size:13px}
+.btn,.lead,.bar small,.ck b{text-wrap:balance}.btn{text-align:center}.bar small{font-size:12.5px}p>a[href="/"]{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;background:#1d1650;color:#fff!important;font-weight:900;text-decoration:none}
 `;
 
 export const FACE_SVG = `<svg class="face" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 10V6a3 3 0 0 1 3-3h4M22 3h4a3 3 0 0 1 3 3v4M29 22v4a3 3 0 0 1-3 3h-4M10 29H6a3 3 0 0 1-3-3v-4"/><path d="M11 12v2M21 12v2M16 12v6h-2M12 22c2.4 2 5.6 2 8 0"/></svg>`;
@@ -530,5 +538,7 @@ init();
 }
 
 export function notFoundPage() {
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>見つかりません</title><style>body{margin:0;background:#eef8fd;color:#132a44;font:16px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}div{background:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 2px 10px #0b72c41f}a{color:#0b72c4}</style></head><body><div>ページが見つかりません。<br><a href="/">トップへ</a></div></body></html>`;
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#3b22d8"><title>見つかりません</title><style>${CSS}</style></head><body>
+<header class="bar"><div class="wrap"><img class="mk" src="/icon-192.png" alt="" width="42" height="42"><div class="brand">競艇3連単予想</div></div></header>
+<main><div class="wrap"><section class="card"><h1>ページが見つかりません</h1><p class="lead">アドレスが変わったか、もう無いページです。</p><a class="btn primary" href="/">買い目へもどる</a></section></div></main></body></html>`;
 }
