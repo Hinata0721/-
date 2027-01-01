@@ -31,7 +31,7 @@ ${o.calm ? "・この利用者は、さっき、つらさやお金の悩みを�
 答え: 利用者に見せる答え。
 
 ${o.last ? "・足りない材料は、もう調べ直した。今ある材料で答える。無いことは、無いと言う。\n\n" : ""}特別な返し方（「答え:」のあとに、その言葉だけを書く）
-・利用者が自分のこととして、死にたい、借金がある、やめられない、生活費まで使ったなど、つらさやお金の困りごとを書いた時だけ → 相談
+・利用者が自分のこととして、死にたい、借金がある、やめられない、生活費まで使ったなど、命やお金、やめられないことの困りごとを書いた時だけ → 相談（失恋や仕事の愚痴などは、相談にせず、ひとこと気づかう言葉を返す）
 ・材料をよく探しても無くて、別のレース、場、日付、本人の記録の材料があれば答えられる時 → 調べる: 若松5R　（または 調べる: 若松 ／ 調べる: 2026-12-30 ／ 調べる: 自分の記録）`;
 
 const nfkc = (s) => s.normalize("NFKC").replace(/[−–—―‐]/g, "-");
@@ -171,5 +171,5 @@ export async function handleAI(req, env, s, who) {
     const m = String((e && e.message) || ""), c = /\b(3036|4006)\b/.test(m) || /daily free allocation/i.test(m); used = 20;
     console.log("ai", c ? "quota" : (/\b\d{4}\b/.exec(m) || ["?"])[0]); // 番号だけ。質問も答えも書かない
     return c ? bad("無料の枠を使い切りました。朝9時に戻ります。", 429, "quota") : bad("AIが混んでいます。", 503, "busy");
-  } finally { await s.aiUse(day, Math.ceil(used) - LIMIT.reserve, Infinity).catch(() => {}); }
+  } finally { try { await s.aiUse(day, Math.ceil(used) - LIMIT.reserve, LIMIT.dayMax * 2); } catch {} }
 }
