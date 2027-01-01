@@ -12,7 +12,7 @@ const call = (log, over) => async (model, body) => {
 };
 async function one(c) {
   const log = [], t0 = Date.now(); let r;
-  try { if (c.raw) r = await call(log)(c.raw.model, c.raw.body); else r = await think({ ...c.o, deep: c.var.deep }, call(log, c.var.model)); } catch (e) { r = { err: String(e.message).slice(0, 300) }; }
+  try { if (c.raw) r = await call(log)(c.raw.model, c.raw.body); else r = await think({ ...c.o, ...c.var.o }, call(log, c.var.model)); } catch (e) { r = { err: String(e.message).slice(0, 300) }; }
   out.push({ id: c.id, q: c.o?.q, ms: Date.now() - t0, r: c.raw ? { done: !r.err, err: r.err } : r, log });
 }
 for (let i = 0; i < 30; i++) { const r = await fetch(URL_, { method: "POST", headers: { "x-key": KEY }, body: "{}" }).catch(() => 0); if (r && r.status !== 404) break; await new Promise(r => setTimeout(r, 3000)); }
