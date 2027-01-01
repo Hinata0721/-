@@ -1774,9 +1774,9 @@
   "refused_runs": 15
  },
  "2027-01-01": {
-  "runs": 118,
-  "pages": 1344,
-  "ok_first": 1243,
+  "runs": 119,
+  "pages": 1345,
+  "ok_first": 1244,
   "ok_after_retry": 0,
   "failed": 101,
   "by_kind": {
@@ -1791,7 +1791,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 620,
+    "pages": 621,
     "failed": 75,
     "retried_ok": 0
    },
@@ -2119,7 +2119,7 @@
    "蒲郡11R": "19:40（締切20:00）",
    "下関11R": "19:40（締切20:08）"
   },
-  "requests": 1291,
+  "requests": 1292,
   "peak_per_min": 19,
   "max_requests_in_run": 33,
   "held": 53,
