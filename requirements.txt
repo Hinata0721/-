@@ -1,10 +1,10 @@
 # 版は constraints.txt で固定（自動更新で入る版を変えないため。2026-12-02）
 -c constraints.txt
-lhafile==0.3.1
+lhafile==0.4.1
 lightgbm>=4.3
 pandas>=2.2
-pyarrow>=15
-numpy>=1.26
-scikit-learn>=1.4
+pyarrow>=27.0.0
+numpy>=2.6.0
+scikit-learn>=1.10.0
 beautifulsoup4>=4.12
 lxml>=5
