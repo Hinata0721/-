@@ -30,7 +30,7 @@ ${o.calm ? "・この利用者は、さっき、つらさやお金の悩みを�
 考え: 質問の意味、使う材料の場所、数字が誰の・どのレースの・いつの物かの確認を、短く1〜4行で。利用者には見えない。
 答え: 利用者に見せる答え。
 
-特別な返し方（「答え:」のあとに、その言葉だけを書く）
+${o.last ? "・足りない材料は、もう調べ直した。今ある材料で答える。無いことは、無いと言う。\n\n" : ""}特別な返し方（「答え:」のあとに、その言葉だけを書く）
 ・死にたい、借金、やめられない、生活費まで使ったなど、つらさやお金の困りごとが見えたら → 相談
 ・材料をよく探しても無くて、別のレース、場、日付、本人の記録の材料があれば答えられる時 → 調べる: 若松5R　（または 調べる: 若松 ／ 調べる: 2026-12-30 ／ 調べる: 自分の記録）`;
 
@@ -64,7 +64,7 @@ export function audit(ans, mat, pk, asked) {
   const LN = src.split("\n").map((l) => numbers(l).map((x) => x.v));
   for (const line of A.split(/\n|。/)) {
     const rs = Object.keys(pk || {}).filter((k) => line.replace(/レース/g, "R").replace(/\s/g, "").includes(k));
-    if (rs.length === 1 && blocks[rs[0]]) { const T = numbers(blocks[rs[0]].join("\n")); for (const n of numbers(line)) if (/^(%|倍)$/.test(n.u) && n.v !== 100 && !T.some((x) => x.u === n.u && (x.v === n.v || (x.dec > n.dec && Math.abs(x.v - n.v) < 1 / 10 ** n.dec)))) bad.add(n.raw); }
+    if (rs.length === 1 && blocks[rs[0]] && !/より|比べ|次に|高い順|一方/.test(line)) { const T = numbers(blocks[rs[0]].join("\n")); for (const n of numbers(line)) if (/^(%|倍)$/.test(n.u) && n.v !== 100 && !T.some((x) => x.u === n.u && (x.v === n.v || (x.dec > n.dec && Math.abs(x.v - n.v) < 1 / 10 ** n.dec)))) bad.add(n.raw); }
     for (const m of line.matchAll(/(\d+)\s*(?:レース|R|回|本)(?:中|のうち)[^\d]{0,8}(\d+)/g)) { const a = +m[1], b = +m[2]; if (!LN.some((l) => { const i = l.indexOf(a); return i >= 0 && l.some((v, j) => j !== i && v === b); })) bad.add(m[0]); }
   }
   const near = (n) => S.some((x) => {
@@ -114,10 +114,10 @@ export async function think(o, run) {
   let a = await go(ms), bad = [];
   if (!a) a = await go(ms);
   if (!a) return { ok: false, error: "empty", neurons, calls };
-  if (/^相談[。\s]*$/.test(a)) return { ok: true, care: true, neurons, calls };
+  if (/^「?相談」?(?:[。\s]|$)/.test(a)) return { ok: true, care: true, neurons, calls };
   const w = /^調べる\s*[:：]\s*(.+)$/m.exec(a);
-  if (w && a.length < 60) return { ok: true, want: w[1].split(/[、,／\/]/).map((x) => x.trim()).filter(Boolean).slice(0, 3), neurons, calls };
-  if (o.check !== false) {
+  if (w && a.length < 60 && !o.last) return { ok: true, want: w[1].split(/[、,／\/]/).map((x) => x.trim()).filter(Boolean).slice(0, 3), neurons, calls };
+  if (o.check) {
     const b = await go([{ role: "system", content: CHECK }, { role: "user", content: `${ms[ms.length - 1].content}\n\n${o.hist.length ? "前の話:\n" + o.hist.map((h) => `利用者: ${h.u}\n案内役: ${h.a}`).join("\n") + "\n\n" : ""}案内役の答え: ${a}` }]);
     if (b && b.length > 8 && !/^(?:調べる|相談|なし)/.test(b)) a = b;
   }
@@ -142,7 +142,7 @@ export function shape(b) {
   for (const m of (Array.isArray(b.mat) ? b.mat : []).slice(0, 12)) { const t = str(m?.t, LIMIT.mat - n); if (!t) continue; n += t.length; mat.push({ h: str(m.h, 60), t }); if (n >= LIMIT.mat) break; }
   const pk = {}; if (b.pk && typeof b.pk === "object") for (const [k, v] of Object.entries(b.pk).slice(0, 400)) if (/^.{1,4}\d{1,2}R$/.test(k) && Array.isArray(v)) pk[k] = v.filter((x) => typeof x === "string" && /^[1-6]-[1-6]-[1-6]$/.test(x)).slice(0, 130);
   const hist = (Array.isArray(b.hist) ? b.hist : []).slice(-LIMIT.hist / 2).map((h) => ({ u: str(h?.u, 300), a: str(h?.a, 600) })).filter((h) => h.u && h.a);
-  return { q, mat, pk, hist, today: /^\d{4}-\d\d-\d\d$/.test(b.today) ? b.today : "", now: /^\d\d:\d\d$/.test(b.now) ? b.now : "夜中", calm: b.calm === true, young: b.young === true };
+  return { q, mat, pk, hist, today: /^\d{4}-\d\d-\d\d$/.test(b.today) ? b.today : "", now: /^\d\d:\d\d$/.test(b.now) ? b.now : "夜中", calm: b.calm === true, young: b.young === true, last: b.last === true };
 }
 
 export async function handleAI(req, env, s, who) {
