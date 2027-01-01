@@ -66,6 +66,19 @@ th{color:var(--sub);font-weight:700;font-size:12.5px}
 .ck input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--blue)}
 .ck b{display:block;font-size:15.5px}.ck small{display:block;color:var(--sub);font-size:13px;line-height:1.5}
 @media(max-width:520px){.kpis{grid-template-columns:1fr 1fr 1fr}.hide-s{display:none}}
+
+/* ===== 2027-01 デザイン刷新：色と字をトップとそろえる（上の決まりを上書き） ===== */
+:root{color-scheme:only light;--page:#f0effa;--bg:#fff;--card:#fff;--ink:#1d1650;--ink2:#403a70;--sub:#4c4678;--rule:#dcd9f0;--line:#e8e6f6;--line2:#d8d4f0;--line3:#b6afe0;--tint:#eeecfc;--panel:#f5f4fd;--blue:#3b22d8;--band:#3b22d8;--blue2:#6a52ff;--blue3:#a99bff;--h:#3b22d8;--o:#6a52ff;--a:#e5337f;--a2:#ff9cc4;--otx:#5a41ee;--atx:#c51f68;--ht:#3b22d8;--ot:#e3deff;--at:#ffe0ed;--red:#c8234f;--ok:#0a8455;--grey:#635d8c;--yellow:#d8ff3e;--plus:#0a8455;--minus:#d22a62;--cd:#d8ff3e;--cdink:#1d1650;--bar:#3b22d8;--barink:#fff;--tab:#ffffff24;--tabink:#fff;--tabon:#d8ff3e;--tabonink:#1d1650;--pay:#d8ff3e;--payink:#1d1650;--payhi:#1d1650;--paylo:#8f1744;--pill:#ffffff26;--bb:#3b22d8;--bbi:#fff;--pbi:#26223f;--pillink:#fff;--pillpl:#d8ff3e;--pillmi:#ffc4da;--tsep:2px solid #fff;--nav:#3b22d8;--navline:#3b22d8;--navink:#e0dbff;--navon:#d8ff3e;--r:4px;--rs:3px;--sh:0 1px 0 #d2cdef;--bd:0;--fh:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;--fn:"Barlow Condensed","Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+body{background:var(--page)}h1,h2,h3,.brand{font-family:var(--fh)}
+.bar{background:var(--bar);color:var(--barink);-webkit-mask:none;mask:none;padding:14px 0}
+.bar .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:11px;align-items:center}.bar .mk{grid-row:1/3;width:42px;height:42px;border-radius:10px;display:block}.bar small{margin-top:0;opacity:1}.bar .brand:nth-last-child(1){grid-row:1/3}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:var(--bd)}
+.btn{border-radius:var(--rs)}.btn.primary{background:var(--blue);box-shadow:none}.btn.primary:active{box-shadow:none;transform:none;opacity:.85}.btn.ghost{background:var(--card);border:1.5px solid var(--blue)}
+input[type=password],input[type=text]{border-color:var(--line3);border-radius:var(--rs)}input:focus{outline-color:var(--blue3)}
+.btn:focus-visible,a:focus-visible{outline-color:var(--blue3)}
+.steps i{background:var(--line3)}.steps i.on{background:var(--blue)}.note,.ck,.kpi,.codes span,.secret{border-radius:var(--rs)}.codes span{border-color:var(--line3)}
+.kpi b{font-family:var(--fn)}.tag.u{background:var(--tint);color:var(--blue)}
+.bar{background:repeating-linear-gradient(163deg,#0b86c2 0 15px,#1b97d2 15px 17px,#0b86c2 17px 39px,#0a7cb6 39px 42px);position:relative;padding-bottom:21px}.bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#fff 0 16.6%,#26223f 0 33.3%,#e60012 0 50%,#0068b7 0 66.6%,#ffe100 0 83.3%,#00a040 0)}.brand,.card h1{font-style:italic}.bar .brand{background:#3b22d8;color:#fff;padding:7px 26px 7px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%);justify-self:start}.bar small{background:#fff;color:#1d1650!important;padding:2px 18px 2px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);justify-self:start}
 `;
 
 export const FACE_SVG = `<svg class="face" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 10V6a3 3 0 0 1 3-3h4M22 3h4a3 3 0 0 1 3 3v4M29 22v4a3 3 0 0 1-3 3h-4M10 29H6a3 3 0 0 1-3-3v-4"/><path d="M11 12v2M21 12v2M16 12v6h-2M12 22c2.4 2 5.6 2 8 0"/></svg>`;
@@ -109,17 +122,17 @@ function shell({ title, sub = "", body, nonce, script = "", wide = false }) {
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b72c4">
+<meta name="theme-color" content="#3b22d8">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="競艇予想">
 <title>${esc(title)}｜競艇3連単予想</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>${CSS}</style></head>
 <body class="${wide ? "wide" : ""}">
-<header class="bar"><div class="wrap"><div class="brand">競艇3連単予想</div>${sub ? `<small>${esc(sub)}</small>` : ""}</div></header>
+<header class="bar"><div class="wrap"><img class="mk" src="/icon-192.png" alt="" width="42" height="42"><div class="brand">競艇3連単予想</div>${sub ? `<small>${esc(sub)}</small>` : ""}</div></header>
 <main><div class="wrap">${body}</div></main>
 <footer><a href="/terms.html">利用規約・プライバシー</a></footer>
 <script nonce="${nonce}">${CLIENT}${script}</script>

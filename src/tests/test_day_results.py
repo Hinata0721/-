@@ -16,6 +16,7 @@ def f(hd, j, r): calls.append((hd, j, r)); return html
 now = dt.datetime(2026, 12, 3, 13, 10, tzinfo=d.JST)
 assert d.update(last, {"2026-12-02"}, now=now, fetch=f) == 1      # 締切8分前のレースと K ファイルのある日は見ない
 assert calls == [("20261203", 2, 1)]
-assert d.results("2026-12-03") == {(2, 1): dict(tri="4-5-3", tri_pay=3590, tri_pop=15, at=now.isoformat(timespec="seconds"))}
+PAYS = {"t": [["4", 150]], "f": [["4", 560], ["5", 430]], "e": [["4-5", 510]], "q": [["4-5", 360]], "w": [["4-5", 120], ["3-4", 670], ["3-5", 340]], "3": [["4-5-3", 3590]], "b": [["3-4-5", 1330]]}
+assert d.results("2026-12-03") == {(2, 1): dict(tri="4-5-3", tri_pay=3590, tri_pop=15, pays=PAYS, at=now.isoformat(timespec="seconds"))}, d.results("2026-12-03")
 assert d.update(last, {"2026-12-02"}, now=now, fetch=f) == 0      # 取れたレースはもう見ない
 print("ok")

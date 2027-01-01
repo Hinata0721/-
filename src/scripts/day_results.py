@@ -69,6 +69,12 @@ def update(last, have_k, now=None, fetch=None):
         if e.get("last") and now < dt.datetime.fromisoformat(e["last"]) + dt.timedelta(minutes=RETRY_MIN): continue
         html = fetch(day.replace("-", ""), jcd, rno); n += 1
         r = parse_raceresult(html) if html else None
+        if r:  # チケットで見せる、全部の賭け式の払戻（表示だけ。読めなくても3連単の結果はそのまま残す。2027-01-01）
+            try:
+                import payouts
+                p = payouts.from_html(html)
+                if p: r["pays"] = p
+            except Exception as e: print("WARN day_results pays", repr(e)[:160])
         if r: m[key] = dict(r, at=now.isoformat(timespec="seconds"))
         else: m[key] = dict(tries=e.get("tries", 0) + 1, last=now.isoformat(timespec="seconds"), fetched=bool(html))
     for day, m in books.items(): save(day, m)

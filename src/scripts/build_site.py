@@ -56,6 +56,8 @@ PAGE_DROP = ("prod", "market15", "ex_st", "chain", "evidence", "ana40", "rec_v3"
 # 全部の日を site/hist/日付.json に分け、履歴で日の欄を開いたときに読む（いちばん新しい日も、開いた直後に読む）。
 # これでページの重さは「その日のレース数」だけで決まり、日がたっても増えない
 HIST_INLINE_DAYS = 0
+# 穴の参考の目は持ち主だけ（2026-12-06 ユーザーの選択）。履歴のデータ（hist/日付.json）にも入れない（2027-01-01）
+PAGE_DROP += ("ana", "ana15")
 # 非常用の軽量化（refresh.sh が重さチェックで止まりそうなときだけ PAGE_SLIM=1/2 で作り直す。ふだんは 0）
 #  1: 今日のレースの「データの取得状況」の表と、レースごとの場の特性（場の欄にも同じものがある）を外す
 #  2: さらに、見送りのレースの理由・展開の文を外す（おすすめのレースはそのまま）
@@ -65,7 +67,9 @@ def pred_details(races):
     """履歴に出す行（おすすめ・見送りの参考予想それぞれ新しい50件）について、予想を出した時点の全文を work/pred_detail/日付.json から取り出す。
     履歴の行と同じ判定（同じ時刻 at）のものだけを使い、行に detail=True を付ける（ページはこの印がある行だけ detail/日付.json を読みにいく）。
     中身は predict.py が保存したまま。ここでは書き換えない"""
-    shown = [x for x in races if x.get("state") == "bet"][-50:] + [x for x in races if x.get("state") == "skip" and x.get("combos")][-50:]
+    # おすすめは、新しい120日分を全部（チケットの「予想の中身」から、どのレースでも理由が読めるように。2027-01-01）。日ごとのファイルなので、開いた日の分だけ読む
+    _days = set(sorted({x.get("day") or "" for x in races})[-120:])
+    shown = [x for x in races if x.get("state") == "bet" and x.get("day") in _days] + [x for x in races if x.get("state") == "skip" and x.get("combos")][-50:]
     out, cache = {}, {}
     for x in shown:
         day = x.get("day"); f = f"{W}/pred_detail/{day}.json"
@@ -156,10 +160,21 @@ def main():
     def _cnt(xs):
         done = [x for x in xs if x.get("result")]
         return [len(xs), len(done), sum(1 for x in done if x["result"] in (x.get("combos") or []))]
+    def _yen(xs):
+        # その日の結果が出たレースの、使った額と戻った額（実際の配分。数え方は reconcile.py の roi_stake と同じ）。成績カレンダー用（2027-01）
+        inv = ret = 0
+        for x in xs:
+            cs = x.get("combos") or []
+            if not x.get("result"): continue
+            st = x.get("stakes"); st = st if st and len(st) == len(cs) else [100] * len(cs)
+            inv += sum(st)
+            if x["result"] in cs: ret += st[cs.index(x["result"])] / 100 * (x.get("tri_pay") or 0)
+        return [round(inv), round(ret)]
     hist_days = {}
     for day, xs in by_day.items():
         if not day: continue
-        hist_days[day] = dict(b=_cnt([x for x in xs if x.get("state") == "bet"]),
+        _b = [x for x in xs if x.get("state") == "bet"]
+        hist_days[day] = dict(b=_cnt(_b) + _yen(_b),
                               s=_cnt([x for x in xs if x.get("state") == "skip" and x.get("combos")]))
     inline = set(sorted(hist_days)[-HIST_INLINE_DAYS:]) if HIST_INLINE_DAYS > 0 else set()  # [-0:] は全部になるので 0 は空に
     # 回収重視の試し記録（trial）は持ち主だけが見る（2026-12-06 ユーザーの選択）。ページには入れず site/owner/trial.json に分ける。
@@ -171,6 +186,11 @@ def main():
     by_day_page = {}
     for x in rows_page:
         by_day_page.setdefault(x.get("day"), []).append(x)
+    try:  # チケットで見せる、全部の賭け式の結果と払戻（表示だけ。読めなくても公開は続ける。2027-01-01）
+        import payouts
+        print("payouts", payouts.attach(by_day_page))
+    except Exception as e:
+        print("WARN payouts", e)
     rec_page["races"] = [x for x in rows_page if x.get("day") in inline]
     rec_page["days"] = hist_days
     out["live_record"] = rec_page
