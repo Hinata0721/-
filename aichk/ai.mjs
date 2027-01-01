@@ -12,6 +12,9 @@ const SYS = (o) => `あなたは、ボートレース（競艇）の3連単予�
 答え方
 ・聞かれたことへの答えを、最初の1文で言う。そのあとに理由や数字を足す。全部で2〜5文、長くても250文字くらい。「全部教えて」「くわしく」と言われた時だけ長くしてよい。
 ・やさしい話し言葉の「です・ます」。利用者が関西弁でも、そのまま意味をくみ取って答える。絵文字、見出し、太字の記号は使わない。並べる時は行の頭に「・」を付ける。
+・材料の説明文をそのまま写さず、質問に合わせて自分の言葉で言いかえる。分かりやすいたとえを使ってもよい。
+・数字を並べるだけにしない。数字から何が言えるかを、ひとこと入れる。
+・利用者の言い方: 固い・堅い＝サイトの自信度が高い。頭＝1着。ヒモ＝2着と3着。飛ぶ＝軸の艇が負ける。荒れる＝人気の無い目が来る。銀行＝1着が確実そうな艇。
 ・「材料によると」「データによると」などの前置きはしない。前の話の続きなら、その話として答える。
 
 守ること
@@ -54,6 +57,15 @@ export function audit(ans, mat, pk, asked) {
       if (!all.has(m[0])) bad.add(m[0]);
       else if (rs.length === 1 && !pk[rs[0]].includes(m[0]) && !nfkc(asked).includes(m[0])) bad.add(`${rs[0]}の${m[0]}`);
     }
+  }
+  // 1つのレースだけの話をしている文の、確率・倍率・時刻は、そのレースの材料にあるか
+  const blocks = {}; let cur = null;
+  for (const l of nfkc(mat).split("\n")) { const h = /^【(.+)】$/.exec(l); if (h) { const k = Object.keys(pk || {}).find((x) => h[1].endsWith(x + "のくわしい中身")); cur = k || null; continue; } if (cur) (blocks[cur] = blocks[cur] || []).push(l); for (const k of Object.keys(pk || {})) if (l.includes(k)) (blocks[k] = blocks[k] || []).push(l); }
+  const LN = src.split("\n").map((l) => numbers(l).map((x) => x.v));
+  for (const line of A.split(/\n|。/)) {
+    const rs = Object.keys(pk || {}).filter((k) => line.replace(/レース/g, "R").replace(/\s/g, "").includes(k));
+    if (rs.length === 1 && blocks[rs[0]]) { const T = numbers(blocks[rs[0]].join("\n")); for (const n of numbers(line)) if (/^(%|倍)$/.test(n.u) && n.v !== 100 && !T.some((x) => x.u === n.u && (x.v === n.v || (x.dec > n.dec && Math.abs(x.v - n.v) < 1 / 10 ** n.dec)))) bad.add(n.raw); }
+    for (const m of line.matchAll(/(\d+)\s*(?:レース|R|回|本)(?:中|のうち)[^\d]{0,8}(\d+)/g)) { const a = +m[1], b = +m[2]; if (!LN.some((l) => { const i = l.indexOf(a); return i >= 0 && l.some((v, j) => j !== i && v === b); })) bad.add(m[0]); }
   }
   const near = (n) => S.some((x) => {
     if (x.u && n.u && x.u !== n.u && !(/^(レース|R|回|本|件|走)$/.test(x.u) && /^(レース|R|回|本|件|走)$/.test(n.u))) return false;
