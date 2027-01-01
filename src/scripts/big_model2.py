@@ -34,6 +34,8 @@ FOLDS = {"main": (VALID_FROM, TEST_FROM, TEST_TO), "A": ("2024-07-01", "2025-01-
 VALID_FROM, TEST_FROM, TEST_TO = FOLDS[os.environ.get("FOLD", "main")]
 # 学習に使う量を変える確認（2026-12-06、ユーザー「学習量を変えて試して」）：学習の始まりだけ遅らせる。空なら 2022-01 から
 TRAIN_FROM = os.environ.get("TRAIN_FROM") or TRAIN_FROM
+# 古い年を軽くする確認（2027-01-02、ユーザー「足して試して」）：OLD_BEFORE より前のレースの重み
+OLD_W = float(os.environ.get("OLD_W") or 1.0); OLD_BEFORE = os.environ.get("OLD_BEFORE") or "2022-01-01"
 SAVE = os.environ.get("SAVE_MODEL") == "1"   # 本番用にモデルを保存する（mix の学習。work/model_big/models）
 RATE = ["rt_s", "rt_f", "rt_m", "rt_n", "rt_s_dev", "rt_s_rank", "rt_s_gap", "rt_f_dev", "rt_m_dev"]
 FLAGS = ["g_sg", "g_g1", "g_g2", "g_g3", "rn_final", "rn_semi", "rn_fixed", "night"]
@@ -125,7 +127,7 @@ def load():
     part = np.where(races.date < VALID_FROM, 0, np.where(races.date < TEST_FROM, 1, 2))
     return df, feats, races, y, part
 
-def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64, NL=3, save=None):
+def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64, NL=3, save=None, rw=None):
     import torch, torch.nn as nn
     torch.set_num_threads(os.cpu_count())
     X = Xf[:, :, num_idx].astype(np.float32)
@@ -136,6 +138,7 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
     mcol = np.where(miss[trm].reshape(-1, X.shape[2]).mean(0) > 0.001)[0]
     X = np.concatenate([X, miss[:, :, mcol]], 2).astype(np.float32)
     lane = np.tile(np.arange(6), (len(X), 1))
+    RWt = torch.tensor(rw if rw is not None else np.ones(len(X)), dtype=torch.float32)
     Xt = torch.tensor(X); Jt = torch.tensor(jcd.astype(np.int64)); Lt = torch.tensor(lane); Yt = torch.tensor(np.maximum(y, 0))
     keep = np.zeros(0, np.int64)
     if toban is not None:                                            # 学習期間に30走以上ある選手だけ固有の番号（ほかは0）
@@ -193,7 +196,7 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
             net.train(); perm = rng.permutation(tri)
             for s in range(0, len(perm), 512):
                 b = torch.tensor(perm[s:s + 512])
-                loss = nll(net(Xt[b], Lt[b], Jt[b], Tt[b]), Yt[b]).mean()
+                wb = RWt[b]; loss = (nll(net(Xt[b], Lt[b], Jt[b], Tt[b]), Yt[b]) * wb).sum() / wb.sum()
                 opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
             net.eval()
             with torch.no_grad():
@@ -216,13 +219,14 @@ def nn_fit_predict(Xf, num_idx, jcd, y, part, toban=None, seeds=(1, 2, 3), D=64,
     C = np.exp(np.mean([np.log(np.clip(c, 1e-12, 1)) for c in allC], 0)); C /= C.sum(1, keepdims=True)
     return np.mean(allW, 0), C
 
-def gbm_win(df, feats, part, seed=1, cats=("jcd",), keep=None):
+def gbm_win(df, feats, part, seed=1, cats=("jcd",), keep=None, rw=None):
     import lightgbm as lgb
     params = dict(objective="binary", learning_rate=0.05, num_leaves=63, min_data_in_leaf=200, feature_fraction=0.8,
                   bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, seed=seed, num_threads=os.cpu_count())
     rp = np.repeat(part, 6)
     tr, va = df[rp == 0], df[rp == 1]
-    dtr = lgb.Dataset(tr[feats], tr["win"], categorical_feature=list(cats)); dva = lgb.Dataset(va[feats], va["win"], categorical_feature=list(cats), reference=dtr)
+    wtr = np.repeat(rw, 6)[rp == 0] if rw is not None else None
+    dtr = lgb.Dataset(tr[feats], tr["win"], weight=wtr, categorical_feature=list(cats)); dva = lgb.Dataset(va[feats], va["win"], categorical_feature=list(cats), reference=dtr)
     m = lgb.train(params, dtr, 3000, valid_sets=[dva], callbacks=[lgb.early_stopping(100, verbose=False)])
     log(f"gbm win best_iter {m.best_iteration}")
     if keep is not None: keep.append(m)
@@ -265,6 +269,8 @@ def main():
     log(f"fold {os.environ.get('FOLD', 'main')}: train {TRAIN_FROM} valid {VALID_FROM} test {TEST_FROM}..{TEST_TO}")
     df, feats, races, y, part = load()
     log(f"variant {v}: races train {(part==0).sum()} valid {(part==1).sum()} test {(part==2).sum()}")
+    rw = np.where(races.date < OLD_BEFORE, OLD_W, 1.0).astype(np.float32)
+    log(f"races before {OLD_BEFORE} in train: {int(((races.date < OLD_BEFORE) & (part == 0)).sum())} weight {OLD_W}; earliest train {races.date[part == 0].min()}")
     fx = feats + (RATE + FLAGS if v not in ("nn", "base", "gbm") else [])
     if v in ("gbm_emb", "rank_emb"):                                                # 選手を覚える LightGBM：学習期間に30走以上ある選手に固有の番号（ほかは欠け）を分類の特徴として足す
         trm = np.repeat(part, 6) == 0; tv, tc = np.unique(df["toban"].values[trm], return_counts=True); keep = {t: n for n, t in enumerate(tv[tc >= 30])}
@@ -276,7 +282,7 @@ def main():
         jcd = df["jcd"].to_numpy().reshape(-1, 6)[:, 0].astype(int)
         tb = df["toban"].to_numpy().reshape(-1, 6) if v == "nn_emb" else None
         seeds = tuple(int(x) for x in os.environ.get("NN_SEEDS", "1,2,3").split(","))
-        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part, toban=tb, seeds=seeds, save=dict(dir=f"{OUT}/models", fx=fx) if SAVE else None)
+        Wn, Cn = nn_fit_predict(Xf, num_idx, jcd, y, part, toban=tb, seeds=seeds, save=dict(dir=f"{OUT}/models", fx=fx) if SAVE else None, rw=rw)
     else:
         # LightGBM 系：base（勝つ艇のモデル＋Plackett-Luce、今の本番と同じ作り）／gbm・gbm_rate（2着・3着も着順ごとのモデル）
         # 乱数を変えて学び直し、3連単の確率を対数で平均する（ニューラルネットと同じ扱い）
@@ -286,7 +292,7 @@ def main():
         for sd_ in seeds:
             km = []
             W1 = (rank_win if v.startswith("rank") else gbm_win)(df, fx, part, seed=sd_, cats=[c for c in ("jcd", "tb") if c in fx],
-                                                                 **({} if v.startswith("rank") else dict(keep=km))); Ws.append(W1); best = None
+                                                                 **({} if v.startswith("rank") else dict(keep=km, rw=rw))); Ws.append(W1); best = None
             if v == "base":
                 for a in np.arange(0.3, 1.21, 0.05):
                     for b in np.arange(0.2, 1.01, 0.1):
@@ -294,8 +300,8 @@ def main():
                         if best is None or l > best[0]: best = (l, a, b)
                 Ce = pl(W1[ev], best[1], best[2])
             else:
-                m2 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 2, cat, seed=sd_)
-                m3 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 3, cat, seed=sd_)
+                m2 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 2, cat, seed=sd_, rw=rw)
+                m3 = BM.cond_train(Xf, Xc, y, part == 0, part == 1, 3, cat, seed=sd_, rw=rw)
                 P2, P3 = BM.cond_predict(m2, m3, Xf, Xc, ev)
                 for a in np.arange(0.6, 1.41, 0.1):
                     for b in np.arange(0.6, 1.41, 0.1):
@@ -311,7 +317,7 @@ def main():
         Wn = np.mean(Ws, 0); Cn = np.full((len(races), 120), 1 / 120); Cn[ev] = Cm
         rep["ab"] = abl
     rep["models"][tag] = metrics(Wn, Cn, races, y, part)
-    rep["fold"] = [VALID_FROM, TEST_FROM, TEST_TO]; rep["train_from"] = TRAIN_FROM
+    rep["fold"] = [VALID_FROM, TEST_FROM, TEST_TO]; rep["train_from"] = TRAIN_FROM; rep["old_w"] = OLD_W; rep["old_raw"] = os.environ.get("OLD_RAW", "")
     save(tag, Wn, Cn, races, part); log(tag, rep["models"][tag])
     json.dump(rep, open(f"{OUT}/report_{tag}.json", "w"), ensure_ascii=False, indent=1, default=float)
     log("done")

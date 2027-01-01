@@ -73,23 +73,24 @@ def cond_rows(Xf, Xc, r, first, cand, second=None):
         parts += [Xc[r, second], Xc[r, cand, 1:] - Xc[r, second, 1:], (lc - ls)[:, None], (lc < ls)[:, None].astype(np.float32)]
     return np.concatenate(parts, 1).astype(np.float32)
 
-def cond_train(Xf, Xc, y, tr, va, stage, cat_idx, seed=1):
+def cond_train(Xf, Xc, y, tr, va, stage, cat_idx, seed=1, rw=None):
     import lightgbm as lgb
     def build(mask):
         R = np.where(mask & (y[:, 0] >= 0))[0]
-        rows, lab, grp = [], [], []
+        rows, lab, grp, wt = [], [], [], []
         for c in range(6):
             sel = R[(y[R, 0] != c) & ((y[R, 1] != c) if stage == 3 else True)]
+            wt.append(rw[sel] if rw is not None else np.ones(len(sel)))
             if stage == 2:
                 rows.append(cond_rows(Xf, Xc, sel, y[sel, 0], np.full(len(sel), c))); lab.append(y[sel, 1] == c)
             else:
                 rows.append(cond_rows(Xf, Xc, sel, y[sel, 0], np.full(len(sel), c), y[sel, 1])); lab.append(y[sel, 2] == c)
-        return np.concatenate(rows), np.concatenate(lab).astype(int)
-    Xt, yt = build(tr); Xv, yv = build(va)
+        return np.concatenate(rows), np.concatenate(lab).astype(int), np.concatenate(wt)
+    Xt, yt, wtr = build(tr); Xv, yv, _ = build(va)
     log(f"cond stage{stage}: train rows {len(Xt)} valid rows {len(Xv)}")
     params = dict(objective="binary", learning_rate=0.05, num_leaves=63, min_data_in_leaf=200, feature_fraction=0.8,
                   bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, seed=seed, num_threads=os.cpu_count())
-    dtr = lgb.Dataset(Xt, yt, categorical_feature=cat_idx); dva = lgb.Dataset(Xv, yv, categorical_feature=cat_idx, reference=dtr)
+    dtr = lgb.Dataset(Xt, yt, weight=wtr, categorical_feature=cat_idx); dva = lgb.Dataset(Xv, yv, categorical_feature=cat_idx, reference=dtr)
     m = lgb.train(params, dtr, 3000, valid_sets=[dva], callbacks=[lgb.early_stopping(100, verbose=False)])
     log(f"cond stage{stage}: best_iter {m.best_iteration}")
     return m

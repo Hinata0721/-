@@ -9,7 +9,33 @@ on:
         default: '[{"variant":"nn_emb","fold":"main","seeds":"1,2,3","tag":""}]'
 permissions: {}   # 権限は下の仕事ごとに最小限で書く
 jobs:
+  # 2019〜2021年の公式データ（2027-01-02 学習量の確認）。一度取ったら old-raw-2019-2021 ブランチに置き、次からは取り直さない
+  fetch_old:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - name: fetch 2019-2021 K/B once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOSO_ROOT: ${{ github.workspace }}
+        run: |
+          if git ls-remote --exit-code https://github.com/${{ github.repository }} refs/heads/old-raw-2019-2021 >/dev/null; then echo "already there"; exit 0; fi
+          rm -rf raw/K raw/B
+          python src/scripts/fetch_old.py || echo "fetch stopped early"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git checkout --orphan old-raw-2019-2021
+          git rm -rf --cached . > /dev/null
+          git add -f raw/K raw/B
+          git commit -m "2019-2021 official K/B $(date -u +%FT%H:%MZ)"
+          git push origin old-raw-2019-2021
   study:
+    needs: fetch_old
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -26,6 +52,8 @@ jobs:
       TAG: ${{ matrix.job.tag }}
       SAVE_MODEL: ${{ matrix.job.save }}   # "1" のとき本番用にモデルも保存（mix の学習。2026-12-04）
       TRAIN_FROM: ${{ matrix.job.train_from }}   # 学習の始まり（空なら 2022-01-01。学習量を変える確認 2026-12-06）
+      OLD_W: ${{ matrix.job.old_w }}   # 2022年より前のレースの重み（空なら1）
+      OLD_RAW: ${{ matrix.job.old_raw }}   # "1" のとき2019〜2021年の公式データも入れる
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {persist-credentials: false}
@@ -35,6 +63,12 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: add 2019-2021 raw
+        if: ${{ matrix.job.old_raw == '1' }}
+        run: |
+          git fetch --depth 1 https://github.com/${{ github.repository }} old-raw-2019-2021
+          git checkout FETCH_HEAD -- raw/K raw/B
+          ls raw/K | head -2; ls raw/K | wc -l
       - run: python src/scripts/daily_update.py || true
       - run: python src/scripts/parse.py > /dev/null
       - run: python src/scripts/features.py > /dev/null
