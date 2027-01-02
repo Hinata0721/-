@@ -1914,15 +1914,15 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 118,
-  "pages": 1534,
+  "runs": 119,
+  "pages": 1539,
   "ok_first": 1501,
   "ok_after_retry": 0,
-  "failed": 33,
+  "failed": 38,
   "by_kind": {
    "racelist": {
-    "pages": 171,
-    "failed": 8,
+    "pages": 172,
+    "failed": 9,
     "retried_ok": 0
    },
    "pointrank": {
@@ -1931,8 +1931,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 709,
-    "failed": 24,
+    "pages": 713,
+    "failed": 28,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2045,6 +2045,21 @@
    ],
    "浜名湖10R": [
     "14:37 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "桐生4R": [
+    "16:47 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "蒲郡5R": [
+    "16:47 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "下関5R": [
+    "16:47 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "丸亀5R": [
+    "16:47 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "桐生5R": [
+    "16:47 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
    ]
   },
   "fetchfail_judged": {
@@ -2067,12 +2082,15 @@
    "江戸川10R": "14:37（締切14:51）",
    "津10R": "14:37（締切14:57）",
    "宮島11R": "14:37（締切15:00）",
-   "常滑11R": "14:37（締切15:02）"
+   "常滑11R": "14:37（締切15:02）",
+   "蒲郡5R": "16:47（締切17:01）",
+   "下関5R": "16:47（締切17:06）",
+   "丸亀5R": "16:47（締切17:11）"
   },
-  "requests": 1516,
+  "requests": 1520,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
-  "held": 18,
-  "refused_runs": 4
+  "held": 19,
+  "refused_runs": 5
  }
 }
