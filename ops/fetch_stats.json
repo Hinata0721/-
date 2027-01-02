@@ -1914,14 +1914,14 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 85,
-  "pages": 1043,
-  "ok_first": 1027,
+  "runs": 86,
+  "pages": 1070,
+  "ok_first": 1054,
   "ok_after_retry": 0,
   "failed": 16,
   "by_kind": {
    "racelist": {
-    "pages": 117,
+    "pages": 119,
     "failed": 3,
     "retried_ok": 0
    },
@@ -1931,27 +1931,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 484,
+    "pages": 494,
     "failed": 12,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 156,
+    "pages": 162,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 91,
+    "pages": 94,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 91,
+    "pages": 94,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 91,
+    "pages": 94,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2014,7 +2014,7 @@
    "常滑9R": "13:30（締切13:55）",
    "浜名湖8R": "13:30（締切13:58）"
   },
-  "requests": 1034,
+  "requests": 1061,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 9,
