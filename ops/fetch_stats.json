@@ -1914,11 +1914,11 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 177,
-  "pages": 1974,
+  "runs": 178,
+  "pages": 1976,
   "ok_first": 1901,
   "ok_after_retry": 0,
-  "failed": 73,
+  "failed": 75,
   "by_kind": {
    "racelist": {
     "pages": 218,
@@ -1931,8 +1931,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 903,
-    "failed": 57,
+    "pages": 905,
+    "failed": 59,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2135,6 +2135,10 @@
    ],
    "下関10R": [
     "19:03 racelist 公式サイトに断られた（HTTP 403）ため、この回は取得を控えた"
+   ],
+   "大村11R": [
+    "21:53 beforeinfo 公式サイトがHTTP 403を返した",
+    "21:53 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2175,12 +2179,13 @@
    "下関9R": "18:32（締切18:58）",
    "桐生9R": "19:03（締切19:18）",
    "蒲郡10R": "19:03（締切19:24）",
-   "大村5R": "19:03（締切19:30）"
+   "大村5R": "19:03（締切19:30）",
+   "大村11R": "21:53（締切22:16）"
   },
-  "requests": 1944,
+  "requests": 1946,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 30,
-  "refused_runs": 11
+  "refused_runs": 12
  }
 }
