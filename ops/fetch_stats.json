@@ -1914,9 +1914,9 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 168,
-  "pages": 1953,
-  "ok_first": 1880,
+  "runs": 169,
+  "pages": 1954,
+  "ok_first": 1881,
   "ok_after_retry": 0,
   "failed": 73,
   "by_kind": {
@@ -1931,7 +1931,7 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 893,
+    "pages": 894,
     "failed": 57,
     "retried_ok": 0
    },
@@ -2177,7 +2177,7 @@
    "蒲郡10R": "19:03（締切19:24）",
    "大村5R": "19:03（締切19:30）"
   },
-  "requests": 1923,
+  "requests": 1924,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 30,
