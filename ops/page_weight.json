@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02T01:48:21.753Z",
+ "checked": "2027-01-02T01:53:33.572Z",
  "status": "warn",
  "note": null,
  "limit": {
@@ -20,79 +20,79 @@
  },
  "fails": [],
  "warns": [
-  "index.html: htmlMB 2.99MB > 目安 2.5MB"
+  "index.html: htmlMB 2.95MB > 目安 2.5MB"
  ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 4245,
+   "elements": 4237,
    "heightPx": 983,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 7.06,
-   "errs": []
-  },
-  {
-   "page": "index.html#races",
-   "elements": 4064,
-   "heightPx": 11808,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 7.56,
-   "errs": []
-  },
-  {
-   "page": "index.html#races/skip",
-   "elements": 2792,
-   "heightPx": 1078,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 7.43,
-   "errs": []
-  },
-  {
-   "page": "index.html#record",
-   "elements": 4269,
-   "heightPx": 1640,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 7.05,
-   "errs": []
-  },
-  {
-   "page": "index.html#video",
-   "elements": 4059,
-   "heightPx": 1950,
-   "boxPx": 0,
-   "drawn": true,
-   "heapMB": 7.02,
-   "errs": []
-  },
-  {
-   "page": "index.html#settings",
-   "elements": 4059,
-   "heightPx": 1424,
    "boxPx": 0,
    "drawn": true,
    "heapMB": 7,
    "errs": []
   },
   {
-   "page": "index.html#history",
-   "elements": 4062,
-   "heightPx": 2296,
-   "boxPx": 1247,
+   "page": "index.html#races",
+   "elements": 4056,
+   "heightPx": 11740,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 7.51,
+   "errs": []
+  },
+  {
+   "page": "index.html#races/skip",
+   "elements": 2784,
+   "heightPx": 1010,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 7.23,
+   "errs": []
+  },
+  {
+   "page": "index.html#record",
+   "elements": 4261,
+   "heightPx": 1640,
+   "boxPx": 0,
    "drawn": true,
    "heapMB": 7.04,
    "errs": []
   },
   {
+   "page": "index.html#video",
+   "elements": 4051,
+   "heightPx": 1950,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 6.96,
+   "errs": []
+  },
+  {
+   "page": "index.html#settings",
+   "elements": 4051,
+   "heightPx": 1424,
+   "boxPx": 0,
+   "drawn": true,
+   "heapMB": 6.97,
+   "errs": []
+  },
+  {
+   "page": "index.html#history",
+   "elements": 4054,
+   "heightPx": 2296,
+   "boxPx": 1247,
+   "drawn": true,
+   "heapMB": 6.95,
+   "errs": []
+  },
+  {
    "page": "index.html#guide",
-   "elements": 4059,
+   "elements": 4051,
    "heightPx": 5457,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 7.01,
+   "heapMB": 6.93,
    "errs": []
   },
   {
@@ -110,7 +110,7 @@
    "heightPx": 9395,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 0.55,
+   "heapMB": 0.54,
    "errs": []
   }
  ]
