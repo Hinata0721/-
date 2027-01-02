@@ -1914,14 +1914,14 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 155,
-  "pages": 1876,
-  "ok_first": 1803,
+  "runs": 156,
+  "pages": 1882,
+  "ok_first": 1809,
   "ok_after_retry": 0,
   "failed": 73,
   "by_kind": {
    "racelist": {
-    "pages": 210,
+    "pages": 211,
     "failed": 15,
     "retried_ok": 0
    },
@@ -1931,12 +1931,12 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 859,
+    "pages": 863,
     "failed": 57,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 294,
+    "pages": 295,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2177,7 +2177,7 @@
    "蒲郡10R": "19:03（締切19:24）",
    "大村5R": "19:03（締切19:30）"
   },
-  "requests": 1846,
+  "requests": 1852,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 30,
