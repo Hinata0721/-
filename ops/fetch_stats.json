@@ -1914,11 +1914,11 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 184,
-  "pages": 1987,
+  "runs": 185,
+  "pages": 1989,
   "ok_first": 1912,
   "ok_after_retry": 0,
-  "failed": 75,
+  "failed": 77,
   "by_kind": {
    "racelist": {
     "pages": 219,
@@ -1931,8 +1931,8 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 911,
-    "failed": 59,
+    "pages": 913,
+    "failed": 61,
     "retried_ok": 0
    },
    "odds3t": {
@@ -2139,6 +2139,10 @@
    "大村11R": [
     "21:53 beforeinfo 公式サイトがHTTP 403を返した",
     "21:53 beforeinfo 公式サイトがHTTP 403を返した"
+   ],
+   "大村12R": [
+    "22:29 beforeinfo 公式サイトがHTTP 403を返した",
+    "22:29 beforeinfo 公式サイトがHTTP 403を返した"
    ]
   },
   "fetchfail_judged": {
@@ -2180,12 +2184,13 @@
    "桐生9R": "19:03（締切19:18）",
    "蒲郡10R": "19:03（締切19:24）",
    "大村5R": "19:03（締切19:30）",
-   "大村11R": "21:53（締切22:16）"
+   "大村11R": "21:53（締切22:16）",
+   "大村12R": "22:29（締切22:41）"
   },
-  "requests": 1957,
+  "requests": 1959,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 30,
-  "refused_runs": 12
+  "refused_runs": 13
  }
 }
