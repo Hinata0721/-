@@ -1914,14 +1914,14 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 133,
-  "pages": 1682,
-  "ok_first": 1633,
+  "runs": 134,
+  "pages": 1690,
+  "ok_first": 1641,
   "ok_after_retry": 0,
   "failed": 49,
   "by_kind": {
    "racelist": {
-    "pages": 188,
+    "pages": 189,
     "failed": 11,
     "retried_ok": 0
    },
@@ -1931,27 +1931,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 775,
+    "pages": 778,
     "failed": 37,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 260,
+    "pages": 261,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 147,
+    "pages": 148,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 147,
+    "pages": 148,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 147,
+    "pages": 148,
     "failed": 0,
     "retried_ok": 0
    }
@@ -2125,7 +2125,7 @@
    "桐生7R": "17:54（締切18:15）",
    "蒲郡8R": "17:54（締切18:22）"
   },
-  "requests": 1660,
+  "requests": 1668,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 22,
