@@ -1914,29 +1914,29 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 122,
-  "pages": 1571,
-  "ok_first": 1533,
+  "runs": 123,
+  "pages": 1578,
+  "ok_first": 1540,
   "ok_after_retry": 0,
   "failed": 38,
   "by_kind": {
    "racelist": {
-    "pages": 176,
+    "pages": 177,
     "failed": 9,
     "retried_ok": 0
    },
    "pointrank": {
-    "pages": 17,
+    "pages": 18,
     "failed": 1,
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 724,
+    "pages": 728,
     "failed": 28,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 243,
+    "pages": 244,
     "failed": 0,
     "retried_ok": 0
    },
@@ -2087,7 +2087,7 @@
    "下関5R": "16:47（締切17:06）",
    "丸亀5R": "16:47（締切17:11）"
   },
-  "requests": 1552,
+  "requests": 1559,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "held": 19,
