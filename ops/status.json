@@ -252,15 +252,8 @@
    "run": "https://github.com/Hinata0721/-/actions/runs/52986671034"
   }
  ],
- "last_success": "2027-01-02 22:05",
+ "last_success": "2027-01-02 22:10",
  "runs": [
-  {
-   "at": "2026-12-30 22:01",
-   "started": "2026-12-30 22:00:24",
-   "result": "success",
-   "event": "workflow_dispatch",
-   "url": "https://github.com/Hinata0721/-/actions/runs/52755121130"
-  },
   {
    "at": "2026-12-30 22:07",
    "started": "2026-12-30 22:05:37",
@@ -3753,12 +3746,19 @@
    "result": "success",
    "event": "workflow_dispatch",
    "url": "https://github.com/Hinata0721/-/actions/runs/53301078550"
+  },
+  {
+   "at": "2027-01-02 22:10",
+   "started": "2027-01-02 22:08:08",
+   "result": "success",
+   "event": "workflow_dispatch",
+   "url": "https://github.com/Hinata0721/-/actions/runs/53301677126"
   }
  ],
  "fetch_today": {
   "day": "2027-01-02",
-  "runs": 180,
-  "pages": 1978,
+  "runs": 181,
+  "pages": 1984,
   "failed": 75,
   "ok_after_retry": 0,
   "races_with_failure": 54,
@@ -3768,7 +3768,7 @@
    "宮島8R",
    "常滑9R"
   ],
-  "requests": 1948,
+  "requests": 1954,
   "peak_per_min": 19,
   "max_requests_in_run": 37,
   "refused_runs": 12,
