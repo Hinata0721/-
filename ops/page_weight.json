@@ -1,6 +1,6 @@
 {
- "checked": "2027-01-02T14:58:20.466Z",
- "status": "ok",
+ "checked": "2027-01-02T15:04:57.850Z",
+ "status": "warn",
  "note": null,
  "limit": {
   "htmlMB": 5,
@@ -19,78 +19,80 @@
   "heapMB": 40
  },
  "fails": [],
- "warns": [],
+ "warns": [
+  "index.html: htmlMB 3.88MB > 目安 2.5MB"
+ ],
  "rows": [
   {
    "page": "index.html#today",
-   "elements": 2976,
-   "heightPx": 844,
+   "elements": 5219,
+   "heightPx": 983,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 3.58,
+   "heapMB": 10.59,
    "errs": []
   },
   {
    "page": "index.html#races",
-   "elements": 2795,
-   "heightPx": 844,
+   "elements": 5038,
+   "heightPx": 16869,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.67,
+   "heapMB": 9.91,
    "errs": []
   },
   {
    "page": "index.html#races/skip",
-   "elements": 2795,
+   "elements": 3081,
    "heightPx": 844,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.66,
+   "heapMB": 10.24,
    "errs": []
   },
   {
    "page": "index.html#record",
-   "elements": 3256,
-   "heightPx": 1640,
+   "elements": 5151,
+   "heightPx": 1585,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.8,
+   "heapMB": 10.57,
    "errs": []
   },
   {
    "page": "index.html#video",
-   "elements": 2790,
-   "heightPx": 844,
+   "elements": 5033,
+   "heightPx": 2234,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.66,
+   "heapMB": 10.53,
    "errs": []
   },
   {
    "page": "index.html#settings",
-   "elements": 2790,
-   "heightPx": 955,
+   "elements": 5033,
+   "heightPx": 1424,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.68,
+   "heapMB": 10.26,
    "errs": []
   },
   {
    "page": "index.html#history",
-   "elements": 2793,
+   "elements": 5036,
    "heightPx": 3207,
    "boxPx": 2158,
    "drawn": true,
-   "heapMB": 2.69,
+   "heapMB": 10.56,
    "errs": []
   },
   {
    "page": "index.html#guide",
-   "elements": 2790,
+   "elements": 5033,
    "heightPx": 5457,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 2.66,
+   "heapMB": 10.61,
    "errs": []
   },
   {
@@ -108,7 +110,7 @@
    "heightPx": 9395,
    "boxPx": 0,
    "drawn": true,
-   "heapMB": 0.54,
+   "heapMB": 0.55,
    "errs": []
   }
  ]

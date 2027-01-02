@@ -1,8 +1,16 @@
 {
- "day": "2027-01-02",
- "fetched_epoch": 1798901837.763204,
- "fetched": "23:57",
+ "day": "2027-01-03",
+ "fetched_epoch": 1798902241.722457,
+ "fetched": "00:04",
  "source": "https://boatcast.jp/assets/data/live.json",
- "venues": {},
+ "venues": {
+  "大村": {
+   "page": "https://boatcast.jp/live/020848.html",
+   "title": "大村一般 MNボートレースin大村11 新春特選レース 4日目 1〜12R",
+   "start": "17:00",
+   "youtube_id": "12-gjOHGUlk",
+   "page_ok": true
+  }
+ },
  "ok": true
 }
