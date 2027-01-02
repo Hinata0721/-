@@ -1,11 +1,16 @@
-// 「AIに話す」の、その場で考えて答えるAI（2027-01-02）。まず持ち主だけ。index.js の /owner/ の確認を通ったあとにだけ呼ばれる
+// 「AIに話す」の、その場で考えて答えるAI（2027-01-02）。index.js のログインの確認を通った、持ち主と、AIに送ることに同意した会員だけが使える
 // ・答えはAI（Cloudflare Workers AI）が自分の言葉で書く。材料（サイトの予想・成績・説明・本人の記録）は、端末がその質問に合う分だけ送る
 // ・材料に無い数字や買い目が答えに混ざっていたら、そのまま出さずに書き直させる。それでも残ったら、その文を外す
 // ・質問も答えも、保存も記録もしない（数えるのは使った量だけ）。無料の枠（1日10,000）の手前で止まり、止まったら端末側が前からある答え方に戻る
 const json = (x) => x;
 
 export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-export const LIMIT = { perMin: 12, dayMax: 8000, reserve: 160, q: 600, mat: 16000, hist: 6, out: 900 };
+export const LIMIT = { perMin: 12, dayMax: 8000, reserve: 160, q: 600, mat: 16000, hist: 6, out: 900,
+  // 会員：1人1日20問（作り直しを含めた量は900まで）、1分6回。持ち主の分として1,000を残して止まる
+  memDay: 20, memUse: 900, memMin: 6, memMax: 7000 };
+export const aiDay = () => new Date().toISOString().slice(0, 10); // 無料の枠は世界標準時の0時（日本の朝9時）に戻る
+// 会員に出すか。wrangler.jsonc の vars の AI_MEMBERS に、始める日時（例 2027-01-03T05:00:00+09:00）を入れる。無い・off の時は持ち主だけ
+export const membersOn = (env) => { const t = Date.parse(env.AI_MEMBERS || ""); return Number.isFinite(t) && Date.now() >= t; };
 
 const SYS = (o) => `あなたは、ボートレース（競艇）の3連単予想サイトの案内役です。利用者の質問を自分でよく考えて、自分の言葉で答えます。
 
@@ -20,7 +25,7 @@ const SYS = (o) => `あなたは、ボートレース（競艇）の3連単予�
 守ること
 ・数字（確率、オッズ、金額、時刻、回数、成績）、買い目、選手の名前や成績、レースの結果は、材料に書いてあるものだけをそのまま使う。材料に無いことは、想像で埋めずに「それはサイトのデータに無いので分かりません」と言う。自分で割合、合計、差を計算しない。くらべる時は、2つの数字をそのまま並べる。買った額×倍率の掛け算だけはよい。
 ・ボートレースの一般的な知識（ルール、言葉、考え方）は、材料の「確かめてある説明」を優先し、そこに無ければ、広く知られていることを自分の知識で答える（選手になる方法、歴史、練習など）。ただし数字は言わず、「くわしい条件は公式サイトで」と添える。自信が無ければそう言う。
-・サイトの予想は3連単だけ。単勝や2連単などの買い目は作らない。
+・サイトの予想は3連単だけ。単勝、複勝、2連単、3連複など、ほかの買い方のおすすめや目を聞かれたら、「サイトの予想は3連単だけです」と答えて、目は出さない。言葉の意味の説明はしてよい。
 ・買うことをすすめない。「当たります」「絶対」「儲かる」とは言わない。買う、金額を増やす、取り返すといった相談には、買い続けると平均ではお金が減る計算であることと、なくなっても困らない額の中で、を伝える。
 ・舟券を買う、ログインする、記録を付ける・消す、通知や設定を変えることは、自分ではできない。したことにして答えない。記録は「若松5R 1-2-3 500円」のように書いてもらえば下書きを作れる。会員番号や暗証番号は聞かない。
 ・ボートレースとこのサイト以外の話は、短く断って、聞けることを1つ言う。
@@ -77,6 +82,8 @@ export function audit(ans, mat, pk, asked) {
   // 「◯円の損・マイナス」は、材料で収支がマイナスになっている額だけ（払戻や使った額を、損と言いかえない）
   const MN = [...src.matchAll(/(?:収支|マイナス)\s*-?\s*([\d,]+)円/g)].map((m) => +m[1].replace(/,/g, ""));
   for (const m of A.matchAll(/([\d,]+)円(?:ほど|くらい|ぐらい)?の?(?:損|マイナス|赤字|負け)/g)) { const v = +m[1].replace(/,/g, ""); if (!MN.some((x) => Math.abs(x - v) <= Math.max(1, x * 0.01))) bad.add(m[0]); }
+  // 3連単以外の買い方で、艇や目を挙げない
+  for (const m of A.matchAll(/(?:単勝|複勝|2連単|2連複|拡連複|3連複)[^。\n]{0,24}?(?:[1-6]\s*号艇|(?<![\d-])[1-6][-=][1-6](?![\d=-]))|[1-6]\s*号艇の?(?:単勝|複勝)/g)) bad.add(m[0]);
   const near = (n) => S.some((x) => {
     if (x.u && n.u && x.u !== n.u && !(/^(レース|R|回|本|件|走)$/.test(x.u) && /^(レース|R|回|本|件|走)$/.test(n.u))) return false;
     if (x.v === n.v) return true;
@@ -156,23 +163,44 @@ export function shape(b) {
   return { q, mat, pk, hist, today: /^\d{4}-\d\d-\d\d$/.test(b.today) ? b.today : "", now: /^\d\d:\d\d$/.test(b.now) ? b.now : "夜中", calm: b.calm === true, young: b.young === true, last: b.last === true };
 }
 
-export async function handleAI(req, env, s, who) {
-  const url = new URL(req.url);
-  if (!env.AI || env.AI_CHAT === "off") return bad("いまは止めています。", 503, "off");
+const okReq = (req) => req.method === "POST" && req.headers.get("origin") === new URL(req.url).origin && (req.headers.get("content-type") || "").startsWith("application/json");
+
+// 会員が「同意して使う」「やめる」を押した時
+export async function agreeAI(req, env, s, who, owner, meta) {
+  if (owner || !env.AI || env.AI_CHAT === "off" || !membersOn(env)) return bad("いまは使えません。", 404, "off");
+  if (!okReq(req)) return bad("使えない呼び方です。", 403);
+  let on; try { const t = await req.text(); on = t.length < 200 ? JSON.parse(t).on : null; } catch { on = null; }
+  if (typeof on !== "boolean") return bad("読めない形です。", 400);
+  if (!(await s.hit("ai:a:" + who, 10, 60_000))) return bad("続けて押しすぎです。少し待ってください。", 429, "rate");
+  if (!(await s.aiAgree(who, on, aiDay(), meta))) return bad("うまくいきませんでした。", 400);
+  return json({ ok: true, on, left: (await s.aiState(who, aiDay(), LIMIT.memDay)).left });
+}
+
+export async function handleAI(req, env, s, who, owner) {
+  if (!env.AI || env.AI_CHAT === "off" || (!owner && !membersOn(env))) return bad("いまは止めています。", 503, "off");
   if (req.method !== "POST") return bad("使えない呼び方です。", 405);
-  if (req.headers.get("origin") !== url.origin || !(req.headers.get("content-type") || "").startsWith("application/json")) return bad("使えない呼び方です。", 403);
+  if (!okReq(req)) return bad("使えない呼び方です。", 403);
+  const day = aiDay();
+  // 同意していない会員の文は、読む前に断る
+  if (!owner && !(await s.aiState(who, day, LIMIT.memDay)).ok) return bad("先に、AIに送ることへの同意が要ります。", 403, "agree");
   let o; try { const t = await req.text(); if (t.length > 120_000) return bad("長すぎます。", 413); o = shape(JSON.parse(t)); } catch { o = null; }
   if (!o) return bad("読めない形です。", 400);
-  if (!(await s.hit("ai:m:" + who, LIMIT.perMin, 60_000))) return bad("続けて送りすぎです。少し待ってください。", 429, "rate");
-  const day = new Date().toISOString().slice(0, 10); // 無料の枠は世界標準時の0時（日本の朝9時）に戻る
-  if ((await s.aiUse(day, LIMIT.reserve, LIMIT.dayMax)) < 0) return bad("今日の分を使い切りました。朝9時に戻ります。", 429, "quota");
-  let used = 0;
+  if (!(await s.hit("ai:m:" + who, owner ? LIMIT.perMin : LIMIT.memMin, 60_000))) return bad("続けて送りすぎです。少し待ってください。", 429, "rate");
+  const q = o.last ? 0 : 1; let left; // 材料を足して考え直す2回目は、同じ1問のうち（量には入る）
+  if (!owner && (left = await s.aiTake(who, day, q, LIMIT.reserve / 2, LIMIT.memDay, LIMIT.memUse)) < 0) return bad("今日の分を使い切りました。朝9時に戻ります。", 429, "mine");
+  let used = 0, done = false, sent = false;
   try {
-    const r = await think(o, async (m, b) => { const x = await env.AI.run(m, b); return x; });
-    used = r.neurons; return json({ ok: r.ok, a: r.a, care: r.care, want: r.want, code: r.error, fixed: !!r.fixed }, 200);
+    if ((await s.aiUse(day, LIMIT.reserve, owner ? LIMIT.dayMax : LIMIT.memMax)) < 0) return bad("今日の分を使い切りました。朝9時に戻ります。", 429, "quota");
+    sent = true;
+    const r = await think(o, async (m, b) => await env.AI.run(m, b));
+    used = r.neurons; done = r.ok; return json({ ok: r.ok, a: r.a, care: r.care, want: r.want, code: r.error, fixed: !!r.fixed, left: done || owner ? left : left + q }, 200);
   } catch (e) {
     const m = String((e && e.message) || ""), c = /\b(3036|4006)\b/.test(m) || /daily free allocation/i.test(m); used = 20;
     console.log("ai", c ? "quota" : (/\b\d{4}\b/.exec(m) || ["?"])[0]); // 番号だけ。質問も答えも書かない
     return c ? bad("無料の枠を使い切りました。朝9時に戻ります。", 429, "quota") : bad("AIが混んでいます。", 503, "busy");
-  } finally { try { await s.aiUse(day, Math.ceil(used) - LIMIT.reserve, LIMIT.dayMax * 2); } catch {} }
+  } finally {
+    if (sent) try { await s.aiUse(day, Math.ceil(used) - LIMIT.reserve, LIMIT.dayMax * 2); } catch {}
+    // 答えが出なかった時は、回数を返す
+    if (!owner) try { await s.aiTake(who, day, done ? 0 : -q, Math.ceil(used) - LIMIT.reserve / 2, LIMIT.memDay, 1e9); } catch {}
+  }
 }
