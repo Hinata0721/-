@@ -1914,9 +1914,9 @@
   "refused_runs": 14
  },
  "2027-01-02": {
-  "runs": 58,
-  "pages": 497,
-  "ok_first": 491,
+  "runs": 59,
+  "pages": 522,
+  "ok_first": 516,
   "ok_after_retry": 0,
   "failed": 6,
   "by_kind": {
@@ -1931,27 +1931,27 @@
     "retried_ok": 0
    },
    "beforeinfo": {
-    "pages": 229,
+    "pages": 240,
     "failed": 4,
     "retried_ok": 0
    },
    "odds3t": {
-    "pages": 69,
+    "pages": 74,
     "failed": 0,
     "retried_ok": 0
    },
    "odds3f": {
-    "pages": 43,
+    "pages": 46,
     "failed": 0,
     "retried_ok": 0
    },
    "odds2tf": {
-    "pages": 43,
+    "pages": 46,
     "failed": 0,
     "retried_ok": 0
    },
    "oddstf": {
-    "pages": 43,
+    "pages": 46,
     "failed": 0,
     "retried_ok": 0
    }
@@ -1976,7 +1976,7 @@
    "徳山1R": "08:11（締切08:35）",
    "鳴門1R": "08:11（締切08:40）"
   },
-  "requests": 494,
+  "requests": 519,
   "peak_per_min": 19,
   "max_requests_in_run": 32,
   "held": 3,
